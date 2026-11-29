@@ -41,7 +41,7 @@ export const Route = createFileRoute("/_authenticated/enseignant/syllabus")({
   component: TeacherSyllabusPage,
   head: () => ({
     meta: [
-      { title: "Création de cours — M'Andal" },
+      { title: "Création de cours, M'Andal" },
       {
         name: "description",
         content: "Créez vos cours, modules et leçons (texte, vidéo, PDF, quiz) sur M'Andal.",
@@ -162,7 +162,7 @@ function TeacherSyllabusPage() {
 
   const matiereNom = matieres.find((m) => m.id === form.matiereId)?.nom ?? "";
   const classeNom = classes.find((c) => c.id === form.classeId)?.nom ?? "";
-  const autoTitre = matiereNom && classeNom ? `${matiereNom} — ${classeNom}` : "";
+  const autoTitre = matiereNom && classeNom ? `${matiereNom}, ${classeNom}` : "";
 
   const createProgramme = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -367,7 +367,7 @@ function TeacherSyllabusPage() {
                     <span className="block truncate font-medium">{p.titre}</span>
                     <span className="block truncate text-xs text-muted-foreground">
                       {(p.matieres as unknown as { nom: string } | null)?.nom ?? "Sans matière"} ·{" "}
-                      {classes.find((c) => c.id === p.classe_id)?.nom ?? "—"}
+                      {classes.find((c) => c.id === p.classe_id)?.nom ?? "-"}
                     </span>
                   </button>
                 </li>
@@ -587,7 +587,7 @@ function TeacherSyllabusPage() {
                 id="p-titre"
                 value={autoTitre}
                 readOnly
-                placeholder="Matière — Classe"
+                placeholder="Matière, Classe"
                 className="rounded-xl bg-secondary/60"
               />
             </div>

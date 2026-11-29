@@ -238,7 +238,7 @@ export function SalonView({
           }}
           rows={2}
           maxLength={4000}
-          placeholder={`Écris dans le salon ${matiere} — ${niveau}…`}
+          placeholder={`Écris dans le salon ${matiere}, ${niveau}…`}
           className="w-full resize-none rounded-xl border border-border bg-background p-3 text-sm"
         />
         <div className="flex flex-wrap gap-2">

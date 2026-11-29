@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/etablissement/utilisateurs
   component: UtilisateursPage,
   head: () => ({
     meta: [
-      { title: "Utilisateurs de l'établissement — MANDAL" },
+      { title: "Utilisateurs de l'établissement, MANDAL" },
       { name: "description", content: "Enseignants et élèves rattachés à votre établissement." },
       { name: "robots", content: "noindex" },
     ],

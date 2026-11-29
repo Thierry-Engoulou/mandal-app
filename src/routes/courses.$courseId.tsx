@@ -18,7 +18,7 @@ export const Route = createFileRoute("/courses/$courseId")({
   component: CourseDetailPage,
   head: ({ loaderData }) => ({
     meta: [
-      { title: loaderData ? `${loaderData.title} — MANDAL` : "Module — MANDAL" },
+      { title: loaderData ? `${loaderData.title}, MANDAL` : "Module, MANDAL" },
       {
         name: "description",
         content: loaderData
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/courses/$courseId")({
       },
       {
         property: "og:title",
-        content: loaderData ? `${loaderData.title} — MANDAL` : "Module — MANDAL",
+        content: loaderData ? `${loaderData.title}, MANDAL` : "Module, MANDAL",
       },
       {
         property: "og:description",

@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 
-/** Chimie 1ère C, D et E — chapitres 16 à 19 : demi-équations, dosages, électrolyse, n.o. */
+/** Chimie 1ère C, D et E, chapitres 16 à 19 : demi-équations, dosages, électrolyse, n.o. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 16 — Construire une demi-équation                          */
+/* Chapitre 16, Construire une demi-équation                          */
 /* ------------------------------------------------------------------ */
 
 type Recette = {
@@ -183,7 +183,7 @@ export function DemiEquation() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 16 — L'échelle des potentiels, couples non métalliques     */
+/* Chapitre 16, L'échelle des potentiels, couples non métalliques     */
 /* ------------------------------------------------------------------ */
 
 type CoupleRedox = {
@@ -454,7 +454,7 @@ export function CouplesNonMetalliques() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 16 — La réaction sera-t-elle totale ?                      */
+/* Chapitre 16, La réaction sera-t-elle totale ?                      */
 /* ------------------------------------------------------------------ */
 
 export function ReactionTotale() {
@@ -590,7 +590,7 @@ export function ReactionTotale() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 17 — Qu'est-ce que l'équivalence ?                         */
+/* Chapitre 17, Qu'est-ce que l'équivalence ?                         */
 /* ------------------------------------------------------------------ */
 
 export function PointEquivalence() {
@@ -682,7 +682,7 @@ export function PointEquivalence() {
           fill={atteint ? PALETTE.red : PALETTE.slate}
         >
           {atteint
-            ? "ÉQUIVALENCE — les deux colonnes sont à zéro"
+            ? "ÉQUIVALENCE, les deux colonnes sont à zéro"
             : verse < veq
               ? "avant l'équivalence : il reste du réactif à doser"
               : "après l'équivalence : le réactif dosant s'accumule"}
@@ -700,14 +700,14 @@ export function PointEquivalence() {
           ? "C'est le seul instant où les réactifs sont dans les proportions stœchiométriques. Ni l'un ni l'autre n'est en excès : c'est le point d'équivalence, et c'est lui qu'on repère au changement de teinte."
           : verse < veq
             ? "Chaque goutte versée est immédiatement consommée par le réactif à doser, qui est encore présent. C'est pourquoi la couleur disparaît aussitôt."
-            : "Le réactif à doser a disparu : plus rien ne consomme ce qu'on verse, et le réactif dosant s'accumule. C'est le moment où la couleur persiste — mais tu as déjà dépassé l'équivalence."}
+            : "Le réactif à doser a disparu : plus rien ne consomme ce qu'on verse, et le réactif dosant s'accumule. C'est le moment où la couleur persiste, mais tu as déjà dépassé l'équivalence."}
       </Verdict>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 17 — Monter un dosage                                      */
+/* Chapitre 17, Monter un dosage                                      */
 /* ------------------------------------------------------------------ */
 
 export function MaterielDosage() {
@@ -824,7 +824,7 @@ export function MaterielDosage() {
       </Verdict>
       <Verdict tone={okPrel ? "ok" : "bad"}>
         {okPrel
-          ? "La pipette jaugée donne un volume précis — bien plus précis qu'un bécher gradué ou une éprouvette."
+          ? "La pipette jaugée donne un volume précis, bien plus précis qu'un bécher gradué ou une éprouvette."
           : "Un bécher gradué ou une éprouvette ne donnent qu'un volume approximatif. Tout le calcul final repose sur ce volume : il faut une pipette jaugée, munie d'une poire, jamais pipetée à la bouche."}
       </Verdict>
     </div>
@@ -832,7 +832,7 @@ export function MaterielDosage() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 17 — L'iodométrie et l'empois d'amidon                     */
+/* Chapitre 17, L'iodométrie et l'empois d'amidon                     */
 /* ------------------------------------------------------------------ */
 
 export function Iodometrie() {
@@ -965,7 +965,7 @@ export function Iodometrie() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 18 — Forcer une réaction                                   */
+/* Chapitre 18, Forcer une réaction                                   */
 /* ------------------------------------------------------------------ */
 
 type Electrolyte = {
@@ -1107,7 +1107,7 @@ export function Electrolyse() {
             }}
           >
             {marche
-              ? `Anode (oxydation) : ${e.anode} — Cathode (réduction) : ${e.cathode}`
+              ? `Anode (oxydation) : ${e.anode}, Cathode (réduction) : ${e.cathode}`
               : `Rien ne se passe : il faut atteindre ${fmt(e.seuil, 1)} V pour que les réactions se déclenchent.`}
           </div>
         </foreignObject>
@@ -1120,13 +1120,13 @@ export function Electrolyse() {
           fontWeight={700}
           fill={marche ? PALETTE.ink : PALETTE.slate}
         >
-          {marche ? e.bilan : "—"}
+          {marche ? e.bilan : "-"}
         </text>
       </Board>
 
       <Verdict tone={marche ? "ok" : "warn"}>
         {marche
-          ? `${e.note} Souviens-toi de la règle : il se produit TOUJOURS une oxydation à l'anode et une réduction à la cathode — anode et oxydation commencent toutes deux par une voyelle.`
+          ? `${e.note} Souviens-toi de la règle : il se produit TOUJOURS une oxydation à l'anode et une réduction à la cathode, anode et oxydation commencent toutes deux par une voyelle.`
           : "Les réactions ne se déclenchent qu'à partir de la f.é.m. de l'électrolyseur. En dessous, le générateur a beau être branché, rien ne bouge."}
       </Verdict>
 
@@ -1139,7 +1139,7 @@ export function Electrolyse() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 18 — Électrolyser l'eau                                    */
+/* Chapitre 18, Électrolyser l'eau                                    */
 /* ------------------------------------------------------------------ */
 
 export function ElectrolyseEau() {
@@ -1192,7 +1192,7 @@ export function ElectrolyseEau() {
         />
         <rect x={130} y={34 + hMax - hO2} width={40} height={hO2} fill="#fca5a5" opacity={0.75} />
         <text x={150} y={24} textAnchor="middle" fontSize={11} fontWeight={700} fill="#b91c1c">
-          O₂ — anode (+)
+          O₂ - anode (+)
         </text>
         <text x={150} y={216} textAnchor="middle" fontSize={11} fill={PALETTE.slate}>
           {fmt(vO2, 0)} mL
@@ -1209,7 +1209,7 @@ export function ElectrolyseEau() {
         />
         <rect x={270} y={34 + hMax - hH2} width={40} height={hH2} fill="#86efac" opacity={0.75} />
         <text x={290} y={24} textAnchor="middle" fontSize={11} fontWeight={700} fill="#15803d">
-          H₂ — cathode (−)
+          H₂ - cathode (−)
         </text>
         <text x={290} y={216} textAnchor="middle" fontSize={11} fontWeight={700} fill="#15803d">
           {fmt(vH2, 0)} mL
@@ -1224,7 +1224,7 @@ export function ElectrolyseEau() {
         <Stat label="Dioxygène" value={`${fmt(vO2, 0)} mL`} color={PALETTE.red} />
         <Stat
           label="Rapport"
-          value={vO2 > 0 ? `${fmt(vH2 / vO2, 1)} × ` : "—"}
+          value={vO2 > 0 ? `${fmt(vH2 / vO2, 1)} × ` : "-"}
           color={PALETTE.purple}
         />
       </div>
@@ -1236,8 +1236,8 @@ export function ElectrolyseEau() {
       </Verdict>
 
       <Verdict tone="warn">
-        Pour identifier les gaz : à la cathode, une bûchette enflammée provoque une DÉTONATION —
-        c&apos;est le dihydrogène. À l&apos;anode, une bûchette incandescente se RAVIVE — c&apos;est
+        Pour identifier les gaz : à la cathode, une bûchette enflammée provoque une DÉTONATION,
+        c&apos;est le dihydrogène. À l&apos;anode, une bûchette incandescente se RAVIVE, c&apos;est
         le dioxygène.
       </Verdict>
     </div>
@@ -1245,7 +1245,7 @@ export function ElectrolyseEau() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 18 — Affiner le cuivre                                     */
+/* Chapitre 18, Affiner le cuivre                                     */
 /* ------------------------------------------------------------------ */
 
 export function AnodeSoluble() {
@@ -1341,21 +1341,21 @@ export function AnodeSoluble() {
 
       <Verdict tone="ok">
         Anode : Cu → Cu²⁺ + 2e⁻. Cathode : Cu²⁺ + 2e⁻ → Cu. L&apos;équation-bilan s&apos;écrit Cu →
-        Cu, et elle ne dit rien — c&apos;est tout le point. Cette électrolyse se résume à un
+        Cu, et elle ne dit rien, c&apos;est tout le point. Cette électrolyse se résume à un
         TRANSPORT du cuivre de l&apos;anode vers la cathode.
       </Verdict>
 
       <Verdict tone="warn">
         {impuretes > 0
           ? "Les impuretés ne passent pas en solution : elles tombent au fond de la cuve en boue anodique. Le cuivre qui arrive sur la cathode est donc plus pur que celui qui est parti. C'est le principe de l'affinage industriel."
-          : "Avec du cuivre déjà pur, l'opération n'a plus d'intérêt pour l'affinage — mais elle sert alors au revêtement : chromage, nickelage, dorure des bijoux."}
+          : "Avec du cuivre déjà pur, l'opération n'a plus d'intérêt pour l'affinage, mais elle sert alors au revêtement : chromage, nickelage, dorure des bijoux."}
       </Verdict>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 18 — Faire rouiller, ou protéger                           */
+/* Chapitre 18, Faire rouiller, ou protéger                           */
 /* ------------------------------------------------------------------ */
 
 export function Corrosion() {
@@ -1507,7 +1507,7 @@ export function Corrosion() {
       {sel ? (
         <Verdict tone="warn">
           Le chlorure de sodium accélère la corrosion. C&apos;est ce qui explique que les régions
-          humides et les côtes littorales — Douala, Limbé, Kribi — soient si propices à la rouille.
+          humides et les côtes littorales, Douala, Limbé, Kribi, soient si propices à la rouille.
         </Verdict>
       ) : null}
     </div>
@@ -1515,7 +1515,7 @@ export function Corrosion() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 19 — Qui attire les électrons ?                            */
+/* Chapitre 19, Qui attire les électrons ?                            */
 /* ------------------------------------------------------------------ */
 
 const ELEMENTS = [
@@ -1638,7 +1638,7 @@ export function Electronegativite() {
 
       <Verdict tone={polarisee ? "warn" : "ok"}>
         {polarisee
-          ? `${ecart > 0 ? b.label : a.label} est plus électronégatif : il attire plus fortement les électrons de la liaison. La répartition des charges n'est pas symétrique — c'est la définition d'une liaison polarisée.`
+          ? `${ecart > 0 ? b.label : a.label} est plus électronégatif : il attire plus fortement les électrons de la liaison. La répartition des charges n'est pas symétrique, c'est la définition d'une liaison polarisée.`
           : "Les deux atomes attirent les électrons avec la même force : le doublet reste au milieu et la liaison n'est pas polarisée."}
       </Verdict>
 
@@ -1652,7 +1652,7 @@ export function Electronegativite() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 19 — Oxydoréduction ou pas ?                               */
+/* Chapitre 19, Oxydoréduction ou pas ?                               */
 /* ------------------------------------------------------------------ */
 
 type EqNo = {
@@ -1689,8 +1689,8 @@ const EQUATIONS_NO: ReadonlyArray<EqNo> = [
     texte: "ZnO + 2 HCl → ZnCl₂ + H₂O",
     no: "Zn : +II → +II  ·  O : −II → −II  ·  H : +I → +I  ·  Cl : −I → −I",
     redox: false,
-    oxydant: "—",
-    reducteur: "—",
+    oxydant: "-",
+    reducteur: "-",
     explication:
       "AUCUNE variation de nombre d'oxydation : ce n'est pas une oxydoréduction, malgré l'allure de l'équation.",
   },
@@ -1707,8 +1707,8 @@ const EQUATIONS_NO: ReadonlyArray<EqNo> = [
     texte: "SO₃ + H₂O → H₂SO₄",
     no: "S : +VI → +VI  ·  O : −II → −II  ·  H : +I → +I",
     redox: false,
-    oxydant: "—",
-    reducteur: "—",
+    oxydant: "-",
+    reducteur: "-",
     explication:
       "Rien ne bouge : ce n'est pas une oxydoréduction, c'est une simple hydratation de l'oxyde.",
   },
@@ -1725,8 +1725,8 @@ const EQUATIONS_NO: ReadonlyArray<EqNo> = [
     texte: "Ag⁺ + Cl⁻ → AgCl",
     no: "Ag : +I → +I   ·   Cl : −I → −I",
     redox: false,
-    oxydant: "—",
-    reducteur: "—",
+    oxydant: "-",
+    reducteur: "-",
     explication: "C'est une précipitation, pas une oxydoréduction : aucun n.o. ne change.",
   },
 ];
@@ -1826,7 +1826,7 @@ export function RedoxVoieSeche() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 19 — Équilibrer par les nombres d'oxydation                */
+/* Chapitre 19, Équilibrer par les nombres d'oxydation                */
 /* ------------------------------------------------------------------ */
 
 type Exo = {
@@ -2019,7 +2019,7 @@ export function EquilibrerNo() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 19 — L'oxydoréduction dans l'industrie                     */
+/* Chapitre 19, L'oxydoréduction dans l'industrie                     */
 /* ------------------------------------------------------------------ */
 
 type Procede = {
@@ -2067,7 +2067,7 @@ const PROCEDES: ReadonlyArray<Procede> = [
     oxydant: "Al³⁺",
     reducteur: "O²⁻",
     usage: "produire l'aluminium",
-    note: "Aucun réducteur chimique ne peut réduire l'aluminium, justement parce qu'il est le plus fort. Seule l'électricité y parvient — d'où les usines installées près des barrages, comme à Édéa.",
+    note: "Aucun réducteur chimique ne peut réduire l'aluminium, justement parce qu'il est le plus fort. Seule l'électricité y parvient, d'où les usines installées près des barrages, comme à Édéa.",
     dismutation: false,
   },
   {
@@ -2123,7 +2123,7 @@ export function ApplicationsIndustrielles() {
 
         <rect x={30} y={76} width={176} height={46} rx={8} fill="#fef2f2" />
         <text x={118} y={94} textAnchor="middle" fontSize={10} fill={PALETTE.slate}>
-          oxydant — son n.o. diminue
+          oxydant, son n.o. diminue
         </text>
         <text x={118} y={113} textAnchor="middle" fontSize={14} fontWeight={700} fill={PALETTE.red}>
           {p.oxydant}
@@ -2131,7 +2131,7 @@ export function ApplicationsIndustrielles() {
 
         <rect x={234} y={76} width={176} height={46} rx={8} fill="#ecfdf5" />
         <text x={322} y={94} textAnchor="middle" fontSize={10} fill={PALETTE.slate}>
-          réducteur — son n.o. augmente
+          réducteur, son n.o. augmente
         </text>
         <text
           x={322}
@@ -2163,7 +2163,7 @@ export function ApplicationsIndustrielles() {
             fontWeight={700}
             fill={PALETTE.orange}
           >
-            DISMUTATION — le même élément monte et descend
+            DISMUTATION, le même élément monte et descend
           </text>
         ) : null}
       </Board>

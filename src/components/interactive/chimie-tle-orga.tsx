@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 
-/** Simulations du programme de Chimie Terminale C, D et E — module 1, chimie organique. */
+/** Simulations du programme de Chimie Terminale C, D et E, module 1, chimie organique. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Classe d'un alcool                                     */
+/* Chapitre 1, Classe d'un alcool                                     */
 /* ------------------------------------------------------------------ */
 
 type Alcool = {
@@ -24,7 +24,7 @@ type Alcool = {
 const ALCOOL_DEFAUT: Alcool = {
   value: "ethanol",
   label: "Éthanol",
-  formule: "CH₃ — CH₂ — OH",
+  formule: "CH₃ - CH₂ - OH",
   nom: "éthanol",
   voisins: 1,
   classe: "primaire",
@@ -36,7 +36,7 @@ const ALCOOLS: ReadonlyArray<Alcool> = [
   {
     value: "butan1ol",
     label: "Butan-1-ol",
-    formule: "CH₃ — CH₂ — CH₂ — CH₂ — OH",
+    formule: "CH₃ - CH₂ - CH₂ - CH₂ - OH",
     nom: "butan-1-ol",
     voisins: 1,
     classe: "primaire",
@@ -45,7 +45,7 @@ const ALCOOLS: ReadonlyArray<Alcool> = [
   {
     value: "propan2ol",
     label: "Propan-2-ol",
-    formule: "CH₃ — CHOH — CH₃",
+    formule: "CH₃ - CHOH - CH₃",
     nom: "propan-2-ol",
     voisins: 2,
     classe: "secondaire",
@@ -54,7 +54,7 @@ const ALCOOLS: ReadonlyArray<Alcool> = [
   {
     value: "butan2ol",
     label: "Butan-2-ol",
-    formule: "CH₃ — CHOH — CH₂ — CH₃",
+    formule: "CH₃ - CHOH - CH₂ - CH₃",
     nom: "butan-2-ol",
     voisins: 2,
     classe: "secondaire",
@@ -63,7 +63,7 @@ const ALCOOLS: ReadonlyArray<Alcool> = [
   {
     value: "mp2ol",
     label: "2-méthylpropan-2-ol",
-    formule: "(CH₃)₃C — OH",
+    formule: "(CH₃)₃C - OH",
     nom: "2-méthylpropan-2-ol",
     voisins: 3,
     classe: "tertiaire",
@@ -72,7 +72,7 @@ const ALCOOLS: ReadonlyArray<Alcool> = [
   {
     value: "mp1ol",
     label: "2-méthylpropan-1-ol",
-    formule: "(CH₃)₂CH — CH₂ — OH",
+    formule: "(CH₃)₂CH - CH₂ - OH",
     nom: "2-méthylpropan-1-ol",
     voisins: 1,
     classe: "primaire",
@@ -188,7 +188,7 @@ export function ClasseAlcool() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Oxydation ménagée et tests d'identification            */
+/* Chapitre 1, Oxydation ménagée et tests d'identification            */
 /* ------------------------------------------------------------------ */
 
 export function OxydationAlcool() {
@@ -298,12 +298,12 @@ export function OxydationAlcool() {
         </text>
         <text x={331} y={97} textAnchor="middle" fontSize={11} fill={PALETTE.slate}>
           {produit === "aldéhyde"
-            ? "R — CHO"
+            ? "R - CHO"
             : produit === "cétone"
-              ? "R — CO — R′"
+              ? "R - CO - R′"
               : produit === "acide carboxylique"
-                ? "R — COOH"
-                : "—"}
+                ? "R - COOH"
+                : "-"}
         </text>
         <text x={331} y={132} textAnchor="middle" fontSize={11} fill={PALETTE.slate}>
           produit obtenu
@@ -342,7 +342,7 @@ export function OxydationAlcool() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Équilibre d'estérification                             */
+/* Chapitre 3, Équilibre d'estérification                             */
 /* ------------------------------------------------------------------ */
 
 export function EsterificationEquilibre() {
@@ -489,7 +489,7 @@ export function EsterificationEquilibre() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 5 — Les trois formes d'un acide α-aminé                    */
+/* Chapitre 5, Les trois formes d'un acide α-aminé                    */
 /* ------------------------------------------------------------------ */
 
 export function AcideAminePh() {
@@ -524,9 +524,9 @@ export function AcideAminePh() {
       <Board width={W} height={H}>
         <rect width={W} height={H} fill="#ffffff" />
         {[
-          { x: 0.22, f: fCat, c: PALETTE.red, t: "cation", s: "R—CH(NH₃⁺)—COOH" },
-          { x: 0.5, f: fZwi, c: PALETTE.green, t: "zwitterion", s: "R—CH(NH₃⁺)—COO⁻" },
-          { x: 0.78, f: fAni, c: PALETTE.blue, t: "anion", s: "R—CH(NH₂)—COO⁻" },
+          { x: 0.22, f: fCat, c: PALETTE.red, t: "cation", s: "R-CH(NH₃⁺)-COOH" },
+          { x: 0.5, f: fZwi, c: PALETTE.green, t: "zwitterion", s: "R-CH(NH₃⁺)-COO⁻" },
+          { x: 0.78, f: fAni, c: PALETTE.blue, t: "anion", s: "R-CH(NH₂)-COO⁻" },
         ].map((o, i) => (
           <g key={i}>
             <rect
@@ -599,7 +599,7 @@ export function AcideAminePh() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — Chiralité d'un carbone                                 */
+/* Chapitre 6, Chiralité d'un carbone                                 */
 /* ------------------------------------------------------------------ */
 
 const GROUPES = ["H", "CH₃", "OH", "COOH", "NH₂", "C₂H₅"] as const;

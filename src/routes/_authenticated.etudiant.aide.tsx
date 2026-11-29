@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/aide")({
   component: StudentHelpPage,
   head: () => ({
     meta: [
-      { title: "Aide — MANDAL" },
+      { title: "Aide, MANDAL" },
       { name: "description", content: "Questions fréquentes et contact de l’équipe MANDAL." },
       { name: "robots", content: "noindex" },
     ],
@@ -70,7 +70,7 @@ function StudentHelpPage() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         {[
-          { icon: MessageCircle, label: "Chat", value: "Lun – Sam, 8h – 20h" },
+          { icon: MessageCircle, label: "Chat", value: "Lun-Sam, 8h-20h" },
           { icon: Mail, label: "Email", value: "aide@mandal.cm" },
           { icon: Phone, label: "Téléphone", value: "+237 6 90 00 00 00" },
         ].map((item) => (

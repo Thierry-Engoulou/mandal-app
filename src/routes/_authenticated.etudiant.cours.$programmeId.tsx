@@ -36,7 +36,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/cours/$programmeI
   component: StudentProgrammePage,
   head: () => ({
     meta: [
-      { title: "Programme — MANDAL" },
+      { title: "Programme, MANDAL" },
       { name: "description", content: "Suivez ce programme chapitre par chapitre." },
       { name: "robots", content: "noindex" },
     ],
@@ -220,7 +220,7 @@ function StudentProgrammePage() {
                   <div>
                     <p className="font-display text-base font-bold text-foreground">{ch.titre}</p>
                     <p className="text-xs text-muted-foreground">
-                      {chapDone}/{ch.concepts.length} leçons · {ch.niveau ?? "—"}
+                      {chapDone}/{ch.concepts.length} leçons · {ch.niveau ?? "-"}
                     </p>
                   </div>
                   {isOpen ? (

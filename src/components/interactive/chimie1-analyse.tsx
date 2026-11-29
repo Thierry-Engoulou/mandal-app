@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 
-/** Chimie 1ère C, D et E — chapitres 1 et 2 : analyse d'un composé organique. */
+/** Chimie 1ère C, D et E, chapitres 1 et 2 : analyse d'un composé organique. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Organique ou minéral ?                                 */
+/* Chapitre 1, Organique ou minéral ?                                 */
 /* ------------------------------------------------------------------ */
 
 type Echantillon = {
@@ -95,7 +95,7 @@ export function OrganiqueMineral() {
           fontWeight={700}
           fill={PALETTE.ink}
         >
-          {e.label} — {e.formule}
+          {e.label}, {e.formule}
         </text>
 
         <ellipse
@@ -160,7 +160,7 @@ export function OrganiqueMineral() {
         </>
       ) : (
         <Verdict tone="warn">
-          Un composé organique est un composé du carbone — à trois exceptions près, que tu
+          Un composé organique est un composé du carbone, à trois exceptions près, que tu
           rencontreras dans cette liste : le dioxyde de carbone, le monoxyde de carbone et les
           carbonates.
         </Verdict>
@@ -170,7 +170,7 @@ export function OrganiqueMineral() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Les quatre caractères                                  */
+/* Chapitre 1, Les quatre caractères                                  */
 /* ------------------------------------------------------------------ */
 
 type Caractere = {
@@ -281,7 +281,7 @@ export function CaracteresOrganiques() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Les trois tests d'identification des éléments          */
+/* Chapitre 1, Les trois tests d'identification des éléments          */
 /* ------------------------------------------------------------------ */
 
 type Compose = {
@@ -378,7 +378,7 @@ export function TestsElements() {
           fontWeight={700}
           fill={PALETTE.ink}
         >
-          {x.label} ({x.formule}) — réactif : {reactif}
+          {x.label} ({x.formule}), réactif : {reactif}
         </text>
 
         <path
@@ -410,14 +410,14 @@ export function TestsElements() {
 
       <Verdict tone="warn">
         Attention : ces trois tests disent seulement QUELS éléments sont présents. Ils ne disent pas
-        en quelle proportion — c'est le rôle de l'analyse quantitative.
+        en quelle proportion, c'est le rôle de l'analyse quantitative.
       </Verdict>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — De la combustion aux pourcentages                      */
+/* Chapitre 1, De la combustion aux pourcentages                      */
 /* ------------------------------------------------------------------ */
 
 export function AnalyseElementaire() {
@@ -511,15 +511,15 @@ export function AnalyseElementaire() {
 
       <Verdict tone={coherent ? "ok" : "bad"}>
         {coherent
-          ? "%C = (3/11) × m(CO₂)/m × 100 — parce que dans 44 g de CO₂ il y a 12 g de carbone. %H = (1/9) × m(H₂O)/m × 100 — parce que dans 18 g d'eau il y a 2 g d'hydrogène. L'oxygène se déduit par différence : on ne le dose jamais directement."
-          : "La somme dépasse 100 % : ces masses sont impossibles pour un échantillon de cette masse. Vérifie tes données — c'est exactement le réflexe à avoir en examen."}
+          ? "%C = (3/11) × m(CO₂)/m × 100, parce que dans 44 g de CO₂ il y a 12 g de carbone. %H = (1/9) × m(H₂O)/m × 100, parce que dans 18 g d'eau il y a 2 g d'hydrogène. L'oxygène se déduit par différence : on ne le dose jamais directement."
+          : "La somme dépasse 100 % : ces masses sont impossibles pour un échantillon de cette masse. Vérifie tes données, c'est exactement le réflexe à avoir en examen."}
       </Verdict>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 2 — Trouver la formule brute                               */
+/* Chapitre 2, Trouver la formule brute                               */
 /* ------------------------------------------------------------------ */
 
 function indiceSub(n: number): string {
@@ -623,7 +623,7 @@ export function FormuleBrute() {
           fontWeight={700}
           fill={propre ? PALETTE.green : PALETTE.red}
         >
-          {propre ? formule : "—"}
+          {propre ? formule : "-"}
         </text>
 
         <text x={20} y={140} fontSize={11} fill={PALETTE.slate}>
@@ -634,14 +634,14 @@ export function FormuleBrute() {
       <Verdict tone={propre ? "ok" : "bad"}>
         {propre
           ? `Les trois résultats tombent sur des entiers : la formule brute est ${formule}. En examen, c'est ce test d'entier qui te confirme que tu n'as pas fait d'erreur de calcul.`
-          : "Les résultats ne sont pas entiers : la masse molaire ou les pourcentages ne vont pas ensemble. Un nombre d'atomes ne peut pas être décimal — c'est le signal qu'il faut reprendre les données."}
+          : "Les résultats ne sont pas entiers : la masse molaire ou les pourcentages ne vont pas ensemble. Un nombre d'atomes ne peut pas être décimal, c'est le signal qu'il faut reprendre les données."}
       </Verdict>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 2 — La formule la plus simple                              */
+/* Chapitre 2, La formule la plus simple                              */
 /* ------------------------------------------------------------------ */
 
 function pgcd(a: number, b: number): number {
@@ -762,10 +762,10 @@ export function FormuleSimple() {
           formule la plus simple
         </text>
         <text x={337} y={86} textAnchor="middle" fontSize={19} fontWeight={700} fill={PALETTE.ink}>
-          {propre ? base : "—"}
+          {propre ? base : "-"}
         </text>
         <text x={337} y={110} textAnchor="middle" fontSize={11} fill={PALETTE.slate}>
-          avec k = {k} : {propre ? brute : "—"}
+          avec k = {k} : {propre ? brute : "-"}
         </text>
         <text
           x={337}
@@ -775,7 +775,7 @@ export function FormuleSimple() {
           fontWeight={700}
           fill={PALETTE.purple}
         >
-          M = {propre ? `${fmt(masse, 0)} g/mol` : "—"}
+          M = {propre ? `${fmt(masse, 0)} g/mol` : "-"}
         </text>
       </Board>
 

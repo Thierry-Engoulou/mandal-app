@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { PALETTE, Stat, Verdict } from "./controls";
 import { Citation, JeuTri, Qcm, type ItemTri, type Question } from "./philo-noyau";
 
-/** Philosophie Terminale C et D — chapitres 12 et 13 :
+/** Philosophie Terminale C et D, chapitres 12 et 13 :
  *  Dieu et la religion, la logique. */
 
 /* ------------------------------------------------------------------ */
@@ -158,7 +158,7 @@ export function PositionsReligieuses() {
                   <td className="border border-border px-2 py-1.5 text-center">théisme, déisme</td>
                   <td className="border border-border px-2 py-1.5 text-center">athéisme</td>
                   <td className="border border-border px-2 py-1.5 text-center text-muted-foreground">
-                    —
+                    -
                   </td>
                 </tr>
                 <tr>
@@ -237,7 +237,7 @@ const PREUVES: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Que l'existence de Dieu ne peut pas être CONNUE — non qu'elle est fausse. Dieu devient un postulat de la raison pratique.",
+          "Que l'existence de Dieu ne peut pas être CONNUE, non qu'elle est fausse. Dieu devient un postulat de la raison pratique.",
         bonne: true,
         retour:
           "Oui, et c'est ce qu'il faut absolument dire en copie : « j'ai dû supprimer le savoir pour faire place à la foi ». Ce qu'il retire à la science, il ne le donne pas à l'ignorance.",
@@ -334,13 +334,13 @@ const PREUVES: ReadonlyArray<Question> = [
         texte: "Leibniz nie l'existence du mal.",
         bonne: false,
         retour:
-          "Non : il la reconnaît, et c'est pour cela qu'il doit écrire une théodicée — une justification de Dieu.",
+          "Non : il la reconnaît, et c'est pour cela qu'il doit écrire une théodicée, une justification de Dieu.",
       },
     ],
   },
   {
     id: "pv8",
-    enonce: "Bilan. Qu'est-ce que cette simulation t'a appris — et que ne t'a-t-elle pas appris ?",
+    enonce: "Bilan. Qu'est-ce que cette simulation t'a appris, et que ne t'a-t-elle pas appris ?",
     options: [
       {
         texte:
@@ -453,7 +453,7 @@ const USAGES: ReadonlyArray<ItemTri> = [
   {
     id: "u9",
     texte:
-      "Une prédication promet aux pauvres que les derniers seront les premiers — dans l'autre monde.",
+      "Une prédication promet aux pauvres que les derniers seront les premiers, dans l'autre monde.",
     bonne: "dominer",
     pourquoi:
       "C'est précisément l'analyse de Marx : elle reporte la justice dans un au-delà et détourne la révolte de son objet terrestre.",
@@ -482,7 +482,7 @@ export function ReligionDeuxUsages() {
           <>
             Les deux premières lignes citent le <strong>même texte</strong>. C'est le cœur de la
             synthèse : la même religion peut opprimer et libérer, et cela ne dépend pas de son
-            contenu mais de l'usage qu'on en fait. La formule de Marx — « l'opium du peuple » — est
+            contenu mais de l'usage qu'on en fait. La formule de Marx, « l'opium du peuple », est
             donc juste comme <strong>diagnostic d'un usage</strong> et fausse comme{" "}
             <strong>définition d'une essence</strong>.
           </>
@@ -528,7 +528,7 @@ const RAISONNEMENTS: ReadonlyArray<Raisonnement> = [
     conclusion: "Donc le corbeau est rouge.",
     premissesVraies: false,
     valide: true,
-    note: "La forme est irréprochable — c'est exactement celle de Socrate. C'est la première prémisse qui est fausse, et la logique n'a rien à y voir.",
+    note: "La forme est irréprochable, c'est exactement celle de Socrate. C'est la première prémisse qui est fausse, et la logique n'a rien à y voir.",
   },
   {
     id: "v3",
@@ -624,12 +624,12 @@ const RAISONNEMENTS: ReadonlyArray<Raisonnement> = [
 
 const RAIS_VIDE: Raisonnement = {
   id: "",
-  majeure: "—",
-  mineure: "—",
-  conclusion: "—",
+  majeure: "-",
+  mineure: "-",
+  conclusion: "-",
   premissesVraies: false,
   valide: false,
-  note: "—",
+  note: "-",
 };
 
 export function VeriteValidite() {
@@ -673,8 +673,8 @@ export function VeriteValidite() {
       <p className="text-sm text-muted-foreground">
         Douze raisonnements, et deux questions <strong>indépendantes</strong> pour chacun : les
         prémisses sont-elles vraies, et la forme est-elle valide ? Les quatre combinaisons sont
-        représentées, y compris la plus déroutante — une conclusion vraie obtenue par un
-        raisonnement fautif.
+        représentées, y compris la plus déroutante, une conclusion vraie obtenue par un raisonnement
+        fautif.
       </p>
 
       <div className="rounded-lg border border-border bg-background p-3">
@@ -717,7 +717,7 @@ export function VeriteValidite() {
               {r.valide && r.premissesVraies
                 ? "une démonstration recevable."
                 : r.valide
-                  ? "un raisonnement bien conduit sur une information fausse — il faut vérifier les faits, pas la logique."
+                  ? "un raisonnement bien conduit sur une information fausse, il faut vérifier les faits, pas la logique."
                   : "une faute de raisonnement, et elle se voit même quand la conclusion est juste."}
             </p>
             <button
@@ -865,10 +865,10 @@ const TERMES: ReadonlyArray<Terme> = [
 
 const TERME_VIDE: Terme = {
   cle: "",
-  nomPl: "—",
-  nomSg: "—",
-  attrSg: "—",
-  attrPl: "—",
+  nomPl: "-",
+  nomSg: "-",
+  attrSg: "-",
+  attrPl: "-",
   singulier: false,
 };
 
@@ -895,7 +895,7 @@ const MINEURES: ReadonlyArray<Prop> = [
   { id: "m5", texte: "Thierry est un citoyen.", q: "A", s: "thierry", p: "citoyen" },
 ];
 
-const PROP_VIDE: Prop = { id: "", texte: "—", q: "A", s: "", p: "" };
+const PROP_VIDE: Prop = { id: "", texte: "-", q: "A", s: "", p: "" };
 
 /** Le sujet d'une universelle est distribué ; une négative distribue aussi son prédicat. */
 function distribue(prop: Prop, t: string): boolean {
@@ -1100,8 +1100,8 @@ export function AtelierSyllogisme() {
 
       <Verdict tone={a.valide ? "ok" : "bad"}>
         {a.valide
-          ? "Syllogisme valide. Attention : valide ne veut pas dire vrai — il garantit seulement que SI les prémisses sont vraies, la conclusion l'est aussi."
-          : "Syllogisme invalide : au moins une règle est violée, et aucune conclusion ne suit — même si une conclusion vraie pouvait être devinée par ailleurs."}
+          ? "Syllogisme valide. Attention : valide ne veut pas dire vrai, il garantit seulement que SI les prémisses sont vraies, la conclusion l'est aussi."
+          : "Syllogisme invalide : au moins une règle est violée, et aucune conclusion ne suit, même si une conclusion vraie pouvait être devinée par ailleurs."}
       </Verdict>
 
       <p className="text-[11px] leading-snug text-muted-foreground">
@@ -1208,7 +1208,7 @@ const SOPHISMES: ReadonlyArray<Question> = [
         texte: "Faux dilemme",
         bonne: true,
         retour:
-          "Oui : deux options présentées comme exhaustives. Correction : montrer la troisième voie — amender la réforme, en différer une part, en proposer une autre.",
+          "Oui : deux options présentées comme exhaustives. Correction : montrer la troisième voie, amender la réforme, en différer une part, en proposer une autre.",
       },
       {
         texte: "Pente glissante",
@@ -1271,7 +1271,7 @@ const SOPHISMES: ReadonlyArray<Question> = [
         texte: "Homme de paille",
         bonne: true,
         retour:
-          "Oui : on déforme la thèse adverse pour la rendre absurde. On la reconnaît à ceci — l'adversaire ne se reconnaît pas dans ce qu'on lui prête. C'est pourquoi une bonne antithèse présente la position adverse sous sa forme la plus forte.",
+          "Oui : on déforme la thèse adverse pour la rendre absurde. On la reconnaît à ceci, l'adversaire ne se reconnaît pas dans ce qu'on lui prête. C'est pourquoi une bonne antithèse présente la position adverse sous sa forme la plus forte.",
       },
       {
         texte: "Ad hominem",
@@ -1294,7 +1294,7 @@ const SOPHISMES: ReadonlyArray<Question> = [
         texte: "Équivoque",
         bonne: true,
         retour:
-          "Oui : « libre » n'a pas le même sens dans les deux prémisses — liberté métaphysique d'un côté, liberté de mouvement de l'autre. C'est le principe d'identité qui est violé.",
+          "Oui : « libre » n'a pas le même sens dans les deux prémisses, liberté métaphysique d'un côté, liberté de mouvement de l'autre. C'est le principe d'identité qui est violé.",
       },
       {
         texte: "Moyen terme non distribué",
@@ -1373,7 +1373,7 @@ const SOPHISMES: ReadonlyArray<Question> = [
 export function DetecteurSophismes() {
   return (
     <Qcm
-      consigne="Douze arguments tirés de débats ordinaires. Nomme la faute — et attention, trois d'entre eux n'en contiennent aucune : il faut savoir les laisser passer."
+      consigne="Douze arguments tirés de débats ordinaires. Nomme la faute, et attention, trois d'entre eux n'en contiennent aucune : il faut savoir les laisser passer."
       questions={SOPHISMES}
       conclusion={
         <>

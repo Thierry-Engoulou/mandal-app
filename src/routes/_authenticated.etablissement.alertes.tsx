@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_authenticated/etablissement/alertes")({
   component: AlertesPage,
   head: () => ({
     meta: [
-      { title: "Alertes établissement — MANDAL" },
+      { title: "Alertes établissement, MANDAL" },
       { name: "description", content: "Demandes et contenus nécessitant votre attention." },
       { name: "robots", content: "noindex" },
     ],

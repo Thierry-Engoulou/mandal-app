@@ -6,7 +6,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/orientation/metie
   component: StudentCareersPage,
   head: () => ({
     meta: [
-      { title: "Métiers — M'Andal" },
+      { title: "Métiers, M'Andal" },
       {
         name: "description",
         content: "Métiers au Cameroun : missions, parcours de formation et réalité du terrain.",

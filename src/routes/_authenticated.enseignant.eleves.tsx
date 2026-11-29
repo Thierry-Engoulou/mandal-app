@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_authenticated/enseignant/eleves")({
   component: TeacherStudentsPage,
   head: () => ({
     meta: [
-      { title: "All Students — M'Andal" },
+      { title: "All Students, M'Andal" },
       { name: "description", content: "All Students sur la plateforme M'Andal." },
       { name: "robots", content: "noindex" },
     ],
@@ -96,7 +96,7 @@ function TeacherStudentsPage() {
           classId: m.class_id,
           name: [p?.prenom, p?.nom].filter(Boolean).join(" ").trim() || p?.full_name || "Élève",
           xp: p?.xp_total ?? 0,
-          niveau: p?.niveau ?? "—",
+          niveau: p?.niveau ?? "-",
           lastExam: stats?.last ?? null,
           average,
         };
@@ -112,7 +112,7 @@ function TeacherStudentsPage() {
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [students, search, classFilter]);
 
-  const className = (id: string) => classes.find((c) => c.id === id)?.nom ?? "—";
+  const className = (id: string) => classes.find((c) => c.id === id)?.nom ?? "-";
 
   return (
     <div className="space-y-6">
@@ -175,9 +175,9 @@ function TeacherStudentsPage() {
                       {s.xp} XP
                     </span>
                   </td>
-                  <td className="px-5 py-3 text-muted-foreground">{s.lastExam ?? "—"}</td>
+                  <td className="px-5 py-3 text-muted-foreground">{s.lastExam ?? "-"}</td>
                   <td className="px-5 py-3 text-foreground">
-                    {s.average === null ? "—" : `${s.average}/20`}
+                    {s.average === null ? "-" : `${s.average}/20`}
                   </td>
                 </tr>
               ))}

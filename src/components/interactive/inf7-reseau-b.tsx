@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 
-/** Informatique Terminale C et D — chapitres 9 et 10 : supports, équipements, adressage. */
+/** Informatique Terminale C et D, chapitres 9 et 10 : supports, équipements, adressage. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — Choisir le support                                     */
+/* Chapitre 9, Choisir le support                                     */
 /* ------------------------------------------------------------------ */
 
 const SUPPORTS = [
@@ -41,7 +41,7 @@ const LOCAUX = [
     nom: "Un amphithéâtre de deux cents places, pour que chacun consulte le cours",
     bon: "wifi",
     pourquoi:
-      "Deux cents prises réseau sont impensables. Plusieurs bornes Wi-Fi, oui — en acceptant que le débit se partage.",
+      "Deux cents prises réseau sont impensables. Plusieurs bornes Wi-Fi, oui, en acceptant que le débit se partage.",
   },
   {
     id: "l4",
@@ -167,7 +167,7 @@ export function SupportsTransmission() {
       {bons === LOCAUX.length ? (
         <Verdict tone="ok">
           Les six locaux équipés. Retiens l&apos;ordre des questions : d&apos;abord{" "}
-          <strong>quelle distance</strong> — c&apos;est elle qui élimine le plus de candidats — puis{" "}
+          <strong>quelle distance</strong> c&apos;est elle qui élimine le plus de candidats, puis{" "}
           <strong>quel débit</strong>, et enfin <strong>quelle contrainte</strong> du bâtiment.
         </Verdict>
       ) : (
@@ -182,7 +182,7 @@ export function SupportsTransmission() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — Les trois câbles mis à l'épreuve                       */
+/* Chapitre 9, Les trois câbles mis à l'épreuve                       */
 /* ------------------------------------------------------------------ */
 
 const CABLES = [
@@ -326,11 +326,11 @@ export function CablesReseau() {
       </div>
 
       <div className="rounded-lg border border-border bg-background p-3">
-        <p className="text-xs font-semibold">{c.label} — la coupe</p>
+        <p className="text-xs font-semibold">{c.label}, la coupe</p>
         <ol className="mt-1 space-y-0.5">
           {c.coupe.map((x) => (
             <li key={x} className="text-[11px] text-muted-foreground">
-              — {x}
+              ,{x}
             </li>
           ))}
         </ol>
@@ -351,7 +351,7 @@ export function CablesReseau() {
         <Verdict tone="warn">
           Avec de fortes perturbations, regarde l&apos;écart entre UTP et STP : seul le premier
           s&apos;effondre. Dans un atelier, près de moteurs ou de néons, c&apos;est le blindage qui
-          sauve la liaison — et la fibre, elle, ne sent rien du tout, parce qu&apos;elle transporte
+          sauve la liaison, et la fibre, elle, ne sent rien du tout, parce qu&apos;elle transporte
           de la lumière.
         </Verdict>
       ) : (
@@ -366,7 +366,7 @@ export function CablesReseau() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — Placer les équipements                                 */
+/* Chapitre 9, Placer les équipements                                 */
 /* ------------------------------------------------------------------ */
 
 const CAISSE = [
@@ -560,7 +560,7 @@ export function EquipementsReseau() {
       ) : central === null ? (
         <Verdict tone="bad">
           Rien au centre : les quatre postes ne peuvent pas se parler. Une carte réseau par machine
-          ne suffit pas — il faut un équipement qui les relie.
+          ne suffit pas, il faut un équipement qui les relie.
         </Verdict>
       ) : envoi === "local" ? (
         central === "hub" ? (
@@ -589,7 +589,7 @@ export function EquipementsReseau() {
         <Verdict tone="warn">
           Le modem adapte bien le signal à la ligne de l&apos;opérateur, mais il ne décide
           d&apos;aucun chemin : sans routeur, la trame ne sait pas qu&apos;elle doit sortir. En
-          pratique, la box de l&apos;opérateur contient les deux dans un même boîtier — c&apos;est
+          pratique, la box de l&apos;opérateur contient les deux dans un même boîtier, c&apos;est
           pourquoi on les confond.
         </Verdict>
       ) : (
@@ -602,7 +602,7 @@ export function EquipementsReseau() {
       <div className="space-y-1 rounded-lg border border-border bg-background p-3">
         {CAISSE.map((x) => (
           <p key={x.value} className="text-[11px] text-muted-foreground">
-            <span className="font-semibold text-foreground">{x.label} — </span>
+            <span className="font-semibold text-foreground">{x.label}, </span>
             {x.role}
           </p>
         ))}
@@ -612,7 +612,7 @@ export function EquipementsReseau() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 10 — Quel protocole pour quelle action                     */
+/* Chapitre 10, Quel protocole pour quelle action                     */
 /* ------------------------------------------------------------------ */
 
 const ACTIONS = [
@@ -655,7 +655,7 @@ const ACTIONS = [
     bon: "DNS",
     couche: "application",
     pourquoi:
-      "Le DNS traduit le nom en adresse IP. Quand il est muet, on atteint les sites par leur adresse mais pas par leur nom — c'est le symptôme caractéristique.",
+      "Le DNS traduit le nom en adresse IP. Quand il est muet, on atteint les sites par leur adresse mais pas par leur nom, c'est le symptôme caractéristique.",
   },
   {
     enonce: "Garantir que tous les morceaux du fichier arrivent, dans l'ordre et sans perte.",
@@ -781,7 +781,7 @@ export function ProtocolesInternet() {
                   ) : null}
                 </p>
                 <p className="text-[10px] text-muted-foreground">
-                  {c.exemple} — {c.quoi}
+                  {c.exemple}, {c.quoi}
                 </p>
               </div>
             );
@@ -800,7 +800,7 @@ export function ProtocolesInternet() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 10 — Composer une adresse IP                               */
+/* Chapitre 10, Composer une adresse IP                               */
 /* ------------------------------------------------------------------ */
 
 function masqueBits(cidr: number): number[] {
@@ -879,7 +879,7 @@ export function AdresseIp() {
         max={30}
         step={1}
         onChange={setCidr}
-        display={`/${cidr} — ${m.join(".")}`}
+        display={`/${cidr}, ${m.join(".")}`}
       />
 
       <Panel>
@@ -927,8 +927,8 @@ export function AdresseIp() {
 
         {memeReseau ? (
           <Verdict tone="ok">
-            Oui. Les deux parties réseau sont identiques —{" "}
-            <span className="font-mono">{reseau.join(".")}</span> dans les deux cas — donc les
+            Oui. Les deux parties réseau sont identiques,{" "}
+            <span className="font-mono">{reseau.join(".")}</span> dans les deux cas, donc les
             machines sont sur le même réseau et se parlent <strong>directement</strong>, sans
             routeur.
           </Verdict>
@@ -937,7 +937,7 @@ export function AdresseIp() {
             Non. <span className="font-mono">{reseau.join(".")}</span> et{" "}
             <span className="font-mono">{reseau2.join(".")}</span> sont deux réseaux différents : il
             leur faut un <strong>routeur</strong> pour communiquer. C&apos;est la justification
-            attendue en examen — on compare les parties réseau, pas les adresses.
+            attendue en examen, on compare les parties réseau, pas les adresses.
           </Verdict>
         )}
       </div>
@@ -946,7 +946,7 @@ export function AdresseIp() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 10 — Les classes d'adresses                                */
+/* Chapitre 10, Les classes d'adresses                                */
 /* ------------------------------------------------------------------ */
 
 const ADRESSES = [
@@ -969,11 +969,11 @@ const CLASSES = [
     c: "D",
     min: 224,
     max: 239,
-    masque: "—",
+    masque: "-",
     cidr: 0,
     mot: "la diffusion multicast, pas des machines",
   },
-  { c: "E", min: 240, max: 255, masque: "—", cidr: 0, mot: "la recherche, réservée" },
+  { c: "E", min: 240, max: 255, masque: "-", cidr: 0, mot: "la recherche, réservée" },
 ] as const;
 
 export function ClassesAdresses() {
@@ -995,7 +995,7 @@ export function ClassesAdresses() {
         ? `${octets[0]}.${octets[1]}.0.0`
         : cl.cidr === 24
           ? `${octets[0]}.${octets[1]}.${octets[2]}.0`
-          : "—";
+          : "-";
   const diffusion =
     cl.cidr === 8
       ? `${octets[0]}.255.255.255`
@@ -1003,7 +1003,7 @@ export function ClassesAdresses() {
         ? `${octets[0]}.${octets[1]}.255.255`
         : cl.cidr === 24
           ? `${octets[0]}.${octets[1]}.${octets[2]}.255`
-          : "—";
+          : "-";
 
   return (
     <div className="space-y-3">

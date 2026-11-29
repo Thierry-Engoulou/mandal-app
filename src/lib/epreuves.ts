@@ -55,7 +55,7 @@ export function compositionStatus(c: CompositionLike, now = Date.now()): Composi
 
 export const STATUS_LABELS: Record<CompositionStatus, string> = {
   en_cours: "En cours",
-  numerisation: "Temps écoulé — envoi des dernières pages",
+  numerisation: "Temps écoulé, envoi des dernières pages",
   rendue: "Copie rendue",
   transmise_auto: "Transmise automatiquement",
   notee: "Notée",

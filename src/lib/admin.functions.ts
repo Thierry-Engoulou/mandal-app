@@ -160,7 +160,7 @@ export const listAdminInvitations = createServerFn({ method: "GET" })
       token: i.token,
       expire_le: i.expire_le,
       created_at: i.created_at,
-      etablissement_nom: i.etablissements?.nom ?? "—",
+      etablissement_nom: i.etablissements?.nom ?? "-",
     }));
   });
 

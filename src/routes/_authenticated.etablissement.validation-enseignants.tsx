@@ -9,13 +9,13 @@ export const Route = createFileRoute("/_authenticated/etablissement/validation-e
   component: ValidationEnseignantsPage,
   head: () => ({
     meta: [
-      { title: "Validation des enseignants — MANDAL" },
+      { title: "Validation des enseignants, MANDAL" },
       {
         name: "description",
         content: "Approuvez ou rejetez les demandes de rattachement des enseignants.",
       },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Validation des enseignants — MANDAL" },
+      { property: "og:title", content: "Validation des enseignants, MANDAL" },
       {
         property: "og:description",
         content: "Approuvez ou rejetez les demandes de rattachement des enseignants.",
@@ -112,7 +112,7 @@ function ValidationEnseignantsPage() {
                   <span className="text-xs text-muted-foreground">
                     {v.date_validation
                       ? new Date(v.date_validation).toLocaleDateString("fr-FR")
-                      : "—"}
+                      : "-"}
                   </span>
                   <TeacherStatusBadge status="approuve" />
                 </div>

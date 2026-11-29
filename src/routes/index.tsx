@@ -35,13 +35,13 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "M'ANDAL — L'Éducation d'Excellence Accessible à Tous" },
+      { title: "M'ANDAL, L'Éducation d'Excellence Accessible à Tous" },
       {
         name: "description",
         content:
           "M'ANDAL : Démocratiser le soutien scolaire et l'excellence académique pour tous au Cameroun.",
       },
-      { property: "og:title", content: "M'ANDAL — Apprendre avec sourire et rigueur" },
+      { property: "og:title", content: "M'ANDAL, Apprendre avec sourire et rigueur" },
       {
         property: "og:description",
         content:

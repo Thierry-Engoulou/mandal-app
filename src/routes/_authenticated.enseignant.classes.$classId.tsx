@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_authenticated/enseignant/classes/$classI
   component: ClassDetailPage,
   head: () => ({
     meta: [
-      { title: "Fiche classe — M'Andal" },
+      { title: "Fiche classe, M'Andal" },
       { name: "description", content: "Détail d'une classe : examens, apprenants et analyse." },
       { name: "robots", content: "noindex" },
     ],
@@ -108,7 +108,7 @@ function ClassDetailPage() {
           <div className="rounded-2xl bg-card p-6 shadow-sm">
             <p className="text-xs uppercase text-muted-foreground">Année scolaire</p>
             <p className="mt-1 font-display text-2xl font-bold">
-              {schoolClass.annee_scolaire ?? "—"}
+              {schoolClass.annee_scolaire ?? "-"}
             </p>
           </div>
         </div>

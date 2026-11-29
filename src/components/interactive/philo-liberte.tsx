@@ -11,7 +11,7 @@ import {
   type Question,
 } from "./philo-noyau";
 
-/** Philosophie Terminale C et D — chapitres 8 et 9 :
+/** Philosophie Terminale C et D, chapitres 8 et 9 :
  *  liberté et responsabilité, panafricanisme et développement. */
 
 /* ------------------------------------------------------------------ */
@@ -74,7 +74,7 @@ const PROPOS: ReadonlyArray<ItemTri> = [
     texte: "« Mes pulsions inconscientes commandent mes actes bien plus que ma volonté. »",
     bonne: "determinisme",
     pourquoi:
-      "Déterminisme psychique, chez Freud. Et toute la cure repose sur l'idée qu'en rendant ces causes conscientes on peut agir — ce qui serait absurde pour un fataliste.",
+      "Déterminisme psychique, chez Freud. Et toute la cure repose sur l'idée qu'en rendant ces causes conscientes on peut agir, ce qui serait absurde pour un fataliste.",
   },
   {
     id: "f9",
@@ -110,7 +110,7 @@ const CONSEQUENCES: ReadonlyArray<Question> = [
   {
     id: "cq1",
     enonce:
-      "Un élève a échoué. Son professeur lui dit : « ton échec a des causes — un cours mal compris, trop peu de sommeil. » Que faut-il faire ?",
+      "Un élève a échoué. Son professeur lui dit : « ton échec a des causes, un cours mal compris, trop peu de sommeil. » Que faut-il faire ?",
     options: [
       {
         texte:
@@ -123,7 +123,7 @@ const CONSEQUENCES: ReadonlyArray<Question> = [
         texte: "Accepter que cet élève n'était pas fait pour les études.",
         bonne: false,
         retour:
-          "Tu viens de glisser du déterminisme au fatalisme. La même thèse de la nécessité conduit à l'action dans un cas et à la résignation dans l'autre — et c'est le glissement qui coûte le plus de points en copie.",
+          "Tu viens de glisser du déterminisme au fatalisme. La même thèse de la nécessité conduit à l'action dans un cas et à la résignation dans l'autre, et c'est le glissement qui coûte le plus de points en copie.",
       },
     ],
   },
@@ -178,7 +178,7 @@ export function DeterminismeFatalisme() {
   return (
     <div className="space-y-4">
       <JeuTri
-        consigne="Douze propos. Classe-les entre fatalisme, déterminisme et libre arbitre. Pour chacun, la correction te donne la conséquence pratique — et tu verras que les propos déterministes appellent toujours une action, les propos fatalistes jamais."
+        consigne="Douze propos. Classe-les entre fatalisme, déterminisme et libre arbitre. Pour chacun, la correction te donne la conséquence pratique, et tu verras que les propos déterministes appellent toujours une action, les propos fatalistes jamais."
         categories={[
           { value: "fatalisme", label: "Fatalisme", aide: "un destin ; agir ne sert à rien" },
           {
@@ -201,7 +201,7 @@ export function DeterminismeFatalisme() {
       />
       <div className="border-t border-border pt-3">
         <p className="mb-2 text-xs font-semibold text-foreground">
-          Second volet — la conséquence pratique
+          Second volet, la conséquence pratique
         </p>
         <Qcm
           consigne="Trois questions pour vérifier que la distinction tient debout dans ta tête, et pas seulement sur le papier."
@@ -346,12 +346,12 @@ export function CausesEtMarge() {
           </text>
           <text x="150" y="76" textAnchor="middle" fontSize="9" fill="#64748b">
             {toutes
-              ? "tous les déterminismes activés — et il reste pourtant une marge"
+              ? "tous les déterminismes activés, et il reste pourtant une marge"
               : "zone des choix réellement possibles"}
           </text>
           <text x="150" y="88" textAnchor="middle" fontSize="9" fontStyle="italic" fill="#475569">
             {connait
-              ? "la connaissance des causes élargit la marge — Spinoza"
+              ? "la connaissance des causes élargit la marge, Spinoza"
               : "cette marge est ce que Sartre appelle liberté"}
           </text>
         </svg>
@@ -377,7 +377,7 @@ export function CausesEtMarge() {
       {toutes ? (
         <Verdict tone="warn">
           Tous les déterminismes sont actifs, et la zone n'est pas vide. Ce qui reste, c'est le
-          choix de l'attitude — ce que <strong>Sartre</strong> appelle liberté, et ce qui lui fait
+          choix de l'attitude, ce que <strong>Sartre</strong> appelle liberté, et ce qui lui fait
           dire qu'invoquer son éducation pour se justifier est de la <strong>mauvaise foi</strong>.
         </Verdict>
       ) : null}
@@ -385,7 +385,7 @@ export function CausesEtMarge() {
       {connait ? (
         <Citation auteur="Spinoza">
           La liberté est la connaissance de la nécessité. Celui qui ignore ce qui le pousse est
-          poussé ; celui qui le sait peut faire autrement — comme le médecin agit sur la cause de la
+          poussé ; celui qui le sait peut faire autrement, comme le médecin agit sur la cause de la
           fièvre.
         </Citation>
       ) : null}
@@ -417,7 +417,7 @@ const AFFAIRES: ReadonlyArray<Affaire> = [
     texte: "Un homme remet l'argent de la caisse à un braqueur qui le menace d'une arme.",
     liberte: 5,
     regle:
-      "Contrainte quasi totale : la volonté n'était pas entière. C'est l'exemple même de Rousseau — céder à la force est un acte de nécessité, non de volonté.",
+      "Contrainte quasi totale : la volonté n'était pas entière. C'est l'exemple même de Rousseau, céder à la force est un acte de nécessité, non de volonté.",
   },
   {
     id: "t3",
@@ -464,7 +464,7 @@ const AFFAIRES: ReadonlyArray<Affaire> = [
   },
 ];
 
-const AFFAIRE_VIDE: Affaire = { id: "", texte: "—", liberte: 0, regle: "—" };
+const AFFAIRE_VIDE: Affaire = { id: "", texte: "-", liberte: 0, regle: "-" };
 
 export function TribunalCirconstances() {
   const [rang, setRang] = useState(0);
@@ -580,16 +580,15 @@ export function TribunalCirconstances() {
           <Verdict tone="ok">
             Le droit réel se tient entre les deux, et il a raison : les hommes ne sont ni des
             pierres qui tombent ni des anges qui choisiraient dans le vide. Le Code pénal est{" "}
-            <strong>déterministe sur les causes</strong> — il admet que l'acte s'explique — et{" "}
-            <strong>libertaire sur l'imputation</strong> — il maintient que l'auteur devait
-            répondre.
+            <strong>déterministe sur les causes</strong> il admet que l'acte s'explique, et{" "}
+            <strong>libertaire sur l'imputation</strong> il maintient que l'auteur devait répondre.
           </Verdict>
         )}
       </div>
 
       <Citation auteur="ce qu'il faut en conclure">
         Les circonstances atténuantes sont la preuve, inscrite dans le Code, que la responsabilité
-        est proportionnelle à la liberté. Le droit mesure la seconde pour fixer la première — et
+        est proportionnelle à la liberté. Le droit mesure la seconde pour fixer la première, et
         c'est ce qui rend la justice possible, et difficile.
       </Citation>
     </div>
@@ -688,7 +687,7 @@ const PANAFRICAINS: ReadonlyArray<Auteur> = [
     dates: "1949-1987",
     oeuvre: "Burkina Faso, 1983-1987",
     these:
-      "Le panafricanisme en pratique : refus de la dette — « la dette est une reconquête de l'Afrique » —, consommation locale, autosuffisance alimentaire.",
+      "Le panafricanisme en pratique : refus de la dette, « la dette est une reconquête de l'Afrique », consommation locale, autosuffisance alimentaire.",
     camp: "continent · politique",
   },
   {
@@ -792,12 +791,12 @@ export function PeresPanafricanisme() {
       />
       <div className="border-t border-border pt-3">
         <p className="mb-2 text-xs font-semibold text-foreground">
-          Les douze figures — clique pour ouvrir la fiche
+          Les douze figures, clique pour ouvrir la fiche
         </p>
         <Galerie auteurs={PANAFRICAINS} />
         <p className="mt-2 text-[11px] leading-snug text-muted-foreground">
           Ne confonds pas les deux versants. <strong>Senghor et Césaire</strong> sont du côté
-          culturel — la négritude. <strong>Nkrumah, Nasser et Houphouët-Boigny</strong> sont du côté
+          culturel, la négritude. <strong>Nkrumah, Nasser et Houphouët-Boigny</strong> sont du côté
           politique, et ces deux derniers dans des camps opposés. <strong>Cheikh Anta Diop</strong>{" "}
           fournit la démonstration savante que les politiques utiliseront.
         </p>
@@ -899,7 +898,7 @@ export function CasablancaMonrovia() {
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
         Tu es à la table d'Addis-Abeba, en 1963. Règle les cinq leviers, et regarde les trois jauges
-        répondre. Commence par l'OUA réelle — tout à droite — puis essaie les États-Unis d'Afrique.
+        répondre. Commence par l'OUA réelle, tout à droite, puis essaie les États-Unis d'Afrique.
       </p>
 
       <ul className="space-y-1.5">
@@ -953,17 +952,17 @@ export function CasablancaMonrovia() {
           C'est l'OUA de 1963, et la thèse de Monrovia l'a emporté. La <strong>stabilité</strong>{" "}
           est haute : l'intangibilité des frontières a épargné au continent les guerres de
           frontières généralisées que tout rendait possibles. L'{" "}
-          <strong>autonomie économique</strong>, elle, stagne — et c'est exactement le reproche de
+          <strong>autonomie économique</strong>, elle, stagne, et c'est exactement le reproche de
           Nkrumah. La non-ingérence a aussi rendu l'organisation muette devant les dictatures de ses
           propres membres, d'où le surnom de « syndicat des chefs d'État ».
         </Verdict>
       ) : nbC === LEVIERS.length ? (
         <Verdict tone="bad">
           Les États-Unis d'Afrique, tout de suite. Le <strong>poids diplomatique</strong> et l'
-          <strong>autonomie</strong> montent — mais regarde la <strong>stabilité</strong>{" "}
-          s'effondrer : redécouper les frontières réveille toutes les revendications à la fois. Les
-          fédérations réellement tentées — la Fédération du Mali, la République arabe unie — ont
-          éclaté en quelques mois.
+          <strong>autonomie</strong> montent, mais regarde la <strong>stabilité</strong> s'effondrer
+          : redécouper les frontières réveille toutes les revendications à la fois. Les fédérations
+          réellement tentées, la Fédération du Mali, la République arabe unie, ont éclaté en
+          quelques mois.
         </Verdict>
       ) : (
         <Verdict tone="ok">
@@ -975,8 +974,8 @@ export function CasablancaMonrovia() {
       )}
 
       <Citation auteur="Nkrumah, L'Afrique doit s'unir, 1963">
-        L'indépendance politique sans indépendance économique n'est qu'une façade — et c'est ce
-        qu'il nommera deux ans plus tard le néo-colonialisme, dernier stade de l'impérialisme.
+        L'indépendance politique sans indépendance économique n'est qu'une façade, et c'est ce qu'il
+        nommera deux ans plus tard le néo-colonialisme, dernier stade de l'impérialisme.
       </Citation>
     </div>
   );
@@ -1155,7 +1154,7 @@ export function CroissanceDeveloppement() {
       <p className="text-[11px] leading-snug text-muted-foreground">
         Pèse ces mots : <strong>changements mentaux et sociaux</strong>. La croissance est un
         chiffre, le développement une transformation. C'est pourquoi Njoh Mouelle peut écrire que le
-        sous-développement est d'abord un état d'esprit — et pourquoi le développement ne s'achète
+        sous-développement est d'abord un état d'esprit, et pourquoi le développement ne s'achète
         pas.
       </p>
     </div>

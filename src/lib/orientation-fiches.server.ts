@@ -35,7 +35,7 @@ export async function fichesPourQuestion(
         .map((s) => `  - ${s.titre}${s.url ? ` (${s.url})` : ""}`)
         .join("\n");
       return [
-        `### Fiche ${i + 1} — ${f.titre} [${f.type}, ${f.categorie}]`,
+        `### Fiche ${i + 1}, ${f.titre} [${f.type}, ${f.categorie}]`,
         f.niveau_acces ? `Accès : ${f.niveau_acces}` : "",
         f.contenu.slice(0, 2500),
         f.debouches.length ? `Débouchés : ${f.debouches.join(", ")}` : "",

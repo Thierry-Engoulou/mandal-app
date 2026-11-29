@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Ctrl, PALETTE, Stat, Verdict } from "./controls";
 import { Citation, Jauges, Qcm, type Question } from "./philo-noyau";
 
-/** Français 3ème — chapitres 7 et 8 : expression écrite et expression orale. */
+/** Français 3ème, chapitres 7 et 8 : expression écrite et expression orale. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Bâtir le schéma narratif                                         */
@@ -51,7 +51,7 @@ const ETAPES5: ReadonlyArray<Etape5> = [
         texte: "Un soir de juillet, un orage emporta la tôle de son toit et noya son matériel.",
         bon: true,
         retour:
-          "Les deux marques y sont : le complément de temps en tête — « un soir de juillet » — et le passage au passé simple.",
+          "Les deux marques y sont : le complément de temps en tête, « un soir de juillet », et le passage au passé simple.",
       },
       {
         texte: "Les affaires allaient plutôt bien cette année-là.",
@@ -102,7 +102,7 @@ const ETAPES5: ReadonlyArray<Etape5> = [
           "Trois de ses clients, apprenant la nouvelle, lui avancèrent chacun une petite somme, sans intérêt. En trois semaines, l'échoppe rouvrit.",
         bon: true,
         retour:
-          "L'aide était préparée par la situation initiale — « il connaissait tout le monde ». C'est la différence entre un dénouement et un coup de chance.",
+          "L'aide était préparée par la situation initiale, « il connaissait tout le monde ». C'est la différence entre un dénouement et un coup de chance.",
       },
       {
         texte: "Heureusement, tout s'arrangea.",
@@ -140,13 +140,13 @@ const ETAPES5: ReadonlyArray<Etape5> = [
         texte: "Cette histoire montre qu'il faut toujours s'entraider dans la vie.",
         bon: false,
         retour:
-          "Une morale plaquée. Montre le changement par un fait — « il répare d'abord et se fait payer ensuite » — et le lecteur tirera la leçon tout seul.",
+          "Une morale plaquée. Montre le changement par un fait, « il répare d'abord et se fait payer ensuite », et le lecteur tirera la leçon tout seul.",
       },
     ],
   },
 ];
 
-const E5_VIDE: Etape5 = { cle: "", nom: "—", part: 0, options: [] };
+const E5_VIDE: Etape5 = { cle: "", nom: "-", part: 0, options: [] };
 
 export function SchemaNarratif() {
   const [rang, setRang] = useState(0);
@@ -338,7 +338,7 @@ const ACTANTS: ReadonlyArray<Question> = [
   },
   {
     id: "a3",
-    enonce: "Qu'est-ce qui le met en route — le DESTINATEUR ?",
+    enonce: "Qu'est-ce qui le met en route, le DESTINATEUR ?",
     options: [
       {
         texte: "Sa mère malade et le mariage qu'il veut conclure.",
@@ -470,7 +470,7 @@ const VUES: ReadonlyArray<Vue> = [
     saitLecteur: 100,
     saitPersonnage: 45,
     effet:
-      "Le narrateur sait tout : toutes les têtes, le passé, l'ailleurs. Effet : l'ironie. Trois personnes à deux mètres les unes des autres, chacune empêchée par une idée fausse — et seul le lecteur voit le malentendu complet.",
+      "Le narrateur sait tout : toutes les têtes, le passé, l'ailleurs. Effet : l'ironie. Trois personnes à deux mètres les unes des autres, chacune empêchée par une idée fausse, et seul le lecteur voit le malentendu complet.",
   },
 ];
 
@@ -508,13 +508,13 @@ const RUPTURES: ReadonlyArray<Question> = [
         texte: "Choisir le point de vue au brouillon, le noter, et s'y tenir jusqu'au bout.",
         bonne: true,
         retour:
-          "Une ligne au brouillon — « focalisation interne sur Awa » — et tu te relis en cherchant toute phrase qui dit ce qu'un autre pense.",
+          "Une ligne au brouillon, « focalisation interne sur Awa », et tu te relis en cherchant toute phrase qui dit ce qu'un autre pense.",
       },
       {
         texte: "Écrire à la première personne",
         bonne: false,
         retour:
-          "Le « je » aide, mais on peut aussi rompre avec lui — en racontant ce qu'un autre pense sans l'avoir appris.",
+          "Le « je » aide, mais on peut aussi rompre avec lui, en racontant ce qu'un autre pense sans l'avoir appris.",
       },
     ],
   },
@@ -522,11 +522,11 @@ const RUPTURES: ReadonlyArray<Question> = [
 
 const VUE_DEFAUT: Vue = VUES[0] ?? {
   cle: "externe",
-  nom: "—",
-  texte: "—",
+  nom: "-",
+  texte: "-",
   saitLecteur: 0,
   saitPersonnage: 0,
-  effet: "—",
+  effet: "-",
 };
 
 export function PointDeVue() {
@@ -537,7 +537,7 @@ export function PointDeVue() {
     <div className="space-y-4">
       <div className="space-y-3">
         <p className="text-sm text-muted-foreground">
-          La même scène — une femme s'arrête devant une porte de classe et recule de trois pas —
+          La même scène, une femme s'arrête devant une porte de classe et recule de trois pas,
           racontée de trois façons. Change la focalisation et regarde ce que le lecteur sait.
         </p>
 
@@ -602,7 +602,7 @@ export function PointDeVue() {
 
       <div className="border-t border-border pt-3">
         <p className="mb-2 text-xs font-semibold text-foreground">
-          Mode correcteur — trouver la rupture de point de vue
+          Mode correcteur, trouver la rupture de point de vue
         </p>
         <Qcm
           consigne="Un texte avec une rupture cachée au milieu. Trouve la phrase qui sort de la tête du personnage sans prévenir."
@@ -641,7 +641,7 @@ const ORAL: ReadonlyArray<Question> = [
           "Alors euh, bonjour, donc je vais vous parler aujourd'hui d'une expérience personnelle que j'ai vécue il y a assez longtemps…",
         bonne: false,
         retour:
-          "Trois fautes en une phrase : les tics, l'annonce molle — tout le monde a compris que c'est un exposé — et l'approximation sur la date, qui fait douter de tout le reste.",
+          "Trois fautes en une phrase : les tics, l'annonce molle, tout le monde a compris que c'est un exposé, et l'approximation sur la date, qui fait douter de tout le reste.",
       },
       {
         texte: "Je ne sais pas si mon histoire va vous intéresser, mais je vais essayer.",
@@ -780,8 +780,7 @@ const CR: ReadonlyArray<Question> = [
     enonce: "Premier moment : la fiche technique. Que contient-elle, et en combien de temps ?",
     options: [
       {
-        texte:
-          "Titre, réalisateur, année, pays, genre, durée — en quatre phrases, trente secondes.",
+        texte: "Titre, réalisateur, année, pays, genre, durée, en quatre phrases, trente secondes.",
         bonne: true,
         retour:
           "C'est l'état civil du film. Au-delà de trente secondes, tu perds l'auditoire avant d'avoir commencé.",
@@ -846,7 +845,7 @@ const CR: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Non : il faut avoir remarqué quelque chose. Les images, la musique, le rythme, le jeu, la langue employée — deux ou trois remarques suffisent.",
+          "Non : il faut avoir remarqué quelque chose. Les images, la musique, le rythme, le jeu, la langue employée, deux ou trois remarques suffisent.",
         bonne: true,
         retour:
           "« Les personnages parlent à la caméra », « le mélange du français, de l'anglais et du camfranglais » : voilà des remarques à la portée de tous, et elles se remarquent.",
@@ -864,7 +863,7 @@ const CR: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Deux points forts précis — l'inventivité de la langue, les personnages féminins — et une réserve honnête sur le rythme.",
+          "Deux points forts précis, l'inventivité de la langue, les personnages féminins, et une réserve honnête sur le rythme.",
         bonne: true,
         retour:
           "Un auditoire croit un avis nuancé et se méfie d'un avis unanime. La réserve te rend crédible sur les éloges.",
@@ -1077,7 +1076,7 @@ export function VoixEtCorps() {
             : silence === 1
               ? "Un peu court. Deux secondes suffisent à faire taire la salle."
               : silence <= 4
-                ? "C'est le bon réglage. Deux à quatre secondes paraissent une éternité de l'intérieur et passent inaperçues de l'extérieur — c'est tout le paradoxe du silence."
+                ? "C'est le bon réglage. Deux à quatre secondes paraissent une éternité de l'intérieur et passent inaperçues de l'extérieur, c'est tout le paradoxe du silence."
                 : "Au-delà de cinq secondes, la salle se demande si tu as oublié ton texte."}
         </Verdict>
       </div>

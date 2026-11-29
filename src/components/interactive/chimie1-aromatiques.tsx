@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 
-/** Chimie 1ère C, D et E — chapitres 9 et 10 : benzène et composés oxygénés. */
+/** Chimie 1ère C, D et E, chapitres 9 et 10 : benzène et composés oxygénés. */
 
 /** Sommets d'un hexagone régulier, pointe en haut, numérotés dans le sens horaire. */
 function sommets(cx: number, cy: number, r: number) {
@@ -12,7 +12,7 @@ function sommets(cx: number, cy: number, r: number) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — Le nuage délocalisé                                    */
+/* Chapitre 9, Le nuage délocalisé                                    */
 /* ------------------------------------------------------------------ */
 
 export function BenzeneStructure() {
@@ -153,7 +153,7 @@ export function BenzeneStructure() {
               fontWeight={700}
               fill={PALETTE.red}
             >
-              Kekulé prévoit DEUX orthodichlorobenzènes — or l&apos;expérience n&apos;en trouve
+              Kekulé prévoit DEUX orthodichlorobenzènes, or l&apos;expérience n&apos;en trouve
               qu&apos;UN
             </text>
           </g>
@@ -162,7 +162,7 @@ export function BenzeneStructure() {
             {cycle(220, 112, modele === "kekule", false)}
             <g fontSize={11} fill={PALETTE.slate}>
               <text x={30} y={56}>
-                C—C simple : 154 pm
+                C-C simple : 154 pm
               </text>
               <text x={30} y={78} fontWeight={700} fill={PALETTE.blue}>
                 benzène : 140 pm
@@ -186,7 +186,7 @@ export function BenzeneStructure() {
             >
               {modele === "kekule"
                 ? "les six liaisons ne seraient pas identiques"
-                : "les six liaisons sont rigoureusement identiques — c'est le noyau benzénique"}
+                : "les six liaisons sont rigoureusement identiques, c'est le noyau benzénique"}
             </text>
           </g>
         )}
@@ -204,11 +204,11 @@ export function BenzeneStructure() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — Ortho, méta, para                                      */
+/* Chapitre 9, Ortho, méta, para                                      */
 /* ------------------------------------------------------------------ */
 
 const GROUPES_AR = [
-  { value: "rien", label: "—", texte: "", prefixe: "" },
+  { value: "rien", label: "-", texte: "", prefixe: "" },
   { value: "me", label: "CH₃", texte: "CH₃", prefixe: "méthyl" },
   { value: "no2", label: "NO₂", texte: "NO₂", prefixe: "nitro" },
   { value: "cl", label: "Cl", texte: "Cl", prefixe: "chloro" },
@@ -413,7 +413,7 @@ export function AromatiquesNomenclature() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — Additionner sur le benzène                             */
+/* Chapitre 9, Additionner sur le benzène                             */
 /* ------------------------------------------------------------------ */
 
 export function BenzeneAddition() {
@@ -595,7 +595,7 @@ export function BenzeneAddition() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — Substituer sur le benzène                              */
+/* Chapitre 9, Substituer sur le benzène                              */
 /* ------------------------------------------------------------------ */
 
 type ReacSub = {
@@ -644,7 +644,7 @@ const REACTIFS_SUB: ReadonlyArray<ReacSub> = [
     catalyseur: "AlCl₃",
     groupe: "CH₃",
     sortant: "HCl",
-    produits: ["C₆H₅—CH₃", "C₆H₄(CH₃)₂", "C₆H₃(CH₃)₃"],
+    produits: ["C₆H₅-CH₃", "C₆H₄(CH₃)₂", "C₆H₃(CH₃)₃"],
     note: "C'est la réaction de Friedel et Crafts, ou alkylation. Avec CH₃Cl, elle donne le toluène : voilà comment on le fabrique.",
   },
 ];
@@ -785,7 +785,7 @@ export function BenzeneSubstitution() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 10 — Le laboratoire d'identification                       */
+/* Chapitre 10, Le laboratoire d'identification                       */
 /* ------------------------------------------------------------------ */
 
 type Inconnu = {
@@ -802,7 +802,7 @@ type Inconnu = {
 const INC_DEFAUT: Inconnu = {
   value: "ethanal",
   nom: "éthanal",
-  formule: "CH₃ — CHO",
+  formule: "CH₃ - CHO",
   famille: "aldehyde",
   dnph: true,
   schiff: true,
@@ -815,7 +815,7 @@ const INCONNUS: ReadonlyArray<Inconnu> = [
   {
     value: "propanone",
     nom: "propanone (acétone)",
-    formule: "CH₃ — CO — CH₃",
+    formule: "CH₃ - CO - CH₃",
     famille: "cetone",
     dnph: true,
     schiff: false,
@@ -825,7 +825,7 @@ const INCONNUS: ReadonlyArray<Inconnu> = [
   {
     value: "propan2ol",
     nom: "propan-2-ol",
-    formule: "CH₃ — CHOH — CH₃",
+    formule: "CH₃ - CHOH - CH₃",
     famille: "alcool",
     dnph: false,
     schiff: false,
@@ -835,7 +835,7 @@ const INCONNUS: ReadonlyArray<Inconnu> = [
   {
     value: "propanal",
     nom: "propanal",
-    formule: "CH₃ — CH₂ — CHO",
+    formule: "CH₃ - CH₂ - CHO",
     famille: "aldehyde",
     dnph: true,
     schiff: true,
@@ -845,7 +845,7 @@ const INCONNUS: ReadonlyArray<Inconnu> = [
   {
     value: "butan2one",
     nom: "butan-2-one",
-    formule: "CH₃ — CO — CH₂ — CH₃",
+    formule: "CH₃ - CO - CH₂ - CH₃",
     famille: "cetone",
     dnph: true,
     schiff: false,
@@ -927,7 +927,7 @@ export function TestAldehydeCetone() {
           fontWeight={700}
           fill={PALETTE.ink}
         >
-          flacon n° {idx + 1} — composé inconnu
+          flacon n° {idx + 1}, composé inconnu
         </text>
 
         <path
@@ -999,7 +999,7 @@ export function TestAldehydeCetone() {
           <Verdict tone={faits.length <= minimum ? "ok" : "warn"}>
             {faits.length <= minimum
               ? `Tu as conclu en ${faits.length} test${faits.length > 1 ? "s" : ""} : c'est le minimum possible.`
-              : `Tu as fait ${faits.length} tests, alors que ${minimum} suffisai${minimum > 1 ? "ent" : "t"}. La 2,4-DNPH d'abord : si elle ne précipite pas, c'est un alcool et c'est fini. Si elle précipite, un seul test de plus — Schiff, Fehling ou Tollens — tranche entre aldéhyde et cétone.`}
+              : `Tu as fait ${faits.length} tests, alors que ${minimum} suffisai${minimum > 1 ? "ent" : "t"}. La 2,4-DNPH d'abord : si elle ne précipite pas, c'est un alcool et c'est fini. Si elle précipite, un seul test de plus, Schiff, Fehling ou Tollens, tranche entre aldéhyde et cétone.`}
           </Verdict>
         </>
       ) : (
@@ -1028,7 +1028,7 @@ export function TestAldehydeCetone() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — Pourquoi les alcools bouillent-ils si haut ?           */
+/* Chapitre 9, Pourquoi les alcools bouillent-ils si haut ?           */
 /* ------------------------------------------------------------------ */
 
 type Oxygene = {
@@ -1045,7 +1045,7 @@ type Oxygene = {
 const OXY_PAR_DEFAUT: Oxygene = {
   value: "alcane",
   label: "Propane",
-  formule: "CH₃ — CH₂ — CH₃",
+  formule: "CH₃ - CH₂ - CH₃",
   M: 44,
   teb: -42,
   liaisonH: false,
@@ -1058,7 +1058,7 @@ const OXYGENES: ReadonlyArray<Oxygene> = [
   {
     value: "aldehyde",
     label: "Propanal",
-    formule: "CH₃ — CH₂ — CHO",
+    formule: "CH₃ - CH₂ - CHO",
     M: 58,
     teb: 49,
     liaisonH: false,
@@ -1068,7 +1068,7 @@ const OXYGENES: ReadonlyArray<Oxygene> = [
   {
     value: "cetone",
     label: "Propanone",
-    formule: "CH₃ — CO — CH₃",
+    formule: "CH₃ - CO - CH₃",
     M: 58,
     teb: 56,
     liaisonH: false,
@@ -1078,7 +1078,7 @@ const OXYGENES: ReadonlyArray<Oxygene> = [
   {
     value: "alcool",
     label: "Propan-1-ol",
-    formule: "CH₃ — CH₂ — CH₂ — OH",
+    formule: "CH₃ - CH₂ - CH₂ - OH",
     M: 60,
     teb: 97,
     liaisonH: true,
@@ -1209,7 +1209,7 @@ export function ProprietesOxygenes() {
         })}
 
         <text x={W / 2} y={230} textAnchor="middle" fontSize={10} fill={PALETTE.slate}>
-          même longueur de chaîne, masses molaires voisines — et pourtant 139 °C d&apos;écart
+          même longueur de chaîne, masses molaires voisines, et pourtant 139 °C d&apos;écart
         </text>
       </Board>
 
@@ -1231,7 +1231,7 @@ export function ProprietesOxygenes() {
       </div>
 
       <Verdict tone="ok">
-        Le groupe —OH d&apos;un alcool s&apos;accroche au —OH de sa voisine : c&apos;est la liaison
+        Le groupe -OH d&apos;un alcool s&apos;accroche au -OH de sa voisine : c&apos;est la liaison
         hydrogène. Les molécules se tiennent par la main, et il faut bien plus d&apos;énergie pour
         les séparer. L&apos;aldéhyde et la cétone, eux, n&apos;ont pas d&apos;hydrogène sur
         l&apos;oxygène : ils ne peuvent pas s&apos;accrocher entre eux, et ils bouillent entre les
@@ -1240,8 +1240,8 @@ export function ProprietesOxygenes() {
 
       <Verdict tone={chaine <= 3 ? "ok" : "warn"}>
         {chaine <= 3
-          ? "Chaîne courte : la tête —OH l'emporte, l'alcool se mélange à l'eau en toutes proportions."
-          : `Avec ${chaine} carbones, la queue hydrocarbonée l'emporte sur la tête —OH : l'alcool devient ${solubleAlcool}. C'est la règle à retenir — le plus long des deux l'emporte.`}
+          ? "Chaîne courte : la tête -OH l'emporte, l'alcool se mélange à l'eau en toutes proportions."
+          : `Avec ${chaine} carbones, la queue hydrocarbonée l'emporte sur la tête -OH : l'alcool devient ${solubleAlcool}. C'est la règle à retenir, le plus long des deux l'emporte.`}
       </Verdict>
     </div>
   );

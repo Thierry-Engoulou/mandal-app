@@ -29,7 +29,7 @@ function coef(c: number, suffixe: string): string {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch01 — Somme, produit et factorisation du trinôme                   */
+/* ch01, Somme, produit et factorisation du trinôme                   */
 /* ------------------------------------------------------------------ */
 
 export function SommeProduitRacines() {
@@ -164,7 +164,7 @@ export function SommeProduitRacines() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch01 — Équations irrationnelles                                     */
+/* ch01, Équations irrationnelles                                     */
 /* ------------------------------------------------------------------ */
 
 export function EquationIrrationnelle() {
@@ -331,7 +331,7 @@ export function EquationIrrationnelle() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch01 — Polynômes de degré 3                                         */
+/* ch01, Polynômes de degré 3                                         */
 /* ------------------------------------------------------------------ */
 
 export function PolynomeDegre3() {
@@ -448,7 +448,7 @@ export function PolynomeDegre3() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch02 — Le pivot de Gauss sur un système 3 × 3                       */
+/* ch02, Le pivot de Gauss sur un système 3 × 3                       */
 /* ------------------------------------------------------------------ */
 
 export function PivotGauss() {
@@ -601,7 +601,7 @@ function ReperesCercle({ cx, cy, r }: { cx: number; cy: number; r: number }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch03 — Résoudre cos x = a, sin x = a, tan x = a                     */
+/* ch03, Résoudre cos x = a, sin x = a, tan x = a                     */
 /* ------------------------------------------------------------------ */
 
 export function EquationTrigo() {
@@ -764,7 +764,7 @@ export function EquationTrigo() {
         <Stat
           label="En degrés"
           value={
-            possible ? affichees.map((t) => `${fmt((t * 180) / Math.PI, 1)}°`).join("  ·  ") : "—"
+            possible ? affichees.map((t) => `${fmt((t * 180) / Math.PI, 1)}°`).join("  ·  ") : "-"
           }
         />
       </div>
@@ -783,7 +783,7 @@ export function EquationTrigo() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch03 — Réduire a cos x + b sin x                                    */
+/* ch03, Réduire a cos x + b sin x                                    */
 /* ------------------------------------------------------------------ */
 
 export function AcosBsin() {
@@ -902,7 +902,7 @@ export function AcosBsin() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch03 — Les inéquations trigonométriques                             */
+/* ch03, Les inéquations trigonométriques                             */
 /* ------------------------------------------------------------------ */
 
 export function InequationTrigo() {
@@ -1066,7 +1066,7 @@ export function InequationTrigo() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch04 — Opérations sur les fonctions                                 */
+/* ch04, Opérations sur les fonctions                                 */
 /* ------------------------------------------------------------------ */
 
 export function OperationsFonctions() {

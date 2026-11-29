@@ -53,7 +53,7 @@ export const Route = createFileRoute("/_authenticated/enseignant/examens")({
   component: TeacherExamsPage,
   head: () => ({
     meta: [
-      { title: "Gestion des Quiz & Examens — M'Andal" },
+      { title: "Gestion des Quiz & Examens, M'Andal" },
       { name: "description", content: "Créez et gérez les évaluations et quiz de vos chapitres." },
       { name: "robots", content: "noindex" },
     ],

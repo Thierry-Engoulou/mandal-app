@@ -31,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/admin/")({
   component: AdminDashboardPage,
   head: () => ({
     meta: [
-      { title: "Tableau de Bord Administrateur — MANDAL" },
+      { title: "Tableau de Bord Administrateur, MANDAL" },
       {
         name: "description",
         content: "Statistiques réelles et pilotage sécurisé de la plateforme M'ANDAL.",
@@ -411,7 +411,7 @@ function AdminDashboardPage() {
                       <CheckCircle2 className="size-4 shrink-0 text-emerald-400" />
                     )}
                     <span className="text-slate-300">
-                      <strong className="text-white">{j.acteur_nom}</strong> —{" "}
+                      <strong className="text-white">{j.acteur_nom}</strong>,{" "}
                       {decrireAction(j.action, details)}
                       {j.cible_nom ? (
                         <span className="text-slate-400"> · {j.cible_nom}</span>

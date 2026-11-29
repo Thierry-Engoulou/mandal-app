@@ -24,7 +24,7 @@ export const Route = createFileRoute("/_authenticated/admin/utilisateurs")({
   component: AdminUsersPage,
   head: () => ({
     meta: [
-      { title: "Utilisateurs — Administration MANDAL" },
+      { title: "Utilisateurs, Administration MANDAL" },
       { name: "description", content: "Gestion des comptes et des rôles sur MANDAL." },
       { name: "robots", content: "noindex" },
     ],
@@ -126,7 +126,7 @@ function AdminUsersPage() {
                   <tr key={u.id}>
                     <td className="px-5 py-3">
                       <p className="font-medium text-foreground">{u.nom}</p>
-                      <p className="text-xs text-muted-foreground">{u.email ?? "—"}</p>
+                      <p className="text-xs text-muted-foreground">{u.email ?? "-"}</p>
                       {u.id === moi?.id ? (
                         <p className="text-[11px] font-semibold text-primary">C'est vous</p>
                       ) : null}

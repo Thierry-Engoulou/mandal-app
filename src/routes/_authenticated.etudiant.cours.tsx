@@ -32,7 +32,7 @@ const DEFAULT_COURSES_BY_LEVEL: Record<string, ProgrammeSummary[]> = {
   bac: [
     {
       id: "curated-bac-maths",
-      titre: "Mathématiques Générales — Terminale C & D",
+      titre: "Mathématiques Générales, Terminale C & D",
       description:
         "Analyse réelle, limites & continuité, dérivabilité, primitives & intégrales, fonctions exponentielles et logarithmiques, suites numériques, nombres complexes, probabilités et dénombrement.",
       matiereNom: "Mathématiques",
@@ -42,7 +42,7 @@ const DEFAULT_COURSES_BY_LEVEL: Record<string, ProgrammeSummary[]> = {
     },
     {
       id: "curated-bac-physique",
-      titre: "Physique Générale — Terminale C, D & TI",
+      titre: "Physique Générale, Terminale C, D & TI",
       description:
         "Cinématique et dynamique newtonienne, mouvement dans un champ uniforme, oscillateurs mécaniques, circuits RLC en régime sinusoïdal forcé, résonance, optique ondulatoire et interférences.",
       matiereNom: "Physique-Chimie",
@@ -62,7 +62,7 @@ const DEFAULT_COURSES_BY_LEVEL: Record<string, ProgrammeSummary[]> = {
     },
     {
       id: "curated-bac-svt",
-      titre: "Sciences de la Vie et de la Terre — Terminale D",
+      titre: "Sciences de la Vie et de la Terre, Terminale D",
       description:
         "Génétique mendélienne, transmission des caractères héréditaires, régulation de la glycémie, système immunitaire et neurophysiologie.",
       matiereNom: "SVT",
@@ -74,7 +74,7 @@ const DEFAULT_COURSES_BY_LEVEL: Record<string, ProgrammeSummary[]> = {
   probatoire: [
     {
       id: "curated-prob-maths",
-      titre: "Mathématiques Générales — Première C & D",
+      titre: "Mathématiques Générales, Première C & D",
       description:
         "Polynômes du second degré, barycentres, produit scalaire, trigonométrie, dérivation et études de fonctions rationnelles.",
       matiereNom: "Mathématiques",
@@ -84,7 +84,7 @@ const DEFAULT_COURSES_BY_LEVEL: Record<string, ProgrammeSummary[]> = {
     },
     {
       id: "curated-prob-physique",
-      titre: "Physique Appliquée — Première C & D",
+      titre: "Physique Appliquée, Première C & D",
       description:
         "Travail et puissance mécanique, énergie cinétique et potentielle, calorimétrie, champ électrostatique et loi d'Ohm.",
       matiereNom: "Physique-Chimie",
@@ -96,7 +96,7 @@ const DEFAULT_COURSES_BY_LEVEL: Record<string, ProgrammeSummary[]> = {
   bepc: [
     {
       id: "curated-bepc-maths",
-      titre: "Mathématiques — Classe de 3ème / BEPC",
+      titre: "Mathématiques, Classe de 3ème / BEPC",
       description:
         "Calcul numérique, théorème de Thalès, trigonométrie dans le triangle rectangle, équations et inéquations du premier degré, géométrie dans l'espace.",
       matiereNom: "Mathématiques",
@@ -106,7 +106,7 @@ const DEFAULT_COURSES_BY_LEVEL: Record<string, ProgrammeSummary[]> = {
     },
     {
       id: "curated-bepc-pc",
-      titre: "Sciences Physiques & Chimie — 3ème",
+      titre: "Sciences Physiques & Chimie, 3ème",
       description:
         "Le courant électrique continu, la masse volumique, les solutions acides et basiques, la combustion des métaux et des hydrocarbures.",
       matiereNom: "Physique-Chimie",

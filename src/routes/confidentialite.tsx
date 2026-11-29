@@ -5,7 +5,7 @@ import { SITE_INFO } from "@/lib/site-info";
 export const Route = createFileRoute("/confidentialite")({
   head: () => ({
     meta: [
-      { title: "Politique de confidentialité — M'ANDAL" },
+      { title: "Politique de confidentialité, M'ANDAL" },
       {
         name: "description",
         content: "Quelles données M'ANDAL collecte, pourquoi, combien de temps, et tes droits.",

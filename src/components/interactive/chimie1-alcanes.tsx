@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 
-/** Chimie 1ère C, D et E — chapitres 3, 4 et 5 : les alcanes et les cyclanes. */
+/** Chimie 1ère C, D et E, chapitres 3, 4 et 5 : les alcanes et les cyclanes. */
 
 const NOMS = [
   "méthane",
@@ -37,12 +37,12 @@ function brute(n: number): string {
 
 function semiDev(n: number): string {
   if (n === 1) return "CH₄";
-  const milieu = Array.from({ length: n - 2 }, () => "CH₂").join(" — ");
-  return n === 2 ? "CH₃ — CH₃" : `CH₃ — ${milieu} — CH₃`;
+  const milieu = Array.from({ length: n - 2 }, () => "CH₂").join(" ");
+  return n === 2 ? "CH₃ - CH₃" : `CH₃ - ${milieu} - CH₃`;
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Les trois écritures d'une molécule                     */
+/* Chapitre 3, Les trois écritures d'une molécule                     */
 /* ------------------------------------------------------------------ */
 
 type Ecriture = "brute" | "semi" | "dev";
@@ -238,7 +238,7 @@ export function FamilleAlcanes() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Construire et nommer un alcane                         */
+/* Chapitre 3, Construire et nommer un alcane                         */
 /* ------------------------------------------------------------------ */
 
 export function NomenclatureAlcane() {
@@ -290,8 +290,8 @@ export function NomenclatureAlcane() {
         label="Groupe greffé"
         value={groupe}
         options={[
-          { value: "methyle" as const, label: "Méthyle —CH₃" },
-          { value: "ethyle" as const, label: "Éthyle —C₂H₅" },
+          { value: "methyle" as const, label: "Méthyle -CH₃" },
+          { value: "ethyle" as const, label: "Éthyle -C₂H₅" },
         ]}
         onChange={setGroupe}
       />
@@ -362,7 +362,7 @@ export function NomenclatureAlcane() {
 
         <text x={W / 2} y={24} textAnchor="middle" fontSize={11} fill={PALETTE.slate}>
           numérotation {parLaGauche ? "de la gauche vers la droite" : "de la droite vers la gauche"}{" "}
-          — c&apos;est le sens qui donne le plus petit indice
+          , c&apos;est le sens qui donne le plus petit indice
         </text>
 
         <text
@@ -401,25 +401,25 @@ export function NomenclatureAlcane() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Compter les isomères                                   */
+/* Chapitre 3, Compter les isomères                                   */
 /* ------------------------------------------------------------------ */
 
 const STRUCTURES: Record<number, ReadonlyArray<{ nom: string; formule: string }>> = {
   4: [
-    { nom: "n-butane", formule: "CH₃ — CH₂ — CH₂ — CH₃" },
-    { nom: "2-méthylpropane", formule: "CH₃ — CH(CH₃) — CH₃" },
+    { nom: "n-butane", formule: "CH₃ - CH₂ - CH₂ - CH₃" },
+    { nom: "2-méthylpropane", formule: "CH₃ - CH(CH₃) - CH₃" },
   ],
   5: [
-    { nom: "n-pentane", formule: "CH₃ — CH₂ — CH₂ — CH₂ — CH₃" },
-    { nom: "2-méthylbutane", formule: "CH₃ — CH(CH₃) — CH₂ — CH₃" },
+    { nom: "n-pentane", formule: "CH₃ - CH₂ - CH₂ - CH₂ - CH₃" },
+    { nom: "2-méthylbutane", formule: "CH₃ - CH(CH₃) - CH₂ - CH₃" },
     { nom: "2,2-diméthylpropane", formule: "C(CH₃)₄" },
   ],
   6: [
-    { nom: "n-hexane", formule: "CH₃ — (CH₂)₄ — CH₃" },
-    { nom: "2-méthylpentane", formule: "CH₃ — CH(CH₃) — CH₂ — CH₂ — CH₃" },
-    { nom: "3-méthylpentane", formule: "CH₃ — CH₂ — CH(CH₃) — CH₂ — CH₃" },
-    { nom: "2,2-diméthylbutane", formule: "CH₃ — C(CH₃)₂ — CH₂ — CH₃" },
-    { nom: "2,3-diméthylbutane", formule: "CH₃ — CH(CH₃) — CH(CH₃) — CH₃" },
+    { nom: "n-hexane", formule: "CH₃ - (CH₂)₄ - CH₃" },
+    { nom: "2-méthylpentane", formule: "CH₃ - CH(CH₃) - CH₂ - CH₂ - CH₃" },
+    { nom: "3-méthylpentane", formule: "CH₃ - CH₂ - CH(CH₃) - CH₂ - CH₃" },
+    { nom: "2,2-diméthylbutane", formule: "CH₃ - C(CH₃)₂ - CH₂ - CH₃" },
+    { nom: "2,3-diméthylbutane", formule: "CH₃ - CH(CH₃) - CH(CH₃) - CH₃" },
   ],
 };
 
@@ -440,7 +440,7 @@ export function IsomeresAlcane() {
         max={10}
         step={1}
         onChange={setN}
-        display={`${brute(n)} — ${nomAlcane(n)}`}
+        display={`${brute(n)}, ${nomAlcane(n)}`}
       />
 
       <Board width={W} height={H}>
@@ -487,7 +487,7 @@ export function IsomeresAlcane() {
 
       <Verdict tone={n >= 7 ? "warn" : "ok"}>
         {n >= 7
-          ? `Le nombre d'isomères explose : ${total} pour ${brute(n)}. On ne te demandera jamais de tous les écrire — seulement de savoir qu'ils existent et de trouver les premiers.`
+          ? `Le nombre d'isomères explose : ${total} pour ${brute(n)}. On ne te demandera jamais de tous les écrire, seulement de savoir qu'ils existent et de trouver les premiers.`
           : "Même formule brute, mêmes atomes, et pourtant des corps différents : températures d'ébullition différentes, indices d'octane différents. C'est l'isomérie de chaîne."}
       </Verdict>
     </div>
@@ -495,7 +495,7 @@ export function IsomeresAlcane() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — Les cyclanes et leur stabilité                         */
+/* Chapitre 4, Les cyclanes et leur stabilité                         */
 /* ------------------------------------------------------------------ */
 
 type Cyclane = {
@@ -641,7 +641,7 @@ export function Cyclanes() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — Les conformations de l'éthane                          */
+/* Chapitre 4, Les conformations de l'éthane                          */
 /* ------------------------------------------------------------------ */
 
 export function ConformationsEthane() {
@@ -671,7 +671,7 @@ export function ConformationsEthane() {
   return (
     <div className="space-y-3">
       <Ctrl
-        label="Angle de rotation autour de la liaison C—C"
+        label="Angle de rotation autour de la liaison C-C"
         value={theta}
         min={0}
         max={360}
@@ -731,7 +731,7 @@ export function ConformationsEthane() {
         <circle cx={cx} cy={cy} r={7} fill="#334155" />
 
         <text x={cx} y={234} textAnchor="middle" fontSize={10} fill={PALETTE.slate}>
-          bleu : carbone avant — rouge : carbone arrière
+          bleu : carbone avant, rouge : carbone arrière
         </text>
         <text
           x={cx}
@@ -780,14 +780,14 @@ export function ConformationsEthane() {
           ? "Conformation DÉCALÉE : les hydrogènes sont au maximum d'éloignement, leur répulsion est minimale, l'énergie est au plus bas. C'est dans cette position que la molécule passe le plus clair de son temps."
           : eclipsee
             ? "Conformation ÉCLIPSÉE : les hydrogènes de l'avant et de l'arrière se font face, ils se repoussent, l'énergie est au sommet. La molécule ne s'y attarde jamais."
-            : "Entre les deux : la molécule tourne librement autour de la liaison simple C—C. Continue de tourner pour atteindre un creux ou un sommet de la courbe."}
+            : "Entre les deux : la molécule tourne librement autour de la liaison simple C-C. Continue de tourner pour atteindre un creux ou un sommet de la courbe."}
       </Verdict>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — Température d'ébullition et ramification               */
+/* Chapitre 4, Température d'ébullition et ramification               */
 /* ------------------------------------------------------------------ */
 
 export function ProprietesAlcanes() {
@@ -911,7 +911,7 @@ export function ProprietesAlcanes() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 5 — Équilibrer et doser une combustion                     */
+/* Chapitre 5, Équilibrer et doser une combustion                     */
 /* ------------------------------------------------------------------ */
 
 function fraction(num: number): string {
@@ -945,7 +945,7 @@ export function CombustionAlcane() {
           max={8}
           step={1}
           onChange={setN}
-          display={`${nomAlcane(n)} — ${brute(n)}`}
+          display={`${nomAlcane(n)}, ${brute(n)}`}
         />
         <Ctrl
           label="Volume d'alcane brûlé"
@@ -1018,14 +1018,14 @@ export function CombustionAlcane() {
       <Verdict tone={complete ? "ok" : "bad"}>
         {complete
           ? "Combustion complète : tout le carbone part en dioxyde de carbone. L'air contenant 20 % de dioxygène, il en faut cinq fois le volume calculé."
-          : "Combustion incomplète : faute de dioxygène, le carbone n'est pas entièrement oxydé et se dépose en suie. Du monoxyde de carbone peut aussi se former — c'est ce qui rend une combustion mal réglée dangereuse en espace clos."}
+          : "Combustion incomplète : faute de dioxygène, le carbone n'est pas entièrement oxydé et se dépose en suie. Du monoxyde de carbone peut aussi se former, c'est ce qui rend une combustion mal réglée dangereuse en espace clos."}
       </Verdict>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 5 — La chloration du méthane                               */
+/* Chapitre 5, La chloration du méthane                               */
 /* ------------------------------------------------------------------ */
 
 type EtapeCl = { produit: string; nom: string; equation: string };
@@ -1148,7 +1148,7 @@ export function ChlorationMethane() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 5 — Préparer le méthane au laboratoire                     */
+/* Chapitre 5, Préparer le méthane au laboratoire                     */
 /* ------------------------------------------------------------------ */
 
 export function PreparationMethane() {

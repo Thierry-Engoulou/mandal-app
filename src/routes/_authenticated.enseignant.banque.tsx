@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_authenticated/enseignant/banque")({
   component: TeacherBanquePage,
   head: () => ({
     meta: [
-      { title: "Banque d'épreuves — Espace enseignant M'Andal" },
+      { title: "Banque d'épreuves, Espace enseignant M'Andal" },
       { name: "robots", content: "noindex" },
     ],
   }),

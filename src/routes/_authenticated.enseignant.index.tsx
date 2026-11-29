@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_authenticated/enseignant/")({
   component: TeacherOverviewPage,
   head: () => ({
     meta: [
-      { title: "Overview — M'Andal" },
+      { title: "Overview, M'Andal" },
       { name: "description", content: "Overview sur la plateforme M'Andal." },
       { name: "robots", content: "noindex" },
     ],

@@ -29,7 +29,7 @@ function indice(n: number): string {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch05 — Lire une courbe                                              */
+/* ch05, Lire une courbe                                              */
 /* ------------------------------------------------------------------ */
 
 export function LireCourbe() {
@@ -212,7 +212,7 @@ export function LireCourbe() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch05 — Parité et périodicité                                        */
+/* ch05, Parité et périodicité                                        */
 /* ------------------------------------------------------------------ */
 
 export function PariteePeriodicite() {
@@ -353,7 +353,7 @@ export function PariteePeriodicite() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch07 — La fonction dérivée                                          */
+/* ch07, La fonction dérivée                                          */
 /* ------------------------------------------------------------------ */
 
 export function FonctionDerivee() {
@@ -495,7 +495,7 @@ export function FonctionDerivee() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch07 — Dérivée et sens de variation                                 */
+/* ch07, Dérivée et sens de variation                                 */
 /* ------------------------------------------------------------------ */
 
 export function VariationsDerivee() {
@@ -636,7 +636,7 @@ export function VariationsDerivee() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch08 — L'asymptote oblique                                          */
+/* ch08, L'asymptote oblique                                          */
 /* ------------------------------------------------------------------ */
 
 export function AsymptoteOblique() {
@@ -762,7 +762,7 @@ export function AsymptoteOblique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch09 — Les suites arithmétiques                                     */
+/* ch09, Les suites arithmétiques                                     */
 /* ------------------------------------------------------------------ */
 
 export function SuiteArithmetique() {
@@ -918,7 +918,7 @@ export function SuiteArithmetique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch09 — Les suites géométriques                                      */
+/* ch09, Les suites géométriques                                      */
 /* ------------------------------------------------------------------ */
 
 export function SuiteGeometrique() {
@@ -1049,7 +1049,7 @@ export function SuiteGeometrique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch10 — Les courbes cumulatives                                      */
+/* ch10, Les courbes cumulatives                                      */
 /* ------------------------------------------------------------------ */
 
 export function CourbesCumulatives() {
@@ -1213,7 +1213,7 @@ export function CourbesCumulatives() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch11 — Le triangle de Pascal et le binôme                           */
+/* ch11, Le triangle de Pascal et le binôme                           */
 /* ------------------------------------------------------------------ */
 
 export function TrianglePascal() {

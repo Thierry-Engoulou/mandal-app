@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authenticated/enseignant/notifications")
   component: TeacherNotificationsPage,
   head: () => ({
     meta: [
-      { title: "Notifications — M'Andal" },
+      { title: "Notifications, M'Andal" },
       { name: "description", content: "Notifications sur la plateforme M'Andal." },
       { name: "robots", content: "noindex" },
     ],

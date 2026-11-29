@@ -5,7 +5,7 @@ import { SITE_INFO } from "@/lib/site-info";
 export const Route = createFileRoute("/mentions-legales")({
   head: () => ({
     meta: [
-      { title: "Mentions légales — M'ANDAL" },
+      { title: "Mentions légales, M'ANDAL" },
       {
         name: "description",
         content: "Éditeur, hébergeurs et propriété intellectuelle de M'ANDAL.",
@@ -29,7 +29,7 @@ function MentionsLegalesPage() {
           <a href={`mailto:${SITE_INFO.emailEditeur}`}>{SITE_INFO.emailEditeur}</a>
         </li>
         <li>
-          Contact général : <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a> —{" "}
+          Contact général : <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a>,{" "}
           {SITE_INFO.telephone}
         </li>
         <li>Responsable de la publication : {SITE_INFO.responsablePublication}</li>
@@ -38,15 +38,15 @@ function MentionsLegalesPage() {
       <h2>Hébergement</h2>
       <ul>
         <li>
-          Site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis —{" "}
+          Site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis,{" "}
           <a href="https://vercel.com">vercel.com</a>
         </li>
         <li>
           Données des utilisateurs (comptes, progression) et fichiers : Supabase Inc., stockés dans
-          la {SITE_INFO.regionSupabase} — <a href="https://supabase.com">supabase.com</a>
+          la {SITE_INFO.regionSupabase}, <a href="https://supabase.com">supabase.com</a>
         </li>
         <li>
-          Code source : GitHub Inc., États-Unis — <a href="https://github.com">github.com</a>
+          Code source : GitHub Inc., États-Unis, <a href="https://github.com">github.com</a>
         </li>
       </ul>
 

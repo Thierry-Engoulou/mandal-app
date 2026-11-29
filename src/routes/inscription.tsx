@@ -21,12 +21,12 @@ export const Route = createFileRoute("/inscription")({
   component: SignupPage,
   head: () => ({
     meta: [
-      { title: "Créer un compte — M'Andal" },
+      { title: "Créer un compte, M'Andal" },
       {
         name: "description",
         content: "Créez votre compte M'Andal et rejoignez la plateforme en quelques secondes.",
       },
-      { property: "og:title", content: "Créer un compte — M'Andal" },
+      { property: "og:title", content: "Créer un compte, M'Andal" },
       { property: "og:description", content: "Rejoignez la plateforme en quelques secondes." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -20,7 +20,7 @@ function clamp(v: number, lo: number, hi: number) {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch12 — Chaînes, cycles et connexité                                 */
+/* ch12, Chaînes, cycles et connexité                                 */
 /* ------------------------------------------------------------------ */
 
 const VILLES = [
@@ -140,7 +140,7 @@ export function GrapheChaines() {
                       : "rounded-lg border border-border bg-background px-2 py-1 text-[11px] text-muted-foreground"
                   }
                 >
-                  {v.nom.slice(0, 3)}–{w.nom.slice(0, 3)}
+                  {v.nom.slice(0, 3)}-{w.nom.slice(0, 3)}
                 </button>
               ) : null,
             ),
@@ -183,7 +183,7 @@ export function GrapheChaines() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch14 — Les lignes de niveau                                         */
+/* ch14, Les lignes de niveau                                         */
 /* ------------------------------------------------------------------ */
 
 export function LignesNiveau() {
@@ -332,7 +332,7 @@ export function LignesNiveau() {
               : type === "rapport"
                 ? apollonius
                   ? fmt(rA, 3)
-                  : "—"
+                  : "-"
                 : fmt(rScal, 3)
           }
           color={PALETTE.purple}
@@ -353,7 +353,7 @@ export function LignesNiveau() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch15 — Cocyclicité                                                  */
+/* ch15, Cocyclicité                                                  */
 /* ------------------------------------------------------------------ */
 
 export function Cocyclicite() {
@@ -486,7 +486,7 @@ export function Cocyclicite() {
 
       <Verdict tone={memeAngle ? "ok" : "warn"}>
         {memeAngle
-          ? "Les deux angles sont égaux : A, B, C et D sont cocycliques. Déplace C sur le cercle, l'angle en C ne change pas — c'est la propriété de l'angle inscrit."
+          ? "Les deux angles sont égaux : A, B, C et D sont cocycliques. Déplace C sur le cercle, l'angle en C ne change pas, c'est la propriété de l'angle inscrit."
           : rayonD > 1
             ? "D est à l'extérieur du cercle, et l'angle en D est plus petit que celui en C. Rapproche-le du cercle pour retrouver l'égalité."
             : "D est à l'intérieur du cercle, et l'angle en D est plus grand que celui en C. C'est le critère : quatre points sont cocycliques exactement quand ils voient le même segment sous le même angle, du même côté."}
@@ -496,7 +496,7 @@ export function Cocyclicite() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch16 — La symétrie orthogonale                                      */
+/* ch16, La symétrie orthogonale                                      */
 /* ------------------------------------------------------------------ */
 
 export function SymetrieOrthogonale() {
@@ -658,7 +658,7 @@ export function SymetrieOrthogonale() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch16 — Expressions analytiques des transformations                  */
+/* ch16, Expressions analytiques des transformations                  */
 /* ------------------------------------------------------------------ */
 
 export function TransformationAnalytique() {
@@ -814,7 +814,7 @@ export function TransformationAnalytique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch18 — Les opérations sur les matrices                              */
+/* ch18, Les opérations sur les matrices                              */
 /* ------------------------------------------------------------------ */
 
 export function MatriceOperations() {
@@ -1036,7 +1036,7 @@ export function MatriceOperations() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch18 — Une application linéaire et sa matrice                       */
+/* ch18, Une application linéaire et sa matrice                       */
 /* ------------------------------------------------------------------ */
 
 export function ApplicationLineaire() {
@@ -1220,7 +1220,7 @@ export function ApplicationLineaire() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch20 — Représentation paramétrique d'une droite de l'espace         */
+/* ch20, Représentation paramétrique d'une droite de l'espace         */
 /* ------------------------------------------------------------------ */
 
 /** Projection isométrique simple d'un point de l'espace sur le plan de l'écran. */
@@ -1386,7 +1386,7 @@ export function DroiteParametrique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch20 — L'équation cartésienne d'un plan                             */
+/* ch20, L'équation cartésienne d'un plan                             */
 /* ------------------------------------------------------------------ */
 
 export function PlanEquation() {
@@ -1583,7 +1583,7 @@ export function PlanEquation() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ch20 — Le projeté orthogonal                                        */
+/* ch20, Le projeté orthogonal                                        */
 /* ------------------------------------------------------------------ */
 
 export function ProjeteOrthogonal() {

@@ -21,7 +21,7 @@ import { LiensLegaux } from "@/components/legal/liens-legaux";
 export const Route = createFileRoute("/a-propos")({
   head: () => ({
     meta: [
-      { title: "À propos de M'ANDAL — L'Éducation & l'Excellence pour Tous" },
+      { title: "À propos de M'ANDAL, L'Éducation & l'Excellence pour Tous" },
       {
         name: "description",
         content:

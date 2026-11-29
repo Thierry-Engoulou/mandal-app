@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/orientation/conse
   component: avecGardeMajorite(OrientationAdvisorPage),
   head: () => ({
     meta: [
-      { title: "Conseiller d'orientation IA — MANDAL" },
+      { title: "Conseiller d'orientation IA, MANDAL" },
       { name: "description", content: "Échangez avec le conseiller d'orientation IA de MANDAL." },
       { name: "robots", content: "noindex" },
     ],

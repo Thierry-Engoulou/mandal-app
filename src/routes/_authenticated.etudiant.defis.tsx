@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/defis")({
   component: StudentChallengesPage,
   head: () => ({
     meta: [
-      { title: "Défis — MANDAL" },
+      { title: "Défis, MANDAL" },
       { name: "description", content: "Relevez les défis hebdomadaires MANDAL et gagnez des XP." },
       { name: "robots", content: "noindex" },
     ],

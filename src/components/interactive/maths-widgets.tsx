@@ -383,10 +383,10 @@ export function SecondDegre() {
       </Panel>
       <Verdict tone={deltaNul ? "warn" : delta > 0 ? "ok" : "bad"}>
         {deltaNul
-          ? "Δ = 0 : la parabole touche l'axe des abscisses en un seul point — une racine double."
+          ? "Δ = 0 : la parabole touche l'axe des abscisses en un seul point, une racine double."
           : delta > 0
-            ? "Δ > 0 : la parabole coupe l'axe des abscisses en deux points — deux racines distinctes."
-            : "Δ < 0 : la parabole ne touche jamais l'axe des abscisses — aucune racine réelle. P(x) garde le signe de a."}
+            ? "Δ > 0 : la parabole coupe l'axe des abscisses en deux points, deux racines distinctes."
+            : "Δ < 0 : la parabole ne touche jamais l'axe des abscisses, aucune racine réelle. P(x) garde le signe de a."}
       </Verdict>
     </div>
   );
@@ -1163,7 +1163,7 @@ export function Statistiques() {
           </g>
         ) : null}
         <text x={W / 2} y={H - 6} fontSize={11} fill={PALETTE.slate} textAnchor="middle">
-          Notes sur 20 — tire les points orange pour changer les effectifs
+          Notes sur 20, tire les points orange pour changer les effectifs
         </text>
       </Board>
       <Panel>
@@ -1171,7 +1171,7 @@ export function Statistiques() {
         <Stat label="Moyenne" value={fmt(moyenne, 2)} color={PALETTE.red} />
         <Stat label="Médiane" value={fmt(mediane, 1)} color={PALETTE.purple} />
         <Stat label="Mode" value={fmt(mode, 0)} color={PALETTE.blue} />
-        <Stat label="Q1 — Q3" value={`${fmt(q1, 1)} — ${fmt(q3, 1)}`} />
+        <Stat label="Q1, Q3" value={`${fmt(q1, 1)}, ${fmt(q3, 1)}`} />
         <Stat label="Écart-type σ" value={fmt(ecart, 2)} color={PALETTE.green} />
       </Panel>
       <Verdict tone="ok">

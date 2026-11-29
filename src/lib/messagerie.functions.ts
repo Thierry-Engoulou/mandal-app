@@ -106,7 +106,7 @@ export const demanderIASalon = createServerFn({ method: "POST" })
       .join("\n\n");
 
     const reponse = await generateWithGemini({
-      system: `${SYSTEM_SALON}\n\nSalon : ${data.matiere} — ${data.niveau}.`,
+      system: `${SYSTEM_SALON}\n\nSalon : ${data.matiere}, ${data.niveau}.`,
       messages: [{ role: "user", parts: [{ text: `Messages du salon :\n\n${conversation}` }] }],
       maxOutputTokens: 2048,
     });

@@ -13,14 +13,14 @@ import {
   makeScales,
 } from "./controls";
 
-/** Simulations de Chimie Terminale C, D et E — modules 2, 3 et 4. */
+/** Simulations de Chimie Terminale C, D et E, modules 2, 3 et 4. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitres 2, 4 et 9 — Échelle des pKa et règle du gamma             */
+/* Chapitres 2, 4 et 9, Échelle des pKa et règle du gamma             */
 /* ------------------------------------------------------------------ */
 
 type Couple = { value: string; acide: string; base: string; pKa: number };
@@ -202,7 +202,7 @@ export const EchellePka = pkaWidget(
 export const RegleGamma = pkaWidget("C'est exactement la règle du gamma.");
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Échelle des pH du quotidien                            */
+/* Chapitre 7, Échelle des pH du quotidien                            */
 /* ------------------------------------------------------------------ */
 
 const SOLUTIONS = [
@@ -351,7 +351,7 @@ export function EchellePh() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 8 — Acide fort contre acide faible                         */
+/* Chapitre 8, Acide fort contre acide faible                         */
 /* ------------------------------------------------------------------ */
 
 export function AcideFortFaible() {
@@ -496,7 +496,7 @@ export function AcideFortFaible() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 10 — Courbe de dosage acido-basique                        */
+/* Chapitre 10, Courbe de dosage acido-basique                        */
 /* ------------------------------------------------------------------ */
 
 const INDICATEURS = [
@@ -715,7 +715,7 @@ export function CourbeDosage() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — Vitesse et méthode des tangentes                      */
+/* Chapitre 11, Vitesse et méthode des tangentes                      */
 /* ------------------------------------------------------------------ */
 
 export function VitesseReaction() {
@@ -845,7 +845,7 @@ export function VitesseReaction() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Les facteurs cinétiques                               */
+/* Chapitre 12, Les facteurs cinétiques                               */
 /* ------------------------------------------------------------------ */
 
 export function FacteursCinetiques() {
@@ -980,7 +980,7 @@ export function FacteursCinetiques() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 13 — Cinétique de l'estérification                         */
+/* Chapitre 13, Cinétique de l'estérification                         */
 /* ------------------------------------------------------------------ */
 
 export function CinetiqueEsterification() {
@@ -1127,7 +1127,7 @@ export function CinetiqueEsterification() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 14 — Réactivité des métaux                                 */
+/* Chapitre 14, Réactivité des métaux                                 */
 /* ------------------------------------------------------------------ */
 
 const METAUX = [
@@ -1243,7 +1243,7 @@ export function RedoxMetal() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 15 — Nombre d'oxydation                                    */
+/* Chapitre 15, Nombre d'oxydation                                    */
 /* ------------------------------------------------------------------ */
 
 type Espece = {
@@ -1329,7 +1329,7 @@ export function NombreOxydation() {
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <Stat label="Variation" value={memeElement ? fmt(variation, 0) : "—"} color={PALETTE.red} />
+        <Stat label="Variation" value={memeElement ? fmt(variation, 0) : "-"} color={PALETTE.red} />
         <Stat
           label="Transformation"
           value={
@@ -1359,7 +1359,7 @@ export function NombreOxydation() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 16 — La pile                                               */
+/* Chapitre 16, La pile                                               */
 /* ------------------------------------------------------------------ */
 
 export function PileDaniell() {
@@ -1501,10 +1501,10 @@ export function PileDaniell() {
       </Panel>
 
       <div className="grid grid-cols-3 gap-2">
-        <Stat label="Anode, pôle −" value={identique ? "—" : anode.symbole} color={PALETTE.red} />
+        <Stat label="Anode, pôle −" value={identique ? "-" : anode.symbole} color={PALETTE.red} />
         <Stat
           label="Cathode, pôle +"
-          value={identique ? "—" : cathode.symbole}
+          value={identique ? "-" : cathode.symbole}
           color={PALETTE.blue}
         />
         <Stat
@@ -1526,7 +1526,7 @@ export function PileDaniell() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 17 — Dosage d'oxydoréduction                               */
+/* Chapitre 17, Dosage d'oxydoréduction                               */
 /* ------------------------------------------------------------------ */
 
 export function DosageRedox() {

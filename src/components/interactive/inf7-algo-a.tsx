@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 import { Cases, Code } from "./inf7-noyau";
 
-/** Informatique Terminale C et D — chapitre 19 : les structures de contrôle. */
+/** Informatique Terminale C et D, chapitre 19 : les structures de contrôle. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 19 — Reconnaître la famille                                */
+/* Chapitre 19, Reconnaître la famille                                */
 /* ------------------------------------------------------------------ */
 
 const FRAGMENTS = [
@@ -383,7 +383,7 @@ function OrganigrammeFamille({ famille }: { famille: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 19 — Les Si imbriqués des mentions                         */
+/* Chapitre 19, Les Si imbriqués des mentions                         */
 /* ------------------------------------------------------------------ */
 
 type Test = { seuil: number; mention: string };
@@ -555,7 +555,7 @@ export function AlternativesLda() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 19 — Les trois boucles côte à côte                         */
+/* Chapitre 19, Les trois boucles côte à côte                         */
 /* ------------------------------------------------------------------ */
 
 export function RepetitivesLda() {
@@ -587,7 +587,7 @@ export function RepetitivesLda() {
     {
       i: 4,
       trouve: true,
-      note: "Test de la boucle : (4 <= 5) est vrai, mais (trouve = faux) est maintenant faux. On sort, et i vaut 4 — la bonne position.",
+      note: "Test de la boucle : (4 <= 5) est vrai, mais (trouve = faux) est maintenant faux. On sort, et i vaut 4, la bonne position.",
     },
   ];
   const PD_DEFAUT = { i: 0, trouve: false, note: "" };
@@ -672,7 +672,7 @@ export function RepetitivesLda() {
             <Verdict tone="bad">
               Boucle infinie détectée au centième tour sur le TantQue et le Répéter : la condition
               ne peut plus devenir fausse, puisque rien ne fait avancer{" "}
-              <span className="font-mono">i</span>. Le <strong>Pour</strong>, lui, s&apos;en sort —
+              <span className="font-mono">i</span>. Le <strong>Pour</strong>, lui, s&apos;en sort,
               son compteur est géré par la structure elle-même, et c&apos;est pour cela qu&apos;une
               boucle Pour ne peut jamais être infinie.
             </Verdict>
@@ -680,8 +680,8 @@ export function RepetitivesLda() {
             <Verdict tone="ok">
               Condition fausse dès le départ, et voilà la différence essentielle en une seconde :{" "}
               <strong>le TantQue fait 0 tour</strong>, <strong>le Répéter en fait 1</strong>.
-              C&apos;est la conséquence directe du moment du test — au début pour l&apos;un, à la
-              fin pour l&apos;autre.
+              C&apos;est la conséquence directe du moment du test, au début pour l&apos;un, à la fin
+              pour l&apos;autre.
             </Verdict>
           ) : (
             <Verdict tone="warn">

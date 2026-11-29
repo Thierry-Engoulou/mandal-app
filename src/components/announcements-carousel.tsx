@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const announcements = [
   {
     src: "/images/annonces/back-to-school.jpeg",
-    alt: "Affiche Back to School, acte 3 — JVEPI Centre",
+    alt: "Affiche Back to School, acte 3, JVEPI Centre",
     titre: "Back to School, acte 3",
     texte:
       "Et si vous souteniez nos actions à l'occasion du Back to School, acte 3 ? Soutenez nos actions par Orange Money (code marchand 852647) ou MTN MoMo (code marchand 404352), identifiant : JVEPI Association. Infos : (+237) 689 115 208. Avec JVEPI, la Fondation Mackenzie et M'Andal.",
@@ -24,7 +24,7 @@ const announcements = [
   {
     src: "/images/annonces/awards-2026.jpeg",
     alt: "Affiche Awards M'Andal 2026, 1re édition",
-    titre: "Awards M'Andal 2026 — 1re édition",
+    titre: "Awards M'Andal 2026, 1re édition",
     texte:
       "Save the date : Awards M'Andal 2026, 1re édition, le 26 septembre 2026 à 12 h, à Deïdo. Contact : (+237) 690 50 41 28. Avec JVEPI Centre, JVEPI, la Fondation Mackenzie et The Okwelians.",
   },

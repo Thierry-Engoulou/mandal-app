@@ -3,7 +3,7 @@ import { Ctrl, PALETTE, Stat, Verdict } from "./controls";
 import { Citation, Parcours, Qcm, type Etape, type Question } from "./philo-noyau";
 import { Surligner, type Releve } from "./fr3-noyau";
 
-/** Français 3ème — chapitres 5 et 6 : vocabulaire des sentiments, lecture. */
+/** Français 3ème, chapitres 5 et 6 : vocabulaire des sentiments, lecture. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Relever un champ lexical                                         */
@@ -15,7 +15,7 @@ const CHAMPS: ReadonlyArray<Releve> = [
     consigne: "Relève QUATRE mots ou expressions du champ lexical du marché.",
     combien: 4,
     bilan:
-      "Un champ lexical ne contient pas que des noms. Prendre un verbe — « marchandaient » — prouve que tu l'as compris.",
+      "Un champ lexical ne contient pas que des noms. Prendre un verbe, « marchandaient », prouve que tu l'as compris.",
     jetons: [
       { mot: "Il" },
       { mot: "était" },
@@ -56,7 +56,7 @@ const CHAMPS: ReadonlyArray<Releve> = [
       "Relève TROIS éléments qui expriment l'angoisse de Mariam. Attention : le mot « angoisse » n'est pas dans le texte.",
     combien: 3,
     bilan:
-      "Le champ lexical dit le thème SANS le nommer. Ici tout passe par le corps — la poitrine, les mains — et par la disproportion entre la somme et la liste.",
+      "Le champ lexical dit le thème SANS le nommer. Ici tout passe par le corps, la poitrine, les mains, et par la disproportion entre la somme et la liste.",
     jetons: [
       { mot: "Mariam" },
       { mot: "avançait" },
@@ -94,7 +94,7 @@ const CHAMPS: ReadonlyArray<Releve> = [
   {
     id: "cl3",
     consigne:
-      "Le tri. Relève les QUATRE mots qui appartiennent à la FAMILLE du mot « terre » — pas au champ lexical.",
+      "Le tri. Relève les QUATRE mots qui appartiennent à la FAMILLE du mot « terre », pas au champ lexical.",
     combien: 4,
     bilan:
       "La famille de mots se voit avec les yeux, par la racine. Le champ lexical se voit avec la tête, par le sens. Ne les confonds jamais : ce sont deux questions différentes du BEPC.",
@@ -146,7 +146,7 @@ export function ChampLexical() {
           Trois gestes, dans cet ordre. <strong>Un</strong> : retiens le thème demandé.{" "}
           <strong>Deux</strong> : relis le texte avec ce seul thème en tête, et n'oublie ni les
           verbes ni les adjectifs. <strong>Trois</strong> : recopie le nombre exact demandé, entre
-          guillemets, et pas un de plus — si l'on t'en demande quatre et que tu en donnes huit, le
+          guillemets, et pas un de plus, si l'on t'en demande quatre et que tu en donnes huit, le
           correcteur ne note que les quatre premiers.
         </>
       }
@@ -218,11 +218,11 @@ const ECHELLES: ReadonlyArray<Echelle> = [
 
 const ECHELLE_DEFAUT: Echelle = ECHELLES[0] ?? {
   id: "",
-  famille: "—",
-  mots: ["—"],
-  situation: "—",
+  famille: "-",
+  mots: ["-"],
+  situation: "-",
   juste: 0,
-  remarque: "—",
+  remarque: "-",
 };
 
 export function NuancerSentiment() {
@@ -231,7 +231,7 @@ export function NuancerSentiment() {
   const [montre, setMontre] = useState(false);
 
   const e = ECHELLES[ie] ?? ECHELLE_DEFAUT;
-  const mot = e.mots[Math.min(pos, e.mots.length - 1)] ?? "—";
+  const mot = e.mots[Math.min(pos, e.mots.length - 1)] ?? "-";
   const ecart = Math.abs(pos - e.juste);
 
   return (
@@ -288,7 +288,7 @@ export function NuancerSentiment() {
         ) : (
           <div className="mt-3 space-y-2">
             <Verdict tone={ecart === 0 ? "ok" : ecart === 1 ? "warn" : "bad"}>
-              <span className="font-semibold">Le mot attendu : {e.mots[e.juste] ?? "—"}. </span>
+              <span className="font-semibold">Le mot attendu : {e.mots[e.juste] ?? "-"}. </span>
               {e.remarque}
             </Verdict>
             <button
@@ -308,7 +308,7 @@ export function NuancerSentiment() {
 
       <Citation auteur="ce que ces cinq situations apprennent">
         Il ne suffit pas de connaître les mots : il faut les doser. Un correcteur de BEPC reconnaît
-        en trois lignes une copie qui dispose de son vocabulaire — et il reconnaît aussi celle qui
+        en trois lignes une copie qui dispose de son vocabulaire, et il reconnaît aussi celle qui
         met « fou de rage » partout.
       </Citation>
     </div>
@@ -358,7 +358,7 @@ const MONTRER: ReadonlyArray<Question> = [
         texte: "Elle était rouge de colère.",
         bonne: false,
         retour:
-          "Le corps y est — « rouge » — mais tu as gardé le mot. Enlève-le et il reste « elle était rouge ».",
+          "Le corps y est, « rouge », mais tu as gardé le mot. Enlève-le et il reste « elle était rouge ».",
       },
     ],
   },
@@ -389,7 +389,7 @@ const MONTRER: ReadonlyArray<Question> = [
           "Ma grand-mère ne dit rien. Elle posa ses deux mains sur mes joues, longtemps, et je sentis qu'elles tremblaient un peu.",
         bonne: true,
         retour:
-          "Elle ne contient aucun mot de sentiment, et pourtant tout y est. Le détail — « longtemps », « un peu » — fait le travail.",
+          "Elle ne contient aucun mot de sentiment, et pourtant tout y est. Le détail, « longtemps », « un peu », fait le travail.",
       },
       {
         texte: "Ma grand-mère était très contente de me revoir.",
@@ -421,7 +421,7 @@ const MONTRER: ReadonlyArray<Question> = [
   {
     id: "m6",
     enonce:
-      "À la question 4 du BEPC — « quels sentiments le narrateur exprime-t-il ? » — que doit contenir ta réponse ?",
+      "À la question 4 du BEPC, « quels sentiments le narrateur exprime-t-il ? », que doit contenir ta réponse ?",
     options: [
       {
         texte:
@@ -456,7 +456,7 @@ export function MontrerSentiment() {
           Retiens le principe et sa limite. Le <strong>principe</strong> : les bons écrivains ne
           disent presque jamais qu'un personnage a peur, ils montrent la peur et le lecteur la nomme
           lui-même. La <strong>limite</strong> : montre les sentiments importants, nomme les
-          secondaires. Et en lecture, ce même procédé te sert à la question 4 — le texte ne
+          secondaires. Et en lecture, ce même procédé te sert à la question 4, le texte ne
           contiendra pas le mot, tu devras le déduire des signes du corps, des actions et des
           images.
         </>
@@ -476,8 +476,7 @@ const LECTURE: ReadonlyArray<Etape> = [
       "Texte : « La route était longue. Il marchait depuis l'aube… Il pensait à sa mère… Il pensait au cousin… Il pensait au travail… Puis il cessa de penser, car la poussière entrait dans sa bouche. » Première question : qui parle ?",
     options: [
       {
-        texte:
-          "Un narrateur extérieur — il dit « il » — mais qui connaît les pensées du personnage.",
+        texte: "Un narrateur extérieur, il dit « il », mais qui connaît les pensées du personnage.",
         bonne: true,
         retour:
           "Bien vu. Ce n'est pas un « je », et pourtant on entre dans sa tête : c'est une focalisation interne avec un narrateur à la troisième personne.",
@@ -529,7 +528,7 @@ const LECTURE: ReadonlyArray<Etape> = [
           "Elle imite le ressassement de la marche, et les trois pensées suivent l'ordre du temps : la mère au passé, le cousin au présent, le travail à venir. Toute sa vie tient dans ces trois lignes.",
         bonne: true,
         retour:
-          "Voilà une interprétation. Tu dis ce que le procédé PRODUIT, et tu remarques que les trois pensées sont ordonnées — ce que personne ne voit du premier coup.",
+          "Voilà une interprétation. Tu dis ce que le procédé PRODUIT, et tu remarques que les trois pensées sont ordonnées, ce que personne ne voit du premier coup.",
       },
       {
         texte: "Parce que le personnage pense beaucoup",
@@ -554,7 +553,7 @@ const LECTURE: ReadonlyArray<Etape> = [
           "En quelques lignes, il donne au personnage un passé, un présent et un avenir, puis il les fait taire par la fatigue. Le lecteur comprend que ce départ coûte, avant même que la ville soit atteinte.",
         bonne: true,
         retour:
-          "Une conclusion dit ce que le texte fait et comment. Celle-ci relie les deux relevés — la répétition et le passé simple final — en un seul mouvement.",
+          "Une conclusion dit ce que le texte fait et comment. Celle-ci relie les deux relevés, la répétition et le passé simple final, en un seul mouvement.",
       },
       {
         texte: "Ce texte raconte un homme qui marche vers la ville.",
@@ -622,7 +621,7 @@ const FICHE: ReadonlyArray<Question> = [
           "Le village de Bamila et la ville de Tanga, en Afrique coloniale, dans les années 1950.",
         bonne: true,
         retour:
-          "Et n'oublie pas le trait essentiel : Tanga est DOUBLE — Tanga-Nord, européenne et commerçante, Tanga-Sud, africaine et laborieuse.",
+          "Et n'oublie pas le trait essentiel : Tanga est DOUBLE, Tanga-Nord, européenne et commerçante, Tanga-Sud, africaine et laborieuse.",
       },
       {
         texte: "Au Cameroun, aujourd'hui",
@@ -732,7 +731,7 @@ export function FicheLecture() {
       questions={FICHE}
       conclusion={
         <>
-          La fiche complète, à refaire pour les deux autres œuvres de l'année — <em>Andromaque</em>{" "}
+          La fiche complète, à refaire pour les deux autres œuvres de l'année, <em>Andromaque</em>{" "}
           au deuxième trimestre, <em>Petites gouttes de chant pour créer l'homme</em> au troisième :
           titre, auteur, date, genre, cadre, personnages en une ligne chacun, résumé en quinze
           lignes, trois thèmes, avis personnel justifié. Garde-les dans un même cahier : au
@@ -751,11 +750,11 @@ const EPREUVE: ReadonlyArray<Question> = [
   {
     id: "ep1",
     enonce:
-      "PARTIE I, question 1 (2 pts). Texte : des paysans attendent depuis quatre heures du matin ; l'inspecteur sort à neuf heures, examine le cacao de Banda en trois gestes et dit « deuxième choix » sans le regarder. — Propose un titre et justifie.",
+      "PARTIE I, question 1 (2 pts). Texte : des paysans attendent depuis quatre heures du matin ; l'inspecteur sort à neuf heures, examine le cacao de Banda en trois gestes et dit « deuxième choix » sans le regarder., Propose un titre et justifie.",
     options: [
       {
         texte:
-          "« L'attente » — parce que le texte est construit sur une attente, le mot « attendait » revenant trois fois, et qu'elle s'achève sur une décision subie.",
+          "« L'attente », parce que le texte est construit sur une attente, le mot « attendait » revenant trois fois, et qu'elle s'achève sur une décision subie.",
         bonne: true,
         retour:
           "1 point pour le titre, 1 point pour la justification. Un titre sans justification ne vaut que la moitié : c'est l'erreur la plus fréquente à cette question.",
@@ -779,7 +778,7 @@ const EPREUVE: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Très rapidement et sans attention : « il en ouvrit un, prit une poignée de fèves, la laissa couler entre ses doigts » — trois gestes en une phrase, et « sans le regarder ».",
+          "Très rapidement et sans attention : « il en ouvrit un, prit une poignée de fèves, la laissa couler entre ses doigts », trois gestes en une phrase, et « sans le regarder ».",
         bonne: true,
         retour:
           "1 point pour l'idée, 1 point pour la citation. Toute réponse de compréhension doit s'appuyer sur le texte.",
@@ -799,7 +798,7 @@ const EPREUVE: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "D'abord l'espoir et la volonté de se défendre — « Banda se leva », « il voulait expliquer » — puis l'impuissance : « Il ouvrit la bouche », et la phrase s'arrête là.",
+          "D'abord l'espoir et la volonté de se défendre, « Banda se leva », « il voulait expliquer », puis l'impuissance : « Il ouvrit la bouche », et la phrase s'arrête là.",
         bonne: true,
         retour:
           "Deux sentiments nommés ET justifiés, 1 point chacun. Remarque la finesse : c'est l'interruption de la phrase qui dit l'impuissance.",
@@ -822,7 +821,7 @@ const EPREUVE: ReadonlyArray<Question> = [
           "S'organiser en coopérative : seuls, les paysans subissent le prix qu'on leur impose ; groupés, ils peuvent négocier et contester un classement.",
         bonne: true,
         retour:
-          "1 point pour la proposition, 1 point pour la justification. Il n'y a pas de bonne réponse unique — mais il y a de mauvaises copies : celles qui répondent en une ligne.",
+          "1 point pour la proposition, 1 point pour la justification. Il n'y a pas de bonne réponse unique, mais il y a de mauvaises copies : celles qui répondent en une ligne.",
       },
       {
         texte: "Il faudrait que le gouvernement fasse quelque chose.",
@@ -847,7 +846,7 @@ const EPREUVE: ReadonlyArray<Question> = [
           "L'ensemble des produits agricoles ramassés à la fin d'une saison de culture : ici, le cacao que Banda a cultivé et séché pendant l'année.",
         bonne: true,
         retour:
-          "Genre prochain — « l'ensemble des produits agricoles » — plus différence spécifique — « ramassés à la fin d'une saison ». C'est la construction qui rapporte.",
+          "Genre prochain, « l'ensemble des produits agricoles », plus différence spécifique, « ramassés à la fin d'une saison ». C'est la construction qui rapporte.",
       },
       {
         texte: "C'est ce qu'on récolte.",
@@ -878,7 +877,7 @@ const EPREUVE: ReadonlyArray<Question> = [
           "« le cacao », « la récolte », « les fèves », « les sacs », « le soleil », « la place », « le hangar », « l'inspecteur »",
         bonne: false,
         retour:
-          "On t'en demandait quatre. Le correcteur ne note que les quatre premiers — et « les sacs » passerait, mais tu as pris le risque pour rien.",
+          "On t'en demandait quatre. Le correcteur ne note que les quatre premiers, et « les sacs » passerait, mais tu as pris le risque pour rien.",
       },
       {
         texte: "« le cacao », « la place », « l'inspecteur », « l'uniforme »",
@@ -897,7 +896,7 @@ const EPREUVE: ReadonlyArray<Question> = [
         texte: "a) Imparfait de l'indicatif. b) « Il attendit. »",
         bonne: true,
         retour:
-          "Et si tu ajoutes ce que la réécriture fait au sens — « il attendait » laisse l'attente ouverte, « il attendit » la referme —, tu gagnes le point de finesse quand la question le permet.",
+          "Et si tu ajoutes ce que la réécriture fait au sens, « il attendait » laisse l'attente ouverte, « il attendit » la referme, tu gagnes le point de finesse quand la question le permet.",
       },
       {
         texte: "a) Imparfait de l'indicatif. b) « Il attendis. »",
@@ -923,7 +922,7 @@ const EPREUVE: ReadonlyArray<Question> = [
           "Principale : « Puis il se rassit sur ses sacs ». Subordonnée conjonctive circonstancielle de cause : « parce qu'il n'y avait rien d'autre à faire », complément circonstanciel de cause de « se rassit ».",
         bonne: true,
         retour:
-          "Deux verbes conjugués — « se rassit » et « avait » — donc deux propositions ; « à faire » est un infinitif et ne compte pas. 0,5 point par élément.",
+          "Deux verbes conjugués, « se rassit » et « avait », donc deux propositions ; « à faire » est un infinitif et ne compte pas. 0,5 point par élément.",
       },
       {
         texte: "Trois propositions, à cause de « à faire ».",

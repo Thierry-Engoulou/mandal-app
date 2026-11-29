@@ -15,9 +15,9 @@ export const Route = createFileRoute("/auth/")({
   component: AuthPage,
   head: () => ({
     meta: [
-      { title: "Connexion — MANDAL" },
+      { title: "Connexion, MANDAL" },
       { name: "description", content: "Connectez-vous à votre espace MANDAL." },
-      { property: "og:title", content: "Connexion — MANDAL" },
+      { property: "og:title", content: "Connexion, MANDAL" },
       { property: "og:description", content: "Accédez à votre espace éducatif MANDAL." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -32,13 +32,13 @@ export const Route = createFileRoute("/demande-inscription")({
   component: StudentApplicationPage,
   head: () => ({
     meta: [
-      { title: "Demande d'inscription étudiants — M'Andal" },
+      { title: "Demande d'inscription étudiants, M'Andal" },
       {
         name: "description",
         content:
           "Déposez votre demande d'inscription étudiante à M'Andal : formation, olympiades et modules des 8 piliers de l'excellence.",
       },
-      { property: "og:title", content: "Demande d'inscription étudiants — M'Andal" },
+      { property: "og:title", content: "Demande d'inscription étudiants, M'Andal" },
       {
         property: "og:description",
         content:

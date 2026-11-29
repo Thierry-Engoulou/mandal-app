@@ -24,7 +24,7 @@ export const Route = createFileRoute("/_authenticated/enseignant/mediatheque")({
   component: TeacherMediaPage,
   head: () => ({
     meta: [
-      { title: "Médiathèque — M'Andal" },
+      { title: "Médiathèque, M'Andal" },
       { name: "description", content: "Déposez vos ressources pédagogiques sur M'Andal." },
       { name: "robots", content: "noindex" },
     ],

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/banque-epreuves")({
   validateSearch: (search) => searchSchema.parse(search),
   head: () => ({
     meta: [
-      { title: "Banque d'épreuves : BEPC, Probatoire, Bac, GCE — M'ANDAL" },
+      { title: "Banque d'épreuves : BEPC, Probatoire, Bac, GCE, M'ANDAL" },
       {
         name: "description",
         content:

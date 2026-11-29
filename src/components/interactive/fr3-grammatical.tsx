@@ -2,7 +2,7 @@ import { useState } from "react";
 import { PALETTE, Choice, Verdict } from "./controls";
 import { Citation } from "./philo-noyau";
 
-/** Français 3ème — chapitres 19 et 20 : homophones grammaticaux, subjonctif. */
+/** Français 3ème, chapitres 19 et 20 : homophones grammaticaux, subjonctif. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Le test de chaque couple                                         */
@@ -386,7 +386,7 @@ const COUPLES: ReadonlyArray<Couple> = [
   },
 ];
 
-const COUPLE_VIDE: Couple = { id: "", nom: "—", test: "—", formes: [], phrases: [] };
+const COUPLE_VIDE: Couple = { id: "", nom: "-", test: "-", formes: [], phrases: [] };
 
 export function TestsHomophonesGram() {
   const [i, setI] = useState(0);
@@ -396,7 +396,7 @@ export function TestsHomophonesGram() {
   const [scores, setScores] = useState<Record<string, { bons: number; total: number }>>({});
 
   const c = COUPLES[i] ?? COUPLE_VIDE;
-  const ph = c.phrases[j] ?? { avant: "—", apres: "", bon: "", pourquoi: "—" };
+  const ph = c.phrases[j] ?? { avant: "-", apres: "", bon: "", pourquoi: "-" };
   const options = c.formes.map((f) => f.forme);
 
   function repondre(v: string) {
@@ -462,7 +462,7 @@ export function TestsHomophonesGram() {
               className="rounded px-2 py-0.5 text-[11px]"
               style={{ backgroundColor: "rgba(100,116,139,0.10)", color: PALETTE.slate }}
             >
-              <span className="font-semibold">{f.forme}</span> — {f.nature}
+              <span className="font-semibold">{f.forme}</span> {f.nature}
             </span>
           ))}
         </div>
@@ -535,8 +535,8 @@ export function TestsHomophonesGram() {
       ) : null}
 
       <Citation auteur="pourquoi ces fautes coûtent si cher">
-        Parce qu'elles sont très visibles — un correcteur voit « il va a Douala » avant d'avoir lu
-        la phrase — et parce que les mots concernés sont parmi les plus courants du français. Tu les
+        Parce qu'elles sont très visibles, un correcteur voit « il va a Douala » avant d'avoir lu la
+        phrase, et parce que les mots concernés sont parmi les plus courants du français. Tu les
         écris des dizaines de fois par copie.
       </Citation>
     </div>
@@ -672,7 +672,7 @@ const PHRASES_AON: ReadonlyArray<PhraseAOn> = [
     bon: "on n'",
     test: "IL N'a rien compris.",
     pourquoi:
-      "« Rien » annonce la négation. En remplaçant « on » par « il », le « n' » s'entend très bien — et il faut donc l'écrire.",
+      "« Rien » annonce la négation. En remplaçant « on » par « il », le « n' » s'entend très bien, et il faut donc l'écrire.",
   },
   {
     id: "ao12",
@@ -816,8 +816,8 @@ const PHRASE_AON_VIDE: PhraseAOn = {
   trou: 0,
   options: [],
   bon: "",
-  test: "—",
-  pourquoi: "—",
+  test: "-",
+  pourquoi: "-",
 };
 
 export function AOuA() {
@@ -1138,7 +1138,7 @@ const TEXTES_GRAM: ReadonlyArray<TexteGram> = [
   },
   {
     id: "tg6",
-    titre: "Les tarifs du marché — le cas insoluble",
+    titre: "Les tarifs du marché, le cas insoluble",
     avant: "Les commerçants",
     mots: [
       {
@@ -1252,7 +1252,7 @@ const TEXTES_GRAM: ReadonlyArray<TexteGram> = [
   },
 ];
 
-const TEXTE_GRAM_VIDE: TexteGram = { id: "", titre: "—", avant: "", mots: [], liaisons: [] };
+const TEXTE_GRAM_VIDE: TexteGram = { id: "", titre: "-", avant: "", mots: [], liaisons: [] };
 
 export function DicteeGrammaticale() {
   const [i, setI] = useState(0);
@@ -1376,9 +1376,7 @@ export function DicteeGrammaticale() {
 
         <p className="mt-3 text-[11px] text-muted-foreground">
           {traites} / {t.mots.length} mots jugés
-          {traites > 0
-            ? ` — ${bons} jugement${bons > 1 ? "s" : ""} exact${bons > 1 ? "s" : ""}`
-            : ""}
+          {traites > 0 ? ` ${bons} jugement${bons > 1 ? "s" : ""} exact${bons > 1 ? "s" : ""}` : ""}
           {traites === t.mots.length
             ? `. Ce texte contenait ${fautes} faute${fautes > 1 ? "s" : ""}.`
             : "."}
@@ -1500,7 +1498,7 @@ const VERBES_SUBJ: ReadonlyArray<VerbeSubj> = [
     radical: "prenn",
     formes: ["prenne", "prennes", "prenne", "prenions", "preniez", "prennent"],
     irregulier: false,
-    note: "Attention : le radical change à nous et vous — « que nous prenions », avec un seul n.",
+    note: "Attention : le radical change à nous et vous, « que nous prenions », avec un seul n.",
   },
   {
     id: "v9",
@@ -1517,7 +1515,7 @@ const VERBES_SUBJ: ReadonlyArray<VerbeSubj> = [
     infinitif: "être",
     groupe: "irrégulier",
     troisiemePluriel: "sont",
-    radical: "—",
+    radical: "-",
     formes: ["sois", "sois", "soit", "soyons", "soyez", "soient"],
     irregulier: true,
     note: "Aucune méthode ne le donne. Il faut l'apprendre.",
@@ -1527,7 +1525,7 @@ const VERBES_SUBJ: ReadonlyArray<VerbeSubj> = [
     infinitif: "avoir",
     groupe: "irrégulier",
     troisiemePluriel: "ont",
-    radical: "—",
+    radical: "-",
     formes: ["aie", "aies", "ait", "ayons", "ayez", "aient"],
     irregulier: true,
     note: "« Qu'il ait », avec un t qu'on n'entend pas. « Bien qu'il ait compris » est une des orthographes les plus ratées du français.",
@@ -1537,7 +1535,7 @@ const VERBES_SUBJ: ReadonlyArray<VerbeSubj> = [
     infinitif: "aller",
     groupe: "irrégulier",
     troisiemePluriel: "vont",
-    radical: "—",
+    radical: "-",
     formes: ["aille", "ailles", "aille", "allions", "alliez", "aillent"],
     irregulier: true,
     note: "Irrégulier au singulier, régulier au pluriel : « que nous allions ».",
@@ -1547,7 +1545,7 @@ const VERBES_SUBJ: ReadonlyArray<VerbeSubj> = [
     infinitif: "faire",
     groupe: "irrégulier",
     troisiemePluriel: "font",
-    radical: "—",
+    radical: "-",
     formes: ["fasse", "fasses", "fasse", "fassions", "fassiez", "fassent"],
     irregulier: true,
     note: "C'est le verbe du test de l'oreille : « il faut que je fasse » sonne juste, et il te dira quoi faire des verbes du premier groupe.",
@@ -1557,7 +1555,7 @@ const VERBES_SUBJ: ReadonlyArray<VerbeSubj> = [
     infinitif: "pouvoir",
     groupe: "irrégulier",
     troisiemePluriel: "peuvent",
-    radical: "—",
+    radical: "-",
     formes: ["puisse", "puisses", "puisse", "puissions", "puissiez", "puissent"],
     irregulier: true,
   },
@@ -1566,7 +1564,7 @@ const VERBES_SUBJ: ReadonlyArray<VerbeSubj> = [
     infinitif: "savoir",
     groupe: "irrégulier",
     troisiemePluriel: "savent",
-    radical: "—",
+    radical: "-",
     formes: ["sache", "saches", "sache", "sachions", "sachiez", "sachent"],
     irregulier: true,
   },
@@ -1575,7 +1573,7 @@ const VERBES_SUBJ: ReadonlyArray<VerbeSubj> = [
     infinitif: "vouloir",
     groupe: "irrégulier",
     troisiemePluriel: "veulent",
-    radical: "—",
+    radical: "-",
     formes: ["veuille", "veuilles", "veuille", "voulions", "vouliez", "veuillent"],
     irregulier: true,
     note: "Deux radicaux : veuill- au singulier, voul- à nous et vous.",
@@ -1584,10 +1582,10 @@ const VERBES_SUBJ: ReadonlyArray<VerbeSubj> = [
 
 const VERBE_SUBJ_VIDE: VerbeSubj = {
   id: "",
-  infinitif: "—",
-  groupe: "—",
+  infinitif: "-",
+  groupe: "-",
   troisiemePluriel: "",
-  radical: "—",
+  radical: "-",
   formes: ["", "", "", "", "", ""],
   irregulier: false,
 };
@@ -1652,7 +1650,7 @@ export function FormerSubjonctif() {
               style={{ backgroundColor: geste === 1 ? "rgba(37,99,235,0.10)" : "transparent" }}
             >
               <p className="text-[11px] font-semibold" style={{ color: PALETTE.blue }}>
-                GESTE 1 — la 3e personne du pluriel du présent de l'indicatif
+                GESTE 1, la 3e personne du pluriel du présent de l'indicatif
               </p>
               <div className="mt-1 flex flex-wrap items-center gap-2">
                 <span className="text-sm text-muted-foreground">ils</span>
@@ -1688,7 +1686,7 @@ export function FormerSubjonctif() {
                 style={{ backgroundColor: geste === 2 ? "rgba(21,128,61,0.10)" : "transparent" }}
               >
                 <p className="text-[11px] font-semibold" style={{ color: PALETTE.green }}>
-                  GESTE 2 — je retire -ent
+                  GESTE 2, je retire -ent
                 </p>
                 <p className="mt-1 text-sm text-foreground">
                   ils <span className="font-semibold">{v.radical}</span>
@@ -1724,7 +1722,7 @@ export function FormerSubjonctif() {
           <div className="mt-3">
             <p className="text-[11px] font-semibold" style={{ color: PALETTE.orange }}>
               {atelier === "reguliers"
-                ? "GESTE 3 — j'ajoute -e, -es, -e, -ions, -iez, -ent"
+                ? "GESTE 3, j'ajoute -e, -es, -e, -ions, -iez, -ent"
                 : "Les six formes"}
             </p>
             <div className="mt-1.5 grid gap-1.5 sm:grid-cols-2">
@@ -1826,7 +1824,7 @@ const COUPLES_SUBJ: ReadonlyArray<CoupleSubj> = [
       declencheur: "il faut que",
     },
     famille: "verbes en -ier : deux i à nous et vous",
-    testFaire: "Il faut que nous FASSIONS — le subjonctif s'entend.",
+    testFaire: "Il faut que nous FASSIONS, le subjonctif s'entend.",
   },
   {
     id: "cs2",
@@ -1839,7 +1837,7 @@ const COUPLES_SUBJ: ReadonlyArray<CoupleSubj> = [
       declencheur: "bien que",
     },
     famille: "verbes en -iller : le i se cache derrière le son",
-    testFaire: "Bien que vous FASSIEZ — le subjonctif s'entend.",
+    testFaire: "Bien que vous FASSIEZ, le subjonctif s'entend.",
   },
   {
     id: "cs3",
@@ -1852,7 +1850,7 @@ const COUPLES_SUBJ: ReadonlyArray<CoupleSubj> = [
       declencheur: "pour que",
     },
     famille: "verbes en -gner : à l'oral, la différence s'entend à peine",
-    testFaire: "Pour que nous FASSIONS — subjonctif.",
+    testFaire: "Pour que nous FASSIONS, subjonctif.",
   },
   {
     id: "cs4",
@@ -1865,7 +1863,7 @@ const COUPLES_SUBJ: ReadonlyArray<CoupleSubj> = [
       declencheur: "il est anormal que",
     },
     famille: "verbes en -yer : le y revient devant le i",
-    testFaire: "Il est anormal que nous FASSIONS — subjonctif.",
+    testFaire: "Il est anormal que nous FASSIONS, subjonctif.",
   },
   {
     id: "cs5",
@@ -1878,7 +1876,7 @@ const COUPLES_SUBJ: ReadonlyArray<CoupleSubj> = [
       declencheur: "souhaiter que",
     },
     famille: "1er groupe ordinaire",
-    testFaire: "La mairie souhaite que nous FASSIONS — subjonctif.",
+    testFaire: "La mairie souhaite que nous FASSIONS, subjonctif.",
   },
   {
     id: "cs6",
@@ -1891,7 +1889,7 @@ const COUPLES_SUBJ: ReadonlyArray<CoupleSubj> = [
       declencheur: "aimer que",
     },
     famille: "verbes en -ier : deux i",
-    testFaire: "J'aimerais que vous FASSIEZ — subjonctif.",
+    testFaire: "J'aimerais que vous FASSIEZ, subjonctif.",
   },
   {
     id: "cs7",
@@ -1904,7 +1902,7 @@ const COUPLES_SUBJ: ReadonlyArray<CoupleSubj> = [
       declencheur: "de peur que",
     },
     famille: "verbes en -ier : deux i",
-    testFaire: "De peur que nous FASSIONS — subjonctif.",
+    testFaire: "De peur que nous FASSIONS, subjonctif.",
   },
   {
     id: "cs8",
@@ -1917,7 +1915,7 @@ const COUPLES_SUBJ: ReadonlyArray<CoupleSubj> = [
       declencheur: "il vaut mieux que",
     },
     famille: "verbes en -eiller",
-    testFaire: "Il vaut mieux que vous FASSIEZ — subjonctif.",
+    testFaire: "Il vaut mieux que vous FASSIEZ, subjonctif.",
   },
   {
     id: "cs9",
@@ -1930,7 +1928,7 @@ const COUPLES_SUBJ: ReadonlyArray<CoupleSubj> = [
       declencheur: "avant que",
     },
     famille: "verbes en -yer",
-    testFaire: "Avant que nous FASSIONS — subjonctif.",
+    testFaire: "Avant que nous FASSIONS, subjonctif.",
   },
   {
     id: "cs10",
@@ -1943,7 +1941,7 @@ const COUPLES_SUBJ: ReadonlyArray<CoupleSubj> = [
       declencheur: "ne pas croire que",
     },
     famille: "1er groupe ordinaire",
-    testFaire: "Je ne crois pas que vous FASSIEZ — subjonctif.",
+    testFaire: "Je ne crois pas que vous FASSIEZ, subjonctif.",
   },
   {
     id: "cs11",
@@ -1956,18 +1954,18 @@ const COUPLES_SUBJ: ReadonlyArray<CoupleSubj> = [
       declencheur: "à condition que",
     },
     famille: "1er groupe ordinaire",
-    testFaire: "À condition que nous FASSIONS — subjonctif.",
+    testFaire: "À condition que nous FASSIONS, subjonctif.",
   },
 ];
 
 const COUPLE_SUBJ_VIDE: CoupleSubj = {
   id: "",
-  verbe: "—",
+  verbe: "-",
   personne: "nous",
-  indicatif: { phrase: "—", forme: "" },
-  subjonctif: { phrase: "—", forme: "", declencheur: "—" },
-  famille: "—",
-  testFaire: "—",
+  indicatif: { phrase: "-", forme: "" },
+  subjonctif: { phrase: "-", forme: "", declencheur: "-" },
+  famille: "-",
+  testFaire: "-",
 };
 
 export function SubjonctifOuIndicatif1g() {
@@ -1984,13 +1982,13 @@ export function SubjonctifOuIndicatif1g() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        Le même verbe, la même personne, deux phrases. Une seule porte le i — et c'est la seule
+        Le même verbe, la même personne, deux phrases. Une seule porte le i, et c'est la seule
         marque visible du subjonctif au premier groupe.
       </p>
 
       <div className="rounded-lg border border-border bg-background p-3">
         <p className="text-center text-sm font-semibold" style={{ color: PALETTE.purple }}>
-          {c.verbe} — {c.personne}
+          {c.verbe}, {c.personne}
         </p>
         <p className="text-center text-[11px] text-muted-foreground">{c.famille}</p>
 
@@ -2059,7 +2057,7 @@ export function SubjonctifOuIndicatif1g() {
             style={{ backgroundColor: "rgba(202,138,4,0.12)", color: "#78350f" }}
           >
             {c.testFaire} Si le subjonctif s'entend avec « faire », il en faut un au premier groupe
-            aussi — même quand on ne l'entend pas.
+            aussi, même quand on ne l'entend pas.
           </p>
         ) : null}
 
@@ -2071,7 +2069,7 @@ export function SubjonctifOuIndicatif1g() {
               </span>
               {c.indicatif.forme === c.subjonctif.forme
                 ? "Les deux formes sont identiques : seul le contexte permet de nommer le mode."
-                : `La différence tient à un i — et elle ne s'entend presque pas à l'oral.`}
+                : `La différence tient à un i, et elle ne s'entend presque pas à l'oral.`}
             </Verdict>
             <button
               type="button"
@@ -2250,7 +2248,7 @@ const DECLENCHEURS: ReadonlyArray<Declencheur> = [
     mode: "indicatif",
     forme: "a",
     infinitif: "avoir",
-    note: "Même sens que « bien que », mode opposé — parce que la locution contient « si ».",
+    note: "Même sens que « bien que », mode opposé, parce que la locution contient « si ».",
     faux: true,
   },
   {
@@ -2438,14 +2436,14 @@ const DECLENCHEURS: ReadonlyArray<Declencheur> = [
 
 const DECLENCHEUR_VIDE: Declencheur = {
   id: "",
-  avant: "—",
+  avant: "-",
   apres: "",
-  mot: "—",
-  categorie: "—",
+  mot: "-",
+  categorie: "-",
   mode: "indicatif",
   forme: "",
-  infinitif: "—",
-  note: "—",
+  infinitif: "-",
+  note: "-",
 };
 
 export function DeclencheursSubjonctif() {
@@ -2480,7 +2478,7 @@ export function DeclencheursSubjonctif() {
           </p>
           <p className="mt-0.5 text-[11px] text-muted-foreground">
             {d.categorie}
-            {d.faux === true ? " — attention, ce n'en est pas un" : ""}
+            {d.faux === true ? " attention, ce n'en est pas un" : ""}
           </p>
         </div>
 
@@ -2570,7 +2568,7 @@ export function DeclencheursSubjonctif() {
       <Citation auteur="quatre couples montés l'un contre l'autre">
         « Il est certain que » contre « il est possible que ». « J'espère que » contre « je doute
         que ». « Bien que » contre « même si ». « Avant que » contre « après que ». Dans chaque
-        couple, un seul mot change — et le mode avec lui.
+        couple, un seul mot change, et le mode avec lui.
       </Citation>
     </div>
   );

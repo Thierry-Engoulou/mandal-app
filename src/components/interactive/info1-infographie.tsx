@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 
-/** Informatique 1ère A, C et D — chapitres 18 à 20 : image, infographie, son et vidéo. */
+/** Informatique 1ère A, C et D, chapitres 18 à 20 : image, infographie, son et vidéo. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 18 — Définition, résolution et poids                       */
+/* Chapitre 18, Définition, résolution et poids                       */
 /* ------------------------------------------------------------------ */
 
 export function PixelsDefinition() {
@@ -64,9 +64,9 @@ export function PixelsDefinition() {
         label="Profondeur de couleur"
         value={profondeur === 1 ? "1" : profondeur === 8 ? "8" : "24"}
         options={[
-          { value: "1", label: "1 bit — 2 couleurs" },
-          { value: "8", label: "8 bits — 256" },
-          { value: "24", label: "24 bits — 16,7 M" },
+          { value: "1", label: "1 bit, 2 couleurs" },
+          { value: "8", label: "8 bits, 256" },
+          { value: "24", label: "24 bits, 16,7 M" },
         ]}
         onChange={(v) => setProfondeur(Number(v))}
       />
@@ -160,14 +160,14 @@ export function PixelsDefinition() {
           ? "Avec 1 bit par pixel, il n'y a que deux couleurs : le disque devient une silhouette. Et le fichier est 24 fois plus léger."
           : profondeur === 8
             ? "Avec 8 bits, 256 couleurs : les dégradés deviennent des marches d'escalier. C'est la limite du format GIF."
-            : "Avec 24 bits — 8 pour le rouge, 8 pour le vert, 8 pour le bleu — on a 16,7 millions de couleurs, ce qu'on appelle les « vraies couleurs ». C'est le mode RVB des écrans ; l'imprimeur, lui, travaille en CMJN."}
+            : "Avec 24 bits, 8 pour le rouge, 8 pour le vert, 8 pour le bleu, on a 16,7 millions de couleurs, ce qu'on appelle les « vraies couleurs ». C'est le mode RVB des écrans ; l'imprimeur, lui, travaille en CMJN."}
       </Verdict>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 18 — Matricielle contre vectorielle                        */
+/* Chapitre 18, Matricielle contre vectorielle                        */
 /* ------------------------------------------------------------------ */
 
 export function MatricielleVectorielle() {
@@ -331,7 +331,7 @@ export function MatricielleVectorielle() {
           poids : {sujet === "photo" ? "1,4 Mo" : "2,4 ko"}
         </text>
         <text x={330} y={226} textAnchor="middle" fontSize={10} fill={PALETTE.slate}>
-          poids : {sujet === "photo" ? "—" : "0,6 ko"}
+          poids : {sujet === "photo" ? "-" : "0,6 ko"}
         </text>
         <text x={220} y={250} textAnchor="middle" fontSize={9} fill={PALETTE.slate}>
           Le zoom agit sur les deux en même temps.
@@ -343,7 +343,7 @@ export function MatricielleVectorielle() {
         <Stat label="Matricielle" value={`${fmt(poidsMat, 1)} ko`} color={PALETTE.red} />
         <Stat
           label="Vectorielle"
-          value={poidsVec === 0 ? "—" : `${fmt(poidsVec, 1)} ko`}
+          value={poidsVec === 0 ? "-" : `${fmt(poidsVec, 1)} ko`}
           color={PALETTE.green}
         />
       </Panel>
@@ -352,7 +352,7 @@ export function MatricielleVectorielle() {
         <Verdict tone="bad">
           Une photographie en vectoriel est impossible : elle contient des millions de nuances
           irrégulières qu&apos;aucune formule ne décrit. C&apos;est pour cela que la règle tient en
-          une phrase — <strong>une photographie est matricielle, un logo est vectoriel</strong>.
+          une phrase, <strong>une photographie est matricielle, un logo est vectoriel</strong>.
         </Verdict>
       ) : z > 4 ? (
         <Verdict tone="ok">
@@ -373,7 +373,7 @@ export function MatricielleVectorielle() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 18 — Choisir le bon format                                 */
+/* Chapitre 18, Choisir le bon format                                 */
 /* ------------------------------------------------------------------ */
 
 type Format = "jpg" | "png" | "gif" | "svg" | "tif" | "raw";
@@ -426,7 +426,7 @@ const SITUATIONS: ReadonlyArray<Situation> = [
   {
     titre: "Une petite animation de trois images pour une bannière.",
     bons: ["gif"],
-    poids: { gif: "48 ko", png: "—", jpg: "—" },
+    poids: { gif: "48 ko", png: "-", jpg: "-" },
     defauts: {
       png: "Le PNG n'anime pas.",
       jpg: "Le JPEG n'anime pas.",
@@ -454,7 +454,7 @@ const SITUATIONS: ReadonlyArray<Situation> = [
     bons: ["png"],
     poids: { png: "64 ko", jpg: "88 ko", gif: "70 ko" },
     defauts: {
-      jpg: "Sur du texte, la compression avec perte brouille les lettres : le message devient difficile à lire — et ici, c'est tout l'intérêt de l'image.",
+      jpg: "Sur du texte, la compression avec perte brouille les lettres : le message devient difficile à lire, et ici, c'est tout l'intérêt de l'image.",
       gif: "Acceptable, mais le PNG fait mieux et sans limite de couleurs.",
       svg: "Une capture d'écran est matricielle.",
       tif: "Inutilement lourd pour un envoi.",
@@ -513,7 +513,7 @@ export function FormatsImage() {
       />
 
       <Panel>
-        <Stat label="Poids obtenu" value={c !== undefined ? (s.poids[c] ?? "très lourd") : "—"} />
+        <Stat label="Poids obtenu" value={c !== undefined ? (s.poids[c] ?? "très lourd") : "-"} />
         <Stat
           label="Bonnes réponses"
           value={`${bons} / ${SITUATIONS.length}`}
@@ -584,7 +584,7 @@ export function FormatsImage() {
             );
           })}
           <text x={14} y={104} fontSize={9} fill={PALETTE.slate}>
-            nombre de réenregistrements — qualité restante : {qualite} %
+            nombre de réenregistrements, qualité restante : {qualite} %
           </text>
         </Board>
 
@@ -609,7 +609,7 @@ export function FormatsImage() {
           <Verdict tone="bad">
             Après {resauves} réenregistrements, la dégradation est visible et{" "}
             <strong>irréversible</strong> : chaque passage a jeté un peu plus d&apos;information. On
-            travaille donc dans un format sans perte — PNG, TIFF, ou le format du logiciel — et on
+            travaille donc dans un format sans perte, PNG, TIFF, ou le format du logiciel, et on
             n&apos;exporte en JPEG qu&apos;à la fin.
           </Verdict>
         ) : (
@@ -624,7 +624,7 @@ export function FormatsImage() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 19 — L'interface d'un logiciel de retouche                 */
+/* Chapitre 19, L'interface d'un logiciel de retouche                 */
 /* ------------------------------------------------------------------ */
 
 type PartieId = "menus" | "options" | "outils" | "travail" | "palettes";
@@ -817,7 +817,7 @@ export function InterfacePhotoshop() {
           <polygon points="92,198 160,138 220,198" fill="#4ade80" />
           <polygon points="180,198 236,152 276,198" fill="#22c55e" />
           <text x={184} y={74} textAnchor="middle" fontSize={9} fill={PALETTE.slate}>
-            photo.jpg — 100 %
+            photo.jpg, 100 %
           </text>
         </g>
 
@@ -912,7 +912,7 @@ export function InterfacePhotoshop() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 19 — Retoucher une photographie                            */
+/* Chapitre 19, Retoucher une photographie                            */
 /* ------------------------------------------------------------------ */
 
 export function RetoucheImage() {
@@ -1040,7 +1040,7 @@ export function RetoucheImage() {
           max={220}
           step={5}
           onChange={setSaturation}
-          display={saturation === 0 ? "0 % — noir et blanc" : `${saturation} %`}
+          display={saturation === 0 ? "0 %, noir et blanc" : `${saturation} %`}
           color={PALETTE.purple}
         />
         <Ctrl
@@ -1087,7 +1087,7 @@ export function RetoucheImage() {
       ) : saturation === 0 ? (
         <Verdict tone="ok">
           Saturation à zéro : l&apos;image est en noir et blanc. Remarque que la luminosité et le
-          contraste continuent d&apos;agir — la saturation ne règle que l&apos;intensité des
+          contraste continuent d&apos;agir, la saturation ne règle que l&apos;intensité des
           couleurs.
         </Verdict>
       ) : (
@@ -1146,9 +1146,9 @@ export function RetoucheImage() {
         {aplati ? (
           <Verdict tone="bad">
             L&apos;image est aplatie : les boutons de calques ne répondent plus. Le texte et le logo
-            ne sont plus des objets modifiables, ce sont des pixels comme les autres — pour corriger
+            ne sont plus des objets modifiables, ce sont des pixels comme les autres, pour corriger
             une faute de frappe, il faudrait reconstituer la photographie cachée dessous. C&apos;est
-            pourquoi on garde toujours le fichier à calques — PSD ou XCF — à côté du JPEG exporté.
+            pourquoi on garde toujours le fichier à calques, PSD ou XCF, à côté du JPEG exporté.
           </Verdict>
         ) : (
           <Verdict tone="ok">
@@ -1163,7 +1163,7 @@ export function RetoucheImage() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 19 — Réussir ou rater un photomontage                      */
+/* Chapitre 19, Réussir ou rater un photomontage                      */
 /* ------------------------------------------------------------------ */
 
 type EtapeId = "detourage" | "echelle" | "rotation" | "couleurs" | "ombre";
@@ -1338,8 +1338,8 @@ export function Photomontage() {
           {manquantes.length === 0 ? (
             <Verdict tone="ok">
               Montage crédible. Les cinq étapes y sont, et notamment l&apos;harmonisation des
-              couleurs et l&apos;ombre portée — les deux que les débutants sautent, et par
-              lesquelles se repèrent presque tous les montages ratés.
+              couleurs et l&apos;ombre portée, les deux que les débutants sautent, et par lesquelles
+              se repèrent presque tous les montages ratés.
             </Verdict>
           ) : (
             <div className="space-y-1.5">
@@ -1407,8 +1407,8 @@ export function Photomontage() {
 
           <p className="text-[11px] text-muted-foreground">
             Une image numérique se modifie sans laisser de trace : elle n&apos;est donc plus une
-            preuve en soi. Avant d&apos;y croire, demande-toi d&apos;où elle vient et qui la diffuse
-            — y compris quand elle confirme ce que tu penses déjà.
+            preuve en soi. Avant d&apos;y croire, demande-toi d&apos;où elle vient et qui la
+            diffuse, y compris quand elle confirme ce que tu penses déjà.
           </p>
         </>
       )}
@@ -1417,7 +1417,7 @@ export function Photomontage() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 20 — Numériser un son                                      */
+/* Chapitre 20, Numériser un son                                      */
 /* ------------------------------------------------------------------ */
 
 export function SonNumerique() {
@@ -1470,10 +1470,10 @@ export function SonNumerique() {
         label="Fréquence d'échantillonnage"
         value={String(freq)}
         options={[
-          { value: "8000", label: "8 000 Hz — téléphone" },
+          { value: "8000", label: "8 000 Hz, téléphone" },
           { value: "22050", label: "22 050 Hz" },
-          { value: "44100", label: "44 100 Hz — CD" },
-          { value: "48000", label: "48 000 Hz — vidéo pro" },
+          { value: "44100", label: "44 100 Hz, CD" },
+          { value: "48000", label: "48 000 Hz, vidéo pro" },
         ]}
         onChange={(v) => setFreq(Number(v))}
       />
@@ -1484,8 +1484,8 @@ export function SonNumerique() {
           value={String(bits)}
           options={[
             { value: "8", label: "8 bits" },
-            { value: "16", label: "16 bits — CD" },
-            { value: "24", label: "24 bits — studio" },
+            { value: "16", label: "16 bits, CD" },
+            { value: "24", label: "24 bits, studio" },
           ]}
           onChange={(v) => setBits(Number(v))}
         />
@@ -1552,7 +1552,7 @@ export function SonNumerique() {
       {freq === 44100 && bits === 16 && stereo && duree === 60 ? (
         <Verdict tone="ok">
           C&apos;est exactement l&apos;exercice du cours : une minute en qualité disque compact pèse{" "}
-          {fmt(mo, 1)} Mo, et un morceau de quatre minutes environ 40 Mo. En MP3, dix fois moins —
+          {fmt(mo, 1)} Mo, et un morceau de quatre minutes environ 40 Mo. En MP3, dix fois moins,
           parce que sa compression avec perte supprime ce que l&apos;oreille ne perçoit pas, et
           surtout les sons masqués par un son plus fort émis au même instant.
         </Verdict>
@@ -1565,7 +1565,7 @@ export function SonNumerique() {
       ) : (
         <Verdict tone="ok">
           Points serrés, niveaux fins : la copie numérique suit l&apos;original de près. Et le prix
-          à payer est le poids — {fmt(mo, 2)} Mo. Plus la qualité monte, plus le fichier grossit,
+          à payer est le poids, {fmt(mo, 2)} Mo. Plus la qualité monte, plus le fichier grossit,
           sans exception.
         </Verdict>
       )}
@@ -1574,7 +1574,7 @@ export function SonNumerique() {
         <p className="text-xs font-semibold">Le piège du MIDI</p>
         <p className="text-[11px] text-muted-foreground">
           Un fichier MIDI ne contient <strong>aucun son enregistré</strong> : seulement des
-          instructions — « note la, sur un piano, pendant une demi-seconde ». D&apos;où sa taille
+          instructions, « note la, sur un piano, pendant une demi-seconde ». D&apos;où sa taille
           minuscule, et le fait que le même fichier sonne différemment d&apos;une machine à
           l&apos;autre. Le MIDI est au son ce que le vectoriel est à l&apos;image : il décrit au
           lieu d&apos;enregistrer.
@@ -1585,7 +1585,7 @@ export function SonNumerique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 20 — Les réglages d'une vidéo                              */
+/* Chapitre 20, Les réglages d'une vidéo                              */
 /* ------------------------------------------------------------------ */
 
 const DEFINITIONS_VIDEO: ReadonlyArray<{ value: string; label: string; l: number; h: number }> = [
@@ -1711,7 +1711,7 @@ export function VideoNumerique() {
           Sans compression, une minute pèse {fmt(brutParMinute, 2)} Go et un film de deux heures
           dépasse le millier de gigaoctets. C&apos;est impossible à stocker et impossible à
           transmettre : <strong>toute vidéo est compressée</strong>, sans exception. La compression
-          exploite une idée simple — d&apos;une image à la suivante, presque rien ne change, donc on
+          exploite une idée simple, d&apos;une image à la suivante, presque rien ne change, donc on
           n&apos;enregistre que les différences.
         </Verdict>
       ) : trop ? (
@@ -1731,7 +1731,7 @@ export function VideoNumerique() {
         <p className="text-xs font-semibold">Le conteneur et le codec, c&apos;est différent</p>
 
         <Choice<"avi" | "mp4" | "mkv">
-          label="Conteneur — c'est lui que désigne l'extension"
+          label="Conteneur, c'est lui que désigne l'extension"
           value={conteneur}
           options={[
             { value: "avi", label: ".avi" },
@@ -1761,7 +1761,7 @@ export function VideoNumerique() {
             <div className="space-y-1">
               <div className="h-14 rounded bg-black" />
               <p className="font-mono text-[11px] text-rose-400">
-                image : noire — son : d&apos;accord
+                image : noire, son : d&apos;accord
               </p>
             </div>
           )}
@@ -1769,13 +1769,13 @@ export function VideoNumerique() {
 
         {codecPresent ? (
           <Verdict tone="ok">
-            Le conteneur <code>.{conteneur}</code> est l&apos;emballage — le carton — et le codec
-            est la manière de plier ce qu&apos;on met dedans : H.264, H.265, DivX, VP9. Les deux
-            sont reconnus, la vidéo se lit.
+            Le conteneur <code>.{conteneur}</code> est l&apos;emballage, le carton, et le codec est
+            la manière de plier ce qu&apos;on met dedans : H.264, H.265, DivX, VP9. Les deux sont
+            reconnus, la vidéo se lit.
           </Verdict>
         ) : (
           <Verdict tone="bad">
-            Le fichier <code>.{conteneur}</code> s&apos;ouvre — le conteneur est bien reconnu — mais
+            Le fichier <code>.{conteneur}</code> s&apos;ouvre, le conteneur est bien reconnu, mais
             le lecteur ne possède pas le <strong>décodeur</strong> du codec qu&apos;il contient :
             d&apos;où le son sans l&apos;image. C&apos;est l&apos;explication de ce{" "}
             <code>.avi</code> qui ne marche pas alors qu&apos;un autre <code>.avi</code> marche. La

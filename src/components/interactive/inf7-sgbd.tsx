@@ -4,10 +4,10 @@ import { JeuClassement } from "./info1-jeux";
 import type { Base, Col } from "./inf7-sql-moteur";
 import { VueTable, executer } from "./inf7-sql-moteur";
 
-/** Informatique Terminale C et D — chapitre 15 : les fonctions d'un SGBD. */
+/** Informatique Terminale C et D, chapitre 15 : les fonctions d'un SGBD. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 15 — Fichiers séparés contre base de données               */
+/* Chapitre 15, Fichiers séparés contre base de données               */
 /* ------------------------------------------------------------------ */
 
 const FICHIERS = [
@@ -91,7 +91,7 @@ export function ModelesBd() {
           {fichiers.map((f) => (
             <p key={f.nom} className="text-[10px]">
               <span className="font-mono font-semibold">{f.nom}</span>{" "}
-              <span className="text-muted-foreground">({f.service}) — </span>
+              <span className="text-muted-foreground">({f.service}), </span>
               <span style={{ color: f.adresse === baseAdresse ? PALETTE.green : PALETTE.red }}>
                 {f.adresse}
               </span>
@@ -103,7 +103,7 @@ export function ModelesBd() {
           <p className="text-[10px]">
             <span className="font-mono font-semibold">ELEVE.Adresse</span>{" "}
             <span className="text-muted-foreground">
-              — une seule fois, pour tous les services :{" "}
+              , une seule fois, pour tous les services :{" "}
             </span>
             <span style={{ color: PALETTE.green }}>{baseAdresse}</span>
           </p>
@@ -168,7 +168,7 @@ export function ModelesBd() {
                   <span className="text-emerald-600">✓ 1 ligne insérée</span>
                 ) : (
                   <span className="text-rose-600">
-                    ✗ ERREUR 3819 — contrainte CHECK (Note BETWEEN 0 AND 20)
+                    ✗ ERREUR 3819, contrainte CHECK (Note BETWEEN 0 AND 20)
                   </span>
                 )}
               </p>
@@ -204,7 +204,7 @@ export function ModelesBd() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 15 — Les fonctions d'un SGBD                               */
+/* Chapitre 15, Les fonctions d'un SGBD                               */
 /* ------------------------------------------------------------------ */
 
 export function FonctionsSgbd() {
@@ -299,9 +299,9 @@ export function FonctionsSgbd() {
             </p>
             <ol className="mt-1.5 space-y-1">
               <li className="text-[11px] text-muted-foreground">
-                <span className="font-semibold text-foreground">1. L&apos;interface</span> — Access,
-                phpMyAdmin, ou un programme — reçoit la demande de l&apos;utilisateur et
-                l&apos;écrit en SQL :{" "}
+                <span className="font-semibold text-foreground">1. L&apos;interface</span> Access,
+                phpMyAdmin, ou un programme, reçoit la demande de l&apos;utilisateur et l&apos;écrit
+                en SQL :{" "}
                 <span className="font-mono">SELECT Nom FROM ELEVE WHERE NumClasse = 1;</span>
               </li>
               <li className="text-[11px] text-muted-foreground">
@@ -329,7 +329,7 @@ export function FonctionsSgbd() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 15 — Anatomie d'une table                                  */
+/* Chapitre 15, Anatomie d'une table                                  */
 /* ------------------------------------------------------------------ */
 
 const BASE_MAGASIN: Base = [
@@ -471,7 +471,7 @@ export function StructureTable() {
           doublon, <strong>NOT NULL</strong> pour la clé vide, <strong>FOREIGN KEY</strong> pour le
           magasin inexistant, et la <strong>règle de validation</strong> pour la note de 25.
           C&apos;est la base elle-même qui refuse, sans qu&apos;aucun programme ait eu à vérifier
-          quoi que ce soit — et c&apos;est précisément ce qu&apos;un fichier tableur ne sait pas
+          quoi que ce soit, et c&apos;est précisément ce qu&apos;un fichier tableur ne sait pas
           faire.
         </Verdict>
       ) : null}

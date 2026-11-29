@@ -23,7 +23,7 @@ export const Route = createFileRoute("/_authenticated/enseignant/epreuves/")({
   component: TeacherEpreuvesPage,
   head: () => ({
     meta: [
-      { title: "Épreuves — Espace enseignant M'Andal" },
+      { title: "Épreuves, Espace enseignant M'Andal" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -190,7 +190,7 @@ function TeacherEpreuvesPage() {
               id="ep-titre"
               value={titre}
               onChange={(e) => setTitre(e.target.value)}
-              placeholder="Ex. : Devoir surveillé n°2 — Fonctions numériques"
+              placeholder="Ex. : Devoir surveillé n°2, Fonctions numériques"
               maxLength={200}
             />
           </div>

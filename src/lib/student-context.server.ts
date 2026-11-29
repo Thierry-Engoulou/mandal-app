@@ -19,7 +19,7 @@ export async function buildStudentContext(supabase: Supabase, userId: string): P
   const classNames = (membres ?? [])
     .map((m) => {
       const c = Array.isArray(m.classes) ? m.classes[0] : m.classes;
-      return c ? [c.nom, c.niveau].filter(Boolean).join(" — ") : null;
+      return c ? [c.nom, c.niveau].filter(Boolean).join(" ") : null;
     })
     .filter(Boolean);
 

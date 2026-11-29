@@ -2,7 +2,7 @@ import { useState } from "react";
 import { PALETTE, Choice, Ctrl, Verdict } from "./controls";
 import { Citation, JeuTri, Parcours, type Etape, type ItemTri } from "./philo-noyau";
 
-/** Français 3ème — chapitres 13 et 14 : connotation et texte argumentatif. */
+/** Français 3ème, chapitres 13 et 14 : connotation et texte argumentatif. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Dénotation ou connotation                                        */
@@ -136,7 +136,7 @@ const MOTS_CHARGES: ReadonlyArray<MotCharge> = [
     ],
     commentaire: "Un mot ne voyage jamais seul : il emporte la culture de ceux qui l'emploient.",
     culture:
-      "En Europe, « panthère » connote surtout la beauté dangereuse. Au Cameroun, il connote aussi le pouvoir et la chefferie — pensez aux insignes traditionnels de l'Ouest.",
+      "En Europe, « panthère » connote surtout la beauté dangereuse. Au Cameroun, il connote aussi le pouvoir et la chefferie, pensez aux insignes traditionnels de l'Ouest.",
   },
   {
     id: "mc8",
@@ -256,7 +256,7 @@ const MOTS_CHARGES: ReadonlyArray<MotCharge> = [
       { texte: "la sagesse", bon: false },
     ],
     commentaire:
-      "Même dénotation que « fermeté », exactement. Seul le jugement change — et il est tout entier dans le mot choisi.",
+      "Même dénotation que « fermeté », exactement. Seul le jugement change, et il est tout entier dans le mot choisi.",
   },
   {
     id: "mc16",
@@ -277,12 +277,12 @@ const MOTS_CHARGES: ReadonlyArray<MotCharge> = [
 
 const MOT_CHARGE_VIDE: MotCharge = {
   id: "",
-  phrase: "—",
-  mot: "—",
-  denotation: "—",
+  phrase: "-",
+  mot: "-",
+  denotation: "-",
   valeur: "neutre",
   images: [],
-  commentaire: "—",
+  commentaire: "-",
 };
 
 export function DenoteConnote() {
@@ -329,14 +329,14 @@ export function DenoteConnote() {
             style={{ backgroundColor: "rgba(100,116,139,0.10)" }}
           >
             <p className="text-[11px] font-semibold text-muted-foreground">
-              DÉNOTATION — le sens que personne ne conteste
+              DÉNOTATION, le sens que personne ne conteste
             </p>
             <p className="mt-0.5 text-sm text-foreground">{m.denotation}</p>
           </div>
         )}
 
         <p className="mt-3 text-[11px] font-semibold text-muted-foreground">
-          CONNOTATION — coche les images que ce mot réveille
+          CONNOTATION, coche les images que ce mot réveille
         </p>
         <div className="mt-1 flex flex-wrap gap-1.5">
           {m.images.map((im, k) => {
@@ -383,7 +383,7 @@ export function DenoteConnote() {
             </Verdict>
             <p className="text-[11px] text-muted-foreground">
               Images justes cochées : {justes} / {attendues}
-              {fausses > 0 ? ` — et ${fausses} qui n'appartiennent pas à ce mot.` : "."}
+              {fausses > 0 ? ` et ${fausses} qui n'appartiennent pas à ce mot.` : "."}
             </p>
             {m.culture ? (
               <p
@@ -476,16 +476,16 @@ const SITUATIONS: ReadonlyArray<SituationEchelle> = [
     gravite: 5,
     juste: 5,
     remarque:
-      "Voilà le dernier degré. Si tu l'avais employé pour le stylo, tu n'aurais plus rien à écrire ici — et c'est exactement ce qui arrive dans beaucoup de copies.",
+      "Voilà le dernier degré. Si tu l'avais employé pour le stylo, tu n'aurais plus rien à écrire ici, et c'est exactement ce qui arrive dans beaucoup de copies.",
   },
 ];
 
 const SITUATION_DEFAUT: SituationEchelle = {
   id: "",
-  texte: "—",
+  texte: "-",
   gravite: 0,
   juste: 0,
-  remarque: "—",
+  remarque: "-",
 };
 
 type FigureStyle = {
@@ -560,10 +560,10 @@ const FIGURES: ReadonlyArray<FigureStyle> = [
 
 const FIGURE_DEFAUT: FigureStyle = {
   id: "",
-  expression: "—",
+  expression: "-",
   type: "euphemisme",
-  direct: "—",
-  intention: "—",
+  direct: "-",
+  intention: "-",
 };
 
 export function EchelleConnotation() {
@@ -576,7 +576,7 @@ export function EchelleConnotation() {
   const [repG, setRepG] = useState<"euphemisme" | "hyperbole" | null>(null);
 
   const s = SITUATIONS[is] ?? SITUATION_DEFAUT;
-  const mot = ECHELLE_COLERE[Math.min(pos, ECHELLE_COLERE.length - 1)] ?? "—";
+  const mot = ECHELLE_COLERE[Math.min(pos, ECHELLE_COLERE.length - 1)] ?? "-";
   const g = FIGURES[ig] ?? FIGURE_DEFAUT;
 
   const trop = choisis.filter((c, k) => {
@@ -659,7 +659,7 @@ export function EchelleConnotation() {
                 }
               >
                 <span className="font-semibold">
-                  Le mot attendu : {ECHELLE_COLERE[s.juste] ?? "—"}.{" "}
+                  Le mot attendu : {ECHELLE_COLERE[s.juste] ?? "-"}.{" "}
                 </span>
                 {s.remarque}
               </Verdict>
@@ -743,7 +743,7 @@ export function EchelleConnotation() {
             <div className="mt-3 space-y-2">
               <Verdict tone={repG === g.type ? "ok" : "bad"}>
                 <span className="font-semibold">
-                  {g.type === "euphemisme" ? "Euphémisme" : "Hyperbole"} — le terme direct serait «{" "}
+                  {g.type === "euphemisme" ? "Euphémisme" : "Hyperbole"}, le terme direct serait «{" "}
                   {g.direct} ».{" "}
                 </span>
                 {g.intention}
@@ -765,8 +765,8 @@ export function EchelleConnotation() {
 
       <Citation auteur="pourquoi un correcteur repère une copie en trois lignes">
         Celle qui emploie « furieux », « catastrophique » et « extraordinaire » à chaque paragraphe
-        se voit tout de suite, et pas en bien. Celle qui règle l'intensité — un mot faible ici, un
-        mot fort là où il faut — donne l'impression d'un élève qui maîtrise sa langue. C'est souvent
+        se voit tout de suite, et pas en bien. Celle qui règle l'intensité, un mot faible ici, un
+        mot fort là où il faut, donne l'impression d'un élève qui maîtrise sa langue. C'est souvent
         ce qui sépare le douze du quinze.
       </Citation>
     </div>
@@ -949,7 +949,7 @@ const TEXTES_BASCULE: ReadonlyArray<TexteBascule> = [
         note: "Le chiffre se choisit lui aussi : on peut compter les conducteurs ou compter les familles.",
       },
     ],
-    tait: "Aucune version ne mentionne l'absence de transport public dans les quartiers périphériques — l'argument qui déplacerait tout le débat.",
+    tait: "Aucune version ne mentionne l'absence de transport public dans les quartiers périphériques, l'argument qui déplacerait tout le débat.",
   },
   {
     id: "b6",
@@ -982,10 +982,10 @@ const TEXTES_BASCULE: ReadonlyArray<TexteBascule> = [
 
 const TEXTE_BASCULE_VIDE: TexteBascule = {
   id: "",
-  titre: "—",
-  fixes: ["—"],
+  titre: "-",
+  fixes: ["-"],
   mots: [],
-  tait: "—",
+  tait: "-",
 };
 
 type Camp = "pro" | "neutre" | "contra";
@@ -1227,7 +1227,7 @@ const MORCEAUX: ReadonlyArray<ItemTri> = [
     texte: "Celui que tu as jeté hier sera encore là quand ton arrière-petit-fils naîtra.",
     bonne: "exemple",
     pourquoi:
-      "Le piège du cours : la phrase est concrète, mais elle ne rapporte aucun fait réel. C'est un exemple FICTIF, une illustration — et c'est un procédé de persuasion, pas de preuve.",
+      "Le piège du cours : la phrase est concrète, mais elle ne rapporte aucun fait réel. C'est un exemple FICTIF, une illustration, et c'est un procédé de persuasion, pas de preuve.",
   },
   {
     id: "ta12",
@@ -1266,7 +1266,7 @@ const MORCEAUX: ReadonlyArray<ItemTri> = [
 export function TrierArgumentation() {
   return (
     <JeuTri
-      consigne="Range chaque morceau dans son panier. Le test : un argument est général, un exemple est particulier — et dès qu'un nom propre, une date ou un chiffre apparaît, tu es presque toujours devant un exemple."
+      consigne="Range chaque morceau dans son panier. Le test : un argument est général, un exemple est particulier, et dès qu'un nom propre, une date ou un chiffre apparaît, tu es presque toujours devant un exemple."
       categories={[
         { value: "these", label: "thèse", aide: "l'opinion que l'auteur veut faire admettre" },
         { value: "argument", label: "argument", aide: "une raison, générale et abstraite" },
@@ -1318,7 +1318,7 @@ const PASSAGES: ReadonlyArray<PassageProcede> = [
     bon: "concession",
     signal: "Le mot « certes », suivi d'un « mais ».",
     effet:
-      "L'auteur reconnaît un point à l'adversaire avant de le réfuter. Le lecteur se sent entendu et baisse sa garde — c'est le procédé que les élèves n'emploient jamais et qui rapporte le plus.",
+      "L'auteur reconnaît un point à l'adversaire avant de le réfuter. Le lecteur se sent entendu et baisse sa garde, c'est le procédé que les élèves n'emploient jamais et qui rapporte le plus.",
   },
   {
     id: "p2",
@@ -1351,13 +1351,13 @@ const PASSAGES: ReadonlyArray<PassageProcede> = [
     bon: "autorite",
     signal: "Une source invoquée pour emporter l'adhésion.",
     effet:
-      "Procédé logiquement faible : qu'une institution ait dit une chose n'en fait pas une vérité. Note aussi que la source est nommée sans être vérifiable — un lecteur averti le remarque.",
+      "Procédé logiquement faible : qu'une institution ait dit une chose n'en fait pas une vérité. Note aussi que la source est nommée sans être vérifiable, un lecteur averti le remarque.",
   },
   {
     id: "p6",
     passage: "Quelle belle réussite nous laisserons à nos enfants.",
     bon: "ironie",
-    signal: "L'écart entre « belle réussite » et ce qui précède — des souches.",
+    signal: "L'écart entre « belle réussite » et ce qui précède, des souches.",
     effet:
       "L'auteur dit le contraire de ce qu'il pense. Procédé dangereux : si le lecteur le prend au premier degré, tout s'effondre. Il demande un signal.",
   },
@@ -1384,7 +1384,7 @@ const PASSAGES: ReadonlyArray<PassageProcede> = [
     bon: "question",
     signal: "Une question dont la réponse est imposée, et bouleversante.",
     effet:
-      "L'auteur choisit l'image la plus forte possible. C'est de la persuasion — il s'adresse aux sentiments, non à la raison.",
+      "L'auteur choisit l'image la plus forte possible. C'est de la persuasion, il s'adresse aux sentiments, non à la raison.",
   },
   {
     id: "p10",
@@ -1412,7 +1412,7 @@ const PASSAGES: ReadonlyArray<PassageProcede> = [
   },
   {
     id: "p13",
-    passage: "Bravo à la commune, dont le camion passe si régulièrement — une fois par mois.",
+    passage: "Bravo à la commune, dont le camion passe si régulièrement, une fois par mois.",
     bon: "ironie",
     signal: "Le « si régulièrement » démenti par le tiret qui suit.",
     effet:
@@ -1429,10 +1429,10 @@ const PASSAGES: ReadonlyArray<PassageProcede> = [
 
 const PASSAGE_VIDE: PassageProcede = {
   id: "",
-  passage: "—",
+  passage: "-",
   bon: "concession",
-  signal: "—",
-  effet: "—",
+  signal: "-",
+  effet: "-",
 };
 
 type SujetConcession = {
@@ -1482,9 +1482,9 @@ const CONCESSIONS: ReadonlyArray<SujetConcession> = [
 
 const CONCESSION_VIDE: SujetConcession = {
   id: "",
-  these: "—",
-  objection: "—",
-  modele: "—",
+  these: "-",
+  objection: "-",
+  modele: "-",
 };
 
 export function ProcederArgumentation() {
@@ -1547,7 +1547,7 @@ export function ProcederArgumentation() {
             <div className="mt-3 space-y-2">
               <Verdict tone={rep === p.bon ? "ok" : "bad"}>
                 <span className="font-semibold">
-                  {NOM_PROCEDE[p.bon]} — le signal : {p.signal}{" "}
+                  {NOM_PROCEDE[p.bon]}, le signal : {p.signal}{" "}
                 </span>
                 {p.effet}
               </Verdict>
@@ -1650,13 +1650,13 @@ export function ProcederArgumentation() {
 
 const ETAPES_LECTURE: ReadonlyArray<Etape> = [
   {
-    titre: "Étape 1 — Le paratexte, avant d'avoir lu une ligne",
+    titre: "Étape 1, Le paratexte, avant d'avoir lu une ligne",
     question:
       "Tu as sous les yeux : « Jean-Baptiste Mbarga, La ville et ses déchets, Le Quotidien de Yaoundé, 12 mars 2023 ». Que t'apprend cet encadré ?",
     options: [
       {
         texte:
-          "Un article de presse signé, récent, destiné à un lectorat urbain camerounais — et l'auteur n'est pas un fonctionnaire.",
+          "Un article de presse signé, récent, destiné à un lectorat urbain camerounais, et l'auteur n'est pas un fonctionnaire.",
         bonne: true,
         retour:
           "Exactement. Et retiens ceci : « à qui ce texte s'adresse-t-il ? » est une question d'examen, et c'est la source qui y répond.",
@@ -1676,7 +1676,7 @@ const ETAPES_LECTURE: ReadonlyArray<Etape> = [
     ],
   },
   {
-    titre: "Étape 2 — Première lecture, sans stylo",
+    titre: "Étape 2, Première lecture, sans stylo",
     question:
       "Tu viens de lire le texte une fois. L'auteur y affirme que les habitants n'ont nulle part où jeter, que le ramassage est déjà payé par l'impôt, et il réclame que le camion passe. Quelle est la thèse ?",
     options: [
@@ -1695,12 +1695,12 @@ const ETAPES_LECTURE: ReadonlyArray<Etape> = [
         texte: "Le texte parle de l'environnement.",
         bonne: false,
         retour:
-          "C'est le thème, pas la thèse — et formulé trop largement. Un correcteur n'accorde que la moitié du point pour une réponse de ce genre.",
+          "C'est le thème, pas la thèse, et formulé trop largement. Un correcteur n'accorde que la moitié du point pour une réponse de ce genre.",
       },
     ],
   },
   {
-    titre: "Étape 3 — Deuxième lecture, le stylo à la main",
+    titre: "Étape 3, Deuxième lecture, le stylo à la main",
     question: "Tu annotes. Que cherches-tu en priorité ?",
     options: [
       {
@@ -1724,9 +1724,9 @@ const ETAPES_LECTURE: ReadonlyArray<Etape> = [
     ],
   },
   {
-    titre: "Étape 4 — Reconstituer le plan au brouillon",
+    titre: "Étape 4, Reconstituer le plan au brouillon",
     question:
-      "Le texte enchaîne : « D'abord », puis un chiffre — six bacs pour quarante mille habitants —, puis « Ensuite », puis « Certes… Mais », puis « En somme ». Que vaut ce relevé ?",
+      "Le texte enchaîne : « D'abord », puis un chiffre, six bacs pour quarante mille habitants, puis « Ensuite », puis « Certes… Mais », puis « En somme ». Que vaut ce relevé ?",
     options: [
       {
         texte:
@@ -1750,7 +1750,7 @@ const ETAPES_LECTURE: ReadonlyArray<Etape> = [
     ],
   },
   {
-    titre: "Étape 5 — Répondre, avec les citations",
+    titre: "Étape 5, Répondre, avec les citations",
     question:
       "On te demande quel argument l'auteur oppose à ceux qui accusent les habitants. Laquelle de ces réponses vaut les deux points ?",
     options: [
@@ -1765,7 +1765,7 @@ const ETAPES_LECTURE: ReadonlyArray<Etape> = [
         texte: "« L'auteur pense que c'est la faute de la commune. »",
         bonne: false,
         retour:
-          "L'idée est juste et vaut un point. L'autre point est perdu, faute de citation — et cela à chaque question, à chaque session.",
+          "L'idée est juste et vaut un point. L'autre point est perdu, faute de citation, et cela à chaque question, à chaque session.",
       },
       {
         texte: "L'élève recopie les trois premières lignes du texte.",
@@ -1785,8 +1785,8 @@ export function LectureArgumentative() {
       fin={
         <Citation auteur="le barème qui explique tout">
           Un point pour l'idée, un point pour la citation. C'est la règle qui explique pourquoi un
-          élève qui a parfaitement compris peut n'avoir que la moitié de la note — à chaque
-          question, à chaque session.
+          élève qui a parfaitement compris peut n'avoir que la moitié de la note, à chaque question,
+          à chaque session.
         </Citation>
       }
     />

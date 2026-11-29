@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 import { JeuClassement } from "./info1-jeux";
 
-/** Informatique 1ère A, C et D — chapitres 10 et 11 : alternatives, répétitives, tableaux. */
+/** Informatique 1ère A, C et D, chapitres 10 et 11 : alternatives, répétitives, tableaux. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 10 — Suivre le chemin d'un Si                              */
+/* Chapitre 10, Suivre le chemin d'un Si                              */
 /* ------------------------------------------------------------------ */
 
 type Op = "ge" | "gt" | "le" | "eq" | "ne";
@@ -180,7 +180,7 @@ export function SiAlorsSinon() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 10 — Les mentions, et le piège de l'ordre                  */
+/* Chapitre 10, Les mentions, et le piège de l'ordre                  */
 /* ------------------------------------------------------------------ */
 
 const MENTIONS: ReadonlyArray<{ seuil: number; nom: string }> = [
@@ -277,7 +277,7 @@ export function ConditionsComposees() {
 
       <div className="space-y-1.5">
         <p className="text-xs font-medium text-muted-foreground">
-          Réordonne les tests — chaque bouton remonte sa ligne d&apos;un cran
+          Réordonne les tests, chaque bouton remonte sa ligne d&apos;un cran
         </p>
         <div className="flex flex-wrap gap-1.5">
           {tests.map((m, k) => (
@@ -339,7 +339,7 @@ export function ConditionsComposees() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 10 — Selon ou Si imbriqués ?                               */
+/* Chapitre 10, Selon ou Si imbriqués ?                               */
 /* ------------------------------------------------------------------ */
 
 export function SelonCas() {
@@ -362,7 +362,7 @@ export function SelonCas() {
           enonce: "Afficher la mention d'un élève selon sa moyenne.",
           bonne: "si",
           pourquoi:
-            "Ce sont des intervalles — de 16 à 20, de 14 à 16 — et on ne peut pas écrire un intervalle dans un Selon.",
+            "Ce sont des intervalles, de 16 à 20, de 14 à 16, et on ne peut pas écrire un intervalle dans un Selon.",
         },
         {
           enonce: "Donner la dominante d'une série : A, C ou D.",
@@ -401,7 +401,7 @@ export function SelonCas() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — La boucle TantQue                                     */
+/* Chapitre 11, La boucle TantQue                                     */
 /* ------------------------------------------------------------------ */
 
 export function BoucleTantque() {
@@ -455,7 +455,7 @@ export function BoucleTantque() {
         max={5}
         step={1}
         onChange={setPas}
-        display={pas === 0 ? "0 — rien ne bouge" : `${pas}`}
+        display={pas === 0 ? "0, rien ne bouge" : `${pas}`}
         color={pas <= 0 ? PALETTE.red : PALETTE.green}
       />
 
@@ -494,7 +494,7 @@ export function BoucleTantque() {
           </text>
         ) : aucun ? (
           <text x={16} y={154} fontSize={12} fontWeight={700} fill="#b45309">
-            rien — le bloc n&apos;est pas exécuté une seule fois
+            rien, le bloc n&apos;est pas exécuté une seule fois
           </text>
         ) : (
           <text x={16} y={154} fontSize={12} fontFamily="monospace" fontWeight={700} fill="#15803d">
@@ -542,7 +542,7 @@ export function BoucleTantque() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — La boucle Pour, et le choix de la boucle              */
+/* Chapitre 11, La boucle Pour, et le choix de la boucle              */
 /* ------------------------------------------------------------------ */
 
 export function BouclePour() {
@@ -585,7 +585,7 @@ export function BouclePour() {
         max={5}
         step={1}
         onChange={setPas}
-        display={pas === 0 ? "0 — interdit" : `${pas}`}
+        display={pas === 0 ? "0, interdit" : `${pas}`}
         color={pas === 0 ? PALETTE.red : PALETTE.green}
       />
 
@@ -608,7 +608,7 @@ export function BouclePour() {
         </text>
         {aucun ? (
           <text x={16} y={126} fontSize={12} fontWeight={700} fill="#b45309">
-            aucune — la boucle ne tourne pas
+            aucune, la boucle ne tourne pas
           </text>
         ) : (
           <text x={16} y={126} fontSize={12} fontFamily="monospace" fontWeight={700} fill="#15803d">
@@ -617,7 +617,7 @@ export function BouclePour() {
           </text>
         )}
         <text x={16} y={148} fontSize={10} fill={PALETTE.slate}>
-          {valeurs.length} tour(s) — le compteur est géré tout seul, la boucle ne peut pas être
+          {valeurs.length} tour(s), le compteur est géré tout seul, la boucle ne peut pas être
           infinie
         </text>
       </Board>
@@ -643,7 +643,7 @@ export function BouclePour() {
       ) : descend && pas > 0 ? (
         <Verdict tone="bad">
           Le début ({d}) est déjà au-delà de la fin ({f}) et le pas est positif : zéro tour. Pour
-          descendre, il faut un <strong>pas négatif</strong> — essaie pas −1.
+          descendre, il faut un <strong>pas négatif</strong> essaie pas −1.
         </Verdict>
       ) : (
         <Verdict tone="ok">
@@ -657,7 +657,7 @@ export function BouclePour() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — TantQue et Répéter côte à côte                        */
+/* Chapitre 11, TantQue et Répéter côte à côte                        */
 /* ------------------------------------------------------------------ */
 
 export function ComparerBoucles() {
@@ -712,7 +712,7 @@ export function ComparerBoucles() {
         <line x1={220} y1={10} x2={220} y2={H - 10} stroke="#cbd5e1" strokeWidth={1.2} />
 
         <text x={14} y={24} fontSize={11} fontWeight={700} fill="#2563eb">
-          TantQue — test au début
+          TantQue, test au début
         </text>
         <text x={14} y={46} fontSize={10} fontFamily="monospace" fill="#0f172a">
           i ← {depart}
@@ -744,7 +744,7 @@ export function ComparerBoucles() {
         </text>
 
         <text x={232} y={24} fontSize={11} fontWeight={700} fill="#ea580c">
-          Répéter — test à la fin
+          Répéter, test à la fin
         </text>
         <text x={232} y={46} fontSize={10} fontFamily="monospace" fill="#0f172a">
           i ← {depart}
@@ -783,7 +783,7 @@ export function ComparerBoucles() {
         <Verdict tone="ok">
           Voilà la différence essentielle, en une image : la condition est fausse dès le départ,
           donc le TantQue ne fait <strong>aucun</strong> tour, tandis que le Répéter en fait{" "}
-          <strong>un</strong> — il teste à la fin, donc il a déjà agi. C&apos;est pour cela que le
+          <strong>un</strong> il teste à la fin, donc il a déjà agi. C&apos;est pour cela que le
           Répéter est la boucle du contrôle de saisie : on ne peut pas vérifier une note qu&apos;on
           n&apos;a pas encore lue.
         </Verdict>
@@ -804,7 +804,7 @@ export function ComparerBoucles() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — Parcourir un tableau                                  */
+/* Chapitre 11, Parcourir un tableau                                  */
 /* ------------------------------------------------------------------ */
 
 const NOTES_DEPART = [12, 9, 15.5, 7, 18, 11, 4, 13.5, 16, 10];
@@ -947,13 +947,13 @@ export function Tableaux() {
         <Stat label="somme" value={fmt(somme, 1)} />
         <Stat
           label="moyenne"
-          value={valides.length > 0 ? fmt(moyenne, 2) : "—"}
+          value={valides.length > 0 ? fmt(moyenne, 2) : "-"}
           color={PALETTE.blue}
         />
         <Stat label="nb ≥ 10" value={`${compte}`} color={PALETTE.green} />
         <Stat
           label="maximum"
-          value={Number.isFinite(max) ? fmt(max, 1) : "—"}
+          value={Number.isFinite(max) ? fmt(max, 1) : "-"}
           color={PALETTE.orange}
         />
       </Panel>
@@ -988,8 +988,8 @@ export function Tableaux() {
         <Verdict tone="bad">
           Le parcours est sorti des bornes : l&apos;indice {hors.join(" puis ")} n&apos;existe pas
           dans un tableau[1..{n}]. Dans un vrai programme, cette lecture donne une valeur
-          imprévisible ou arrête l&apos;exécution — et ni la somme ni la moyenne ne veulent plus
-          rien dire. Remets les bornes à 1 et {n}.
+          imprévisible ou arrête l&apos;exécution, et ni la somme ni la moyenne ne veulent plus rien
+          dire. Remets les bornes à 1 et {n}.
         </Verdict>
       ) : avance === indices.length && valides.length > 0 ? (
         <Verdict tone="ok">

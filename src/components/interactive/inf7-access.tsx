@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { Choice, PALETTE, Panel, Stat, Verdict } from "./controls";
 
-/** Informatique Terminale C et D — chapitre 18 : MS Access. */
+/** Informatique Terminale C et D, chapitre 18 : MS Access. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 18 — L'interface d'Access                                 */
+/* Chapitre 18, L'interface d'Access                                 */
 /* ------------------------------------------------------------------ */
 
 const PARTIES = [
   {
     id: "ruban",
     label: "Le ruban",
-    role: "La bande d'onglets en haut — Fichier, Accueil, Créer, Données externes, Outils de base de données. C'est là que se trouvent toutes les commandes.",
+    role: "La bande d'onglets en haut, Fichier, Accueil, Créer, Données externes, Outils de base de données. C'est là que se trouvent toutes les commandes.",
   },
   {
     id: "volet",
@@ -125,7 +125,7 @@ export function InterfaceAccess() {
             }`}
           >
             <p className="mb-1 text-[10px] font-semibold">
-              {ob.label} — {mode === "creation" ? "mode Création" : "mode Feuille de données"}
+              {ob.label}, {mode === "creation" ? "mode Création" : "mode Feuille de données"}
             </p>
             {mode === "donnees" ? (
               <table className="border-collapse text-[10px]">
@@ -212,7 +212,7 @@ export function InterfaceAccess() {
         }}
         className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
       >
-        Affichage — basculer en mode {mode === "creation" ? "Feuille de données" : "Création"}
+        Affichage, basculer en mode {mode === "creation" ? "Feuille de données" : "Création"}
       </button>
 
       <div className="rounded-lg border border-border bg-background p-2.5">
@@ -225,7 +225,7 @@ export function InterfaceAccess() {
 
       {pa ? (
         <Verdict tone="ok">
-          <span className="font-semibold">{pa.label} — </span>
+          <span className="font-semibold">{pa.label}, </span>
           {pa.role}
         </Verdict>
       ) : (
@@ -237,7 +237,7 @@ export function InterfaceAccess() {
 
       <div className="rounded-lg border border-border bg-secondary/20 p-2.5 text-[11px] text-muted-foreground">
         La distinction à retenir pour l&apos;examen : le <strong>mode Création</strong> règle la{" "}
-        <strong>structure</strong> — quels champs, de quel type, avec quelles propriétés — et le{" "}
+        <strong>structure</strong> quels champs, de quel type, avec quelles propriétés, et le{" "}
         <strong>mode Feuille de données</strong> règle le <strong>contenu</strong>. On ne peut pas
         changer un type de champ en mode Feuille de données, et on ne peut pas saisir un élève en
         mode Création.
@@ -247,7 +247,7 @@ export function InterfaceAccess() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 18 — Créer la table ELEVE en mode Création                 */
+/* Chapitre 18, Créer la table ELEVE en mode Création                 */
 /* ------------------------------------------------------------------ */
 
 const TYPES_ACCESS = [
@@ -505,7 +505,7 @@ export function CreerTableAccess() {
                 return (
                   <p key={c.nom} className="text-[11px] text-rose-700">
                     <span className="font-semibold">
-                      {c.nom} devrait être « {a?.type} » —{" "}
+                      {c.nom} devrait être « {a?.type} »,{" "}
                     </span>
                     {a?.note}
                   </p>
@@ -523,7 +523,7 @@ export function CreerTableAccess() {
             </Verdict>
           ) : pk === null && champs.length > 0 ? (
             <Verdict tone="warn">
-              Aucune clé primaire. Clique le rond devant un nom de champ pour la poser — Access
+              Aucune clé primaire. Clique le rond devant un nom de champ pour la poser, Access
               t&apos;en réclamera une à l&apos;enregistrement.
             </Verdict>
           ) : (
@@ -618,7 +618,7 @@ export function CreerTableAccess() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 18 — La feuille de données : tri, filtre, et le SQL dessous */
+/* Chapitre 18, La feuille de données : tri, filtre, et le SQL dessous */
 /* ------------------------------------------------------------------ */
 
 const ELEVES_ACCESS = [

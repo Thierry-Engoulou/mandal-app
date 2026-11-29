@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/")({
   component: StudentDashboardPage,
   head: () => ({
     meta: [
-      { title: "Tableau de bord — MANDAL" },
+      { title: "Tableau de bord, MANDAL" },
       { name: "description", content: "Votre progression, vos examens et vos XP sur MANDAL." },
       { name: "robots", content: "noindex" },
     ],

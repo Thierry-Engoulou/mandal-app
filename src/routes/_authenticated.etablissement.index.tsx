@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/etablissement/")({
   component: PilotagePage,
   head: () => ({
     meta: [
-      { title: "Pilotage établissement — MANDAL" },
+      { title: "Pilotage établissement, MANDAL" },
       {
         name: "description",
         content: "Tableau de bord du chef d'établissement : comptes, validations et classes.",

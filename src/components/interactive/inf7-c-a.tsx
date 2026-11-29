@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 import { Code, Console } from "./inf7-noyau";
 
-/** Informatique Terminale C et D — chapitres 22 et 23 : bases du langage C. */
+/** Informatique Terminale C et D, chapitres 22 et 23 : bases du langage C. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 22 — Quatre langages, un même programme                    */
+/* Chapitre 22, Quatre langages, un même programme                    */
 /* ------------------------------------------------------------------ */
 
 const LANGAGES = [
@@ -83,7 +83,7 @@ export function LangagesProgrammation() {
   return (
     <div className="space-y-3">
       <Choice<string>
-        label="Le même programme — lire un entier et afficher son double"
+        label="Le même programme, lire un entier et afficher son double"
         value={String(sel)}
         options={LANGAGES.map((x, k) => ({ value: String(k), label: x.nom }))}
         onChange={(v) => {
@@ -137,7 +137,7 @@ export function LangagesProgrammation() {
               />
             </div>
             <p className="font-mono text-[10px] text-muted-foreground">
-              ligne {Math.min(etape, nbLignes)} / {nbLignes} — {tempsInterprete} passes au total
+              ligne {Math.min(etape, nbLignes)} / {nbLignes}, {tempsInterprete} passes au total
             </p>
           </div>
         </div>
@@ -214,12 +214,12 @@ export function LangagesProgrammation() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 22 — Installer Code::Blocks                               */
+/* Chapitre 22, Installer Code::Blocks                               */
 /* ------------------------------------------------------------------ */
 
 const ECRANS = [
   {
-    titre: "codeblocks.org — rubrique Downloads",
+    titre: "codeblocks.org, rubrique Downloads",
     question: "Quelle version télécharger ?",
     options: [
       { v: "mingw", t: "codeblocks-20.03mingw-setup.exe", bon: true },
@@ -244,7 +244,7 @@ const ECRANS = [
     titre: "Choose Components",
     question: "Quel type d'installation ?",
     options: [
-      { v: "full", t: "Full — tous les composants", bon: true },
+      { v: "full", t: "Full, tous les composants", bon: true },
       { v: "min", t: "Minimal", bon: false },
     ],
     bonMot: "Full installe MinGW, le compilateur. C'est le choix à garder.",
@@ -305,7 +305,7 @@ export function InstallerIde() {
       "Process terminated with status 0 (0 minute(s), 1 second(s))",
       `${(out?.[1] ?? "").replace(/\\n/g, "")}`,
       getchar
-        ? "(la console attend une touche — tu peux lire le résultat)"
+        ? "(la console attend une touche, tu peux lire le résultat)"
         : "(la console s'est refermée aussitôt)",
     ]);
   };
@@ -316,7 +316,7 @@ export function InstallerIde() {
         <>
           <div className="rounded-lg border-2 border-slate-400 bg-secondary/20 p-3">
             <p className="text-xs font-semibold">
-              Écran {ecran + 1} sur {ECRANS.length} — {e.titre}
+              Écran {ecran + 1} sur {ECRANS.length}, {e.titre}
             </p>
             <p className="mt-1 text-[11px] text-muted-foreground">{e.question}</p>
             <div className="mt-2 space-y-1.5">
@@ -389,7 +389,7 @@ export function InstallerIde() {
         <>
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-xs font-semibold">
-              Code::Blocks — main.c
+              Code::Blocks, main.c
               <span
                 className="ml-2 font-normal"
                 style={{ color: avecCompilateur ? PALETTE.green : PALETTE.red }}
@@ -423,7 +423,7 @@ export function InstallerIde() {
               onClick={lancerF9}
               className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
             >
-              Build and run — F9
+              Build and run, F9
             </button>
             <button
               type="button"
@@ -450,7 +450,7 @@ export function InstallerIde() {
             </Verdict>
           ) : !avecCompilateur ? (
             <Verdict tone="bad">
-              « <span className="font-mono">no compiler found</span> » — l&apos;IDE n&apos;a que
+              « <span className="font-mono">no compiler found</span> », l&apos;IDE n&apos;a que
               l&apos;éditeur. La cause remonte à l&apos;installation : la version sans{" "}
               <strong>mingw</strong>, ou l&apos;installation <strong>minimale</strong>. La
               réparation : réinstaller avec le fichier{" "}
@@ -480,7 +480,7 @@ export function InstallerIde() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 22 — Remettre un programme dans l'ordre                    */
+/* Chapitre 22, Remettre un programme dans l'ordre                    */
 /* ------------------------------------------------------------------ */
 
 const MORCEAUX = [
@@ -505,7 +505,7 @@ const FAUTES = [
     id: "maj",
     label: "Écrire Printf avec une majuscule",
     msg: "main.c:7:5: warning: implicit declaration of function 'Printf'\nundefined reference to `Printf'",
-    mot: "Le C distingue les majuscules des minuscules : « Printf » n'existe pas. Le compilateur ne la trouve nulle part, et l'erreur n'apparaît qu'à l'édition de liens — ce qui la rend déroutante.",
+    mot: "Le C distingue les majuscules des minuscules : « Printf » n'existe pas. Le compilateur ne la trouve nulle part, et l'erreur n'apparaît qu'à l'édition de liens, ce qui la rend déroutante.",
   },
   {
     id: "inc",
@@ -657,7 +657,7 @@ export function StructureProgrammeC() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 23 — Déclarer des variables                                */
+/* Chapitre 23, Déclarer des variables                                */
 /* ------------------------------------------------------------------ */
 
 const TYPES_C = ["int", "float", "double", "char"] as const;
@@ -805,7 +805,7 @@ export function VariablesC() {
             </div>
             <p className="text-[10px] text-muted-foreground">
               Une variable, c&apos;est <strong>un nom, un type, une adresse et une valeur</strong>.
-              Non initialisée, elle contient ce qui traînait là — jamais zéro.
+              Non initialisée, elle contient ce qui traînait là, jamais zéro.
             </p>
           </div>
         </>
@@ -849,7 +849,7 @@ export function VariablesC() {
             {a} / {b} vaut {resultatReel.toLocaleString("fr-FR", { maximumFractionDigits: 4 })},
             mais <span className="font-mono">r</span> affiche {affiche}. Entre{" "}
             <strong>deux entiers</strong>, le C fait une <strong>division entière</strong> et jette
-            le reste — et il le fait <em>avant</em> de ranger le résultat dans le float. Déclarer{" "}
+            le reste, et il le fait <em>avant</em> de ranger le résultat dans le float. Déclarer{" "}
             <span className="font-mono">r</span> en float ne suffit pas : il faut{" "}
             <span className="font-mono">(float) a / b</span>. C&apos;est exactement ce qui arrive au
             calcul d&apos;une moyenne.
@@ -867,7 +867,7 @@ export function VariablesC() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 23 — Constantes et adresses                                */
+/* Chapitre 23, Constantes et adresses                                */
 /* ------------------------------------------------------------------ */
 
 export function ConstantesC() {
@@ -879,7 +879,7 @@ export function ConstantesC() {
   const MEMOIRE = [
     { nom: "age", adresse: "0x7000", val: avecEt ? saisie : "?" },
     { nom: "moyenne", adresse: "0x7004", val: "13.5" },
-    { nom: "(zone voisine)", adresse: "0x7008", val: avecEt ? "—" : saisie },
+    { nom: "(zone voisine)", adresse: "0x7008", val: avecEt ? "-" : saisie },
   ];
 
   return (
@@ -958,9 +958,9 @@ export function ConstantesC() {
                 Le message est déroutant, et c&apos;est très instructif : le préprocesseur a{" "}
                 <strong>remplacé TVA par 0.1925</strong> dans tout le fichier <em>avant</em> la
                 compilation. Le compilateur voit donc{" "}
-                <span className="font-mono">0.1925 = 0.20;</span> — on ne peut pas affecter une
-                valeur à un nombre. <span className="font-mono">#define</span> n&apos;est pas une
-                variable, c&apos;est un remplacement de texte.
+                <span className="font-mono">0.1925 = 0.20;</span> on ne peut pas affecter une valeur
+                à un nombre. <span className="font-mono">#define</span> n&apos;est pas une variable,
+                c&apos;est un remplacement de texte.
               </>
             ) : (
               <>
@@ -1048,8 +1048,8 @@ export function ConstantesC() {
         ) : (
           <Verdict tone="bad">
             Sans le <span className="font-mono">&amp;</span>, scanf reçoit le{" "}
-            <strong>contenu</strong> de <span className="font-mono">age</span> — une valeur
-            imprévisible — et la prend pour une adresse. Il écrit donc {saisie} n&apos;importe où :
+            <strong>contenu</strong> de <span className="font-mono">age</span> une valeur
+            imprévisible, et la prend pour une adresse. Il écrit donc {saisie} n&apos;importe où :
             ici dans la zone voisine. Le programme compile souvent sans erreur, puis produit des
             résultats absurdes ou s&apos;arrête brutalement. C&apos;est l&apos;un des bugs les plus
             déroutants du débutant. <em>L&apos;exception à connaître :</em> pour une chaîne,{" "}
@@ -1064,7 +1064,7 @@ export function ConstantesC() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 23 — printf et scanf                                       */
+/* Chapitre 23, printf et scanf                                       */
 /* ------------------------------------------------------------------ */
 
 const VARS = [
@@ -1221,7 +1221,7 @@ export function PrintfScanf() {
         <Verdict tone="bad">
           {nbSpec} spécificateurs pour {args.length} argument{args.length > 1 ? "s" : ""} : printf
           va chercher une valeur qui n&apos;existe pas et affiche n&apos;importe quoi. Le
-          compilateur ne dit rien — il fait confiance.
+          compilateur ne dit rien, il fait confiance.
         </Verdict>
       ) : trop ? (
         <Verdict tone="warn">
@@ -1236,8 +1236,8 @@ export function PrintfScanf() {
           affiche 0, un <span className="font-mono">int</span> lu en{" "}
           <span className="font-mono">%f</span> affiche 0.000000, une chaîne lue en{" "}
           <span className="font-mono">%d</span> affiche son adresse.{" "}
-          <strong>%d pour un int, %f pour un float, %c pour un char, %s pour une chaîne</strong> —
-          il n&apos;y a pas de conversion automatique.
+          <strong>%d pour un int, %f pour un float, %c pour un char, %s pour une chaîne</strong>, il
+          n&apos;y a pas de conversion automatique.
         </Verdict>
       ) : !gabarit.includes("\\n") ? (
         <Verdict tone="warn">

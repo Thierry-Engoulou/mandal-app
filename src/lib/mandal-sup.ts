@@ -286,7 +286,7 @@ export const UNIVERSITES: Universite[] = [
       {
         sigle: "EGEM",
         nom: "École de Géologie et d'Exploitation Minière",
-        precision: "cycle ingénieur — Meiganga",
+        precision: "cycle ingénieur, Meiganga",
         lien: "https://egem-ndere.com",
       },
       {
@@ -494,7 +494,7 @@ export const BOURSES: {
     drapeau: "🇨🇦",
     programmes: [
       {
-        nom: "ÉduCanada — bourses du gouvernement du Canada",
+        nom: "ÉduCanada, bourses du gouvernement du Canada",
         lien: "https://www.educanada.ca/scholarships-bourses/index.aspx?lang=fra",
       },
     ],
@@ -510,7 +510,7 @@ export const BOURSES: {
     pays: "Allemagne",
     drapeau: "🇩🇪",
     programmes: [
-      { nom: "DAAD — Office allemand d'échanges universitaires", lien: "https://www.daad.de" },
+      { nom: "DAAD, Office allemand d'échanges universitaires", lien: "https://www.daad.de" },
     ],
   },
   {
@@ -528,8 +528,8 @@ export const BOURSES: {
     pays: "Belgique",
     drapeau: "🇧🇪",
     programmes: [
-      { nom: "ARES — bourses de coopération (Wallonie-Bruxelles)", lien: "https://www.ares-ac.be" },
-      { nom: "VLIR-UOS — bourses (Flandre)", lien: "https://www.vliruos.be" },
+      { nom: "ARES, bourses de coopération (Wallonie-Bruxelles)", lien: "https://www.ares-ac.be" },
+      { nom: "VLIR-UOS, bourses (Flandre)", lien: "https://www.vliruos.be" },
     ],
   },
   {

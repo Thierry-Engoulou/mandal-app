@@ -13,14 +13,14 @@ import {
   makeScales,
 } from "./controls";
 
-/** Simulations du programme de Physique Terminale C et D — modules 3 et 4. */
+/** Simulations du programme de Physique Terminale C et D, modules 3 et 4. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — Charge et décharge d'un condensateur                  */
+/* Chapitre 11, Charge et décharge d'un condensateur                  */
 /* ------------------------------------------------------------------ */
 
 export function CondensateurCharge() {
@@ -168,7 +168,7 @@ export function CondensateurCharge() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Oscillations libres d'un circuit RLC                  */
+/* Chapitre 12, Oscillations libres d'un circuit RLC                  */
 /* ------------------------------------------------------------------ */
 
 export function CircuitRlc() {
@@ -276,7 +276,7 @@ export function CircuitRlc() {
 
       <div className="grid grid-cols-3 gap-2">
         <Stat label="Période propre T₀" value={`${fmt(T0 * 1000, 2)} ms`} color={PALETTE.blue} />
-        <Stat label="Pseudo-période" value={pseudoT > 0 ? `${fmt(pseudoT * 1000, 2)} ms` : "—"} />
+        <Stat label="Pseudo-période" value={pseudoT > 0 ? `${fmt(pseudoT * 1000, 2)} ms` : "-"} />
         <Stat label="Résistance critique" value={`${fmt(Rc, 0)} Ω`} color={PALETTE.red} />
       </div>
 
@@ -292,7 +292,7 @@ export function CircuitRlc() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Résonance d'intensité                                 */
+/* Chapitre 12, Résonance d'intensité                                 */
 /* ------------------------------------------------------------------ */
 
 export function ResonanceRlc() {
@@ -439,7 +439,7 @@ export function ResonanceRlc() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 13 — Caractéristique d'un capteur                          */
+/* Chapitre 13, Caractéristique d'un capteur                          */
 /* ------------------------------------------------------------------ */
 
 type Capteur = {
@@ -599,7 +599,7 @@ export function CapteurCaracteristique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 15 — Onde progressive le long d'une corde                  */
+/* Chapitre 15, Onde progressive le long d'une corde                  */
 /* ------------------------------------------------------------------ */
 
 export function OndeProgressive() {
@@ -744,7 +744,7 @@ export function OndeProgressive() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 16 — Interférences de deux sources                         */
+/* Chapitre 16, Interférences de deux sources                         */
 /* ------------------------------------------------------------------ */
 
 export function InterferencesOndes() {
@@ -917,7 +917,7 @@ export function InterferencesOndes() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 17 — Fentes de Young                                       */
+/* Chapitre 17, Fentes de Young                                       */
 /* ------------------------------------------------------------------ */
 
 export function FentesYoung() {
@@ -1082,7 +1082,7 @@ export function FentesYoung() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 18 — Effet Doppler                                         */
+/* Chapitre 18, Effet Doppler                                         */
 /* ------------------------------------------------------------------ */
 
 export function EffetDoppler() {
@@ -1186,7 +1186,7 @@ export function EffetDoppler() {
       <div className="grid grid-cols-3 gap-2">
         <Stat
           label="Perçue devant"
-          value={supersonique ? "—" : `${fmt(avant, 0)} Hz`}
+          value={supersonique ? "-" : `${fmt(avant, 0)} Hz`}
           color={PALETTE.red}
         />
         <Stat label="Émise" value={`${fmt(frequence, 0)} Hz`} />
@@ -1203,7 +1203,7 @@ export function EffetDoppler() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 19 — Niveaux d'énergie de l'hydrogène                      */
+/* Chapitre 19, Niveaux d'énergie de l'hydrogène                      */
 /* ------------------------------------------------------------------ */
 
 export function NiveauxHydrogene() {
@@ -1322,15 +1322,15 @@ export function NiveauxHydrogene() {
       <div className="grid grid-cols-3 gap-2">
         <Stat
           label="Énergie du photon"
-          value={depart === arrivee ? "—" : `${fmt(dE, 2)} eV`}
+          value={depart === arrivee ? "-" : `${fmt(dE, 2)} eV`}
           color={PALETTE.red}
         />
         <Stat
           label="Longueur d'onde"
-          value={depart === arrivee ? "—" : `${fmt(nm, 0)} nm`}
+          value={depart === arrivee ? "-" : `${fmt(nm, 0)} nm`}
           color={PALETTE.blue}
         />
-        <Stat label="Série" value={depart === arrivee ? "—" : serie} />
+        <Stat label="Série" value={depart === arrivee ? "-" : serie} />
       </div>
 
       <Verdict tone={depart === arrivee ? "warn" : "ok"}>
@@ -1343,7 +1343,7 @@ export function NiveauxHydrogene() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 20 — Effet photoélectrique                                 */
+/* Chapitre 20, Effet photoélectrique                                 */
 /* ------------------------------------------------------------------ */
 
 const METAUX = [
@@ -1470,7 +1470,7 @@ export function Photoelectrique() {
           value={`${fmt(lambda0, 0)} nm`}
           color={PALETTE.orange}
         />
-        <Stat label="Tension d'arrêt" value={sort ? `${fmt(U0, 2)} V` : "—"} color={PALETTE.blue} />
+        <Stat label="Tension d'arrêt" value={sort ? `${fmt(U0, 2)} V` : "-"} color={PALETTE.blue} />
       </div>
 
       <Verdict tone={sort ? "ok" : "bad"}>
@@ -1483,7 +1483,7 @@ export function Photoelectrique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 21 — Diffusion Compton                                     */
+/* Chapitre 21, Diffusion Compton                                     */
 /* ------------------------------------------------------------------ */
 
 export function DiffusionCompton() {
@@ -1616,7 +1616,7 @@ export function DiffusionCompton() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 22 — Décroissance radioactive                              */
+/* Chapitre 22, Décroissance radioactive                              */
 /* ------------------------------------------------------------------ */
 
 const NUCLEIDES = [

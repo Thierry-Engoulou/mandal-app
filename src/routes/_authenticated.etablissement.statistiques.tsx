@@ -26,13 +26,13 @@ export const Route = createFileRoute("/_authenticated/etablissement/statistiques
   component: StatistiquesPage,
   head: () => ({
     meta: [
-      { title: "Statistiques de l'établissement — MANDAL" },
+      { title: "Statistiques de l'établissement, MANDAL" },
       {
         name: "description",
         content: "Effectifs et résultats moyens par filière dans votre établissement.",
       },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Statistiques de l'établissement — MANDAL" },
+      { property: "og:title", content: "Statistiques de l'établissement, MANDAL" },
       {
         property: "og:description",
         content: "Effectifs et résultats moyens par filière dans votre établissement.",

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { PALETTE, Choice, Verdict } from "./controls";
 import { Citation, JeuTri, Qcm, type ItemTri, type Question } from "./philo-noyau";
 
-/** Français 3ème — chapitres 9 et 10 : la relative et la complétive. */
+/** Français 3ème, chapitres 9 et 10 : la relative et la complétive. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Choisir le pronom relatif                                        */
@@ -181,11 +181,11 @@ const PHRASES_REL: ReadonlyArray<PhraseRelative> = [
 
 const PHRASE_REL_VIDE: PhraseRelative = {
   id: "",
-  avant: "—",
-  apres: "—",
+  avant: "-",
+  apres: "-",
   bon: "qui",
-  refaite: "—",
-  pourquoi: "—",
+  refaite: "-",
+  pourquoi: "-",
 };
 
 export function PronomRelatif() {
@@ -372,7 +372,7 @@ const PAIRES: ReadonlyArray<PaireVirgule> = [
     sansSens:
       "Seuls ceux qui ont la moyenne passent l'oral. C'est une règle de sélection, et elle est claire.",
     avecSens:
-      "Tous les candidats ont la moyenne — et tous passent l'oral. Le règlement ne sélectionne plus personne.",
+      "Tous les candidats ont la moyenne, et tous passent l'oral. Le règlement ne sélectionne plus personne.",
     sansCombien: 4,
     total: 10,
     enjeu:
@@ -455,11 +455,11 @@ const PAIRES: ReadonlyArray<PaireVirgule> = [
 
 const PAIRE_VIDE: PaireVirgule = {
   id: "",
-  debut: "—",
-  relative: "—",
-  fin: "—",
-  sansSens: "—",
-  avecSens: "—",
+  debut: "-",
+  relative: "-",
+  fin: "-",
+  sansSens: "-",
+  avecSens: "-",
   sansCombien: 0,
   total: 0,
 };
@@ -553,7 +553,7 @@ export function RelativeDeterminative() {
 
       <Citation auteur="pourquoi cette virgule n'est pas un ornement">
         Sans virgule, certains ; avec virgules, tous. Dans un texte de loi, dans un contrat, dans
-        une consigne d'examen, cette virgule-là a des conséquences réelles — et trois des douze
+        une consigne d'examen, cette virgule-là a des conséquences réelles, et trois des douze
         phrases que tu viens de lire sont de vraies phrases de règlement.
       </Citation>
     </div>
@@ -593,7 +593,7 @@ const ANALYSES: ReadonlyArray<AnalyseRel> = [
     principale: "Le commerçant a fermé plus tôt.",
     pieges: ["a fermé plus tôt.", "Le commerçant."],
     commentaire:
-      "La relative coupe la principale en deux. Pour la relever, il faut recoller les morceaux — et c'est l'oubli qui coûte le plus à cette question.",
+      "La relative coupe la principale en deux. Pour la relever, il faut recoller les morceaux, et c'est l'oubli qui coûte le plus à cette question.",
   },
   {
     id: "a2",
@@ -621,7 +621,7 @@ const ANALYSES: ReadonlyArray<AnalyseRel> = [
     principale: "Mon voisin est enseignant.",
     pieges: ["est enseignant.", "Mon voisin."],
     commentaire:
-      "Le « de » porte ici sur un NOM — le fils DE mon voisin — et non sur un verbe. La plupart des copies écrivent « complément d'objet indirect » par réflexe, et perdent le point.",
+      "Le « de » porte ici sur un NOM, le fils DE mon voisin, et non sur un verbe. La plupart des copies écrivent « complément d'objet indirect » par réflexe, et perdent le point.",
   },
   {
     id: "a4",
@@ -719,7 +719,7 @@ const ANALYSES: ReadonlyArray<AnalyseRel> = [
     principale: "Les habitants ont déménagé.",
     pieges: ["ont déménagé."],
     commentaire:
-      "Et regarde le participe : « prévenus », avec un s. Le complément d'objet direct — « que », qui remplace « les habitants » — est placé AVANT le verbe, donc le participe s'accorde.",
+      "Et regarde le participe : « prévenus », avec un s. Le complément d'objet direct, « que », qui remplace « les habitants », est placé AVANT le verbe, donc le participe s'accorde.",
   },
   {
     id: "a11",
@@ -775,22 +775,22 @@ const ANALYSES: ReadonlyArray<AnalyseRel> = [
     principale: "Le car est enfin arrivé.",
     pieges: ["est enfin arrivé.", "Le car."],
     commentaire:
-      "Explicative : le car est déjà identifié, la relative ajoute un détail. Et « depuis deux heures » appartient à la relative, pas à la principale — c'est le piège de cette phrase.",
+      "Explicative : le car est déjà identifié, la relative ajoute un détail. Et « depuis deux heures » appartient à la relative, pas à la principale, c'est le piège de cette phrase.",
   },
 ];
 
 const ANALYSE_VIDE: AnalyseRel = {
   id: "",
-  avant: "—",
-  relative: "—",
-  apres: "—",
-  fonctionPronom: "—",
+  avant: "-",
+  relative: "-",
+  apres: "-",
+  fonctionPronom: "-",
   fonctionsFausses: [],
-  nature: "—",
-  antecedent: "—",
-  principale: "—",
+  nature: "-",
+  antecedent: "-",
+  principale: "-",
   pieges: [],
-  commentaire: "—",
+  commentaire: "-",
 };
 
 function melanger(bonne: string, fausses: ReadonlyArray<string>, graine: number) {
@@ -843,7 +843,7 @@ export function FonctionDuRelatif() {
   ];
 
   const q = enonces[etape] ?? enonces[0];
-  const courante = q ?? { question: "—", options: [], bonne: "" };
+  const courante = q ?? { question: "-", options: [], bonne: "" };
 
   function choisir(v: string) {
     setRep(v);
@@ -882,7 +882,7 @@ export function FonctionDuRelatif() {
 
         <div className="mt-3 rounded-md border border-border/60 p-2.5">
           <p className="text-xs font-semibold text-foreground">
-            Question {etape + 1} / 3 — {courante.question}
+            Question {etape + 1} / 3, {courante.question}
           </p>
           <div className="mt-2 space-y-1.5">
             {courante.options.map((o) => {
@@ -1284,7 +1284,7 @@ const COMPLETIVES: ReadonlyArray<Question> = [
         texte: "Le nom « conseil » : c'est une complétive complément du nom",
         bonne: true,
         retour:
-          "Le piège du cours. Il y a bien un nom avant le « que », mais le « que » ne le REMPLACE pas — « tu viennes le conseil » n'a aucun sens. Ce n'est donc pas une relative.",
+          "Le piège du cours. Il y a bien un nom avant le « que », mais le « que » ne le REMPLACE pas, « tu viennes le conseil » n'a aucun sens. Ce n'est donc pas une relative.",
       },
       {
         texte: "Rien : c'est une relative",
@@ -1309,7 +1309,7 @@ export function CompletiveCod() {
       questions={COMPLETIVES}
       conclusion={
         <Citation auteur="ce que ces quatorze phrases apprennent">
-          La complétive est presque toujours complément d'objet direct — mais pas toujours. Quatre
+          La complétive est presque toujours complément d'objet direct, mais pas toujours. Quatre
           des phrases que tu viens de traiter avaient une autre fonction : deux sujets, un
           complément du nom, un complément de l'adjectif. Pose la question au mot qui précède
           immédiatement le « que », et jamais au premier verbe venu.
@@ -1329,7 +1329,7 @@ const LES_QUE: ReadonlyArray<ItemTri> = [
     texte: "Je lis le livre que tu m'as prêté.",
     bonne: "relative",
     pourquoi:
-      "« Que » remplace « le livre » : tu m'as prêté LE LIVRE. Il a un antécédent et une fonction — complément d'objet direct de « as prêté ».",
+      "« Que » remplace « le livre » : tu m'as prêté LE LIVRE. Il a un antécédent et une fonction, complément d'objet direct de « as prêté ».",
   },
   {
     id: "q2",
@@ -1403,7 +1403,7 @@ const LES_QUE: ReadonlyArray<ItemTri> = [
     texte: "Il court plus vite que je ne le croyais.",
     bonne: "autre",
     pourquoi:
-      "Comparaison, avec « plus… que ». Le « ne » est explétif, il ne nie rien — un piège fréquent.",
+      "Comparaison, avec « plus… que ». Le « ne » est explétif, il ne nie rien, un piège fréquent.",
   },
   {
     id: "q13",
@@ -1417,7 +1417,7 @@ const LES_QUE: ReadonlyArray<ItemTri> = [
     texte: "J'ai l'impression qu'il ment.",
     bonne: "completive",
     pourquoi:
-      "Il y a un nom avant — « l'impression » — mais le « que » ne le remplace pas : « il ment l'impression » n'a pas de sens. Complétive complément du nom.",
+      "Il y a un nom avant, « l'impression », mais le « que » ne le remplace pas : « il ment l'impression » n'a pas de sens. Complétive complément du nom.",
   },
   {
     id: "q15",
@@ -1501,27 +1501,27 @@ const FAMILLES: Record<Famille, { nom: string; mode: "indicatif" | "subjonctif";
   declaration: {
     nom: "déclaration",
     mode: "indicatif",
-    note: "dire, affirmer, annoncer, répondre, expliquer — le fait est présenté comme réel.",
+    note: "dire, affirmer, annoncer, répondre, expliquer, le fait est présenté comme réel.",
   },
   opinion: {
     nom: "opinion et connaissance",
     mode: "indicatif",
-    note: "penser, croire, savoir, estimer, juger — mais le subjonctif revient à la forme négative ou interrogative.",
+    note: "penser, croire, savoir, estimer, juger, mais le subjonctif revient à la forme négative ou interrogative.",
   },
   perception: {
     nom: "perception",
     mode: "indicatif",
-    note: "voir, entendre, sentir, remarquer, constater — on perçoit ce qui est.",
+    note: "voir, entendre, sentir, remarquer, constater, on perçoit ce qui est.",
   },
   volonte: {
     nom: "volonté",
     mode: "subjonctif",
-    note: "vouloir, exiger, ordonner, souhaiter, interdire — le fait est voulu, pas réalisé.",
+    note: "vouloir, exiger, ordonner, souhaiter, interdire, le fait est voulu, pas réalisé.",
   },
   sentiment: {
     nom: "sentiment",
     mode: "subjonctif",
-    note: "craindre, regretter, se réjouir, s'étonner — sauf « espérer », qui garde l'indicatif.",
+    note: "craindre, regretter, se réjouir, s'étonner, sauf « espérer », qui garde l'indicatif.",
   },
 };
 
@@ -1582,7 +1582,7 @@ const PHRASES_MODE: ReadonlyArray<PhraseMode> = [
     forme: "pourras",
     infinitif: "pouvoir",
     remarque:
-      "L'EXCEPTION du cours. Malgré son sens de sentiment, « espérer » commande l'indicatif — et le futur, puisqu'on espère pour plus tard. « Que tu puisses » est la faute attendue.",
+      "L'EXCEPTION du cours. Malgré son sens de sentiment, « espérer » commande l'indicatif, et le futur, puisqu'on espère pour plus tard. « Que tu puisses » est la faute attendue.",
   },
   {
     id: "m5",
@@ -1749,14 +1749,14 @@ const PHRASES_MODE: ReadonlyArray<PhraseMode> = [
 
 const PHRASE_MODE_VIDE: PhraseMode = {
   id: "",
-  avant: "—",
-  apres: "—",
-  verbePrincipal: "—",
+  avant: "-",
+  apres: "-",
+  verbePrincipal: "-",
   famille: "opinion",
   mode: "indicatif",
   forme: "",
-  infinitif: "—",
-  remarque: "—",
+  infinitif: "-",
+  remarque: "-",
 };
 
 export function IndicatifOuSubjonctif() {

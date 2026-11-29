@@ -8,7 +8,7 @@ import { useProfile } from "@/lib/use-profile";
  *
  * Note typage : les embeds imbriqués à 3 niveaux (programmes→chapitres→concepts)
  * dépassent ce que l'inférence de @supabase/supabase-js gère proprement (l'API
- * PostgREST renvoie les bonnes données — vérifié — mais le typage côté client
+ * PostgREST renvoie les bonnes données, vérifié, mais le typage côté client
  * retombe sur `unknown`/`any` pour ce genre de requête). On isole donc le cast
  * à un seul endroit par requête (normalizeXxx), juste après l'appel réseau, et
  * tout le reste du fichier + les composants restent strictement typés.
@@ -54,7 +54,7 @@ export type ProgrammeDetailResponse = {
 };
 
 /** PostgREST renvoie un embed many-to-one tantôt en objet, tantôt en tableau
- *  à un seul élément selon le chemin de requête emprunté par le client — on
+ *  à un seul élément selon le chemin de requête emprunté par le client, on
  *  normalise les deux cas ici plutôt que de les supposer. */
 function firstOrNull<T>(value: T | T[] | null | undefined): T | null {
   if (Array.isArray(value)) return value[0] ?? null;
@@ -293,7 +293,7 @@ export function useProgrammeDetail(programmeId: string) {
         return {
           programme: {
             id: programmeId,
-            titre: "Programme Académique — M'ANDAL",
+            titre: "Programme Académique, M'ANDAL",
             description: "Cours complet, fiches de révision et exercices d'application.",
             matiereNom: "Général",
             classeNom: "Classe d'Examen",

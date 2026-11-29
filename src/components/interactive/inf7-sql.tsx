@@ -4,7 +4,7 @@ import { JeuClassement } from "./info1-jeux";
 import type { Base } from "./inf7-sql-moteur";
 import { VueTable, evaluerCondition, executer } from "./inf7-sql-moteur";
 
-/** Informatique Terminale C et D — chapitres 16 et 17 : le SQL. */
+/** Informatique Terminale C et D, chapitres 16 et 17 : le SQL. */
 
 /* ------------------------------------------------------------------ */
 /* Une console SQL réutilisable                                        */
@@ -162,7 +162,7 @@ function ConsoleSql({
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 16 — LDD, LMD, LCD                                         */
+/* Chapitre 16, LDD, LMD, LCD                                         */
 /* ------------------------------------------------------------------ */
 
 export function SousLangagesSql() {
@@ -174,9 +174,9 @@ export function SousLangagesSql() {
         aide="La question qui tranche : est-ce que je touche au MEUBLE (la structure), à ce qu'il y a DEDANS (les données), ou aux CLÉS (les droits) ?"
         libelleChoix="Sous-langage"
         options={[
-          { value: "ldd", label: "LDD — définition" },
-          { value: "lmd", label: "LMD — manipulation" },
-          { value: "lcd", label: "LCD — contrôle" },
+          { value: "ldd", label: "LDD, définition" },
+          { value: "lmd", label: "LMD, manipulation" },
+          { value: "lcd", label: "LCD, contrôle" },
         ]}
         cas={[
           {
@@ -198,7 +198,7 @@ export function SousLangagesSql() {
             enonce: "ALTER TABLE ELEVE ADD Telephone VARCHAR(15);",
             bonne: "ldd",
             pourquoi:
-              "ALTER change la STRUCTURE — il ajoute un tiroir au meuble. C'est du LDD, même si cela ressemble à une modification.",
+              "ALTER change la STRUCTURE, il ajoute un tiroir au meuble. C'est du LDD, même si cela ressemble à une modification.",
           },
           {
             enonce: "UPDATE ELEVE SET Nom = 'MBIDA' WHERE Matricule = 'E101';",
@@ -260,7 +260,7 @@ export function SousLangagesSql() {
         {piege === "alter" ? (
           <div className="grid gap-2 sm:grid-cols-2">
             <div className="rounded-lg border-2 border-blue-500/40 bg-blue-500/5 p-2.5">
-              <p className="font-mono text-[11px] font-semibold">ALTER TABLE — LDD</p>
+              <p className="font-mono text-[11px] font-semibold">ALTER TABLE, LDD</p>
               <p className="mt-1 text-[11px] text-muted-foreground">
                 Il change la <strong>structure</strong> : ajoute une colonne, en retire une, change
                 un type. Après un ALTER, la table n&apos;a plus la même forme.
@@ -271,7 +271,7 @@ ELEVE après :  Matricule | Nom | Telephone`}
               </pre>
             </div>
             <div className="rounded-lg border-2 border-emerald-500/40 bg-emerald-500/5 p-2.5">
-              <p className="font-mono text-[11px] font-semibold">UPDATE — LMD</p>
+              <p className="font-mono text-[11px] font-semibold">UPDATE, LMD</p>
               <p className="mt-1 text-[11px] text-muted-foreground">
                 Il change le <strong>contenu</strong> d&apos;une ou plusieurs cases. La forme de la
                 table ne bouge pas d&apos;un millimètre.
@@ -285,7 +285,7 @@ après :  E101 | MBIDA ESSOMBA`}
         ) : (
           <div className="grid gap-2 sm:grid-cols-2">
             <div className="rounded-lg border-2 border-emerald-500/40 bg-emerald-500/5 p-2.5">
-              <p className="font-mono text-[11px] font-semibold">DELETE FROM — LMD</p>
+              <p className="font-mono text-[11px] font-semibold">DELETE FROM, LMD</p>
               <p className="mt-1 text-[11px] text-muted-foreground">
                 Il retire des <strong>lignes</strong>. La table reste là, avec ses colonnes et ses
                 contraintes. On peut y réinsérer dès la seconde suivante.
@@ -296,7 +296,7 @@ après :  E101 | MBIDA ESSOMBA`}
               </pre>
             </div>
             <div className="rounded-lg border-2 border-rose-500/40 bg-rose-500/5 p-2.5">
-              <p className="font-mono text-[11px] font-semibold">DROP TABLE — LDD</p>
+              <p className="font-mono text-[11px] font-semibold">DROP TABLE, LDD</p>
               <p className="mt-1 text-[11px] text-muted-foreground">
                 Il efface la <strong>table entière</strong> : structure, données, contraintes,
                 index. Il faudra la recréer de zéro.
@@ -314,7 +314,7 @@ après :  E101 | MBIDA ESSOMBA`}
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 16 — Écrire un CREATE TABLE                                */
+/* Chapitre 16, Écrire un CREATE TABLE                                */
 /* ------------------------------------------------------------------ */
 
 const ENONCES_CREATE = [
@@ -324,7 +324,7 @@ const ENONCES_CREATE = [
       "Créer la table CLASSE : NumClasse, entier, clé primaire ; Libelle, chaîne de 30 caractères ; Effectif, entier.",
     attendu: ["CLASSE"],
     indice:
-      "CREATE TABLE nom ( colonne TYPE contraintes, … ) — et pas de virgule après la dernière colonne.",
+      "CREATE TABLE nom ( colonne TYPE contraintes, … ), et pas de virgule après la dernière colonne.",
   },
   {
     id: "e2",
@@ -332,7 +332,7 @@ const ENONCES_CREATE = [
       "Créer la table ELEVE : Matricule, chaîne de 10 caractères, clé primaire ; Nom et Prenom, chaînes de 30 ; DateNaissance, une date ; NumClasse, entier, clé étrangère vers CLASSE.",
     attendu: ["CLASSE", "ELEVE"],
     indice:
-      "FOREIGN KEY (NumClasse) REFERENCES CLASSE(NumClasse) — et CLASSE doit exister avant ELEVE.",
+      "FOREIGN KEY (NumClasse) REFERENCES CLASSE(NumClasse), et CLASSE doit exister avant ELEVE.",
   },
 ] as const;
 
@@ -441,7 +441,7 @@ export function CreateTable() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 16 — ALTER, DELETE, DROP, UPDATE                           */
+/* Chapitre 16, ALTER, DELETE, DROP, UPDATE                           */
 /* ------------------------------------------------------------------ */
 
 const BASE_LYCEE: Base = [
@@ -585,7 +585,7 @@ export function AlterDrop() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 17 — INSERT, UPDATE, DELETE                                */
+/* Chapitre 17, INSERT, UPDATE, DELETE                                */
 /* ------------------------------------------------------------------ */
 
 const BASE_VIDE: Base = [
@@ -648,13 +648,13 @@ export function InsertUpdateDelete() {
 
       <div className="space-y-1 rounded-lg border border-border bg-background p-3 text-[11px] text-muted-foreground">
         <p>
-          <strong className="text-foreground">Les trois fautes d&apos;INSERT</strong> — une valeur
+          <strong className="text-foreground">Les trois fautes d&apos;INSERT</strong> une valeur
           texte sans apostrophes, que le moteur prend pour un nom de colonne ; un espace dans un
           nombre, qui casse la syntaxe ; et un nombre de valeurs qui ne correspond pas au nombre de
           colonnes.
         </p>
         <p>
-          <strong className="text-foreground">UPDATE et DELETE sans WHERE</strong> — ils touchent{" "}
+          <strong className="text-foreground">UPDATE et DELETE sans WHERE</strong> ils touchent{" "}
           <strong>toutes</strong> les lignes. La simulation te prévient et te demande confirmation ;
           un vrai SGBD, lui, exécute sans un mot. Le réflexe du professionnel est d&apos;écrire
           d&apos;abord un SELECT avec la même clause WHERE, pour voir ce qu&apos;on va toucher.
@@ -665,7 +665,7 @@ export function InsertUpdateDelete() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 17 — Les SELECT                                            */
+/* Chapitre 17, Les SELECT                                            */
 /* ------------------------------------------------------------------ */
 
 const BASE_SELECT: Base = [
@@ -773,15 +773,15 @@ export function RequeteSelect() {
           puis FROM, puis WHERE, puis ORDER BY. Les inverser est une erreur de syntaxe.
         </p>
         <p>
-          <strong className="text-foreground">La jointure</strong> — deux tables dans le FROM
-          exigent une condition qui les relie dans le WHERE. Lance l&apos;exemple « jointure oubliée
-          » : cinq élèves fois trois classes donnent <strong>quinze lignes absurdes</strong>, où
-          chaque élève apparaît dans toutes les classes. Sur deux tables de trente lignes, cela
-          ferait neuf cents lignes. C&apos;est le <strong>produit cartésien</strong>, et c&apos;est
-          la faute la plus coûteuse du SELECT.
+          <strong className="text-foreground">La jointure</strong> deux tables dans le FROM exigent
+          une condition qui les relie dans le WHERE. Lance l&apos;exemple « jointure oubliée » :
+          cinq élèves fois trois classes donnent <strong>quinze lignes absurdes</strong>, où chaque
+          élève apparaît dans toutes les classes. Sur deux tables de trente lignes, cela ferait neuf
+          cents lignes. C&apos;est le <strong>produit cartésien</strong>, et c&apos;est la faute la
+          plus coûteuse du SELECT.
         </p>
         <p>
-          <strong className="text-foreground">ORDER BY</strong> — ASC pour croissant, qui est la
+          <strong className="text-foreground">ORDER BY</strong> ASC pour croissant, qui est la
           valeur par défaut, DESC pour décroissant.
         </p>
       </div>
@@ -790,7 +790,7 @@ export function RequeteSelect() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 17 — Construire une condition                              */
+/* Chapitre 17, Construire une condition                              */
 /* ------------------------------------------------------------------ */
 
 const EMPLOYES = [
@@ -845,7 +845,7 @@ const EMPLOYES = [
 ];
 
 const BRIQUES = [
-  { t: "Salaire >= 150000", g: "Les salaires d'au moins 150 000 — la borne EST comprise." },
+  { t: "Salaire >= 150000", g: "Les salaires d'au moins 150 000, la borne EST comprise." },
   { t: "Salaire > 150000", g: "Strictement supérieur : ATEBA et MBALLA, à 150 000 pile, sortent." },
   { t: "Salaire BETWEEN 150000 AND 200000", g: "BETWEEN comprend LES DEUX bornes." },
   { t: "Service = 'Vente'", g: "Égalité sur du texte : apostrophes obligatoires." },
@@ -865,7 +865,7 @@ const PIEGES = [
     titre: "La borne comprise",
     a: "Salaire >= 150000",
     b: "Salaire > 150000",
-    mot: "Deux employés gagnent exactement 150 000. Avec >= ils sont retenus, avec > ils sortent. Un seul caractère, deux résultats différents — et c'est la même différence entre BETWEEN, qui comprend ses bornes, et une double inégalité stricte.",
+    mot: "Deux employés gagnent exactement 150 000. Avec >= ils sont retenus, avec > ils sortent. Un seul caractère, deux résultats différents, et c'est la même différence entre BETWEEN, qui comprend ses bornes, et une double inégalité stricte.",
   },
   {
     titre: "Les parenthèses avec AND et OR",

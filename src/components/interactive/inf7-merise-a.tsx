@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Choice, PALETTE, Panel, Stat, Verdict } from "./controls";
 import { JeuClassement } from "./info1-jeux";
 
-/** Informatique Terminale C et D — chapitres 12 et 13 : conception et MCD. */
+/** Informatique Terminale C et D, chapitres 12 et 13 : conception et MCD. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Décomposer une organisation                           */
+/* Chapitre 12, Décomposer une organisation                           */
 /* ------------------------------------------------------------------ */
 
 const ORGANISATIONS = [
@@ -159,15 +159,15 @@ export function DecomposerSysteme() {
         <Verdict tone="ok">
           Décomposition complète. Deux repères à garder : un <strong>nom</strong> désigne une entité
           ou une propriété, un <strong>verbe</strong> désigne une relation. Et une donnée qui ne
-          prend sens <strong>qu&apos;au croisement de deux entités</strong> — une quantité livrée,
-          un nombre d&apos;heures — est une propriété de la relation, pas de l&apos;une des deux
+          prend sens <strong>qu&apos;au croisement de deux entités</strong> une quantité livrée, un
+          nombre d&apos;heures, est une propriété de la relation, pas de l&apos;une des deux
           entités.
         </Verdict>
       ) : (
         <Verdict tone="warn">
           Pour chaque mot, demande-toi : est-ce une chose dont je veux conserver plusieurs
-          exemplaires — une entité ? un renseignement sur cette chose — une propriété ? un lien
-          entre deux choses — une relation ? ou un renseignement sur le lien lui-même ?
+          exemplaires, une entité ? un renseignement sur cette chose, une propriété ? un lien entre
+          deux choses, une relation ? ou un renseignement sur le lien lui-même ?
         </Verdict>
       )}
 
@@ -196,7 +196,7 @@ export function DecomposerSysteme() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Les trois niveaux de MERISE                           */
+/* Chapitre 12, Les trois niveaux de MERISE                           */
 /* ------------------------------------------------------------------ */
 
 const MODELES = [
@@ -339,7 +339,7 @@ export function NiveauxMerise() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Surligner les règles de gestion                       */
+/* Chapitre 12, Surligner les règles de gestion                       */
 /* ------------------------------------------------------------------ */
 
 const ENONCE_RG = [
@@ -471,19 +471,19 @@ export function ReglesGestion() {
         <p className="text-xs font-semibold">Ce que tes surlignages construisent</p>
         <p className="text-[11px] text-muted-foreground">
           <span className="font-semibold text-foreground">Entités : </span>
-          {entites.length > 0 ? entites.map((x) => x.m.toUpperCase()).join(", ") : "—"}
+          {entites.length > 0 ? entites.map((x) => x.m.toUpperCase()).join(", ") : "-"}
         </p>
         <p className="text-[11px] text-muted-foreground">
           <span className="font-semibold text-foreground">Identifiants : </span>
-          {ids.length > 0 ? ids.map((x) => x.m).join(", ") : "—"}
+          {ids.length > 0 ? ids.map((x) => x.m).join(", ") : "-"}
         </p>
         <p className="text-[11px] text-muted-foreground">
           <span className="font-semibold text-foreground">Propriétés : </span>
-          {props.length > 0 ? props.map((x) => x.m).join(", ") : "—"}
+          {props.length > 0 ? props.map((x) => x.m).join(", ") : "-"}
         </p>
         <p className="text-[11px] text-muted-foreground">
           <span className="font-semibold text-foreground">Associations : </span>
-          {assos.length > 0 ? assos.map((x) => x.m).join(", ") : "—"}
+          {assos.length > 0 ? assos.map((x) => x.m).join(", ") : "-"}
         </p>
       </div>
 
@@ -533,7 +533,7 @@ SORTIE
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 13 — Construire une entité                                */
+/* Chapitre 13, Construire une entité                                */
 /* ------------------------------------------------------------------ */
 
 const SUJETS_ENTITE = [
@@ -552,7 +552,7 @@ const SUJETS_ENTITE = [
         p: "Adresse complète (quartier, rue, ville)",
         bonne: false,
         id: false,
-        note: "Non atomique : trois informations dans une case. Il faut Quartier, Rue et Ville séparément — sans quoi on ne pourra jamais chercher tous les élèves d'une ville.",
+        note: "Non atomique : trois informations dans une case. Il faut Quartier, Rue et Ville séparément, sans quoi on ne pourra jamais chercher tous les élèves d'une ville.",
       },
       {
         p: "Age",
@@ -711,7 +711,7 @@ export function EntitePropriete() {
       ) : identifiant === null ? (
         <Verdict tone="bad">
           Entité refusée : <strong>aucun identifiant désigné</strong>. Une entité sans identifiant
-          n&apos;est pas une entité — rien ne permettrait de distinguer deux occurrences, et la clé
+          n&apos;est pas une entité, rien ne permettrait de distinguer deux occurrences, et la clé
           primaire de la future table n&apos;existerait pas.
         </Verdict>
       ) : identifiant === "Nom" ? (
@@ -759,7 +759,7 @@ export function EntitePropriete() {
             <div className="space-y-1 rounded-lg border border-rose-500/40 bg-rose-500/5 p-2.5">
               {mauvaises.map((mm) => (
                 <p key={mm} className="text-[11px] text-rose-700">
-                  <span className="font-semibold">{mm} — </span>
+                  <span className="font-semibold">{mm}, </span>
                   {s.props.find((p) => p.p === mm)?.note ?? ""}
                 </p>
               ))}
@@ -781,7 +781,7 @@ export function EntitePropriete() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 13 — Les cardinalités                                      */
+/* Chapitre 13, Les cardinalités                                      */
 /* ------------------------------------------------------------------ */
 
 const COUPLES = ["(0,1)", "(1,1)", "(0,n)", "(1,n)"] as const;
@@ -824,7 +824,7 @@ const CAS_CARD = [
     c2: "(1,1)",
     sens: "Côté PROFESSEUR, (0,1) : beaucoup de professeurs ne sont principaux de personne, et aucun ne l'est de deux classes. Côté CLASSE, (1,1) : chaque classe en a un, et un seul.",
     migration:
-      "Un à un : la clé migre du côté obligatoire vers le côté optionnel. On met le matricule du professeur dans CLASSE, et non l'inverse — sinon la colonne serait vide pour presque tous les professeurs.",
+      "Un à un : la clé migre du côté obligatoire vers le côté optionnel. On met le matricule du professeur dans CLASSE, et non l'inverse, sinon la colonne serait vide pour presque tous les professeurs.",
   },
 ] as const;
 
@@ -882,11 +882,11 @@ export function Cardinalites() {
         >
           {r1 ?? "( , )"}
         </span>
-        <span className="text-muted-foreground">—</span>
+        <span className="text-muted-foreground">-</span>
         <div className="rounded-lg border-2 border-amber-500 bg-amber-500/10 px-3 py-2 text-center">
           <p className="text-[11px] font-bold">{c.asso}</p>
         </div>
-        <span className="text-muted-foreground">—</span>
+        <span className="text-muted-foreground">-</span>
         <span
           className="font-mono text-xs font-bold"
           style={{ color: r2 === null ? PALETTE.slate : ok2 ? PALETTE.green : PALETTE.red }}
@@ -933,9 +933,8 @@ export function Cardinalites() {
       {r1 === null || r2 === null ? (
         <Verdict tone="warn">
           Deux questions, toujours dans le même ordre. <strong>Le minimum</strong> : est-ce
-          obligatoire — 1 — ou facultatif — 0 ? <strong>Le maximum</strong> : un seul — 1 — ou
-          plusieurs — n ? Il n&apos;existe que quatre couples, et ni (n,1) ni (n,n) n&apos;en font
-          partie.
+          obligatoire, 1, ou facultatif, 0 ? <strong>Le maximum</strong> : un seul, 1, ou plusieurs,
+          n ? Il n&apos;existe que quatre couples, et ni (n,1) ni (n,n) n&apos;en font partie.
         </Verdict>
       ) : complet ? (
         <>

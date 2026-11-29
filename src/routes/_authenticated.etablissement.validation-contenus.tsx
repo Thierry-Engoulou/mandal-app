@@ -10,13 +10,13 @@ export const Route = createFileRoute("/_authenticated/etablissement/validation-c
   component: ValidationContenusPage,
   head: () => ({
     meta: [
-      { title: "Validation des contenus — MANDAL" },
+      { title: "Validation des contenus, MANDAL" },
       {
         name: "description",
         content: "Approuvez ou rejetez les ressources déposées par vos enseignants.",
       },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Validation des contenus — MANDAL" },
+      { property: "og:title", content: "Validation des contenus, MANDAL" },
       {
         property: "og:description",
         content: "Approuvez ou rejetez les ressources déposées par vos enseignants.",

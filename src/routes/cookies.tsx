@@ -7,7 +7,7 @@ import { compterVisites, desactiverComptage } from "@/lib/site-analytics";
 export const Route = createFileRoute("/cookies")({
   head: () => ({
     meta: [
-      { title: "Cookies et traceurs — M'ANDAL" },
+      { title: "Cookies et traceurs, M'ANDAL" },
       { name: "description", content: "Les traceurs utilisés par M'ANDAL et comment t'y opposer." },
     ],
   }),

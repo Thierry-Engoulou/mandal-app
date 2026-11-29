@@ -28,7 +28,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/sujets")({
   component: avecGardeMajorite(EpreuvesBlanchesPage),
   head: () => ({
     meta: [
-      { title: "Épreuves blanches Mandal IA — M'ANDAL" },
+      { title: "Épreuves blanches Mandal IA, M'ANDAL" },
       {
         name: "description",
         content:
@@ -371,7 +371,7 @@ function HistoryItem({
         <ChevronDown className="size-4 shrink-0 -rotate-90" />
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">
-            {titre || `${epreuve.matiere} — ${epreuve.niveau}`}
+            {titre || `${epreuve.matiere}, ${epreuve.niveau}`}
           </p>
           <p className="truncate text-xs text-muted-foreground">
             {epreuve.matiere} · {epreuve.niveau} · {formatDuree(epreuve.duree_minutes)} ·{" "}

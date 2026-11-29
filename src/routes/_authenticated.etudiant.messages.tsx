@@ -22,7 +22,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/messages")({
   component: StudentMessagesPage,
   head: () => ({
     meta: [
-      { title: "Messages — MANDAL" },
+      { title: "Messages, MANDAL" },
       {
         name: "description",
         content: "Salons de matière et échanges avec tes enseignants sur MANDAL.",
@@ -199,7 +199,7 @@ function EpreuvesFils({
           <div className="space-y-2">
             {active ? (
               <p className="text-sm font-semibold text-foreground">
-                {active.titre} — {active.matiere}, {active.niveau}
+                {active.titre}, {active.matiere}, {active.niveau}
               </p>
             ) : null}
             <FilView

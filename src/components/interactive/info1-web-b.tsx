@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 import { RenduHtml } from "./info1-html";
 
-/** Informatique 1ère A, C et D — chapitres 16 et 17 : formulaires et feuilles de style. */
+/** Informatique 1ère A, C et D, chapitres 16 et 17 : formulaires et feuilles de style. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 16 — get ou post ?                                         */
+/* Chapitre 16, get ou post ?                                         */
 /* ------------------------------------------------------------------ */
 
 export function FormulaireHtml() {
@@ -166,7 +166,7 @@ export function FormulaireHtml() {
         <Verdict tone="ok">
           Avec <code>post</code>, les données voyagent dans le corps de la requête et
           n&apos;appa­raissent pas dans l&apos;adresse. Un mot de passe passe toujours en post.
-          Précision honnête : post cache les données, il ne les chiffre pas — pour une vraie
+          Précision honnête : post cache les données, il ne les chiffre pas, pour une vraie
           protection, il faut aussi que le site soit en https.
         </Verdict>
       )}
@@ -175,7 +175,7 @@ export function FormulaireHtml() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 16 — Les types de champs                                   */
+/* Chapitre 16, Les types de champs                                   */
 /* ------------------------------------------------------------------ */
 
 export function ChampsInput() {
@@ -249,7 +249,7 @@ export function ChampsInput() {
           <Verdict tone="bad">
             Avec trois <code>name</code> différents, les boutons ne forment plus un groupe : tu peux
             cocher les trois séries à la fois. C&apos;est l&apos;erreur de débutant la plus
-            fréquente — et c&apos;est le <code>name</code> identique qui regroupe, pas le type.
+            fréquente, et c&apos;est le <code>name</code> identique qui regroupe, pas le type.
           </Verdict>
         )}
       </div>
@@ -271,8 +271,8 @@ export function ChampsInput() {
         <p className="text-xs font-semibold">Radio contre checkbox, en une phrase</p>
         <p className="text-[11px] text-muted-foreground">
           <strong>Radio</strong> : un seul choix dans le groupe, et les champs du groupe partagent
-          le même <code>name</code> — une série, un niveau. <strong>Checkbox</strong> : chaque case
-          est indépendante, on peut en cocher plusieurs ou aucune — des options, une condition
+          le même <code>name</code> une série, un niveau. <strong>Checkbox</strong> : chaque case
+          est indépendante, on peut en cocher plusieurs ou aucune, des options, une condition
           acceptée. Un radio seul serait d&apos;ailleurs impossible à décocher, ce qui le rend
           inadapté à un « j&apos;accepte ».
         </p>
@@ -282,7 +282,7 @@ export function ChampsInput() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 16 — Assembler un formulaire complet                       */
+/* Chapitre 16, Assembler un formulaire complet                       */
 /* ------------------------------------------------------------------ */
 
 type PieceId = "nom" | "classe" | "mdp" | "presentation" | "submit";
@@ -394,7 +394,7 @@ export function FormulaireComplet() {
                 }
               >
                 {p.label}
-                {e === "dehors" ? " — hors du form" : ""}
+                {e === "dehors" ? " hors du form" : ""}
               </button>
             );
           })}
@@ -462,8 +462,8 @@ export function FormulaireComplet() {
       ) : (
         <Verdict tone="ok">
           Formulaire complet. Remarque la différence entre les deux attributs que chaque champ porte
-          : le <code>name</code> parle au <strong>serveur</strong> — c&apos;est l&apos;étiquette
-          d&apos;arrivée — et l&apos;<code>id</code> parle à la <strong>page</strong>, c&apos;est la
+          : le <code>name</code> parle au <strong>serveur</strong> c&apos;est l&apos;étiquette
+          d&apos;arrivée, et l&apos;<code>id</code> parle à la <strong>page</strong>, c&apos;est la
           cible du <code>label</code>. Ils portent souvent le même mot, mais ils ne servent pas à la
           même chose.
         </Verdict>
@@ -473,7 +473,7 @@ export function FormulaireComplet() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 17 — La syntaxe CSS                                        */
+/* Chapitre 17, La syntaxe CSS                                        */
 /* ------------------------------------------------------------------ */
 
 type Selecteur = "h1" | "p" | "classe" | "id" | "tous";
@@ -526,7 +526,7 @@ export function SyntaxeCss() {
   return (
     <div className="space-y-3">
       <Choice<Selecteur>
-        label="Sélecteur — QUI est visé"
+        label="Sélecteur, QUI est visé"
         value={sel}
         options={[
           { value: "h1", label: "h1" },
@@ -540,7 +540,7 @@ export function SyntaxeCss() {
 
       <Panel>
         <Choice<string>
-          label="color — la valeur"
+          label="color, la valeur"
           value={couleur}
           options={[
             { value: "#2563eb", label: "bleu" },
@@ -648,7 +648,7 @@ export function SyntaxeCss() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 17 — La cascade                                            */
+/* Chapitre 17, La cascade                                            */
 /* ------------------------------------------------------------------ */
 
 export function PlacementsCss() {
@@ -671,7 +671,7 @@ export function PlacementsCss() {
     priorite: string;
   }> = [
     {
-      nom: "CSS externe — style.css",
+      nom: "CSS externe, style.css",
       actif: externe,
       gagne: gagnant === "externe",
       code: "p { color: blue; }",
@@ -679,7 +679,7 @@ export function PlacementsCss() {
       priorite: "la plus faible",
     },
     {
-      nom: "CSS interne — <style> dans le head",
+      nom: "CSS interne, <style> dans le head",
       actif: interne,
       gagne: gagnant === "interne",
       code: "p { color: green; }",
@@ -687,7 +687,7 @@ export function PlacementsCss() {
       priorite: "intermédiaire",
     },
     {
-      nom: "CSS en ligne — attribut style",
+      nom: "CSS en ligne, attribut style",
       actif: enLigne,
       gagne: gagnant === "en ligne",
       code: '<p style="color: red;">',
@@ -749,7 +749,7 @@ export function PlacementsCss() {
               strokeWidth={r.gagne ? 2 : 1}
             />
             <text x={24} y={32 + k * 44} fontSize={10} fontWeight={700} fill={r.couleur}>
-              {r.nom} — priorité {r.priorite}
+              {r.nom}, priorité {r.priorite}
             </text>
             <text
               x={24}
@@ -813,7 +813,7 @@ export function PlacementsCss() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 17 — Habiller une page                                     */
+/* Chapitre 17, Habiller une page                                     */
 /* ------------------------------------------------------------------ */
 
 export function FeuilleStyle() {
@@ -921,7 +921,7 @@ p.encadre {
 
       <Panel>
         <Ctrl
-          label="padding — l'espace DEDANS"
+          label="padding, l'espace DEDANS"
           value={pad}
           min={0}
           max={40}
@@ -931,7 +931,7 @@ p.encadre {
           color={PALETTE.green}
         />
         <Ctrl
-          label="margin — l'espace DEHORS"
+          label="margin, l'espace DEHORS"
           value={mar}
           min={0}
           max={40}
@@ -1020,8 +1020,8 @@ p.encadre {
       </pre>
 
       <Panel>
-        <Stat label="padding" value={`${pad} px — dedans`} color={PALETTE.green} />
-        <Stat label="margin" value={`${mar} px — dehors`} color={PALETTE.orange} />
+        <Stat label="padding" value={`${pad} px, dedans`} color={PALETTE.green} />
+        <Stat label="margin" value={`${mar} px, dehors`} color={PALETTE.orange} />
       </Panel>
 
       <Verdict tone="ok">

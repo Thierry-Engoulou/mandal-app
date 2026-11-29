@@ -2,7 +2,7 @@ import { useState } from "react";
 import { PALETTE, Choice, Verdict } from "./controls";
 import { Citation, Qcm, type Question } from "./philo-noyau";
 
-/** Français 3ème — chapitres 17 et 18 : circonstancielles et discours rapporté. */
+/** Français 3ème, chapitres 17 et 18 : circonstancielles et discours rapporté. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Nommer la circonstancielle                                       */
@@ -19,7 +19,7 @@ const SENS: ReadonlyArray<{ value: SensCirc; label: string; question: string }> 
   { value: "opposition", label: "opposition", question: "malgré quoi ?" },
   { value: "condition", label: "condition", question: "à quelle condition ?" },
   { value: "comparaison", label: "comparaison", question: "comme quoi ?" },
-  { value: "autre", label: "ce n'est pas une circonstancielle", question: "—" },
+  { value: "autre", label: "ce n'est pas une circonstancielle", question: "-" },
 ];
 
 type PhraseCirc = {
@@ -87,7 +87,7 @@ const PHRASES_CIRC: ReadonlyArray<PhraseCirc> = [
     sens: "opposition",
     deplacee: "Le marché reste ouvert bien qu'il pleuve.",
     pourquoi:
-      "« Bien que » marque l'opposition, et commande le subjonctif — d'où « pleuve » et non « pleut ».",
+      "« Bien que » marque l'opposition, et commande le subjonctif, d'où « pleuve » et non « pleut ».",
   },
   {
     id: "c6",
@@ -174,7 +174,7 @@ const PHRASES_CIRC: ReadonlyArray<PhraseCirc> = [
     sens: "condition",
     deplacee: "À condition qu'il fasse beau, nous irons au marché.",
     pourquoi:
-      "Condition, et subjonctif — contrairement au « si » de condition, qui prend l'indicatif.",
+      "Condition, et subjonctif, contrairement au « si » de condition, qui prend l'indicatif.",
   },
   {
     id: "c14",
@@ -185,7 +185,7 @@ const PHRASES_CIRC: ReadonlyArray<PhraseCirc> = [
     sens: "consequence",
     deplacee: null,
     pourquoi:
-      "Conséquence réelle, donc indicatif. Si la même locution exprimait une intention — « range-le de sorte qu'on le trouve » — elle prendrait le subjonctif.",
+      "Conséquence réelle, donc indicatif. Si la même locution exprimait une intention, « range-le de sorte qu'on le trouve », elle prendrait le subjonctif.",
   },
   {
     id: "c15",
@@ -270,7 +270,7 @@ const PHRASES_CIRC: ReadonlyArray<PhraseCirc> = [
     sens: "autre",
     deplacee: null,
     pourquoi:
-      "PIÈGE : pronom relatif. La subordonnée complète le nom « maison », et le « dont » a une fonction — complément d'objet indirect de « ai parlé ».",
+      "PIÈGE : pronom relatif. La subordonnée complète le nom « maison », et le « dont » a une fonction, complément d'objet indirect de « ai parlé ».",
   },
   {
     id: "c23",
@@ -281,7 +281,7 @@ const PHRASES_CIRC: ReadonlyArray<PhraseCirc> = [
     sens: "opposition",
     deplacee: "Même s'il était malade, il a réussi.",
     pourquoi:
-      "Opposition, mais INDICATIF — parce que la locution contient « si ». Même sens que « bien que », mode opposé.",
+      "Opposition, mais INDICATIF, parce que la locution contient « si ». Même sens que « bien que », mode opposé.",
   },
   {
     id: "c24",
@@ -298,13 +298,13 @@ const PHRASES_CIRC: ReadonlyArray<PhraseCirc> = [
 
 const PHRASE_CIRC_VIDE: PhraseCirc = {
   id: "",
-  avant: "—",
-  subordonnee: "—",
+  avant: "-",
+  subordonnee: "-",
   apres: "",
-  conjonction: "—",
+  conjonction: "-",
   sens: "temps",
   deplacee: null,
-  pourquoi: "—",
+  pourquoi: "-",
 };
 
 export function NommerCirconstancielle() {
@@ -370,7 +370,7 @@ export function NommerCirconstancielle() {
               ? "La phrase tient : c'est bien une circonstancielle, elle complète la phrase entière."
               : p.sens === "autre"
                 ? "Le déplacement est impossible : relative et complétive ne se déplacent jamais. Ce n'en est donc pas une."
-                : "Le déplacement est impossible ici parce que la locution est coupée en deux — mais la nature ne change pas."}
+                : "Le déplacement est impossible ici parce que la locution est coupée en deux, mais la nature ne change pas."}
           </p>
         ) : null}
 
@@ -394,7 +394,7 @@ export function NommerCirconstancielle() {
               }}
             >
               {s.label}
-              {s.question !== "—" ? (
+              {s.question !== "-" ? (
                 <span className="ml-1 text-[10px] text-muted-foreground">{s.question}</span>
               ) : null}
             </button>
@@ -499,7 +499,7 @@ const CONJ_MODES: ReadonlyArray<ConjMode> = [
     infinitif: "pleuvoir",
     forme: "pleut",
     remarque:
-      "Même sens que « bien que », mode opposé — parce que la locution contient « si ». Mets les deux phrases côte à côte dans ton cahier.",
+      "Même sens que « bien que », mode opposé, parce que la locution contient « si ». Mets les deux phrases côte à côte dans ton cahier.",
     couple: "bien que",
   },
   {
@@ -585,7 +585,7 @@ const CONJ_MODES: ReadonlyArray<ConjMode> = [
     infinitif: "faire",
     forme: "fasse",
     remarque:
-      "Toutes les locutions de condition appellent le subjonctif, sauf « si » — qui prend l'indicatif.",
+      "Toutes les locutions de condition appellent le subjonctif, sauf « si », qui prend l'indicatif.",
   },
   {
     id: "k12",
@@ -620,7 +620,7 @@ const CONJ_MODES: ReadonlyArray<ConjMode> = [
     infinitif: "dormir",
     forme: "dormaient",
     remarque:
-      "« Tandis que » marque ici la simultanéité, parfois l'opposition — et dans les deux cas l'indicatif.",
+      "« Tandis que » marque ici la simultanéité, parfois l'opposition, et dans les deux cas l'indicatif.",
   },
   {
     id: "k15",
@@ -666,7 +666,7 @@ const CONJ_MODES: ReadonlyArray<ConjMode> = [
     infinitif: "arriver",
     forme: "arriverai",
     remarque:
-      "Temps, indicatif — et au futur, parce que la principale est au futur. Ne mets pas de subjonctif ici.",
+      "Temps, indicatif, et au futur, parce que la principale est au futur. Ne mets pas de subjonctif ici.",
   },
   {
     id: "k19",
@@ -695,14 +695,14 @@ const CONJ_MODES: ReadonlyArray<ConjMode> = [
 
 const CONJ_MODE_VIDE: ConjMode = {
   id: "",
-  conjonction: "—",
+  conjonction: "-",
   accompli: true,
   mode: "indicatif",
-  avant: "—",
+  avant: "-",
   apres: "",
-  infinitif: "—",
+  infinitif: "-",
   forme: "",
-  remarque: "—",
+  remarque: "-",
 };
 
 export function ModeCirconstancielle() {
@@ -741,7 +741,7 @@ export function ModeCirconstancielle() {
             value={fait ?? ""}
             options={[
               { value: "accompli", label: "accompli, réel" },
-              { value: "non", label: "non réalisé — voulu, craint, attendu" },
+              { value: "non", label: "non réalisé, voulu, craint, attendu" },
             ]}
             onChange={(v) => {
               if (v !== "") setFait(v);
@@ -872,7 +872,7 @@ export function ModeCirconstancielle() {
       <Citation auteur="quatre couples montés l'un contre l'autre">
         Avant que contre après que. Bien que contre même si. Pour que contre parce que. Si bien que
         contre de sorte que. Ils se ressemblent, ils sont voisins dans le dictionnaire, et ils
-        demandent des modes opposés — parce que l'un parle d'un fait accompli et l'autre non.
+        demandent des modes opposés, parce que l'un parle d'un fait accompli et l'autre non.
       </Citation>
     </div>
   );
@@ -936,7 +936,7 @@ const PHRASES_5: ReadonlyArray<Phrase5> = [
       {
         texte: "le chauffeur a pris le chemin",
         nature: "proposition principale",
-        fonction: "—",
+        fonction: "-",
       },
       {
         texte: "qui longe la rivière",
@@ -967,7 +967,7 @@ const PHRASES_5: ReadonlyArray<Phrase5> = [
       { mot: "retard.", role: "autre" },
     ],
     propositions: [
-      { texte: "Je crois", nature: "proposition principale", fonction: "—" },
+      { texte: "Je crois", nature: "proposition principale", fonction: "-" },
       {
         texte: "que nous arriverons avant la nuit",
         nature: "proposition subordonnée conjonctive complétive",
@@ -1017,12 +1017,12 @@ const PHRASES_5: ReadonlyArray<Phrase5> = [
       {
         texte:
           "Chaque famille reçoit cinq plants et une somme modeste, versée non pas le jour de la plantation, mais trois ans plus tard.",
-        nature: "proposition indépendante — la phrase est SIMPLE",
-        fonction: "—",
+        nature: "proposition indépendante, la phrase est SIMPLE",
+        fonction: "-",
       },
     ],
     commentaire:
-      "Le piège classique. La phrase est longue, elle a des virgules partout, elle semble complexe — et elle ne contient qu'un seul verbe conjugué. Beaucoup de candidats y inventent une subordonnée qui n'existe pas.",
+      "Le piège classique. La phrase est longue, elle a des virgules partout, elle semble complexe, et elle ne contient qu'un seul verbe conjugué. Beaucoup de candidats y inventent une subordonnée qui n'existe pas.",
   },
   {
     id: "b4",
@@ -1036,7 +1036,7 @@ const PHRASES_5: ReadonlyArray<Phrase5> = [
       { mot: "pourra.", role: "conj" },
     ],
     propositions: [
-      { texte: "Je sais", nature: "proposition principale", fonction: "—" },
+      { texte: "Je sais", nature: "proposition principale", fonction: "-" },
       {
         texte: "qu'il viendra",
         nature: "proposition subordonnée conjonctive complétive",
@@ -1049,7 +1049,7 @@ const PHRASES_5: ReadonlyArray<Phrase5> = [
       },
     ],
     commentaire:
-      "Phrase courte, trois propositions. Et une finesse : la circonstancielle dépend de la complétive, pas de la principale. On dit qu'elle est enchâssée au second degré — si tu le signales, le correcteur le remarque.",
+      "Phrase courte, trois propositions. Et une finesse : la circonstancielle dépend de la complétive, pas de la principale. On dit qu'elle est enchâssée au second degré, si tu le signales, le correcteur le remarque.",
   },
   {
     id: "b5",
@@ -1077,8 +1077,8 @@ const PHRASES_5: ReadonlyArray<Phrase5> = [
     propositions: [
       {
         texte: "Les habitants, ayant attendu six semaines, ont décidé d'agir eux-mêmes.",
-        nature: "proposition indépendante — la phrase est SIMPLE",
-        fonction: "—",
+        nature: "proposition indépendante, la phrase est SIMPLE",
+        fonction: "-",
       },
     ],
     commentaire:
@@ -1112,7 +1112,7 @@ const PHRASES_5: ReadonlyArray<Phrase5> = [
       {
         texte: "les ordures ne seraient pas là",
         nature: "proposition principale",
-        fonction: "—",
+        fonction: "-",
       },
       {
         texte: "que nous ramassons",
@@ -1139,7 +1139,7 @@ const PHRASES_5: ReadonlyArray<Phrase5> = [
       { mot: "commence.", role: "conj" },
     ],
     propositions: [
-      { texte: "Il faut", nature: "proposition principale, à verbe impersonnel", fonction: "—" },
+      { texte: "Il faut", nature: "proposition principale, à verbe impersonnel", fonction: "-" },
       {
         texte: "que nous partions",
         nature: "proposition subordonnée conjonctive complétive",
@@ -1169,7 +1169,7 @@ const PHRASES_5: ReadonlyArray<Phrase5> = [
       { mot: "pleuvait.", role: "conj" },
     ],
     propositions: [
-      { texte: "Le commerçant a fermé", nature: "proposition principale", fonction: "—" },
+      { texte: "Le commerçant a fermé", nature: "proposition principale", fonction: "-" },
       {
         texte: "dont je t'ai parlé",
         nature: "proposition subordonnée relative déterminative",
@@ -1186,7 +1186,7 @@ const PHRASES_5: ReadonlyArray<Phrase5> = [
   },
 ];
 
-const PHRASE_5_VIDE: Phrase5 = { id: "", jetons: [], propositions: [], commentaire: "—" };
+const PHRASE_5_VIDE: Phrase5 = { id: "", jetons: [], propositions: [], commentaire: "-" };
 
 export function QuestionCinqBepc() {
   const [i, setI] = useState(0);
@@ -1225,13 +1225,13 @@ export function QuestionCinqBepc() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        Les cinq gestes de l'épreuve, dans l'ordre. Commence par entourer les verbes conjugués — et
+        Les cinq gestes de l'épreuve, dans l'ordre. Commence par entourer les verbes conjugués, et
         rien d'autre.
       </p>
 
       <div className="rounded-lg border border-border bg-background p-3">
         <p className="text-[11px] font-semibold text-muted-foreground">
-          GESTE {geste} —{" "}
+          GESTE {geste},{" "}
           {geste === 1
             ? "entourer les verbes conjugués"
             : geste === 2
@@ -1268,7 +1268,7 @@ export function QuestionCinqBepc() {
 
         <p className="mt-2 text-[11px] text-muted-foreground">
           Verbes conjugués entourés : {entoures.length}
-          {tousTrouves ? ` — donc ${vrais.length} proposition${vrais.length > 1 ? "s" : ""}.` : "."}
+          {tousTrouves ? ` donc ${vrais.length} proposition${vrais.length > 1 ? "s" : ""}.` : "."}
         </p>
 
         {tousTrouves && geste === 1 ? (
@@ -1307,7 +1307,7 @@ export function QuestionCinqBepc() {
                       </span>{" "}
                       {pr.nature}
                     </p>
-                    {pr.fonction !== "—" ? (
+                    {pr.fonction !== "-" ? (
                       <p className="text-[11px]">
                         <span className="font-semibold" style={{ color: PALETTE.green }}>
                           Fonction :
@@ -1396,14 +1396,14 @@ const DIALOGUES: ReadonlyArray<DialoguePonct> = [
           "Le tiret marque chaque changement d'interlocuteur dans un dialogue, et il dispense de répéter les guillemets.",
       },
       {
-        avant: "— Je ne pars pas à moitié vide",
+        avant: "Je ne pars pas à moitié vide",
         bon: "virgule",
         apres: " répondit le chauffeur.",
         pourquoi:
           "La virgule précède toujours l'incise. Sans elle, la phrase ne tient pas. Et note l'inversion du sujet : « répondit le chauffeur ».",
       },
       {
-        avant: "— Alors remboursez-nous",
+        avant: "Alors remboursez-nous",
         bon: "virgule",
         apres: " lança le passager.",
         pourquoi: "Même règle : virgule avant l'incise.",
@@ -1438,7 +1438,7 @@ const DIALOGUES: ReadonlyArray<DialoguePonct> = [
         pourquoi: "Virgule à l'intérieur des guillemets, avant l'incise.",
       },
       {
-        avant: "— Et personne n'a écrit à la mairie",
+        avant: "Et personne n'a écrit à la mairie",
         bon: "interro",
         apres: "",
         pourquoi:
@@ -1467,14 +1467,14 @@ const DIALOGUES: ReadonlyArray<DialoguePonct> = [
         pourquoi: "Point d'interrogation à l'intérieur des guillemets.",
       },
       {
-        avant: "— Non",
+        avant: "Non",
         bon: "virgule",
         apres: " expliqua l'élève, parce qu'on n'y met ni viande ni poisson.",
         pourquoi:
-          "Virgule avant l'incise, et l'incise peut couper la réplique en deux — on remet alors une virgule après.",
+          "Virgule avant l'incise, et l'incise peut couper la réplique en deux, on remet alors une virgule après.",
       },
       {
-        avant: "— Vous permettez que j'en prenne",
+        avant: "Vous permettez que j'en prenne",
         bon: "interro",
         apres: "",
         pourquoi: "Question, donc point d'interrogation.",
@@ -1490,7 +1490,7 @@ const DIALOGUES: ReadonlyArray<DialoguePonct> = [
 
 const DIALOGUE_VIDE: DialoguePonct = {
   id: "",
-  titre: "—",
+  titre: "-",
   trous: [],
   verbesRepetes: 0,
   propositionsVerbes: [],
@@ -1603,7 +1603,7 @@ export function PonctuerDialogue() {
       ) : (
         <div className="rounded-lg border border-border bg-background p-3">
           <p className="text-xs font-semibold text-foreground">
-            {d.titre} — ce dialogue employait {d.verbesRepetes} fois le même verbe de parole
+            {d.titre}, ce dialogue employait {d.verbesRepetes} fois le même verbe de parole
           </p>
           <div className="mt-2 space-y-1.5">
             {d.propositionsVerbes.map((v) => (
@@ -1717,7 +1717,7 @@ const PHRASES_DI: ReadonlyArray<PhraseDI> = [
         nom: "1. ponctuation et subordonnant",
         texte: "Elle m'a demandé si as-tu fini ton devoir.",
         changes: ["si"],
-        note: "Question TOTALE — elle appelle oui ou non — donc le subordonnant est « si ». Et le point d'interrogation disparaît : une question rapportée n'est plus une question.",
+        note: "Question TOTALE, elle appelle oui ou non, donc le subordonnant est « si ». Et le point d'interrogation disparaît : une question rapportée n'est plus une question.",
       },
       {
         nom: "2. pronoms et ordre",
@@ -1878,9 +1878,9 @@ const PHRASE_DI_VIDE: PhraseDI = {
   id: "",
   type: "declaration",
   introducteurPresent: false,
-  direct: "—",
+  direct: "-",
   etapes: [],
-  final: "—",
+  final: "-",
 };
 
 export function DirectIndirect() {
@@ -2003,7 +2003,7 @@ const EPISODES: ReadonlyArray<Episode> = [
     titre: "Le car qui ne part pas",
     versions: {
       direct:
-        "— Vous aviez dit six heures ! cria le passager.\n— Je ne pars pas à moitié vide, répondit le chauffeur.",
+        "Vous aviez dit six heures ! cria le passager.\n, Je ne pars pas à moitié vide, répondit le chauffeur.",
       indirect:
         "Le passager rappela au chauffeur qu'il avait annoncé six heures, et celui-ci répondit qu'il ne partirait pas à moitié vide.",
       libre:
@@ -2056,7 +2056,7 @@ const EPISODES: ReadonlyArray<Episode> = [
     titre: "La dispute du marché",
     versions: {
       direct:
-        "— Ce prix-là, je ne le paierai pas.\n— Alors allez voir ailleurs, madame.\n— Comptez sur moi.",
+        "Ce prix-là, je ne le paierai pas.\n, Alors allez voir ailleurs, madame.\n, Comptez sur moi.",
       indirect:
         "La cliente déclara qu'elle ne paierait pas ce prix ; la vendeuse lui conseilla d'aller voir ailleurs, et elle répondit qu'elle n'y manquerait pas.",
       libre:
@@ -2074,8 +2074,8 @@ const EPISODES: ReadonlyArray<Episode> = [
 
 const EPISODE_VIDE: Episode = {
   id: "",
-  titre: "—",
-  versions: { direct: "—", indirect: "—", libre: "—", narrativise: "—" },
+  titre: "-",
+  versions: { direct: "-", indirect: "-", libre: "-", narrativise: "-" },
   mesures: {
     direct: { longueur: 0, distance: 0 },
     indirect: { longueur: 0, distance: 0 },
@@ -2101,7 +2101,7 @@ const IDENTIFIER: ReadonlyArray<Question> = [
   },
   {
     id: "fd2",
-    enonce: "« — Vous aviez dit six heures ! cria le passager. » Quelle forme ?",
+    enonce: "« Vous aviez dit six heures ! cria le passager. » Quelle forme ?",
     options: [
       {
         texte: "Direct",
@@ -2122,7 +2122,7 @@ const IDENTIFIER: ReadonlyArray<Question> = [
         texte: "Indirect libre",
         bonne: true,
         retour:
-          "Ni guillemets, ni subordonnée, ni verbe introducteur. Troisième personne et conditionnel — les temps de l'indirect — mais la phrase nominale « Sept heures passées » et le « tout le monde le savait » viennent du personnage. Effet : la distance disparaît.",
+          "Ni guillemets, ni subordonnée, ni verbe introducteur. Troisième personne et conditionnel, les temps de l'indirect, mais la phrase nominale « Sept heures passées » et le « tout le monde le savait » viennent du personnage. Effet : la distance disparaît.",
       },
       { texte: "Narrativisé", bonne: false, retour: "Rien n'est résumé : nous suivons la pensée." },
       {
@@ -2141,7 +2141,7 @@ const IDENTIFIER: ReadonlyArray<Question> = [
         texte: "Indirect",
         bonne: true,
         retour:
-          "Verbe introducteur « expliqua », subordonnées en « que », troisième personne, concordance des temps. Effet : la mise à distance — le contenu est précis, mais on n'entend plus la voix.",
+          "Verbe introducteur « expliqua », subordonnées en « que », troisième personne, concordance des temps. Effet : la mise à distance, le contenu est précis, mais on n'entend plus la voix.",
       },
       { texte: "Direct", bonne: false, retour: "Aucun guillemet, aucun tiret." },
       {
@@ -2156,7 +2156,7 @@ const IDENTIFIER: ReadonlyArray<Question> = [
     enonce: "« Elle refusa. » Quelle forme, et quel effet ?",
     options: [
       {
-        texte: "Narrativisé — il accélère et passe sur ce qui ne compte pas",
+        texte: "Narrativisé, il accélère et passe sur ce qui ne compte pas",
         bonne: true,
         retour:
           "Deux mots pour un échange qui a pu durer dix minutes. C'est l'outil de l'accélération du récit.",
@@ -2193,7 +2193,7 @@ const IDENTIFIER: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Parce qu'il supprime la distance avec le personnage sans casser le récit — et parce qu'il est ambigu : on ne sait pas toujours si c'est le narrateur qui juge ou le personnage qui pense",
+          "Parce qu'il supprime la distance avec le personnage sans casser le récit, et parce qu'il est ambigu : on ne sait pas toujours si c'est le narrateur qui juge ou le personnage qui pense",
         bonne: true,
         retour: "Cette ambiguïté est sa force, et un auteur ironique s'en sert beaucoup.",
       },
@@ -2239,7 +2239,7 @@ const IDENTIFIER: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Indirect libre : troisième personne et conditionnel, mais vocabulaire et rythme de la parole — « voilà tout » n'est pas du narrateur",
+          "Indirect libre : troisième personne et conditionnel, mais vocabulaire et rythme de la parole, « voilà tout » n'est pas du narrateur",
         bonne: true,
         retour:
           "C'est le critère décisif : un vocabulaire qui n'est pas celui du narrateur mais du personnage.",
@@ -2345,7 +2345,7 @@ export function FormesDiscours() {
 
           <p className="mt-2 text-[11px] text-muted-foreground">
             {forme === "direct"
-              ? "Le direct ralentit et met dans la scène : à employer au moment important — la dispute, l'aveu, la décision."
+              ? "Le direct ralentit et met dans la scène : à employer au moment important, la dispute, l'aveu, la décision."
               : forme === "indirect"
                 ? "L'indirect met à distance tout en restant précis : pour les échanges utiles mais sans relief."
                 : forme === "libre"
@@ -2371,7 +2371,7 @@ export function FormesDiscours() {
           conclusion={
             <Citation auteur="les quatre formes racontent le même épisode">
               Un car qui ne part pas, raconté quatre fois. L'auteur choisit chaque fois selon ce
-              qu'il veut faire ressentir — et c'est exactement le choix que tu auras à faire dans ta
+              qu'il veut faire ressentir, et c'est exactement le choix que tu auras à faire dans ta
               rédaction.
             </Citation>
           }

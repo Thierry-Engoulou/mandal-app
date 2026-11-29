@@ -3,10 +3,10 @@ import { Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 import { JeuClassement } from "./info1-jeux";
 import { JeuFiche } from "./inf7-noyau";
 
-/** Informatique Terminale C et D — chapitres 1 et 2 : environnement et fonctionnement. */
+/** Informatique Terminale C et D, chapitres 1 et 2 : environnement et fonctionnement. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Personnel, d'organisation ou de contrôle-commande ?    */
+/* Chapitre 1, Personnel, d'organisation ou de contrôle-commande ?    */
 /* ------------------------------------------------------------------ */
 
 export function TypesSystemes() {
@@ -98,7 +98,7 @@ export function TypesSystemes() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Lire une fiche de périphérique                         */
+/* Chapitre 1, Lire une fiche de périphérique                         */
 /* ------------------------------------------------------------------ */
 
 const IMPRIMANTES = [
@@ -223,7 +223,7 @@ export function FichePeripherique() {
         </div>
         <p className="text-[11px] text-muted-foreground">
           Les unités, dans l&apos;ordre : <strong>ppm</strong>, pages par minute, pour la vitesse ;{" "}
-          <strong>ppp</strong> — ou <em>dpi</em> — points par pouce, pour la finesse ; et le coût en
+          <strong>ppp</strong> ou <em>dpi</em> points par pouce, pour la finesse ; et le coût en
           francs pour {pages} pages. Les durées sont des minutes d&apos;impression continue.
         </p>
 
@@ -251,7 +251,7 @@ export function FichePeripherique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Logiciels de base, d'application, procédures           */
+/* Chapitre 1, Logiciels de base, d'application, procédures           */
 /* ------------------------------------------------------------------ */
 
 export function TypesLogiciels() {
@@ -326,7 +326,7 @@ export function TypesLogiciels() {
           enonce: "Le mode opératoire affiché près du photocopieur de la salle des professeurs.",
           bonne: "proc",
           pourquoi:
-            "Encore une procédure. Retiens qu'un système informatique comprend du matériel, des logiciels, des données, du personnel — et des procédures.",
+            "Encore une procédure. Retiens qu'un système informatique comprend du matériel, des logiciels, des données, du personnel, et des procédures.",
         },
       ]}
     />
@@ -334,7 +334,7 @@ export function TypesLogiciels() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 2 — Ouvrir le boîtier                                      */
+/* Chapitre 2, Ouvrir le boîtier                                      */
 /* ------------------------------------------------------------------ */
 
 const COMPOSANTS = [
@@ -466,7 +466,7 @@ export function CarteMere() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 2 — Le périphérique qui refuse de fonctionner              */
+/* Chapitre 2, Le périphérique qui refuse de fonctionner              */
 /* ------------------------------------------------------------------ */
 
 const PANNES_PERIPH = [
@@ -648,9 +648,8 @@ export function PilotePeripherique() {
 
       {rep === null ? (
         <Verdict tone="warn">
-          Fais au moins deux vérifications avant de te prononcer. Le test par substitution — un
-          autre câble, un autre périphérique — tranche plus vite que n&apos;importe quelle
-          hypothèse.
+          Fais au moins deux vérifications avant de te prononcer. Le test par substitution, un autre
+          câble, un autre périphérique, tranche plus vite que n&apos;importe quelle hypothèse.
         </Verdict>
       ) : juste ? (
         <Verdict tone="ok">Exact. {p.reponse}</Verdict>
@@ -669,7 +668,7 @@ export function PilotePeripherique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 2 — Lire une fiche technique de revendeur                  */
+/* Chapitre 2, Lire une fiche technique de revendeur                  */
 /* ------------------------------------------------------------------ */
 
 const LIGNES_FICHE = [
@@ -714,7 +713,7 @@ const LIGNES_FICHE = [
     texte: "Alimentation 450 W, rendement 80 PLUS",
     compo: "Bloc d'alimentation",
     unite: "watt (W)",
-    sens: "450 watts disponibles pour toute la machine. Si l'on ajoute plus tard une carte graphique dédiée, ces 450 W deviendront vite la limite — et la machine redémarrera au hasard sous charge.",
+    sens: "450 watts disponibles pour toute la machine. Si l'on ajoute plus tard une carte graphique dédiée, ces 450 W deviendront vite la limite, et la machine redémarrera au hasard sous charge.",
   },
 ] as const;
 
@@ -757,7 +756,7 @@ const USAGES = [
     label: "Montage vidéo",
     gagnante: "b",
     pourquoi:
-      "Six cœurs et une carte graphique dédiée : le montage vidéo exploite les deux. Mais le disque dur de B est son point faible — il faudra ajouter un SSD, et les 8 Go de mémoire seront justes.",
+      "Six cœurs et une carte graphique dédiée : le montage vidéo exploite les deux. Mais le disque dur de B est son point faible, il faudra ajouter un SSD, et les 8 Go de mémoire seront justes.",
   },
 ] as const;
 
@@ -879,7 +878,7 @@ export function FicheTechnique() {
               options: ["volt", "watt", "ampère"],
               bonne: "watt",
               pourquoi:
-                "Le watt mesure une puissance. Le volt mesure une tension — 220 V à la prise.",
+                "Le watt mesure une puissance. Le volt mesure une tension, 220 V à la prise.",
             },
             {
               id: "f5",

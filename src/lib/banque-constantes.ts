@@ -119,9 +119,9 @@ const CLASSE_PAR_TYPE: Partial<Record<string, string>> = {
 };
 
 export const SOURCE_PAR_TYPE: Partial<Record<string, string>> = {
-  BEPC: "MINESEC — examens officiels",
-  CAP: "MINESEC — examens officiels",
-  Probatoire: "MINESEC — examens officiels",
+  BEPC: "MINESEC, examens officiels",
+  CAP: "MINESEC, examens officiels",
+  Probatoire: "MINESEC, examens officiels",
   Baccalauréat: "Office du Baccalauréat du Cameroun (OBC)",
   "Brevet de technicien (BT)": "Office du Baccalauréat du Cameroun (OBC)",
   "GCE O Level": "Cameroon GCE Board",
@@ -152,7 +152,7 @@ export const META_VIDE: MetaEpreuve = {
   description: "",
 };
 
-/** Titre lisible à partir des informations : « Baccalauréat D 2023 — Mathématiques ». */
+/** Titre lisible à partir des informations : « Baccalauréat D 2023, Mathématiques ». */
 export function titreAuto(
   m: Pick<MetaEpreuve, "type_examen" | "serie" | "annee" | "matiere" | "classe">,
 ) {
@@ -160,7 +160,7 @@ export function titreAuto(
     m.type_examen === "Séquence / Devoir"
       ? [m.classe ? `Devoir de ${m.classe}` : "Devoir", m.annee]
       : [m.type_examen, m.serie, m.annee];
-  return [examen.filter(Boolean).join(" "), m.matiere].filter(Boolean).join(" — ");
+  return [examen.filter(Boolean).join(" "), m.matiere].filter(Boolean).join(" ");
 }
 
 export const sansAccents = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "");

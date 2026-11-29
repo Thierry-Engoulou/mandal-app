@@ -5,7 +5,7 @@ import { PALETTE, Verdict } from "./controls";
  *  Ce fichier n'enregistre aucune simulation : il fournit les moteurs
  *  que les cinq modules réemploient.
  *
- *  Les mécaniques générales — trier, enchaîner des étapes, répondre à un QCM —
+ *  Les mécaniques générales, trier, enchaîner des étapes, répondre à un QCM,
  *  viennent de philo-noyau.tsx. Ici vivent les trois moteurs propres à la
  *  langue : transformer une phrase, surligner dans un texte, conjuguer. */
 
@@ -51,10 +51,10 @@ export type Transformation = {
 
 const TRANSFO_VIDE: Transformation = {
   id: "",
-  consigne: "—",
-  depart: "—",
+  consigne: "-",
+  depart: "-",
   attendues: [],
-  explication: "—",
+  explication: "-",
 };
 
 export function Transformer({
@@ -205,7 +205,7 @@ export type Releve = {
   bilan: string;
 };
 
-const RELEVE_VIDE: Releve = { id: "", consigne: "—", jetons: [], combien: 0, bilan: "—" };
+const RELEVE_VIDE: Releve = { id: "", consigne: "-", jetons: [], combien: 0, bilan: "-" };
 
 export function Surligner({
   consigne,
@@ -344,7 +344,7 @@ export function Surligner({
                   className="text-[11px] leading-snug"
                   style={{ color: j.bon ? PALETTE.green : PALETTE.red }}
                 >
-                  <span className="font-semibold">{j.mot}</span> — {j.pourquoi}
+                  <span className="font-semibold">{j.mot}</span> {j.pourquoi}
                 </li>
               );
             })}
@@ -373,9 +373,9 @@ export type Conjugaison = {
 
 const CONJ_VIDE: Conjugaison = {
   id: "",
-  verbe: "—",
-  temps: "—",
-  groupe: "—",
+  verbe: "-",
+  temps: "-",
+  groupe: "-",
   formes: ["", "", "", "", "", ""],
 };
 
@@ -424,7 +424,7 @@ export function Conjuguer({
 
       <div className="rounded-lg border border-border bg-background p-3">
         <p className="text-sm font-semibold text-foreground">
-          {c.verbe} <span className="font-normal text-muted-foreground">— {c.temps}</span>
+          {c.verbe} <span className="font-normal text-muted-foreground">{c.temps}</span>
         </p>
         <p className="text-[11px] italic text-muted-foreground">{c.groupe}</p>
 

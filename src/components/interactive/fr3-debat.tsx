@@ -2,7 +2,7 @@ import { useState } from "react";
 import { PALETTE, Choice, Ctrl, Verdict } from "./controls";
 import { Citation } from "./philo-noyau";
 
-/** Français 3ème — chapitres 15 et 16 : expression écrite et orale. */
+/** Français 3ème, chapitres 15 et 16 : expression écrite et orale. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Du récit à l'argument                                            */
@@ -247,12 +247,12 @@ const TEMOIGNAGES: ReadonlyArray<Temoignage> = [
 
 const TEMOIGNAGE_VIDE: Temoignage = {
   id: "",
-  titre: "—",
-  brut: "—",
+  titre: "-",
+  brut: "-",
   flous: [],
   jugements: [],
-  conclusionAttendue: "—",
-  reecriture: "—",
+  conclusionAttendue: "-",
+  reecriture: "-",
 };
 
 export function TemoignageArgument() {
@@ -315,7 +315,7 @@ export function TemoignageArgument() {
                   <span className="font-semibold" style={{ color: PALETTE.red }}>
                     « {f.mot} »
                   </span>
-                  <span className="ml-1 text-muted-foreground">— {f.demande}</span>
+                  <span className="ml-1 text-muted-foreground">{f.demande}</span>
                 </p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {f.exemples.map((ex) => (
@@ -355,7 +355,7 @@ export function TemoignageArgument() {
           <div className="mt-3 space-y-2">
             <p className="text-[11px] text-muted-foreground">
               Clique sur les jugements répétés pour les retirer. Ce sont des opinions, pas un
-              témoignage — et l'hyperbole affaiblit au lieu de renforcer.
+              témoignage, et l'hyperbole affaiblit au lieu de renforcer.
             </p>
             <div className="flex flex-wrap gap-1.5">
               {t.jugements.map((j, k) => {
@@ -462,7 +462,7 @@ export function TemoignageArgument() {
 
       <Citation auteur="aucun mot plus savant que dans l'original">
         La réécriture n'emploie pas un vocabulaire plus riche. Elle a une date, un lieu, une
-        distance, un fait vérifiable — et deux phrases au présent qui disent ce que le récit prouve.
+        distance, un fait vérifiable, et deux phrases au présent qui disent ce que le récit prouve.
         C'est tout l'écart entre une plainte et un argument.
       </Citation>
     </div>
@@ -549,7 +549,7 @@ const SUJETS_PLAN: ReadonlyArray<SujetPlan> = [
           "Chacun a ses raisons, et il faut respecter toutes les opinions. L'essentiel est de trouver un équilibre.",
         bonne: false,
         retour:
-          "C'est le refus de trancher, le second piège — et la phrase la plus faible qu'on puisse écrire dans une copie.",
+          "C'est le refus de trancher, le second piège, et la phrase la plus faible qu'on puisse écrire dans une copie.",
       },
     ],
   },
@@ -614,10 +614,10 @@ const SUJETS_PLAN: ReadonlyArray<SujetPlan> = [
     syntheses: [
       {
         texte:
-          "Le vrai problème n'est pas la moto, c'est l'absence de transport public dans les quartiers périphériques. Les encadrer — casque, immatriculation, zones réservées — traiterait le danger sans supprimer le revenu ; l'interdiction ne viendrait qu'en dernier, et seulement là où une autre solution existe.",
+          "Le vrai problème n'est pas la moto, c'est l'absence de transport public dans les quartiers périphériques. Les encadrer, casque, immatriculation, zones réservées, traiterait le danger sans supprimer le revenu ; l'interdiction ne viendrait qu'en dernier, et seulement là où une autre solution existe.",
         bonne: true,
         retour:
-          "Elle prend position — encadrer plutôt qu'interdire — et elle dit À QUELLE CONDITION l'autre solution deviendrait acceptable. C'est cela, dépasser.",
+          "Elle prend position, encadrer plutôt qu'interdire, et elle dit À QUELLE CONDITION l'autre solution deviendrait acceptable. C'est cela, dépasser.",
       },
       {
         texte:
@@ -679,7 +679,7 @@ const SUJETS_PLAN: ReadonlyArray<SujetPlan> = [
           "La vraie question n'est pas de savoir s'il faut ramasser, mais ce que l'on fait de ce ramassage : une collecte menée en silence excuse l'inaction, une collecte comptée, affichée et adressée à la mairie l'accuse.",
         bonne: true,
         retour:
-          "Le déplacement est net : de « faut-il ramasser » à « que fait-on du ramassage ». Et elle tranche — documenté et adressé, le geste devient une pression.",
+          "Le déplacement est net : de « faut-il ramasser » à « que fait-on du ramassage ». Et elle tranche, documenté et adressé, le geste devient une pression.",
       },
       {
         texte:
@@ -708,7 +708,7 @@ const SUJETS_PLAN: ReadonlyArray<SujetPlan> = [
       },
       {
         texte:
-          "Celui qui ne lit que des textes courts ne sait plus écrire des textes longs — et c'est exactement ce que le BEPC demande.",
+          "Celui qui ne lit que des textes courts ne sait plus écrire des textes longs, et c'est exactement ce que le BEPC demande.",
         force: 3,
       },
     ],
@@ -739,7 +739,7 @@ const SUJETS_PLAN: ReadonlyArray<SujetPlan> = [
           "La question n'est pas de juger les familles mais de regarder ce qui les contraint : tant que la scolarité coûte plus qu'elle ne rapporte à court terme, aucune interdiction ne suffira. Rendre l'école gratuite et nourrir les élèves coûte moins qu'une génération perdue.",
         bonne: true,
         retour:
-          "Elle refuse le faux débat — pour ou contre — et nomme la cause économique, puis elle tranche sur la mesure à prendre.",
+          "Elle refuse le faux débat, pour ou contre, et nomme la cause économique, puis elle tranche sur la mesure à prendre.",
       },
       {
         texte: "Il faut interdire le travail des enfants tout en comprenant les familles pauvres.",
@@ -817,8 +817,8 @@ const SUJETS_PLAN: ReadonlyArray<SujetPlan> = [
 
 const SUJET_PLAN_VIDE: SujetPlan = {
   id: "",
-  enonce: "—",
-  verbe: "—",
+  enonce: "-",
+  verbe: "-",
   plan: "thematique",
   arguments: [],
 };
@@ -960,7 +960,7 @@ export function PlanDialectique() {
             {s.syntheses !== undefined && ordreComplet ? (
               <div className="rounded-md border border-border/60 p-2.5">
                 <p className="text-xs font-semibold text-foreground">
-                  Trois synthèses possibles. Deux sont des pièges — trouve celle qui déplace la
+                  Trois synthèses possibles. Deux sont des pièges, trouve celle qui déplace la
                   question.
                 </p>
                 <div className="mt-1.5 space-y-1.5">
@@ -1009,7 +1009,7 @@ export function PlanDialectique() {
 
       <Citation auteur="ce qu'une synthèse n'est pas">
         Ce n'est pas un résumé des deux parties, et ce n'est pas un refus de trancher. Une synthèse
-        tranche, en disant à quelle condition — et elle cherche l'angle que ni la thèse ni
+        tranche, en disant à quelle condition, et elle cherche l'angle que ni la thèse ni
         l'antithèse n'avait vu.
       </Citation>
     </div>
@@ -1094,10 +1094,10 @@ const SUJETS_REDACTION: ReadonlyArray<SujetRedaction> = [
 
 const SUJET_REDACTION_VIDE: SujetRedaction = {
   id: "",
-  enonce: "—",
-  consigne: "—",
+  enonce: "-",
+  consigne: "-",
   plan: "thematique",
-  problemeModele: "—",
+  problemeModele: "-",
 };
 
 const FAUTES_COUTEUSES: ReadonlyArray<{ id: string; titre: string; detail: string }> = [
@@ -1227,7 +1227,7 @@ export function RedactionArgumentee() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        L'épreuve en conditions. Le brouillon d'abord — dix minutes, et elles sont décisives —, la
+        L'épreuve en conditions. Le brouillon d'abord, dix minutes, et elles sont décisives, la
         rédaction ensuite, la note enfin, sur les trois critères officiels.
       </p>
 
@@ -1263,7 +1263,7 @@ export function RedactionArgumentee() {
               }}
             >
               {verbeSouligne
-                ? `fait — la consigne impose le plan ${s.plan === "thematique" ? "thématique" : "dialectique"}`
+                ? `fait, la consigne impose le plan ${s.plan === "thematique" ? "thématique" : "dialectique"}`
                 : "1. Souligner le verbe de la consigne"}
             </button>
 
@@ -1279,7 +1279,7 @@ export function RedactionArgumentee() {
               />
               {probleme.length > 0 && !problemePose ? (
                 <p className="mt-0.5 text-[11px]" style={{ color: PALETTE.orange }}>
-                  Une question se termine par un point d'interrogation, et elle reformule — elle ne
+                  Une question se termine par un point d'interrogation, et elle reformule, elle ne
                   recopie pas.
                 </p>
               ) : null}
@@ -1299,7 +1299,7 @@ export function RedactionArgumentee() {
                         list.map((x, j) => (j === k ? { arg: e.target.value, ex: x.ex } : x)),
                       )
                     }
-                    placeholder={`argument ${k + 1} — général`}
+                    placeholder={`argument ${k + 1}, général`}
                     className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground"
                   />
                   <input
@@ -1309,7 +1309,7 @@ export function RedactionArgumentee() {
                         list.map((x, j) => (j === k ? { arg: x.arg, ex: e.target.value } : x)),
                       )
                     }
-                    placeholder={`exemple ${k + 1} — lieu, date, chiffre`}
+                    placeholder={`exemple ${k + 1}, lieu, date, chiffre`}
                     className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground"
                   />
                 </div>
@@ -1399,7 +1399,7 @@ export function RedactionArgumentee() {
                 nom: "cohérence de l'organisation",
                 ok: aIntro && aConnecteurs >= 2,
                 detail:
-                  "Introduction, parties distinctes, conclusion — et des connecteurs qui les rendent visibles.",
+                  "Introduction, parties distinctes, conclusion, et des connecteurs qui les rendent visibles.",
               },
               {
                 nom: "correction linguistique",
@@ -1454,7 +1454,7 @@ export function RedactionArgumentee() {
 
       <Citation auteur="le brouillon n'est pas du temps perdu">
         Dix minutes de brouillon donnent un plan, une question et quatre couples argument-exemple.
-        Sans lui, on écrit trente lignes en cherchant quoi dire — et cela se lit.
+        Sans lui, on écrit trente lignes en cherchant quoi dire, et cela se lit.
       </Citation>
     </div>
   );
@@ -1571,16 +1571,16 @@ const SUJETS_ORAL: ReadonlyArray<SujetOral> = [
     positionModele:
       "Je pense qu'il ne faut pas les juger, mais regarder ce que l'école leur coûte.",
     chuteModele:
-      "On ne choisit pas entre l'école et le repas. On subit ce choix — et c'est à nous de le supprimer.",
+      "On ne choisit pas entre l'école et le repas. On subit ce choix, et c'est à nous de le supprimer.",
   },
 ];
 
 const SUJET_ORAL_VIDE: SujetOral = {
   id: "",
-  enonce: "—",
-  accrocheModele: "—",
-  positionModele: "—",
-  chuteModele: "—",
+  enonce: "-",
+  accrocheModele: "-",
+  positionModele: "-",
+  chuteModele: "-",
 };
 
 export function InterventionOrale() {
@@ -1623,22 +1623,22 @@ export function InterventionOrale() {
             [
               {
                 cle: "accroche" as const,
-                label: "1. L'accroche — un fait, un chiffre, une question",
+                label: "1. L'accroche, un fait, un chiffre, une question",
                 modele: s.accrocheModele,
               },
               {
                 cle: "position" as const,
-                label: "2. La position — ce que tu défends, en une phrase",
+                label: "2. La position, ce que tu défends, en une phrase",
                 modele: s.positionModele,
               },
               {
                 cle: "arguments" as const,
-                label: "3. Les arguments — deux, annoncés et séparés",
+                label: "3. Les arguments, deux, annoncés et séparés",
                 modele: "Et je dis cela pour deux raisons. D'abord… Ensuite…",
               },
               {
                 cle: "chute" as const,
-                label: "4. La chute — la phrase qui reste",
+                label: "4. La chute, la phrase qui reste",
                 modele: s.chuteModele,
               },
             ] as const
@@ -1683,7 +1683,7 @@ export function InterventionOrale() {
               }}
             >
               durée estimée : {Math.floor(secondes / 60)} min {secondes % 60} s
-              {secondes > 130 ? " — tu dépasses les deux minutes" : ""}
+              {secondes > 130 ? " tu dépasses les deux minutes" : ""}
             </span>
           ) : null}
           <span
@@ -1758,7 +1758,7 @@ export function InterventionOrale() {
                 {motsTraques}, soit {part} %.{" "}
               </span>
               {part >= 15
-                ? "Un quart de mots vides : c'est la proportion d'une intervention improvisée. Remplace chaque hésitation par un silence — c'est le même temps, et ce n'est pas le même effet."
+                ? "Un quart de mots vides : c'est la proportion d'une intervention improvisée. Remplace chaque hésitation par un silence, c'est le même temps, et ce n'est pas le même effet."
                 : part > 0
                   ? "C'est tenable, mais chaque tic retiré rend la phrase suivante plus nette."
                   : "Non parce qu'on n'hésite jamais, mais parce qu'on a appris à remplacer l'hésitation par un silence."}
@@ -1782,7 +1782,7 @@ export function InterventionOrale() {
       </div>
 
       <Citation auteur="ce qu'il faut supprimer, et qu'on n'ose pas">
-        Les excuses d'entrée — « je ne suis pas très bon pour parler », « je n'ai pas eu le temps de
+        Les excuses d'entrée, « je ne suis pas très bon pour parler », « je n'ai pas eu le temps de
         préparer ». Elles ne te protègent pas : elles préviennent l'auditoire qu'il peut t'écouter
         distraitement.
       </Citation>
@@ -1872,7 +1872,7 @@ const REPLIQUES: ReadonlyArray<Replique> = [
     modele:
       "Je crois que nous ne parlons pas du même problème. Toi tu parles du ramassage, moi je parle de la collecte en amont. Reprenons d'abord ce point.",
     commentaire:
-      "« Tu n'as rien compris » attaque la personne. La version corrigée transforme l'accusation en malentendu à lever — et c'en est souvent un.",
+      "« Tu n'as rien compris » attaque la personne. La version corrigée transforme l'accusation en malentendu à lever, et c'en est souvent un.",
   },
   {
     id: "rp6",
@@ -1975,7 +1975,7 @@ const REPLIQUES: ReadonlyArray<Replique> = [
     modele:
       "Il y a deux choses que je n'arrive pas à faire tenir ensemble : tu dis que la commune doit agir, et que les habitants doivent ramasser. Comment les concilies-tu ?",
     commentaire:
-      "On a remplacé l'accusation par la contradiction précise. L'autre peut alors répondre — ou reconnaître, ce qui arrive.",
+      "On a remplacé l'accusation par la contradiction précise. L'autre peut alors répondre, ou reconnaître, ce qui arrive.",
   },
   {
     id: "rp15",
@@ -2048,12 +2048,12 @@ const REPLIQUES: ReadonlyArray<Replique> = [
 
 const REPLIQUE_VIDE: Replique = {
   id: "",
-  brute: "—",
+  brute: "-",
   niveau: 2,
   faute: "aucune",
-  idee: "—",
-  modele: "—",
-  commentaire: "—",
+  idee: "-",
+  modele: "-",
+  commentaire: "-",
 };
 
 export function ContredirePoliment() {
@@ -2213,7 +2213,7 @@ export function ContredirePoliment() {
 
       <Citation auteur="pourquoi c'est une question d'efficacité, pas de politesse">
         Celui qu'on humilie ne change jamais d'avis : il se défend. Plus on descend l'échelle, moins
-        on a de chances d'être écouté — et l'on peut parfaitement avoir raison, et avoir perdu.
+        on a de chances d'être écouté, et l'on peut parfaitement avoir raison, et avoir perdu.
       </Citation>
     </div>
   );
@@ -2301,7 +2301,7 @@ const DEBATS: ReadonlyArray<Debat> = [
         propos: "On n'est pas là pour parler de ton quartier.",
         faute: "coupe",
         reprise:
-          "A coupe C et disqualifie son apport, au motif qu'il vient d'un cas particulier — alors qu'un cas particulier est précisément un exemple. Redonne la parole à C.",
+          "A coupe C et disqualifie son apport, au motif qu'il vient d'un cas particulier, alors qu'un cas particulier est précisément un exemple. Redonne la parole à C.",
         duree: 7,
       },
       {
@@ -2378,7 +2378,7 @@ const DEBATS: ReadonlyArray<Debat> = [
         propos: "Bon, de toute façon tout le monde sait que c'est la faute de la mairie.",
         faute: "modere",
         reprise:
-          "Le modérateur prend parti, et il emploie en plus une formule creuse — « tout le monde sait ». Deux fautes.",
+          "Le modérateur prend parti, et il emploie en plus une formule creuse, « tout le monde sait ». Deux fautes.",
         duree: 7,
       },
     ],
@@ -2391,7 +2391,7 @@ const DEBATS: ReadonlyArray<Debat> = [
     repeche:
       "C a posé la limite que les deux acceptaient sans le dire : on ne punit pas le quartier pour forcer la main d'une mairie.",
     suite:
-      "Non pas « ramasser ou non », mais « que fait-on du ramassage » — le compter, l'afficher, l'adresser.",
+      "Non pas « ramasser ou non », mais « que fait-on du ramassage », le compter, l'afficher, l'adresser.",
   },
   {
     id: "db3",
@@ -2410,7 +2410,7 @@ const DEBATS: ReadonlyArray<Debat> = [
         propos: "Mais on ne va pas imprimer des manuels dans deux cents langues !",
         faute: "coupe",
         reprise:
-          "L'objection est excellente — et elle a coupé A au milieu. Note-la, et rends la parole à A d'abord.",
+          "L'objection est excellente, et elle a coupé A au milieu. Note-la, et rends la parole à A d'abord.",
         duree: 10,
       },
       {
@@ -2610,12 +2610,12 @@ const DEBATS: ReadonlyArray<Debat> = [
 
 const DEBAT_VIDE: Debat = {
   id: "",
-  sujet: "—",
+  sujet: "-",
   tours: [],
   accords: [],
-  desaccord: "—",
-  repeche: "—",
-  suite: "—",
+  desaccord: "-",
+  repeche: "-",
+  suite: "-",
 };
 
 export function DebatRegle() {
@@ -2656,8 +2656,8 @@ export function DebatRegle() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        Tu es le modérateur. Tu distribues la parole, tu reprends les manquements — ni trop tôt ni
-        trop tard — et tu ne donnes jamais ton avis.
+        Tu es le modérateur. Tu distribues la parole, tu reprends les manquements, ni trop tôt ni
+        trop tard, et tu ne donnes jamais ton avis.
       </p>
 
       <div className="rounded-lg border border-border bg-background p-3">
@@ -2682,14 +2682,14 @@ export function DebatRegle() {
           >
             Mode position inverse : tu devras, à la fin, défendre la position que tu n'aurais pas
             choisie. Cela oblige à chercher les meilleurs arguments de l'adversaire et non sa
-            caricature — et cela rend modeste.
+            caricature, et cela rend modeste.
           </p>
         ) : null}
 
         {Object.keys(temps).length > 0 ? (
           <div className="mt-3">
             <p className="text-[11px] font-semibold text-muted-foreground">
-              TEMPS DE PAROLE — le tien doit rester à zéro
+              TEMPS DE PAROLE, le tien doit rester à zéro
             </p>
             <div className="mt-1 space-y-1">
               {Object.entries(temps).map(([qui, t]) => (
@@ -2719,7 +2719,7 @@ export function DebatRegle() {
         {!fini && tour !== undefined ? (
           <div className="mt-3 rounded-md border border-border/60 p-2.5">
             <p className="text-xs">
-              <span className="font-semibold text-foreground">{tour.qui} — </span>
+              <span className="font-semibold text-foreground">{tour.qui}, </span>
               <span className="italic text-foreground">« {tour.propos} »</span>
             </p>
             <p className="mt-1.5 text-[11px] text-muted-foreground">
@@ -2772,7 +2772,7 @@ export function DebatRegle() {
         {fini ? (
           <div className="mt-3 space-y-2">
             <p className="text-xs font-semibold text-foreground">
-              À toi de conclure. Nomme les accords, puis le désaccord exact — et ne dis pas qui a
+              À toi de conclure. Nomme les accords, puis le désaccord exact, et ne dis pas qui a
               raison.
             </p>
             <textarea
@@ -2817,7 +2817,7 @@ export function DebatRegle() {
                   <span className="font-semibold">La neutralité. </span>
                   {diteQuiARaison
                     ? "Tu as dit ce que tu pensais, ou qui avait raison. C'est la faute la plus grave du modérateur, parce qu'elle ruine le rôle : plus personne ne te fera confiance pour distribuer la parole."
-                    : "Tu n'as dit à aucun moment qui avait raison. C'est exactement ce qu'on attend d'un modérateur — et, plus tard, de celui qui dirige une réunion."}
+                    : "Tu n'as dit à aucun moment qui avait raison. C'est exactement ce qu'on attend d'un modérateur, et, plus tard, de celui qui dirige une réunion."}
                 </Verdict>
                 <p
                   className="rounded-md px-2 py-1.5 text-[11px]"
@@ -2845,7 +2845,7 @@ export function DebatRegle() {
       </div>
 
       <Citation auteur="quand un débat est-il réussi ?">
-        Pas quand tout le monde est d'accord — cela n'arrive presque jamais — mais quand on sait
+        Pas quand tout le monde est d'accord, cela n'arrive presque jamais, mais quand on sait
         exactement sur quoi on ne l'est pas. Personne n'a changé d'avis, et tout le monde a avancé.
       </Citation>
     </div>

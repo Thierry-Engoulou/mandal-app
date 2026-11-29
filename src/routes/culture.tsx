@@ -18,7 +18,7 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/culture")({
   head: () => ({
     meta: [
-      { title: "Culture & Patrimoine — M'ANDAL" },
+      { title: "Culture & Patrimoine, M'ANDAL" },
       {
         name: "description",
         content:

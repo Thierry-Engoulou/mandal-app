@@ -1519,7 +1519,7 @@ export function SphereSection() {
         <Stat label="d" value={fmt(d, 2)} color={PALETTE.red} />
         <Stat
           label="Rayon r de la section"
-          value={secant ? `√(${fmt(R * R, 2)} − ${fmt(d * d, 2)}) = ${fmt(r, 2)}` : "—"}
+          value={secant ? `√(${fmt(R * R, 2)} − ${fmt(d * d, 2)}) = ${fmt(r, 2)}` : "-"}
           color={PALETTE.orange}
         />
         <Stat
@@ -1795,13 +1795,13 @@ export function DistanceDroite() {
           value={
             valide
               ? `${fmt(Math.abs(a * M.x + b * M.y + c), 2)} / ${fmt(norme, 3)} = ${fmt(dist, 3)}`
-              : "—"
+              : "-"
           }
           color={PALETTE.red}
         />
         <Stat
           label="Projeté orthogonal H"
-          value={valide ? `(${fmt(Hx, 2)} ; ${fmt(Hy, 2)})` : "—"}
+          value={valide ? `(${fmt(Hx, 2)} ; ${fmt(Hy, 2)})` : "-"}
         />
       </Panel>
 
@@ -1922,7 +1922,7 @@ export function TangentesCercle() {
         <Stat label="R" value={fmt(R, 2)} color={PALETTE.blue} />
         <Stat
           label="Longueur de tangente PT"
-          value={exterieur ? `√(${fmt(dOP * dOP, 2)} − ${fmt(R * R, 2)}) = ${fmt(L, 3)}` : "—"}
+          value={exterieur ? `√(${fmt(dOP * dOP, 2)} − ${fmt(R * R, 2)}) = ${fmt(L, 3)}` : "-"}
           color={PALETTE.orange}
         />
         <Stat label="Nombre de tangentes" value={exterieur ? "2" : tangent ? "1" : "0"} />

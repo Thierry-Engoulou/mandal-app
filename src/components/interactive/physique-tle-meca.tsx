@@ -14,7 +14,7 @@ import {
   makeScales,
 } from "./controls";
 
-/** Simulations du programme de Physique Terminale C et D — modules 1 et 2. */
+/** Simulations du programme de Physique Terminale C et D, modules 1 et 2. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
@@ -27,7 +27,7 @@ function bruit(i: number): number {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Justesse et fidélité                                   */
+/* Chapitre 1, Justesse et fidélité                                   */
 /* ------------------------------------------------------------------ */
 
 export function JustesseFidelite() {
@@ -147,7 +147,7 @@ export function JustesseFidelite() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 2 — Équations aux dimensions                               */
+/* Chapitre 2, Équations aux dimensions                               */
 /* ------------------------------------------------------------------ */
 
 type Formule = {
@@ -261,7 +261,7 @@ export function EquationDimensions() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Champ de gravitation                                   */
+/* Chapitre 3, Champ de gravitation                                   */
 /* ------------------------------------------------------------------ */
 
 export function ChampGravitation() {
@@ -388,7 +388,7 @@ export function ChampGravitation() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — Champ électrique de deux charges                       */
+/* Chapitre 4, Champ électrique de deux charges                       */
 /* ------------------------------------------------------------------ */
 
 export function ChampElectrique() {
@@ -566,7 +566,7 @@ export function ChampElectrique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 5 — Force de Laplace                                       */
+/* Chapitre 5, Force de Laplace                                       */
 /* ------------------------------------------------------------------ */
 
 export function ForceLaplace() {
@@ -741,7 +741,7 @@ export function ForceLaplace() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — Bilan des forces sur un plan incliné                   */
+/* Chapitre 6, Bilan des forces sur un plan incliné                   */
 /* ------------------------------------------------------------------ */
 
 export function LoisNewton() {
@@ -915,7 +915,7 @@ export function LoisNewton() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Tir d'un projectile                                    */
+/* Chapitre 7, Tir d'un projectile                                    */
 /* ------------------------------------------------------------------ */
 
 export function TirProjectile() {
@@ -1033,7 +1033,7 @@ export function TirProjectile() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Déviation d'un électron entre deux plaques             */
+/* Chapitre 7, Déviation d'un électron entre deux plaques             */
 /* ------------------------------------------------------------------ */
 
 export function DeviationElectrique() {
@@ -1212,7 +1212,7 @@ export function DeviationElectrique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 8 — Satellite en orbite circulaire                         */
+/* Chapitre 8, Satellite en orbite circulaire                         */
 /* ------------------------------------------------------------------ */
 
 export function SatelliteOrbite() {
@@ -1319,7 +1319,7 @@ export function SatelliteOrbite() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — Vecteurs de Fresnel                                    */
+/* Chapitre 9, Vecteurs de Fresnel                                    */
 /* ------------------------------------------------------------------ */
 
 export function VecteurFresnel() {
@@ -1497,7 +1497,7 @@ export function VecteurFresnel() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 10 — Pendule élastique                                     */
+/* Chapitre 10, Pendule élastique                                     */
 /* ------------------------------------------------------------------ */
 
 export function PenduleElastique() {
@@ -1642,7 +1642,7 @@ export function PenduleElastique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 10 — Pendule simple                                        */
+/* Chapitre 10, Pendule simple                                        */
 /* ------------------------------------------------------------------ */
 
 export function PenduleSimple() {

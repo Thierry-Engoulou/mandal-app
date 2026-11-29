@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 import { Cases, Code } from "./inf7-noyau";
 
-/** Informatique Terminale C et D — chapitres 20 et 21 : structures de données et tableaux. */
+/** Informatique Terminale C et D, chapitres 20 et 21 : structures de données et tableaux. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 20 — Les cinq structures en action                         */
+/* Chapitre 20, Les cinq structures en action                         */
 /* ------------------------------------------------------------------ */
 
 export function CinqStructures() {
@@ -23,7 +23,7 @@ export function CinqStructures() {
     setFile((f) => [...f, suivant]);
     setSuivant((v) => v + 3);
     setDernier(
-      `Valeur ${suivant} ajoutée partout. Le tableau la met dans sa prochaine case libre — et il n'en a que six. La liste s'allonge sans limite. La pile la pose sur le dessus, la file la met en queue.`,
+      `Valeur ${suivant} ajoutée partout. Le tableau la met dans sa prochaine case libre, et il n'en a que six. La liste s'allonge sans limite. La pile la pose sur le dessus, la file la met en queue.`,
     );
   };
 
@@ -36,7 +36,7 @@ export function CinqStructures() {
     setPile((p) => p.slice(0, -1));
     setFile((f) => f.slice(1));
     setDernier(
-      `Le tableau libère sa dernière case (${tDernier ?? "—"}). La pile rend ${pDernier ?? "—"}, le DERNIER entré : c'est le LIFO. La file rend ${fPremier ?? "—"}, le PREMIER entré : c'est le FIFO. Voilà toute la différence entre les deux.`,
+      `Le tableau libère sa dernière case (${tDernier ?? "-"}). La pile rend ${pDernier ?? "-"}, le DERNIER entré : c'est le LIFO. La file rend ${fPremier ?? "-"}, le PREMIER entré : c'est le FIFO. Voilà toute la différence entre les deux.`,
     );
   };
 
@@ -121,14 +121,14 @@ export function CinqStructures() {
           couleur={PALETTE.green}
         />
         <Boite
-          titre="3. Pile — LIFO"
+          titre="3. Pile, LIFO"
           vals={pile}
           cote="haut"
           sousTitre="On entre et on sort par le même côté, en gras. Le dernier entré sort le premier."
           couleur={PALETTE.orange}
         />
         <Boite
-          titre="4. File — FIFO"
+          titre="4. File, FIFO"
           vals={file}
           cote="gauche"
           sousTitre="On entre d'un côté, on sort de l'autre, en gras. Le premier entré sort le premier."
@@ -204,8 +204,8 @@ export function CinqStructures() {
               ["tableau", "un indice", "tous identiques"],
               ["enregistrement", "un nom de champ", "différents"],
               ["liste", "les chaînons", "identiques"],
-              ["pile", "le dessus — LIFO", "identiques"],
-              ["file", "le début — FIFO", "identiques"],
+              ["pile", "le dessus, LIFO", "identiques"],
+              ["file", "le début, FIFO", "identiques"],
             ].map((l) => (
               <tr key={l[0]}>
                 <td className="border border-border px-2 py-1 font-semibold">{l[0]}</td>
@@ -221,7 +221,7 @@ export function CinqStructures() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 20 — Manipuler un tableau                                  */
+/* Chapitre 20, Manipuler un tableau                                  */
 /* ------------------------------------------------------------------ */
 
 export function StructureTableau() {
@@ -241,7 +241,7 @@ export function StructureTableau() {
     setRefus(null);
     if (indice < borneBasse || indice > borneHaute) {
       setRefus(
-        `Indice ${indice} hors des bornes [${borneBasse}..${borneHaute}]. Le tableau DÉBORDE : en LDA c'est une faute, et dans un vrai programme on écrirait dans la zone de mémoire voisine — celle d'une autre variable, dont la valeur serait silencieusement écrasée. C'est l'une des pannes les plus difficiles à trouver.`,
+        `Indice ${indice} hors des bornes [${borneBasse}..${borneHaute}]. Le tableau DÉBORDE : en LDA c'est une faute, et dans un vrai programme on écrirait dans la zone de mémoire voisine, celle d'une autre variable, dont la valeur serait silencieusement écrasée. C'est l'une des pannes les plus difficiles à trouver.`,
       );
       return;
     }
@@ -263,7 +263,7 @@ export function StructureTableau() {
     setVals({ ...vals, [indice]: valeur });
   };
 
-  const affichees = Array.from({ length: taille }, (_, k) => vals[borneBasse + k] ?? "—");
+  const affichees = Array.from({ length: taille }, (_, k) => vals[borneBasse + k] ?? "-");
 
   const avancerGrille = () => {
     setPosGrille((p) => {
@@ -489,8 +489,8 @@ export function StructureTableau() {
             Deux boucles imbriquées : la boucle <strong>extérieure</strong> change de ligne, la
             boucle <strong>intérieure</strong> parcourt toute la ligne. C&apos;est pour cela que{" "}
             <span className="font-mono">j</span> avance trois fois avant que{" "}
-            <span className="font-mono">i</span> ne bouge d&apos;un cran — et c&apos;est le
-            mécanisme à savoir redessiner.
+            <span className="font-mono">i</span> ne bouge d&apos;un cran, et c&apos;est le mécanisme
+            à savoir redessiner.
           </Verdict>
         </>
       )}
@@ -499,7 +499,7 @@ export function StructureTableau() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 20 — Construire un enregistrement                          */
+/* Chapitre 20, Construire un enregistrement                          */
 /* ------------------------------------------------------------------ */
 
 const TYPES_LDA = ["chaîne", "entier", "réel", "booléen"] as const;
@@ -719,7 +719,7 @@ Variable
               Regarde ce tableau : chaque <strong>case du tableau</strong> est une{" "}
               <strong>ligne</strong>, chaque <strong>champ de l&apos;enregistrement</strong> est une{" "}
               <strong>colonne</strong>. C&apos;est trait pour trait une{" "}
-              <strong>table de base de données</strong> — et ce n&apos;est pas un hasard : le module
+              <strong>table de base de données</strong> et ce n&apos;est pas un hasard : le module
               précédent et celui-ci décrivent la même chose, l&apos;un pour le disque, l&apos;autre
               pour la mémoire.
             </Verdict>
@@ -731,7 +731,7 @@ Variable
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 21 — Parcourir un tableau                                  */
+/* Chapitre 21, Parcourir un tableau                                  */
 /* ------------------------------------------------------------------ */
 
 const NOTES = [12, 9, 15.5, 7, 18, 11];
@@ -791,7 +791,7 @@ export function ParcoursTableau() {
       <Panel>
         <Stat
           label="moyenne"
-          value={i > 0 ? moyenne.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) : "—"}
+          value={i > 0 ? moyenne.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) : "-"}
         />
         <Stat label="Tour" value={`${i} / ${borne}`} />
       </Panel>
@@ -853,11 +853,11 @@ export function ParcoursTableau() {
           La somme part de 4217, une valeur qui traînait en mémoire. Tous les résultats qui en
           découlent sont faux, et <strong>rien ne le signale</strong> : l&apos;algorithme tourne
           jusqu&apos;au bout et affiche une moyenne de{" "}
-          {i > 0 ? moyenne.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) : "—"} au lieu de{" "}
+          {i > 0 ? moyenne.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) : "-"} au lieu de{" "}
           {(NOTES.reduce((s, v) => s + v, 0) / n).toLocaleString("fr-FR", {
             maximumFractionDigits: 2,
           })}
-          . <strong>Initialiser, accumuler, exploiter</strong> — le premier temps n&apos;est pas
+          . <strong>Initialiser, accumuler, exploiter</strong> le premier temps n&apos;est pas
           décoratif.
         </Verdict>
       ) : debordement && i > n ? (
@@ -886,7 +886,7 @@ export function ParcoursTableau() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 21 — La recherche séquentielle                             */
+/* Chapitre 21, La recherche séquentielle                             */
 /* ------------------------------------------------------------------ */
 
 const TAB_RECH = [4, 9, 7, 15, 2, 11];
@@ -1028,13 +1028,13 @@ export function RechercheSequentielle() {
               <strong>position {positionVraie}</strong>. L&apos;incrémentation s&apos;est exécutée
               aussi au tour où l&apos;on a trouvé, et <span className="font-mono">i</span> désigne
               maintenant la case <strong>suivante</strong>. C&apos;est pour cela qu&apos;elle doit
-              rester dans le <strong>Sinon</strong> — et c&apos;est exactement la question 2.3 du
+              rester dans le <strong>Sinon</strong> et c&apos;est exactement la question 2.3 du
               Baccalauréat 2023.
             </Verdict>
           ) : (
             <Verdict tone="ok">
               Trouvé en {comparaisons} comparaison{comparaisons > 1 ? "s" : ""}, position{" "}
-              {positionAffichee} — la bonne. Au moment où le test réussit,{" "}
+              {positionAffichee}, la bonne. Au moment où le test réussit,{" "}
               <span className="font-mono">i</span> ne bouge pas, puisque l&apos;incrémentation est
               dans le <strong>Sinon</strong>.
             </Verdict>
@@ -1050,7 +1050,7 @@ export function RechercheSequentielle() {
       ) : (
         <Verdict tone="warn">
           Avance comparaison par comparaison. Puis change la valeur cherchée pour voir le meilleur
-          cas, le pire cas et l&apos;échec — et déplace l&apos;incrémentation pour voir la position
+          cas, le pire cas et l&apos;échec, et déplace l&apos;incrémentation pour voir la position
           devenir fausse.
         </Verdict>
       )}
@@ -1059,7 +1059,7 @@ export function RechercheSequentielle() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 21 — Maximum et minimum                                    */
+/* Chapitre 21, Maximum et minimum                                    */
 /* ------------------------------------------------------------------ */
 
 const JEUX = [
@@ -1221,7 +1221,7 @@ export function RechercheMax() {
           {sens} = {h.courant.toLocaleString("fr-FR")}
           {suivrePos ? `, en position ${h.pos}` : ""}, en {n - 1} comparaisons. Et remarque la
           boucle : elle commence à <strong>2</strong>, parce que la case 1 a déjà servi
-          d&apos;initialisation — la comparer à elle-même ne servirait à rien. Contrairement à la
+          d&apos;initialisation, la comparer à elle-même ne servirait à rien. Contrairement à la
           recherche séquentielle, il faut ici parcourir <strong>tout</strong> le tableau : on ne
           peut pas savoir qu&apos;on tient le {sens} avant d&apos;avoir tout vu.
         </Verdict>
@@ -1236,7 +1236,7 @@ export function RechercheMax() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 21 — Remplir une trace d'exécution                         */
+/* Chapitre 21, Remplir une trace d'exécution                         */
 /* ------------------------------------------------------------------ */
 
 const SCENARIOS = [
@@ -1254,7 +1254,7 @@ export function TraceExecution() {
 
   // La trace attendue.
   const attendue: { instruction: string; i: string; t: string }[] = [
-    { instruction: "trouve ← faux", i: "—", t: "faux" },
+    { instruction: "trouve ← faux", i: "-", t: "faux" },
     { instruction: "i ← 1", i: "1", t: "faux" },
   ];
   let i = 1;
