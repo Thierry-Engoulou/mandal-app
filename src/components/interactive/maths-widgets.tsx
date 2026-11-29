@@ -1171,7 +1171,7 @@ export function Statistiques() {
         <Stat label="Moyenne" value={fmt(moyenne, 2)} color={PALETTE.red} />
         <Stat label="Médiane" value={fmt(mediane, 1)} color={PALETTE.purple} />
         <Stat label="Mode" value={fmt(mode, 0)} color={PALETTE.blue} />
-        <Stat label="Q1, Q3" value={`${fmt(q1, 1)}, ${fmt(q3, 1)}`} />
+        <Stat label="Q1 ; Q3" value={`${fmt(q1, 1)} ; ${fmt(q3, 1)}`} />
         <Stat label="Écart-type σ" value={fmt(ecart, 2)} color={PALETTE.green} />
       </Panel>
       <Verdict tone="ok">

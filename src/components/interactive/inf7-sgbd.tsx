@@ -101,10 +101,8 @@ export function ModelesBd() {
         <div className="space-y-1 rounded-lg border-2 border-emerald-500/40 bg-emerald-500/5 p-2.5">
           <p className="text-xs font-semibold text-emerald-700">À droite : une base de données</p>
           <p className="text-[10px]">
-            <span className="font-mono font-semibold">ELEVE.Adresse</span>{" "}
-            <span className="text-muted-foreground">
-              , une seule fois, pour tous les services :{" "}
-            </span>
+            <span className="font-mono font-semibold">ELEVE.Adresse</span>,{" "}
+            <span className="text-muted-foreground">une seule fois, pour tous les services : </span>
             <span style={{ color: PALETTE.green }}>{baseAdresse}</span>
           </p>
           <p className="text-[10px] text-muted-foreground">
@@ -299,7 +297,7 @@ export function FonctionsSgbd() {
             </p>
             <ol className="mt-1.5 space-y-1">
               <li className="text-[11px] text-muted-foreground">
-                <span className="font-semibold text-foreground">1. L&apos;interface</span> Access,
+                <span className="font-semibold text-foreground">1. L&apos;interface</span>, Access,
                 phpMyAdmin, ou un programme, reçoit la demande de l&apos;utilisateur et l&apos;écrit
                 en SQL :{" "}
                 <span className="font-mono">SELECT Nom FROM ELEVE WHERE NumClasse = 1;</span>

@@ -785,7 +785,7 @@ export function ComplexeArgiloHumique() {
       <Verdict tone={perteRel > 0.4 ? "bad" : "ok"}>{s.note}</Verdict>
       <Verdict tone="warn">
         {perteRel > 0.4
-          ? "L'engrais lessivé est perdu deux fois : pour le planteur, qui l'a payé, et pour la rivière, qu'il pollue. Sur un sol pauvre, on commence par apporter de la matière organique, on amende, avant de fertiliser."
+          ? "L'engrais lessivé est perdu deux fois : pour le planteur, qui l'a payé, et pour la rivière, qu'il pollue. Sur un sol pauvre, on commence par apporter de la matière organique (on amende) avant de fertiliser."
           : "Un sol bien pourvu en complexe argilo-humique retient les éléments et les restitue peu à peu. C'est ce qui permet d'espacer les apports."}
       </Verdict>
     </div>

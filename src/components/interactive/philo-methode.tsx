@@ -145,7 +145,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   {
     id: "s1",
     enonce:
-      "Sujet : « Est-il légitime de penser que la raison du plus fort est toujours la meilleure ? », Case 1 : les concepts-clés.",
+      "Sujet : « Est-il légitime de penser que la raison du plus fort est toujours la meilleure ? » Case 1 : les concepts-clés.",
     precision: "On attend les mots qu'il faut définir pour que le sujet devienne clair.",
     options: [
       {
@@ -272,7 +272,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   {
     id: "s6",
     enonce:
-      "Nouveau sujet : « Est-il légitime de penser que l'État est un mal nécessaire ? », Quel est son présupposé ?",
+      "Nouveau sujet : « Est-il légitime de penser que l'État est un mal nécessaire ? » Quel est son présupposé ?",
     options: [
       {
         texte: "Que l'État est un mal ; le sujet ne discute que sa nécessité.",
@@ -296,7 +296,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   {
     id: "s7",
     enonce:
-      "Sujet : « Est-il légitime de penser que l'unité africaine est la condition du développement du continent ? », Quel est le problème ?",
+      "Sujet : « Est-il légitime de penser que l'unité africaine est la condition du développement du continent ? » Quel est le problème ?",
     options: [
       {
         texte: "Les conditions du développement de l'Afrique.",
@@ -321,7 +321,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   {
     id: "s8",
     enonce:
-      "Sujet : « Est-il légitime de penser que la science peut tout connaître ? », Quelle est la meilleure problématique ?",
+      "Sujet : « Est-il légitime de penser que la science peut tout connaître ? » Quelle est la meilleure problématique ?",
     options: [
       {
         texte:
@@ -447,7 +447,7 @@ const ARGUMENTS_PLAN: ReadonlyArray<ItemTri> = [
   {
     id: "g12",
     texte:
-      "La Fontaine : « la raison du plus fort est toujours la meilleure », c'est le libellé lui-même.",
+      "La Fontaine : « la raison du plus fort est toujours la meilleure » C'est le libellé lui-même.",
     bonne: "hors",
     pourquoi:
       "Citer le sujet n'est pas argumenter. En revanche, nommer sa source en introduction est bienvenu : la formule vient du Loup et l'Agneau.",
@@ -460,13 +460,13 @@ const FORME_SUJET: ReadonlyArray<Question> = [
     enonce: "Sujet : « Est-il légitime de penser que l'État est un mal nécessaire ? » Quel plan ?",
     options: [
       {
-        texte: "Thèse, antithèse, synthèse",
+        texte: "Thèse (antithèse) synthèse",
         bonne: true,
         retour:
           "Oui : c'est un sujet-question, donc le plan en trois tâches de la deuxième partie de l'épreuve.",
       },
       {
-        texte: "Explication de la pensée, limites, réinterprétation",
+        texte: "Explication de la pensée (limites) réinterprétation",
         bonne: false,
         retour:
           "Ce plan est réservé aux sujets-citation, qui citent un auteur. Ici aucun auteur n'est cité.",
@@ -479,13 +479,13 @@ const FORME_SUJET: ReadonlyArray<Question> = [
       "Sujet : « En te fondant sur ta culture philosophique, apprécie cette pensée de Rousseau : “céder à la force est un acte de nécessité, non de volonté.” »",
     options: [
       {
-        texte: "I. Explication et commentaire de la pensée, II. Limites, III. Réinterprétation",
+        texte: "I. Explication et commentaire de la pensée (II. Limites) III. Réinterprétation",
         bonne: true,
         retour:
           "Oui, et c'est exactement ce que le corrigé harmonisé national demande pour un sujet-citation. Beaucoup de candidats plaquent thèse-antithèse-synthèse et perdent des points de méthode.",
       },
       {
-        texte: "Thèse, antithèse, synthèse",
+        texte: "Thèse (antithèse) synthèse",
         bonne: false,
         retour:
           "C'est l'erreur la plus répandue sur ce type de sujet. Une citation ne se discute pas en trois positions : on l'explique, on en montre les limites, puis on la réinterprète.",
@@ -914,10 +914,10 @@ export function DefinirConcept() {
         conclusion={
           <>
             La règle unique, et elle vaut trois points de l'épreuve : une définition se construit en
-            deux pièces, un <strong>genre prochain</strong> le genre le plus proche qui contienne le
-            concept, et une <strong>différence spécifique</strong> ce qui le distingue des autres
-            membres de ce genre. Trop de genre, la définition est vide ; pas de différence, elle ne
-            définit rien ; le mot lui-même dans la définition, c'est un cercle.
+            deux pièces, un <strong>genre prochain</strong>, le genre le plus proche qui contienne
+            le concept, et une <strong>différence spécifique</strong>, ce qui le distingue des
+            autres membres de ce genre. Trop de genre, la définition est vide ; pas de différence,
+            elle ne définit rien ; le mot lui-même dans la définition, c'est un cercle.
           </>
         }
       />
@@ -1018,7 +1018,7 @@ export function ThemeProblemeThese() {
   return (
     <div className="space-y-3">
       <JeuTri
-        consigne="Douze réponses de candidats. Dis à quelle question chacune répond, le thème, le problème, la thèse, ou si elle ne répond à rien du tout."
+        consigne="Douze réponses de candidats. Dis à quelle question chacune répond (le thème, le problème, la thèse) ou si elle ne répond à rien du tout."
         categories={[
           { value: "theme", label: "Thème", aide: "un groupe nominal, sans difficulté" },
           { value: "probleme", label: "Problème", aide: "un groupe nominal, mais une difficulté" },
@@ -1051,7 +1051,7 @@ export function ThemeProblemeThese() {
 const PARAGRAPHES: ReadonlyArray<ItemTri> = [
   {
     id: "s1",
-    texte: "« Tout bien et tout mal résident dans la sensation. », début du texte d'Épicure",
+    texte: "« Tout bien et tout mal résident dans la sensation. » Début du texte d'Épicure",
     bonne: "postulat",
     pourquoi:
       "Posé sans être démontré, et tout le reste s'appuie dessus : c'est le postulat de départ.",
@@ -1117,7 +1117,7 @@ const REDACTION: ReadonlyArray<Question> = [
           "« L'auteur part du postulat que tout bien et tout mal résident dans la sensation… »",
         bonne: true,
         retour:
-          "Oui : un verbe de mouvement, il part de, et le contenu du postulat. C'est la forme attendue.",
+          "Oui : un verbe de mouvement (il part de) et le contenu du postulat. C'est la forme attendue.",
       },
       {
         texte: "« Dans le premier paragraphe, l'auteur dit que… »",

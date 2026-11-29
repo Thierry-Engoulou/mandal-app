@@ -170,8 +170,8 @@ export function PartiesAlgorithme() {
         <Verdict tone="bad">{faute}</Verdict>
       ) : (
         <Verdict tone="warn">
-          Trois questions pour t&apos;orienter : qui ?, l&apos;en-tête. Avec quoi ?, les
-          déclarations. Comment ?, le corps, entre Début et Fin.
+          Trois questions pour t&apos;orienter : qui ? L&apos;en-tête. Avec quoi ? Les déclarations.
+          Comment ? Le corps, entre Début et Fin.
         </Verdict>
       )}
     </div>
@@ -515,7 +515,7 @@ const PROGRAMMES: ReadonlyArray<Programme> = [
       { a: "7", b: "7" },
     ],
     conclusion:
-      "L'algorithme affiche 7 7 : il n'échange rien. Dès la ligne a ← b, l'ancienne valeur de a, le 3, a été écrasée, et il n'existe plus nulle part. C'est le casier du vestiaire : une seule chose à la fois.",
+      "L'algorithme affiche 7 7 : il n'échange rien. Dès la ligne a ← b, l'ancienne valeur de a (le 3) a été écrasée, et il n'existe plus nulle part. C'est le casier du vestiaire : une seule chose à la fois.",
     tone: "bad",
   },
   {

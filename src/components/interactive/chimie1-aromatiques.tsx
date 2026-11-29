@@ -999,7 +999,7 @@ export function TestAldehydeCetone() {
           <Verdict tone={faits.length <= minimum ? "ok" : "warn"}>
             {faits.length <= minimum
               ? `Tu as conclu en ${faits.length} test${faits.length > 1 ? "s" : ""} : c'est le minimum possible.`
-              : `Tu as fait ${faits.length} tests, alors que ${minimum} suffisai${minimum > 1 ? "ent" : "t"}. La 2,4-DNPH d'abord : si elle ne précipite pas, c'est un alcool et c'est fini. Si elle précipite, un seul test de plus, Schiff, Fehling ou Tollens, tranche entre aldéhyde et cétone.`}
+              : `Tu as fait ${faits.length} tests, alors que ${minimum} suffisai${minimum > 1 ? "ent" : "t"}. La 2,4-DNPH d'abord : si elle ne précipite pas, c'est un alcool et c'est fini. Si elle précipite, un seul test de plus (Schiff, Fehling ou Tollens) tranche entre aldéhyde et cétone.`}
           </Verdict>
         </>
       ) : (

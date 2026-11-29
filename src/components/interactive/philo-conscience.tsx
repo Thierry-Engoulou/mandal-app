@@ -38,7 +38,7 @@ const SITUATIONS: ReadonlyArray<ItemTri> = [
     texte: "En plein exposé, je voulais dire « ouvrir la séance » et j'ai dit « clore la séance ».",
     bonne: "inconscient",
     pourquoi:
-      "Un lapsus. Pour Freud, ce n'est pas un hasard : un désir que je ne m'avoue pas, en finir avec cet exposé, a trouvé la parole.",
+      "Un lapsus. Pour Freud, ce n'est pas un hasard : un désir que je ne m'avoue pas (en finir avec cet exposé) a trouvé la parole.",
   },
   {
     id: "n4",
@@ -393,7 +393,7 @@ const INSTANCES: ReadonlyArray<Question> = [
         texte: "Le surmoi",
         bonne: true,
         retour:
-          "Oui, et il est en train de se former : l'interdit est encore extérieur, ce regard, et deviendra intérieur.",
+          "Oui, et il est en train de se former : l'interdit est encore extérieur (ce regard) et deviendra intérieur.",
       },
       { texte: "Le ça", bonne: false, retour: "Le ça voulait le fruit ; il vient d'être arrêté." },
       {

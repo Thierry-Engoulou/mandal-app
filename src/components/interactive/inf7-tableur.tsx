@@ -753,20 +753,20 @@ export function MiseEnFormeCellule() {
 
       <div className="space-y-1 rounded-lg border border-border bg-background p-3 text-[11px] text-muted-foreground">
         <p>
-          <strong className="text-foreground">Bordures</strong> elles s&apos;impriment, le
+          <strong className="text-foreground">Bordures</strong>, elles s&apos;impriment, le
           quadrillage non.
         </p>
         <p>
-          <strong className="text-foreground">Fusion</strong> plusieurs cellules n&apos;en font plus
-          qu&apos;une. Pour un titre, oui ; au milieu d&apos;un tableau de données, jamais : le tri
-          et les formules s&apos;y perdent.
+          <strong className="text-foreground">Fusion</strong>, plusieurs cellules n&apos;en font
+          plus qu&apos;une. Pour un titre, oui ; au milieu d&apos;un tableau de données, jamais : le
+          tri et les formules s&apos;y perdent.
         </p>
         <p>
-          <strong className="text-foreground">Orientation</strong> un en-tête long dans une colonne
+          <strong className="text-foreground">Orientation</strong>, un en-tête long dans une colonne
           étroite tient à la verticale.
         </p>
         <p>
-          <strong className="text-foreground">Retour automatique à la ligne</strong> le texte passe
+          <strong className="text-foreground">Retour automatique à la ligne</strong>, le texte passe
           à la ligne <em>dans</em> la cellule, et la hauteur de ligne s&apos;ajuste. Sans lui, une
           appréciation longue est coupée net.
         </p>
@@ -788,7 +788,7 @@ const FEUILLE_LONGUE: Grille = [
   ["Total", "", 17, 189],
   ["Moyenne", 11.12, "", ""],
   ["", "", "", ""],
-  ["calculs intermédiaires,", "", "", ""],
+  ["- calculs intermédiaires,", "", "", ""],
   ["somme coef", 17, "", ""],
   ["somme pondérée", 189, "", ""],
   ["contrôle", "OK", "", ""],
@@ -1056,7 +1056,7 @@ export function ReferencesCellules() {
         <Verdict tone="ok">
           Regarde la colonne : <span className="font-mono">B3</span> et{" "}
           <span className="font-mono">C3</span> suivent la descente, elles sont{" "}
-          <strong>relatives</strong> alors que <span className="font-mono">$B$1</span> ne bouge pas
+          <strong>relatives</strong>, alors que <span className="font-mono">$B$1</span> ne bouge pas
           d&apos;un millimètre. C&apos;est exactement l&apos;effet du dollar, et c&apos;est ce
           qu&apos;il fallait ici : le taux de TVA est le même pour les trois articles.
         </Verdict>
@@ -1414,9 +1414,9 @@ export function BulletinNotes() {
           <thead>
             <tr>
               <th className="border border-border bg-secondary/40 px-2 py-1 text-left">Matière</th>
-              <th className="border border-border bg-secondary/40 px-2 py-1">B, Note</th>
-              <th className="border border-border bg-secondary/40 px-2 py-1">C - Coef</th>
-              <th className="border border-border bg-secondary/40 px-2 py-1">D, Pondérée</th>
+              <th className="border border-border bg-secondary/40 px-2 py-1">B : Note</th>
+              <th className="border border-border bg-secondary/40 px-2 py-1">C : Coef</th>
+              <th className="border border-border bg-secondary/40 px-2 py-1">D : Pondérée</th>
             </tr>
           </thead>
           <tbody>

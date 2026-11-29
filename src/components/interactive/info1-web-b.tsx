@@ -271,7 +271,7 @@ export function ChampsInput() {
         <p className="text-xs font-semibold">Radio contre checkbox, en une phrase</p>
         <p className="text-[11px] text-muted-foreground">
           <strong>Radio</strong> : un seul choix dans le groupe, et les champs du groupe partagent
-          le même <code>name</code> une série, un niveau. <strong>Checkbox</strong> : chaque case
+          le même <code>name</code>, une série, un niveau. <strong>Checkbox</strong> : chaque case
           est indépendante, on peut en cocher plusieurs ou aucune, des options, une condition
           acceptée. Un radio seul serait d&apos;ailleurs impossible à décocher, ce qui le rend
           inadapté à un « j&apos;accepte ».
@@ -394,7 +394,7 @@ export function FormulaireComplet() {
                 }
               >
                 {p.label}
-                {e === "dehors" ? " hors du form" : ""}
+                {e === "dehors" ? ", hors du form" : ""}
               </button>
             );
           })}
@@ -462,7 +462,7 @@ export function FormulaireComplet() {
       ) : (
         <Verdict tone="ok">
           Formulaire complet. Remarque la différence entre les deux attributs que chaque champ porte
-          : le <code>name</code> parle au <strong>serveur</strong> c&apos;est l&apos;étiquette
+          : le <code>name</code> parle au <strong>serveur</strong>, c&apos;est l&apos;étiquette
           d&apos;arrivée, et l&apos;<code>id</code> parle à la <strong>page</strong>, c&apos;est la
           cible du <code>label</code>. Ils portent souvent le même mot, mais ils ne servent pas à la
           même chose.

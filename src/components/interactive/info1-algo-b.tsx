@@ -362,7 +362,7 @@ export function SelonCas() {
           enonce: "Afficher la mention d'un élève selon sa moyenne.",
           bonne: "si",
           pourquoi:
-            "Ce sont des intervalles, de 16 à 20, de 14 à 16, et on ne peut pas écrire un intervalle dans un Selon.",
+            "Ce sont des intervalles (de 16 à 20, de 14 à 16) et on ne peut pas écrire un intervalle dans un Selon.",
         },
         {
           enonce: "Donner la dominante d'une série : A, C ou D.",
@@ -643,7 +643,7 @@ export function BouclePour() {
       ) : descend && pas > 0 ? (
         <Verdict tone="bad">
           Le début ({d}) est déjà au-delà de la fin ({f}) et le pas est positif : zéro tour. Pour
-          descendre, il faut un <strong>pas négatif</strong> essaie pas −1.
+          descendre, il faut un <strong>pas négatif</strong>, essaie pas −1.
         </Verdict>
       ) : (
         <Verdict tone="ok">
@@ -783,7 +783,7 @@ export function ComparerBoucles() {
         <Verdict tone="ok">
           Voilà la différence essentielle, en une image : la condition est fausse dès le départ,
           donc le TantQue ne fait <strong>aucun</strong> tour, tandis que le Répéter en fait{" "}
-          <strong>un</strong> il teste à la fin, donc il a déjà agi. C&apos;est pour cela que le
+          <strong>un</strong>, il teste à la fin, donc il a déjà agi. C&apos;est pour cela que le
           Répéter est la boucle du contrôle de saisie : on ne peut pas vérifier une note qu&apos;on
           n&apos;a pas encore lue.
         </Verdict>

@@ -51,7 +51,7 @@ const ETAPES5: ReadonlyArray<Etape5> = [
         texte: "Un soir de juillet, un orage emporta la tôle de son toit et noya son matériel.",
         bon: true,
         retour:
-          "Les deux marques y sont : le complément de temps en tête, « un soir de juillet », et le passage au passé simple.",
+          "Les deux marques y sont : le complément de temps en tête, « un soir de juillet » Et le passage au passé simple.",
       },
       {
         texte: "Les affaires allaient plutôt bien cette année-là.",
@@ -140,7 +140,7 @@ const ETAPES5: ReadonlyArray<Etape5> = [
         texte: "Cette histoire montre qu'il faut toujours s'entraider dans la vie.",
         bon: false,
         retour:
-          "Une morale plaquée. Montre le changement par un fait, « il répare d'abord et se fait payer ensuite », et le lecteur tirera la leçon tout seul.",
+          "Une morale plaquée. Montre le changement par un fait, « il répare d'abord et se fait payer ensuite » Et le lecteur tirera la leçon tout seul.",
       },
     ],
   },
@@ -508,7 +508,7 @@ const RUPTURES: ReadonlyArray<Question> = [
         texte: "Choisir le point de vue au brouillon, le noter, et s'y tenir jusqu'au bout.",
         bonne: true,
         retour:
-          "Une ligne au brouillon, « focalisation interne sur Awa », et tu te relis en cherchant toute phrase qui dit ce qu'un autre pense.",
+          "Une ligne au brouillon, « focalisation interne sur Awa » Et tu te relis en cherchant toute phrase qui dit ce qu'un autre pense.",
       },
       {
         texte: "Écrire à la première personne",

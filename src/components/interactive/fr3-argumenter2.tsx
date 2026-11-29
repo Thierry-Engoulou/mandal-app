@@ -83,7 +83,7 @@ const SUJETS_HIER: ReadonlyArray<SujetHier> = [
         retournable: 3,
         valeur: 3,
         rang: 4,
-        note: "Le plus fort : vérifiable, proche du lecteur, son quartier, sa saison des pluies, et il engage une valeur, la sécurité des habitants.",
+        note: "Le plus fort : vérifiable, proche du lecteur (son quartier, sa saison des pluies) et il engage une valeur, la sécurité des habitants.",
       },
     ],
     conclusion:
@@ -143,7 +143,7 @@ const SUJETS_HIER: ReadonlyArray<SujetHier> = [
         retournable: 3,
         valeur: 3,
         rang: 4,
-        note: "Le plus fort : il retourne l'argument adverse, il engage une valeur, la responsabilité publique, et il porte la conclusion.",
+        note: "Le plus fort : il retourne l'argument adverse, il engage une valeur (la responsabilité publique) et il porte la conclusion.",
       },
     ],
     conclusion: "« Ramasser soi-même ne soulage pas la commune : cela la dispense d'agir. »",
@@ -454,7 +454,7 @@ const TRANSITIONS: ReadonlyArray<CoupleParties> = [
     modele:
       "Les deux positions semblent donc également fondées, et c'est bien ce qui rend la question difficile. En réalité, elles partagent un présupposé que ni l'une ni l'autre n'interroge : toutes deux admettent que le choix se pose entre la moto et rien. C'est ce présupposé qu'il faut examiner.",
     analyse:
-      "Cette transition ouvre la synthèse, et elle est plus ambitieuse. Elle ne départage pas les deux parties, ce serait prendre parti trop tôt, mais elle nomme ce qu'elles ont EN COMMUN sans le voir. Et c'est ce point commun qui sera déplacé en partie III.",
+      "Cette transition ouvre la synthèse, et elle est plus ambitieuse. Elle ne départage pas les deux parties (ce serait prendre parti trop tôt) mais elle nomme ce qu'elles ont EN COMMUN sans le voir. Et c'est ce point commun qui sera déplacé en partie III.",
   },
   {
     id: "tr3",
@@ -485,7 +485,7 @@ const TRANSITIONS: ReadonlyArray<CoupleParties> = [
     partieB: "III. La question n'est pas quelle langue, mais à quel moment.",
     synthese: true,
     modele:
-      "Chacune des deux positions paraît donc imparable dans son ordre. En réalité, elles posent toutes deux la même question, quelle langue choisir, comme s'il fallait choisir une fois pour toutes. C'est cette simultanéité qu'il faut interroger.",
+      "Chacune des deux positions paraît donc imparable dans son ordre. En réalité, elles posent toutes deux la même question (quelle langue choisir) comme s'il fallait choisir une fois pour toutes. C'est cette simultanéité qu'il faut interroger.",
     analyse:
       "Le déplacement porte ici sur le TEMPS : de « laquelle » à « quand ». C'est un déplacement très sûr, parce qu'il ne contredit aucune des deux parties.",
   },
@@ -553,7 +553,7 @@ const TRANSITIONS: ReadonlyArray<CoupleParties> = [
     modele:
       "Les dégâts sont donc établis, et de plusieurs ordres. Mais une mesure juste dans son principe peut être injuste dans son application, selon qui la supporte. Il faut donc voir sur qui elle pèserait.",
     analyse:
-      "Le deuxième temps énonce un principe, juste dans son principe, injuste dans son application, qui annonce exactement le contenu du II.",
+      "Le deuxième temps énonce un principe (juste dans son principe, injuste dans son application) qui annonce exactement le contenu du II.",
   },
   {
     id: "tr12",
@@ -562,7 +562,7 @@ const TRANSITIONS: ReadonlyArray<CoupleParties> = [
     partieB: "III. Interdire la production et l'importation, non la détention.",
     synthese: true,
     modele:
-      "L'opposition paraît donc insoluble : d'un côté la ville inondée, de l'autre le vendeur ruiné. En réalité, les deux positions discutent du même bout de la chaîne, celui qui tient le sachet, sans s'interroger sur celui qui le fabrique. C'est l'autre bout qu'il faut regarder.",
+      "L'opposition paraît donc insoluble : d'un côté la ville inondée, de l'autre le vendeur ruiné. En réalité, les deux positions discutent du même bout de la chaîne (celui qui tient le sachet) sans s'interroger sur celui qui le fabrique. C'est l'autre bout qu'il faut regarder.",
     analyse:
       "Le déplacement porte sur le MAILLON de la chaîne, et il règle l'objection du II : si l'on tarit la source, le petit commerçant n'a plus rien à se reprocher.",
   },
@@ -616,7 +616,7 @@ export function RedigerTransition() {
         </div>
 
         <p className="mt-2 text-[11px] font-semibold text-muted-foreground">
-          ↓ TA TRANSITION {t.synthese ? "elle ouvre la synthèse, c'est la plus importante" : ""}
+          ↓ TA TRANSITION {t.synthese ? "- elle ouvre la synthèse, c'est la plus importante" : ""}
         </p>
         <textarea
           value={saisie}
@@ -795,7 +795,7 @@ const A_REPARER: ReadonlyArray<CasseParagraphe> = [
     texte:
       "Il faut dire aussi que les jeunes qui ramassent les ordures c'est bien mais que ça pose problème parce que la mairie devrait le faire et aussi parce que ça coûte du temps aux gens qui travaillent. Dans mon quartier il y a eu des problèmes. C'est vraiment pas normal.",
     defaut:
-      "DEUX IDÉES dans un seul paragraphe, la mairie devrait le faire, et cela coûte du temps, pas d'argument en tête, pas d'explication, un exemple vide, et une mini-conclusion qui n'est qu'un jugement. Sans compter le registre familier : « c'est pas normal ».",
+      "DEUX IDÉES dans un seul paragraphe (la mairie devrait le faire, et cela coûte du temps), pas d'argument en tête, pas d'explication, un exemple vide, et une mini-conclusion qui n'est qu'un jugement. Sans compter le registre familier : « c'est pas normal ».",
     reparation: "Il faut le couper en DEUX paragraphes, et développer chacun.",
   },
   {
@@ -814,14 +814,14 @@ const A_REPARER: ReadonlyArray<CasseParagraphe> = [
     defaut:
       "L'ORDRE est inversé : l'exemple arrive en tête, l'argument après. Le lecteur reçoit un fait sans savoir ce qu'il prouve, et doit faire le lien lui-même.",
     reparation:
-      "Mettre l'argument en tête, « les sachets bouchent les caniveaux », puis l'explication, puis l'exemple.",
+      "Mettre l'argument en tête, « les sachets bouchent les caniveaux » Puis l'explication, puis l'exemple.",
   },
   {
     id: "rp4",
     texte:
       "D'abord, le ramassage est un service public. Les habitants paient des taxes. Le bac a été retiré en janvier.",
     defaut:
-      "TROP COURT, et sans mini-conclusion. Les trois éléments y sont, argument, explication, exemple, mais chacun tient en une phrase sèche, et rien ne rattache le paragraphe à la thèse.",
+      "TROP COURT, et sans mini-conclusion. Les trois éléments y sont (argument, explication, exemple) mais chacun tient en une phrase sèche, et rien ne rattache le paragraphe à la thèse.",
     reparation:
       "Développer l'explication en deux ou trois phrases, et ajouter une dernière phrase qui reprend un mot de la thèse.",
   },
@@ -1731,7 +1731,7 @@ export function PresenterStand() {
             >
               {motsAffiche} mot{motsAffiche > 1 ? "s" : ""}
               {motsAffiche > 7
-                ? " trop. Une affiche couverte de texte ne se lit jamais debout : si tu as besoin de plus, c'est qu'elle fait ton travail à ta place."
+                ? ", trop. Une affiche couverte de texte ne se lit jamais debout : si tu as besoin de plus, c'est qu'elle fait ton travail à ta place."
                 : ""}
             </p>
             {motsAffiche > 0 && motsAffiche <= 7 ? (
@@ -1775,7 +1775,7 @@ export function PresenterStand() {
 
       <Citation auteur="une présentation sans demande est un coup d'épée dans l'eau">
         On présente, on remercie, et le visiteur repart sans savoir quoi faire. Dis-lui ce que tu
-        attends de lui, précisément, et offre-lui une seconde porte de sortie s'il hésite.
+        attends de lui (précisément) et offre-lui une seconde porte de sortie s'il hésite.
       </Citation>
     </div>
   );
@@ -1803,7 +1803,7 @@ const QUESTIONS_PUBLIC: ReadonlyArray<QuestionPublic> = [
     modele:
       "Environ quinze mille francs pour le bac. C'est le bois et les clous ; la main-d'œuvre, c'est nous. Celui de l'école nous a coûté douze mille parce qu'on a récupéré des planches. Est-ce que cela répond à votre question ?",
     commentaire:
-      "Réponse courte d'abord, « quinze mille francs », puis le développement. Celui qui développe avant de répondre donne l'impression d'éviter la question.",
+      "Réponse courte d'abord, « quinze mille francs » Puis le développement. Celui qui développe avant de répondre donne l'impression d'éviter la question.",
   },
   {
     id: "qp2",
@@ -1873,7 +1873,7 @@ const QUESTIONS_PUBLIC: ReadonlyArray<QuestionPublic> = [
     modele:
       "Nous sommes quatre élèves du lycée et deux parents du quartier. Il n'y a pas d'association déclarée : c'est un groupe de voisins. Est-ce que cela vous pose un problème ?",
     commentaire:
-      "Une question d'identité se répond court et franchement. Et la question finale, « est-ce que cela vous pose un problème ? », montre que tu ne crains pas la réponse.",
+      "Une question d'identité se répond court et franchement. Et la question finale, « est-ce que cela vous pose un problème ? » Montre que tu ne crains pas la réponse.",
   },
   {
     id: "qp9",
@@ -1988,7 +1988,7 @@ export function RepondreQuestions() {
         {geste >= 2 ? (
           <div className="mt-3 space-y-2">
             <p className="text-[11px] text-muted-foreground">
-              GESTE 3, répondre court, puis développer. GESTE 4, vérifier : « est-ce que cela répond
+              GESTE 3 (répondre court, puis développer. GESTE 4) vérifier : « est-ce que cela répond
               à votre question ? »
             </p>
             <textarea

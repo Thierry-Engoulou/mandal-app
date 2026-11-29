@@ -570,7 +570,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
       return {
         base: base0,
         ok: false,
-        message: `Attention : ce DELETE n'a pas de clause WHERE. Il viderait les ${t.lignes.length} lignes de ${t.nom}, en laissant la table, structure et colonnes, en place. Confirme si c'est bien ce que tu veux.`,
+        message: `Attention : ce DELETE n'a pas de clause WHERE. Il viderait les ${t.lignes.length} lignes de ${t.nom}, en laissant la table (structure et colonnes) en place. Confirme si c'est bien ce que tu veux.`,
         avertissement: `${t.lignes.length} lignes seraient supprimées`,
       };
     }

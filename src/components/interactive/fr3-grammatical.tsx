@@ -462,7 +462,7 @@ export function TestsHomophonesGram() {
               className="rounded px-2 py-0.5 text-[11px]"
               style={{ backgroundColor: "rgba(100,116,139,0.10)", color: PALETTE.slate }}
             >
-              <span className="font-semibold">{f.forme}</span> {f.nature}
+              <span className="font-semibold">{f.forme}</span>, {f.nature}
             </span>
           ))}
         </div>
@@ -1376,7 +1376,9 @@ export function DicteeGrammaticale() {
 
         <p className="mt-3 text-[11px] text-muted-foreground">
           {traites} / {t.mots.length} mots jugés
-          {traites > 0 ? ` ${bons} jugement${bons > 1 ? "s" : ""} exact${bons > 1 ? "s" : ""}` : ""}
+          {traites > 0
+            ? `, ${bons} jugement${bons > 1 ? "s" : ""} exact${bons > 1 ? "s" : ""}`
+            : ""}
           {traites === t.mots.length
             ? `. Ce texte contenait ${fautes} faute${fautes > 1 ? "s" : ""}.`
             : "."}
@@ -2478,7 +2480,7 @@ export function DeclencheursSubjonctif() {
           </p>
           <p className="mt-0.5 text-[11px] text-muted-foreground">
             {d.categorie}
-            {d.faux === true ? " attention, ce n'en est pas un" : ""}
+            {d.faux === true ? ", attention, ce n'en est pas un" : ""}
           </p>
         </div>
 

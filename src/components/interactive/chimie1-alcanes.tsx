@@ -37,7 +37,7 @@ function brute(n: number): string {
 
 function semiDev(n: number): string {
   if (n === 1) return "CH₄";
-  const milieu = Array.from({ length: n - 2 }, () => "CH₂").join(" ");
+  const milieu = Array.from({ length: n - 2 }, () => "CH₂").join(" - ");
   return n === 2 ? "CH₃ - CH₃" : `CH₃ - ${milieu} - CH₃`;
 }
 
@@ -361,7 +361,7 @@ export function NomenclatureAlcane() {
         })()}
 
         <text x={W / 2} y={24} textAnchor="middle" fontSize={11} fill={PALETTE.slate}>
-          numérotation {parLaGauche ? "de la gauche vers la droite" : "de la droite vers la gauche"}{" "}
+          numérotation {parLaGauche ? "de la gauche vers la droite" : "de la droite vers la gauche"}
           , c&apos;est le sens qui donne le plus petit indice
         </text>
 

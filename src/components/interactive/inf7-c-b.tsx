@@ -162,7 +162,7 @@ export function IfElseC() {
           Le point-virgule a donné au <span className="font-mono">if</span> un corps{" "}
           <strong>vide</strong> : il teste la condition, puis ne fait rien. Le bloc entre accolades
           n&apos;appartient plus au <span className="font-mono">if</span>, il s&apos;exécute{" "}
-          <strong>toujours</strong> et le <span className="font-mono">else</span> qui suit est même
+          <strong>toujours</strong>, et le <span className="font-mono">else</span> qui suit est même
           refusé par le compilateur, puisqu&apos;il n&apos;a plus de{" "}
           <span className="font-mono">if</span> auquel se rattacher. Un seul caractère, et le
           programme ne fait plus du tout ce qu&apos;il dit.
@@ -752,7 +752,7 @@ for (i = ${depart} ; i ${strict ? "<" : "<="} ${n} ; i++)
           Avec <span className="font-mono">i &lt;= {n}</span>, la boucle lit{" "}
           <span className="font-mono">tab[{n}]</span>, qui n&apos;existe pas dans un tableau de {n}{" "}
           cases : les indices valides vont de 0 à {n - 1}. Et le C <strong>ne vérifie rien</strong>{" "}
-          : il lit la mémoire voisine, ici 4217, et continue comme si de rien n&apos;était. Dans un
+          : il lit la mémoire voisine (ici 4217) et continue comme si de rien n&apos;était. Dans un
           vrai programme, cela donne un résultat absurde ou le fameux <em>segmentation fault</em>.
           Écris <span className="font-mono">i &lt; n</span>, avec un{" "}
           <strong>inférieur strict</strong>.
@@ -1143,7 +1143,7 @@ const PROGRAMMES = [
         ligne: 8,
         famille: "logique",
         msg: "main.c:9:5: warning: format '%d' expects argument of type 'int *'",
-        quoi: "Le & manque devant a et b. scanf a besoin de l'ADRESSE pour savoir où ranger ce que l'utilisateur tape ; sans &, il reçoit le contenu, une valeur imprévisible, et écrit n'importe où.",
+        quoi: "Le & manque devant a et b. scanf a besoin de l'ADRESSE pour savoir où ranger ce que l'utilisateur tape ; sans &, il reçoit le contenu (une valeur imprévisible) et écrit n'importe où.",
         fix: '    scanf("%d %d", &a, &b);',
       },
       {

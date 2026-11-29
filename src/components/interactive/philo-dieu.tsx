@@ -482,7 +482,7 @@ export function ReligionDeuxUsages() {
           <>
             Les deux premières lignes citent le <strong>même texte</strong>. C'est le cœur de la
             synthèse : la même religion peut opprimer et libérer, et cela ne dépend pas de son
-            contenu mais de l'usage qu'on en fait. La formule de Marx, « l'opium du peuple », est
+            contenu mais de l'usage qu'on en fait. La formule de Marx, « l'opium du peuple » Est
             donc juste comme <strong>diagnostic d'un usage</strong> et fausse comme{" "}
             <strong>définition d'une essence</strong>.
           </>

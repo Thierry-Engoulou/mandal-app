@@ -19,6 +19,9 @@ export function sansSignature(text: string): string {
  *  « x — y » devient « x, y », les autres deviennent un trait d'union. */
 export function sansTiretsLongs(text: string): string {
   return text
+    .replace(/\|[ \t]*[—–][ \t]*(?=\|)/g, "| - ") // cellule vide d'un tableau
+    .replace(/^([ \t]*)[—–][ \t]+/gm, "$1- ") // puce ou réplique en début de ligne
+    .replace(/([A-Z][a-z]?[₀-₉]*\)?)[ \t]*—[ \t]*(?=\(?[A-Z])/g, "$1 - ") // liaison chimique
     .replace(/[ \t]+[—–][ \t]*,/g, ",")
     .replace(/[ \t]+—[ \t]+/g, ", ")
     .replace(/[—–]/g, "-");

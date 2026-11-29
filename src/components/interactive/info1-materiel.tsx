@@ -313,7 +313,7 @@ export function UnitesMesure() {
           <Stat label="En bits" value={`${fmt(bits, 0)}`} color={PALETTE.purple} />
         </Panel>
         <Verdict tone="warn">
-          Un disque vendu pour {go} Go par le fabricant, qui compte en base dix, n&apos;en affiche
+          Un disque vendu pour {go} Go par le fabricant (qui compte en base dix) n&apos;en affiche
           que {fmt(vendu, 1)} Go une fois branché, parce que l&apos;ordinateur compte en base deux,
           avec 1 024 et non 1 000.
         </Verdict>
@@ -776,7 +776,7 @@ const COUCHES: ReadonlyArray<{ nom: string; detail: string; couleur: string }> =
   {
     nom: "APPLICATION",
     detail:
-      "Word, le navigateur, un jeu. Elle sait ce qu'elle veut, écrire un fichier, mais pas comment parler au disque dur.",
+      "Word, le navigateur, un jeu. Elle sait ce qu'elle veut (écrire un fichier) mais pas comment parler au disque dur.",
     couleur: "#16a34a",
   },
   {

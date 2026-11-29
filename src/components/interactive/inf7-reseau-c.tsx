@@ -201,7 +201,7 @@ export function CarteReseau() {
             <Verdict tone="ok">
               Les quatre tests passent. Et remarque l&apos;ordre : voisins, puis passerelle, puis
               Internet par adresse, puis Internet par nom.{" "}
-              <strong>La première ligne qui échoue désigne la panne</strong> c&apos;est toute la
+              <strong>La première ligne qui échoue désigne la panne</strong>, c&apos;est toute la
               méthode du diagnostic réseau.
             </Verdict>
           ) : (
@@ -457,7 +457,7 @@ const MACHINES = [
     label: "Carte désactivée",
     ipconfig: ["   Carte Ethernet : média déconnecté"],
     echoue: "local",
-    diag: "Le ping 127.0.0.1 passe, la pile TCP/IP du poste est saine, mais le ping de la propre adresse échoue, et pour cause : la carte n'a plus d'adresse. Réactive-la dans le gestionnaire de périphériques.",
+    diag: "Le ping 127.0.0.1 passe (la pile TCP/IP du poste est saine) mais le ping de la propre adresse échoue, et pour cause : la carte n'a plus d'adresse. Réactive-la dans le gestionnaire de périphériques.",
   },
   {
     id: "m2",

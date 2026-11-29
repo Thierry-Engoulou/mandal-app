@@ -35,7 +35,7 @@ export async function epreuvesPourQuestion(
     .map(
       (e) =>
         `- ${e.titre} (${[e.classe, e.serie && `série ${e.serie}`, e.source].filter(Boolean).join(", ")})${
-          e.corrige_path ? " avec corrigé" : ""
+          e.corrige_path ? ", avec corrigé" : ""
         }`,
     )
     .join("\n");

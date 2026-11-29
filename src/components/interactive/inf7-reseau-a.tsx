@@ -260,9 +260,9 @@ export function EtendueReseaux() {
 
       {rep === null ? (
         <Verdict tone="warn">
-          Deux questions, dans cet ordre : <strong>quelle portée</strong> un mètre, un bâtiment, une
-          ville, un pays ?, puis <strong>quel support</strong>. La portée donne les trois lettres,
-          le sans-fil ajoute le W devant.
+          Deux questions, dans cet ordre : <strong>quelle portée</strong>, un mètre, un bâtiment,
+          une ville, un pays ? Puis <strong>quel support</strong>. La portée donne les trois
+          lettres, le sans-fil ajoute le W devant.
         </Verdict>
       ) : juste ? (
         <Verdict tone="ok">
@@ -848,7 +848,7 @@ export function TopologiesLogiques() {
               }
             >
               Poste {k + 1}
-              {methode === "jeton" && jeton === k ? " a le jeton" : ""}
+              {methode === "jeton" && jeton === k ? ", a le jeton" : ""}
             </button>
           );
         })}
@@ -866,8 +866,8 @@ export function TopologiesLogiques() {
           <Verdict tone="ok">
             Un seul poste détient le jeton, et lui seul peut émettre. Les trois autres attendent
             leur tour, même s&apos;ils ont quelque chose à dire.{" "}
-            <strong>Aucune collision n&apos;est possible</strong> c&apos;est la grande qualité de la
-            méthode, mais chaque poste perd du temps à attendre le bâton de parole, même quand le
+            <strong>Aucune collision n&apos;est possible</strong>, c&apos;est la grande qualité de
+            la méthode, mais chaque poste perd du temps à attendre le bâton de parole, même quand le
             réseau est désert.
           </Verdict>
         </>
@@ -884,25 +884,25 @@ export function TopologiesLogiques() {
               </Verdict>
               <div className="space-y-1 rounded-lg border border-border bg-background p-3 text-[11px] text-muted-foreground">
                 <p>
-                  <strong className="text-foreground">1. Écoute</strong> chaque poste écoute avant
+                  <strong className="text-foreground">1. Écoute</strong>, chaque poste écoute avant
                   d&apos;émettre. C&apos;est le CS de CSMA/CD : <em>Carrier Sense</em>.
                 </p>
                 <p>
-                  <strong className="text-foreground">2. Détection</strong> les deux ont cru le
+                  <strong className="text-foreground">2. Détection</strong>, les deux ont cru le
                   support libre au même instant. Ils détectent la collision : c&apos;est le CD,{" "}
                   <em>Collision Detection</em>.
                 </p>
                 <p>
-                  <strong className="text-foreground">3. Arrêt</strong> les deux cessent
+                  <strong className="text-foreground">3. Arrêt</strong>, les deux cessent
                   d&apos;émettre immédiatement.
                 </p>
                 <p>
-                  <strong className="text-foreground">4. Attente aléatoire</strong> chacun tire un
+                  <strong className="text-foreground">4. Attente aléatoire</strong>, chacun tire un
                   délai <em>au hasard</em>. C&apos;est ce hasard qui évite qu&apos;ils ne
                   recommencent ensemble.
                 </p>
                 <p>
-                  <strong className="text-foreground">5. Reprise</strong> le premier dont le délai
+                  <strong className="text-foreground">5. Reprise</strong>, le premier dont le délai
                   s&apos;écoule réémet, l&apos;autre trouve le support occupé et patiente.
                 </p>
               </div>

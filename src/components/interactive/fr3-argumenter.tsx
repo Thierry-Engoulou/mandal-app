@@ -383,7 +383,7 @@ export function DenoteConnote() {
             </Verdict>
             <p className="text-[11px] text-muted-foreground">
               Images justes cochées : {justes} / {attendues}
-              {fausses > 0 ? ` et ${fausses} qui n'appartiennent pas à ce mot.` : "."}
+              {fausses > 0 ? `, et ${fausses} qui n'appartiennent pas à ce mot.` : "."}
             </p>
             {m.culture ? (
               <p
@@ -1412,11 +1412,11 @@ const PASSAGES: ReadonlyArray<PassageProcede> = [
   },
   {
     id: "p13",
-    passage: "Bravo à la commune, dont le camion passe si régulièrement, une fois par mois.",
+    passage: "Bravo à la commune, dont le camion passe si régulièrement : une fois par mois.",
     bon: "ironie",
-    signal: "Le « si régulièrement » démenti par le tiret qui suit.",
+    signal: "Le « si régulièrement » démenti par ce qui suit les deux-points.",
     effet:
-      "Le signal est dans la contradiction interne de la phrase. Sans ce tiret, le lecteur pourrait s'y tromper.",
+      "Le signal est dans la contradiction interne de la phrase. Sans ces deux-points, le lecteur pourrait s'y tromper.",
   },
   {
     id: "p14",
@@ -1726,7 +1726,7 @@ const ETAPES_LECTURE: ReadonlyArray<Etape> = [
   {
     titre: "Étape 4, Reconstituer le plan au brouillon",
     question:
-      "Le texte enchaîne : « D'abord », puis un chiffre, six bacs pour quarante mille habitants, puis « Ensuite », puis « Certes… Mais », puis « En somme ». Que vaut ce relevé ?",
+      "Le texte enchaîne : « D'abord », puis un chiffre (six bacs pour quarante mille habitants), puis « Ensuite », puis « Certes… Mais », puis « En somme ». Que vaut ce relevé ?",
     options: [
       {
         texte:

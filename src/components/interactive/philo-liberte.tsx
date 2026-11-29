@@ -580,8 +580,8 @@ export function TribunalCirconstances() {
           <Verdict tone="ok">
             Le droit réel se tient entre les deux, et il a raison : les hommes ne sont ni des
             pierres qui tombent ni des anges qui choisiraient dans le vide. Le Code pénal est{" "}
-            <strong>déterministe sur les causes</strong> il admet que l'acte s'explique, et{" "}
-            <strong>libertaire sur l'imputation</strong> il maintient que l'auteur devait répondre.
+            <strong>déterministe sur les causes</strong>, il admet que l'acte s'explique, et{" "}
+            <strong>libertaire sur l'imputation</strong>, il maintient que l'auteur devait répondre.
           </Verdict>
         )}
       </div>
@@ -898,7 +898,7 @@ export function CasablancaMonrovia() {
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
         Tu es à la table d'Addis-Abeba, en 1963. Règle les cinq leviers, et regarde les trois jauges
-        répondre. Commence par l'OUA réelle, tout à droite, puis essaie les États-Unis d'Afrique.
+        répondre. Commence par l'OUA réelle (tout à droite) puis essaie les États-Unis d'Afrique.
       </p>
 
       <ul className="space-y-1.5">
@@ -961,7 +961,7 @@ export function CasablancaMonrovia() {
           Les États-Unis d'Afrique, tout de suite. Le <strong>poids diplomatique</strong> et l'
           <strong>autonomie</strong> montent, mais regarde la <strong>stabilité</strong> s'effondrer
           : redécouper les frontières réveille toutes les revendications à la fois. Les fédérations
-          réellement tentées, la Fédération du Mali, la République arabe unie, ont éclaté en
+          réellement tentées (la Fédération du Mali, la République arabe unie) ont éclaté en
           quelques mois.
         </Verdict>
       ) : (

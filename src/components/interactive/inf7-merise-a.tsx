@@ -159,14 +159,14 @@ export function DecomposerSysteme() {
         <Verdict tone="ok">
           Décomposition complète. Deux repères à garder : un <strong>nom</strong> désigne une entité
           ou une propriété, un <strong>verbe</strong> désigne une relation. Et une donnée qui ne
-          prend sens <strong>qu&apos;au croisement de deux entités</strong> une quantité livrée, un
+          prend sens <strong>qu&apos;au croisement de deux entités</strong>, une quantité livrée, un
           nombre d&apos;heures, est une propriété de la relation, pas de l&apos;une des deux
           entités.
         </Verdict>
       ) : (
         <Verdict tone="warn">
           Pour chaque mot, demande-toi : est-ce une chose dont je veux conserver plusieurs
-          exemplaires, une entité ? un renseignement sur cette chose, une propriété ? un lien entre
+          exemplaires (une entité ? un renseignement sur cette chose) une propriété ? un lien entre
           deux choses, une relation ? ou un renseignement sur le lien lui-même ?
         </Verdict>
       )}
@@ -933,8 +933,8 @@ export function Cardinalites() {
       {r1 === null || r2 === null ? (
         <Verdict tone="warn">
           Deux questions, toujours dans le même ordre. <strong>Le minimum</strong> : est-ce
-          obligatoire, 1, ou facultatif, 0 ? <strong>Le maximum</strong> : un seul, 1, ou plusieurs,
-          n ? Il n&apos;existe que quatre couples, et ni (n,1) ni (n,n) n&apos;en font partie.
+          obligatoire (1) ou facultatif (0) ? <strong>Le maximum</strong> : un seul (1) ou plusieurs
+          (n) ? Il n&apos;existe que quatre couples, et ni (n,1) ni (n,n) n&apos;en font partie.
         </Verdict>
       ) : complet ? (
         <>

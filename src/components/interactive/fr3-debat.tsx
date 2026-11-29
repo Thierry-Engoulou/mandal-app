@@ -315,7 +315,7 @@ export function TemoignageArgument() {
                   <span className="font-semibold" style={{ color: PALETTE.red }}>
                     « {f.mot} »
                   </span>
-                  <span className="ml-1 text-muted-foreground">{f.demande}</span>
+                  <span className="ml-1 text-muted-foreground">, {f.demande}</span>
                 </p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {f.exemples.map((ex) => (
@@ -614,7 +614,7 @@ const SUJETS_PLAN: ReadonlyArray<SujetPlan> = [
     syntheses: [
       {
         texte:
-          "Le vrai problème n'est pas la moto, c'est l'absence de transport public dans les quartiers périphériques. Les encadrer, casque, immatriculation, zones réservées, traiterait le danger sans supprimer le revenu ; l'interdiction ne viendrait qu'en dernier, et seulement là où une autre solution existe.",
+          "Le vrai problème n'est pas la moto, c'est l'absence de transport public dans les quartiers périphériques. Les encadrer (casque, immatriculation, zones réservées) traiterait le danger sans supprimer le revenu ; l'interdiction ne viendrait qu'en dernier, et seulement là où une autre solution existe.",
         bonne: true,
         retour:
           "Elle prend position, encadrer plutôt qu'interdire, et elle dit À QUELLE CONDITION l'autre solution deviendrait acceptable. C'est cela, dépasser.",
@@ -739,7 +739,7 @@ const SUJETS_PLAN: ReadonlyArray<SujetPlan> = [
           "La question n'est pas de juger les familles mais de regarder ce qui les contraint : tant que la scolarité coûte plus qu'elle ne rapporte à court terme, aucune interdiction ne suffira. Rendre l'école gratuite et nourrir les élèves coûte moins qu'une génération perdue.",
         bonne: true,
         retour:
-          "Elle refuse le faux débat, pour ou contre, et nomme la cause économique, puis elle tranche sur la mesure à prendre.",
+          "Elle refuse le faux débat (pour ou contre) et nomme la cause économique, puis elle tranche sur la mesure à prendre.",
       },
       {
         texte: "Il faut interdire le travail des enfants tout en comprenant les familles pauvres.",
@@ -1227,7 +1227,7 @@ export function RedactionArgumentee() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        L'épreuve en conditions. Le brouillon d'abord, dix minutes, et elles sont décisives, la
+        L'épreuve en conditions. Le brouillon d'abord (dix minutes, et elles sont décisives), la
         rédaction ensuite, la note enfin, sur les trois critères officiels.
       </p>
 
@@ -1683,7 +1683,7 @@ export function InterventionOrale() {
               }}
             >
               durée estimée : {Math.floor(secondes / 60)} min {secondes % 60} s
-              {secondes > 130 ? " tu dépasses les deux minutes" : ""}
+              {secondes > 130 ? ", tu dépasses les deux minutes" : ""}
             </span>
           ) : null}
           <span
@@ -2391,7 +2391,7 @@ const DEBATS: ReadonlyArray<Debat> = [
     repeche:
       "C a posé la limite que les deux acceptaient sans le dire : on ne punit pas le quartier pour forcer la main d'une mairie.",
     suite:
-      "Non pas « ramasser ou non », mais « que fait-on du ramassage », le compter, l'afficher, l'adresser.",
+      "Non pas « ramasser ou non », mais « que fait-on du ramassage » Le compter, l'afficher, l'adresser.",
   },
   {
     id: "db3",

@@ -120,7 +120,7 @@ const ENONCES_SC: ReadonlyArray<ItemTri> = [
     texte: "Les faits sociaux doivent être traités « comme des choses ».",
     bonne: "science",
     pourquoi:
-      "Une règle de méthode, celle de Durkheim. Elle est discutée, Weber lui oppose la compréhension du sens, et c'est la marque d'un énoncé scientifique.",
+      "Une règle de méthode, celle de Durkheim. Elle est discutée (Weber lui oppose la compréhension du sens) et c'est la marque d'un énoncé scientifique.",
   },
 ];
 
@@ -483,8 +483,9 @@ export function ComiteEthique() {
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
         Huit projets de recherche arrivent sur ton bureau. Autorise ou refuse, en séparant à chaque
-        fois ce qui relève du <strong>vrai</strong> ce que la science peut établir, et ce qui relève
-        du <strong>bien</strong> ce que nous acceptons de faire. Attention : un refus coûte aussi.
+        fois ce qui relève du <strong>vrai</strong> (ce que la science peut établir) et ce qui
+        relève du <strong>bien</strong>, ce que nous acceptons de faire. Attention : un refus coûte
+        aussi.
       </p>
 
       <div className="rounded-lg border border-border bg-background p-3">
@@ -678,7 +679,7 @@ export function EssenceExistence() {
               qu'il se fait, la somme de ses actes, et rien de plus.
             </p>
             <p className="mt-2 text-muted-foreground">
-              D'où la liberté, aucune définition ne me précède, et l'angoisse qui va avec : je n'ai
+              D'où la liberté (aucune définition ne me précède) et l'angoisse qui va avec : je n'ai
               aucune excuse, puisque je n'ai aucune nature à invoquer.
             </p>
           </div>
@@ -1163,7 +1164,7 @@ export function VieSansFin() {
       {immortel && reports >= 5 ? (
         <Verdict tone="bad">
           Cinq reports, et rien ne s'est fait. Pourquoi le ferais-tu aujourd'hui ? Tu as tout le
-          temps. Avec un temps infini, <strong>rien n'est jamais urgent</strong> et rien n'est
+          temps. Avec un temps infini, <strong>rien n'est jamais urgent</strong>, et rien n'est
           jamais urgent signifie que rien ne compte plus qu'autre chose.
         </Verdict>
       ) : null}

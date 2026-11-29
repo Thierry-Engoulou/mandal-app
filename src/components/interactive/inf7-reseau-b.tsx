@@ -167,7 +167,7 @@ export function SupportsTransmission() {
       {bons === LOCAUX.length ? (
         <Verdict tone="ok">
           Les six locaux équipés. Retiens l&apos;ordre des questions : d&apos;abord{" "}
-          <strong>quelle distance</strong> c&apos;est elle qui élimine le plus de candidats, puis{" "}
+          <strong>quelle distance</strong> (c&apos;est elle qui élimine le plus de candidats) puis{" "}
           <strong>quel débit</strong>, et enfin <strong>quelle contrainte</strong> du bâtiment.
         </Verdict>
       ) : (

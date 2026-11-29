@@ -444,7 +444,7 @@ export function BalisesTexte() {
           <RenduHtml source={sourceEspaces} />
           <Verdict tone="warn">
             Le HTML ignore les espaces multiples et les retours à la ligne de ton fichier. Pour
-            aérer une page, il faut des balises, &lt;p&gt; ou &lt;br&gt;, et non des touches Entrée.
+            aérer une page, il faut des balises (&lt;p&gt; ou &lt;br&gt;) et non des touches Entrée.
           </Verdict>
         </div>
       ) : null}
@@ -633,7 +633,7 @@ export function BaliseImage() {
       ) : deforme ? (
         <Verdict tone="bad">
           L&apos;image est déformée : tu as donné les deux dimensions, et elles ne respectent pas
-          ses proportions. Remets height à « non donné », le navigateur calculera la hauteur tout
+          ses proportions. Remets height à « non donné » Le navigateur calculera la hauteur tout
           seul.
         </Verdict>
       ) : (

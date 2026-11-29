@@ -65,8 +65,8 @@ export function PixelsDefinition() {
         value={profondeur === 1 ? "1" : profondeur === 8 ? "8" : "24"}
         options={[
           { value: "1", label: "1 bit, 2 couleurs" },
-          { value: "8", label: "8 bits, 256" },
-          { value: "24", label: "24 bits, 16,7 M" },
+          { value: "8", label: "8 bits (256 couleurs)" },
+          { value: "24", label: "24 bits (16,7 M)" },
         ]}
         onChange={(v) => setProfondeur(Number(v))}
       />
@@ -160,7 +160,7 @@ export function PixelsDefinition() {
           ? "Avec 1 bit par pixel, il n'y a que deux couleurs : le disque devient une silhouette. Et le fichier est 24 fois plus léger."
           : profondeur === 8
             ? "Avec 8 bits, 256 couleurs : les dégradés deviennent des marches d'escalier. C'est la limite du format GIF."
-            : "Avec 24 bits, 8 pour le rouge, 8 pour le vert, 8 pour le bleu, on a 16,7 millions de couleurs, ce qu'on appelle les « vraies couleurs ». C'est le mode RVB des écrans ; l'imprimeur, lui, travaille en CMJN."}
+            : "Avec 24 bits (8 pour le rouge, 8 pour le vert, 8 pour le bleu) on a 16,7 millions de couleurs, ce qu'on appelle les « vraies couleurs ». C'est le mode RVB des écrans ; l'imprimeur, lui, travaille en CMJN."}
       </Verdict>
     </div>
   );
@@ -609,7 +609,7 @@ export function FormatsImage() {
           <Verdict tone="bad">
             Après {resauves} réenregistrements, la dégradation est visible et{" "}
             <strong>irréversible</strong> : chaque passage a jeté un peu plus d&apos;information. On
-            travaille donc dans un format sans perte, PNG, TIFF, ou le format du logiciel, et on
+            travaille donc dans un format sans perte (PNG, TIFF, ou le format du logiciel) et on
             n&apos;exporte en JPEG qu&apos;à la fin.
           </Verdict>
         ) : (
@@ -1148,7 +1148,7 @@ export function RetoucheImage() {
             L&apos;image est aplatie : les boutons de calques ne répondent plus. Le texte et le logo
             ne sont plus des objets modifiables, ce sont des pixels comme les autres, pour corriger
             une faute de frappe, il faudrait reconstituer la photographie cachée dessous. C&apos;est
-            pourquoi on garde toujours le fichier à calques, PSD ou XCF, à côté du JPEG exporté.
+            pourquoi on garde toujours le fichier à calques (PSD ou XCF) à côté du JPEG exporté.
           </Verdict>
         ) : (
           <Verdict tone="ok">
@@ -1769,13 +1769,13 @@ export function VideoNumerique() {
 
         {codecPresent ? (
           <Verdict tone="ok">
-            Le conteneur <code>.{conteneur}</code> est l&apos;emballage, le carton, et le codec est
+            Le conteneur <code>.{conteneur}</code> est l&apos;emballage (le carton) et le codec est
             la manière de plier ce qu&apos;on met dedans : H.264, H.265, DivX, VP9. Les deux sont
             reconnus, la vidéo se lit.
           </Verdict>
         ) : (
           <Verdict tone="bad">
-            Le fichier <code>.{conteneur}</code> s&apos;ouvre, le conteneur est bien reconnu, mais
+            Le fichier <code>.{conteneur}</code> s&apos;ouvre (le conteneur est bien reconnu) mais
             le lecteur ne possède pas le <strong>décodeur</strong> du codec qu&apos;il contient :
             d&apos;où le son sans l&apos;image. C&apos;est l&apos;explication de ce{" "}
             <code>.avi</code> qui ne marche pas alors qu&apos;un autre <code>.avi</code> marche. La

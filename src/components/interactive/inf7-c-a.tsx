@@ -450,7 +450,7 @@ export function InstallerIde() {
             </Verdict>
           ) : !avecCompilateur ? (
             <Verdict tone="bad">
-              « <span className="font-mono">no compiler found</span> », l&apos;IDE n&apos;a que
+              « <span className="font-mono">no compiler found</span> » L&apos;IDE n&apos;a que
               l&apos;éditeur. La cause remonte à l&apos;installation : la version sans{" "}
               <strong>mingw</strong>, ou l&apos;installation <strong>minimale</strong>. La
               réparation : réinstaller avec le fichier{" "}
@@ -958,9 +958,9 @@ export function ConstantesC() {
                 Le message est déroutant, et c&apos;est très instructif : le préprocesseur a{" "}
                 <strong>remplacé TVA par 0.1925</strong> dans tout le fichier <em>avant</em> la
                 compilation. Le compilateur voit donc{" "}
-                <span className="font-mono">0.1925 = 0.20;</span> on ne peut pas affecter une valeur
-                à un nombre. <span className="font-mono">#define</span> n&apos;est pas une variable,
-                c&apos;est un remplacement de texte.
+                <span className="font-mono">0.1925 = 0.20;</span>, on ne peut pas affecter une
+                valeur à un nombre. <span className="font-mono">#define</span> n&apos;est pas une
+                variable, c&apos;est un remplacement de texte.
               </>
             ) : (
               <>
@@ -1048,7 +1048,7 @@ export function ConstantesC() {
         ) : (
           <Verdict tone="bad">
             Sans le <span className="font-mono">&amp;</span>, scanf reçoit le{" "}
-            <strong>contenu</strong> de <span className="font-mono">age</span> une valeur
+            <strong>contenu</strong> de <span className="font-mono">age</span>, une valeur
             imprévisible, et la prend pour une adresse. Il écrit donc {saisie} n&apos;importe où :
             ici dans la zone voisine. Le programme compile souvent sans erreur, puis produit des
             résultats absurdes ou s&apos;arrête brutalement. C&apos;est l&apos;un des bugs les plus

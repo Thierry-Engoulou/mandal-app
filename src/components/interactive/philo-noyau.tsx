@@ -43,7 +43,7 @@ export function JeuTri({
         {categories.map((c) => (
           <div key={c.value} className="text-[11px] leading-tight">
             <span className="font-semibold text-foreground">{c.label}</span>
-            {c.aide ? <span className="text-muted-foreground"> {c.aide}</span> : null}
+            {c.aide ? <span className="text-muted-foreground">, {c.aide}</span> : null}
           </div>
         ))}
       </div>
@@ -650,7 +650,7 @@ export function Citation({ auteur, children }: { auteur: string; children: React
   return (
     <blockquote className="rounded-lg border-l-2 border-primary/50 bg-secondary/20 px-3 py-2">
       <p className="text-xs italic leading-relaxed text-foreground">{children}</p>
-      <p className="mt-1 text-[11px] font-medium text-muted-foreground">{auteur}</p>
+      <p className="mt-1 text-[11px] font-medium text-muted-foreground">, {auteur}</p>
     </blockquote>
   );
 }

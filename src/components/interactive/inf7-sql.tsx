@@ -648,13 +648,13 @@ export function InsertUpdateDelete() {
 
       <div className="space-y-1 rounded-lg border border-border bg-background p-3 text-[11px] text-muted-foreground">
         <p>
-          <strong className="text-foreground">Les trois fautes d&apos;INSERT</strong> une valeur
+          <strong className="text-foreground">Les trois fautes d&apos;INSERT</strong>, une valeur
           texte sans apostrophes, que le moteur prend pour un nom de colonne ; un espace dans un
           nombre, qui casse la syntaxe ; et un nombre de valeurs qui ne correspond pas au nombre de
           colonnes.
         </p>
         <p>
-          <strong className="text-foreground">UPDATE et DELETE sans WHERE</strong> ils touchent{" "}
+          <strong className="text-foreground">UPDATE et DELETE sans WHERE</strong>, ils touchent{" "}
           <strong>toutes</strong> les lignes. La simulation te prévient et te demande confirmation ;
           un vrai SGBD, lui, exécute sans un mot. Le réflexe du professionnel est d&apos;écrire
           d&apos;abord un SELECT avec la même clause WHERE, pour voir ce qu&apos;on va toucher.
@@ -773,7 +773,7 @@ export function RequeteSelect() {
           puis FROM, puis WHERE, puis ORDER BY. Les inverser est une erreur de syntaxe.
         </p>
         <p>
-          <strong className="text-foreground">La jointure</strong> deux tables dans le FROM exigent
+          <strong className="text-foreground">La jointure</strong>, deux tables dans le FROM exigent
           une condition qui les relie dans le WHERE. Lance l&apos;exemple « jointure oubliée » :
           cinq élèves fois trois classes donnent <strong>quinze lignes absurdes</strong>, où chaque
           élève apparaît dans toutes les classes. Sur deux tables de trente lignes, cela ferait neuf
@@ -781,7 +781,7 @@ export function RequeteSelect() {
           plus coûteuse du SELECT.
         </p>
         <p>
-          <strong className="text-foreground">ORDER BY</strong> ASC pour croissant, qui est la
+          <strong className="text-foreground">ORDER BY</strong>, ASC pour croissant, qui est la
           valeur par défaut, DESC pour décroissant.
         </p>
       </div>

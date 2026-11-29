@@ -344,7 +344,7 @@ export function Surligner({
                   className="text-[11px] leading-snug"
                   style={{ color: j.bon ? PALETTE.green : PALETTE.red }}
                 >
-                  <span className="font-semibold">{j.mot}</span> {j.pourquoi}
+                  <span className="font-semibold">{j.mot}</span>, {j.pourquoi}
                 </li>
               );
             })}
@@ -424,7 +424,7 @@ export function Conjuguer({
 
       <div className="rounded-lg border border-border bg-background p-3">
         <p className="text-sm font-semibold text-foreground">
-          {c.verbe} <span className="font-normal text-muted-foreground">{c.temps}</span>
+          {c.verbe} <span className="font-normal text-muted-foreground">, {c.temps}</span>
         </p>
         <p className="text-[11px] italic text-muted-foreground">{c.groupe}</p>
 

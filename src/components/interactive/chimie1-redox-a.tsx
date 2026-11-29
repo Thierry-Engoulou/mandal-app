@@ -345,7 +345,7 @@ export function TestsIons() {
         </Verdict>
       ) : (
         <Verdict tone="warn">
-          Les trois précipités BLANCS, aluminium, zinc, magnésium, ne se départagent pas à
+          Les trois précipités BLANCS (aluminium, zinc, magnésium) ne se départagent pas à
           l&apos;œil. Il faut deux tests de plus : l&apos;excès de soude, puis l&apos;ammoniac.
         </Verdict>
       )}

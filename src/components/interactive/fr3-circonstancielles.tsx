@@ -185,7 +185,7 @@ const PHRASES_CIRC: ReadonlyArray<PhraseCirc> = [
     sens: "consequence",
     deplacee: null,
     pourquoi:
-      "Conséquence réelle, donc indicatif. Si la même locution exprimait une intention, « range-le de sorte qu'on le trouve », elle prendrait le subjonctif.",
+      "Conséquence réelle, donc indicatif. Si la même locution exprimait une intention, « range-le de sorte qu'on le trouve » Elle prendrait le subjonctif.",
   },
   {
     id: "c15",
@@ -585,7 +585,7 @@ const CONJ_MODES: ReadonlyArray<ConjMode> = [
     infinitif: "faire",
     forme: "fasse",
     remarque:
-      "Toutes les locutions de condition appellent le subjonctif, sauf « si », qui prend l'indicatif.",
+      "Toutes les locutions de condition appellent le subjonctif, sauf « si » Qui prend l'indicatif.",
   },
   {
     id: "k12",
@@ -1268,7 +1268,7 @@ export function QuestionCinqBepc() {
 
         <p className="mt-2 text-[11px] text-muted-foreground">
           Verbes conjugués entourés : {entoures.length}
-          {tousTrouves ? ` donc ${vrais.length} proposition${vrais.length > 1 ? "s" : ""}.` : "."}
+          {tousTrouves ? `, donc ${vrais.length} proposition${vrais.length > 1 ? "s" : ""}.` : "."}
         </p>
 
         {tousTrouves && geste === 1 ? (
@@ -1396,14 +1396,14 @@ const DIALOGUES: ReadonlyArray<DialoguePonct> = [
           "Le tiret marque chaque changement d'interlocuteur dans un dialogue, et il dispense de répéter les guillemets.",
       },
       {
-        avant: "Je ne pars pas à moitié vide",
+        avant: "- Je ne pars pas à moitié vide",
         bon: "virgule",
         apres: " répondit le chauffeur.",
         pourquoi:
           "La virgule précède toujours l'incise. Sans elle, la phrase ne tient pas. Et note l'inversion du sujet : « répondit le chauffeur ».",
       },
       {
-        avant: "Alors remboursez-nous",
+        avant: "- Alors remboursez-nous",
         bon: "virgule",
         apres: " lança le passager.",
         pourquoi: "Même règle : virgule avant l'incise.",
@@ -1438,7 +1438,7 @@ const DIALOGUES: ReadonlyArray<DialoguePonct> = [
         pourquoi: "Virgule à l'intérieur des guillemets, avant l'incise.",
       },
       {
-        avant: "Et personne n'a écrit à la mairie",
+        avant: "- Et personne n'a écrit à la mairie",
         bon: "interro",
         apres: "",
         pourquoi:
@@ -1467,14 +1467,14 @@ const DIALOGUES: ReadonlyArray<DialoguePonct> = [
         pourquoi: "Point d'interrogation à l'intérieur des guillemets.",
       },
       {
-        avant: "Non",
+        avant: "- Non",
         bon: "virgule",
         apres: " expliqua l'élève, parce qu'on n'y met ni viande ni poisson.",
         pourquoi:
           "Virgule avant l'incise, et l'incise peut couper la réplique en deux, on remet alors une virgule après.",
       },
       {
-        avant: "Vous permettez que j'en prenne",
+        avant: "- Vous permettez que j'en prenne",
         bon: "interro",
         apres: "",
         pourquoi: "Question, donc point d'interrogation.",
@@ -1717,7 +1717,7 @@ const PHRASES_DI: ReadonlyArray<PhraseDI> = [
         nom: "1. ponctuation et subordonnant",
         texte: "Elle m'a demandé si as-tu fini ton devoir.",
         changes: ["si"],
-        note: "Question TOTALE, elle appelle oui ou non, donc le subordonnant est « si ». Et le point d'interrogation disparaît : une question rapportée n'est plus une question.",
+        note: "Question TOTALE (elle appelle oui ou non) donc le subordonnant est « si ». Et le point d'interrogation disparaît : une question rapportée n'est plus une question.",
       },
       {
         nom: "2. pronoms et ordre",
@@ -2003,7 +2003,7 @@ const EPISODES: ReadonlyArray<Episode> = [
     titre: "Le car qui ne part pas",
     versions: {
       direct:
-        "Vous aviez dit six heures ! cria le passager.\n, Je ne pars pas à moitié vide, répondit le chauffeur.",
+        "- Vous aviez dit six heures ! cria le passager.\n- Je ne pars pas à moitié vide, répondit le chauffeur.",
       indirect:
         "Le passager rappela au chauffeur qu'il avait annoncé six heures, et celui-ci répondit qu'il ne partirait pas à moitié vide.",
       libre:
@@ -2056,7 +2056,7 @@ const EPISODES: ReadonlyArray<Episode> = [
     titre: "La dispute du marché",
     versions: {
       direct:
-        "Ce prix-là, je ne le paierai pas.\n, Alors allez voir ailleurs, madame.\n, Comptez sur moi.",
+        "- Ce prix-là, je ne le paierai pas.\n- Alors allez voir ailleurs, madame.\n- Comptez sur moi.",
       indirect:
         "La cliente déclara qu'elle ne paierait pas ce prix ; la vendeuse lui conseilla d'aller voir ailleurs, et elle répondit qu'elle n'y manquerait pas.",
       libre:
@@ -2101,7 +2101,7 @@ const IDENTIFIER: ReadonlyArray<Question> = [
   },
   {
     id: "fd2",
-    enonce: "« Vous aviez dit six heures ! cria le passager. » Quelle forme ?",
+    enonce: "«, Vous aviez dit six heures ! cria le passager. » Quelle forme ?",
     options: [
       {
         texte: "Direct",

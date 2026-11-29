@@ -223,7 +223,7 @@ export function FichePeripherique() {
         </div>
         <p className="text-[11px] text-muted-foreground">
           Les unités, dans l&apos;ordre : <strong>ppm</strong>, pages par minute, pour la vitesse ;{" "}
-          <strong>ppp</strong> ou <em>dpi</em> points par pouce, pour la finesse ; et le coût en
+          <strong>ppp</strong>, ou <em>dpi</em>, points par pouce, pour la finesse ; et le coût en
           francs pour {pages} pages. Les durées sont des minutes d&apos;impression continue.
         </p>
 

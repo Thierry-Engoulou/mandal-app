@@ -821,7 +821,7 @@ const QUERELLE: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Il montre que les deux camps acceptent la même question, l'Afrique a-t-elle une philosophie ?, et que cette question est posée par le regard colonial.",
+          "Il montre que les deux camps acceptent la même question, l'Afrique a-t-elle une philosophie ? Et que cette question est posée par le regard colonial.",
         bonne: true,
         retour:
           "Oui, et c'est le mouvement d'une vraie synthèse : non pas trancher entre les deux, mais montrer ce qu'ils ont en commun sans le voir.",

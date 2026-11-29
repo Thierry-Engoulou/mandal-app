@@ -34,7 +34,7 @@ const RELEVES_MODAL: ReadonlyArray<Releve> = [
       {
         mot: "vite",
         pourquoi:
-          "Piège : « vite » porte sur le FAIT, la manière de rouler, et non sur l'adhésion du locuteur. Ce n'est pas un modalisateur.",
+          "Piège : « vite » porte sur le FAIT (la manière de rouler) et non sur l'adhésion du locuteur. Ce n'est pas un modalisateur.",
       },
       { mot: "et" },
       { mot: "n'a" },
@@ -119,7 +119,7 @@ const RELEVES_MODAL: ReadonlyArray<Releve> = [
     ],
     combien: 0,
     bilan:
-      "Les verbes modaux, devoir, pouvoir, falloir, sembler, paraître, sont la famille la plus oubliée au relevé. Pense à eux après les adverbes.",
+      "Les verbes modaux (devoir, pouvoir, falloir, sembler, paraître) sont la famille la plus oubliée au relevé. Pense à eux après les adverbes.",
   },
   {
     id: "rm5",
@@ -208,7 +208,7 @@ const RELEVES_MODAL: ReadonlyArray<Releve> = [
     ],
     combien: 0,
     bilan:
-      "Les suffixes péjoratifs, -ard, -asse, -âtre, -aille, et les diminutifs sont petits, très efficaces, et presque jamais relevés par les élèves.",
+      "Les suffixes péjoratifs (-ard, -asse, -âtre, -aille) et les diminutifs sont petits, très efficaces, et presque jamais relevés par les élèves.",
   },
   {
     id: "rm8",
@@ -757,7 +757,7 @@ export function AppreciatifDepreciatif() {
         <Citation auteur="ne pas seulement relever, mais montrer ce que le relevé dessine">
           Dans un texte, les termes appréciatifs vont presque toujours à un camp et les dépréciatifs
           à l'autre. Le signaler, « l'auteur donne à la commune un vocabulaire de mots et aux
-          habitants un vocabulaire d'actes », est ce qui sépare une réponse à un point d'une réponse
+          habitants un vocabulaire d'actes » Est ce qui sépare une réponse à un point d'une réponse
           à deux points.
         </Citation>
       }
@@ -834,7 +834,7 @@ const UNITES: ReadonlyArray<{ nom: string; regle: string; dansLaPiece: string }>
 ];
 
 const VOCABULAIRE: ReadonlyArray<{ terme: string; def: string; exemple: string }> = [
-  { terme: "une réplique", def: "ce que dit un personnage", exemple: "Qui te l'a dit ?" },
+  { terme: "une réplique", def: "ce que dit un personnage", exemple: "- Qui te l'a dit ?" },
   {
     terme: "une tirade",
     def: "une longue réplique ininterrompue",
@@ -891,7 +891,7 @@ export function StructureTragedie() {
   function placer(acte: number) {
     if (acte > s.acte + 1) {
       setAlerte(
-        `Trop loin. L'acte ${acte} est celui ${ACTES[acte - 1]?.role.split(" ")[0]?.toLowerCase() ?? ""}, et cette scène n'y a pas sa place : la logique du récit se casserait.`,
+        `Trop loin. L'acte ${acte} est celui ${ACTES[acte - 1]?.role.split(", ")[0]?.toLowerCase() ?? ""}, et cette scène n'y a pas sa place : la logique du récit se casserait.`,
       );
       return;
     }
@@ -1229,11 +1229,11 @@ export function DilemmeAndromaque() {
               </p>
               <div className="mt-2 space-y-1.5 text-[11px] text-muted-foreground">
                 <p>
-                  <span className="font-semibold">Le mariage a lieu</span> donc Pyrrhus est engagé,
+                  <span className="font-semibold">Le mariage a lieu</span>, donc Pyrrhus est engagé,
                   et Astyanax est sauvé.
                 </p>
                 <p>
-                  <span className="font-semibold">La mort suit immédiatement</span> donc le mariage
+                  <span className="font-semibold">La mort suit immédiatement</span>, donc le mariage
                   n'est jamais consommé, et Hector n'est pas trahi.
                 </p>
                 <p>
@@ -1434,7 +1434,7 @@ const ETAPES_SCENE: ReadonlyArray<Etape> = [
       "« Vous couronner, Madame, ou le perdre à vos yeux. » Combien de syllabes, et où tombe la césure ?",
     options: [
       {
-        texte: "Douze syllabes, césure après « Madame », six et six.",
+        texte: "Douze syllabes, césure après « Madame » Six et six.",
         bonne: true,
         retour:
           "Vous-cou-ron-ner-Ma-dame (6) ‖ ou-le-per-dre-à-vos-yeux (6, avec « perdre » en deux syllabes et le e muet final non compté). La césure sépare les deux branches de l'alternative : couronner d'un côté, perdre de l'autre.",
@@ -1461,7 +1461,7 @@ const ETAPES_SCENE: ReadonlyArray<Etape> = [
           "« Flamme » signifie la passion amoureuse ; « fers » signifie les chaînes de l'amour.",
         bonne: true,
         retour:
-          "Un texte ancien se lit avec son vocabulaire, pas avec le nôtre. De même, « charmes » signifie « pouvoir magique », ce qui est bien plus fort que « séduction ».",
+          "Un texte ancien se lit avec son vocabulaire, pas avec le nôtre. De même, « charmes » signifie « pouvoir magique » Ce qui est bien plus fort que « séduction ».",
       },
       {
         texte: "Le feu, et les barreaux d'une prison.",

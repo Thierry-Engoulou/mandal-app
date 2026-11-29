@@ -374,7 +374,7 @@ export function DroitPlusFort() {
         </ul>
         <p className="mt-2 text-[11px] italic text-muted-foreground">
           {forceA >= 65 || forceA <= 35
-            ? `Les quatre lois profitent au groupe ${dominant}, qui est le plus fort. « Le juste est partout ce qui profite au plus fort », Thrasymaque, dans La République.`
+            ? `Les quatre lois profitent au groupe ${dominant}, qui est le plus fort. « Le juste est partout ce qui profite au plus fort » Thrasymaque, dans La République.`
             : "Forces équilibrées : les lois deviennent des compromis. Remarque qu'aucune des deux thèses du cours ne prévoyait ce cas."}
         </p>
       </div>
@@ -872,8 +872,8 @@ export function TroisContrats() {
             <p className="mt-1">
               Essaie les deux autres : la même situation reçoit trois réponses opposées, et la
               différence vient uniquement de ce qu'on a cédé au départ. Chez Hobbes on a{" "}
-              <strong>donné</strong>, chez Locke on a <strong>déposé</strong> ce qui est donné n'est
-              plus à moi, ce qui est déposé le reste.
+              <strong>donné</strong>, chez Locke on a <strong>déposé</strong>, ce qui est donné
+              n'est plus à moi, ce qui est déposé le reste.
             </p>
           </div>
         </div>

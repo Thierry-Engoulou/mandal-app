@@ -951,7 +951,7 @@ function GrilleParcours({
       <p className="mb-3 text-sm font-bold text-slate-200">
         {section.titre}
         {section.sousTitre ? (
-          <span className="font-normal text-slate-400"> {section.sousTitre}</span>
+          <span className="font-normal text-slate-400">, {section.sousTitre}</span>
         ) : null}
       </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

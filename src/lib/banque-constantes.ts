@@ -160,7 +160,7 @@ export function titreAuto(
     m.type_examen === "Séquence / Devoir"
       ? [m.classe ? `Devoir de ${m.classe}` : "Devoir", m.annee]
       : [m.type_examen, m.serie, m.annee];
-  return [examen.filter(Boolean).join(" "), m.matiere].filter(Boolean).join(" ");
+  return [examen.filter(Boolean).join(" "), m.matiere].filter(Boolean).join(", ");
 }
 
 export const sansAccents = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "");

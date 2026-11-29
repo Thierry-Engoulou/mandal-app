@@ -930,7 +930,7 @@ export function DicteeHomophones() {
         {ouvert !== null && d.mots[ouvert] ? (
           <div className="mt-3 rounded-md border border-border/60 p-2.5">
             <p className="text-xs font-semibold text-foreground">
-              « {d.mots[ouvert]?.ecrit ?? ""} », le test
+              « {d.mots[ouvert]?.ecrit ?? ""} » Le test
             </p>
             <p className="mt-1 text-xs text-muted-foreground">{d.mots[ouvert]?.test ?? ""}</p>
             <div className="mt-2 flex gap-2">
@@ -971,7 +971,9 @@ export function DicteeHomophones() {
 
         <p className="mt-3 text-[11px] text-muted-foreground">
           {traites} / {d.mots.length} mots jugés
-          {traites > 0 ? ` ${bons} jugement${bons > 1 ? "s" : ""} exact${bons > 1 ? "s" : ""}` : ""}
+          {traites > 0
+            ? `, ${bons} jugement${bons > 1 ? "s" : ""} exact${bons > 1 ? "s" : ""}`
+            : ""}
           {traites === d.mots.length
             ? `. Ce texte contenait ${fautes} faute${fautes > 1 ? "s" : ""}.`
             : "."}
@@ -1644,7 +1646,7 @@ const EXOS_SI: ReadonlyArray<ExoSi> = [
     systeme: "interrogation indirecte",
     piege: true,
     explication:
-      "Interrogation indirecte, « il ignore oui ou non le camion passera », donc le futur y est permis, alors qu'après un « si » de condition il serait impossible.",
+      "Interrogation indirecte, « il ignore oui ou non le camion passera » Donc le futur y est permis, alors qu'après un « si » de condition il serait impossible.",
   },
   {
     id: "s13",

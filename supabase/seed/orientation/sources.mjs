@@ -7,15 +7,15 @@ export const SOURCES = {
     url: "https://www.minesec.gov.cm",
   },
   MINESUP: {
-    titre: "Ministère de l'Enseignement Supérieur (MINESUP), concours, BTS/HND, établissements",
+    titre: "Ministère de l'Enseignement Supérieur (MINESUP) — concours, BTS/HND, établissements",
     url: "https://www.minesup.gov.cm",
   },
   OBC: {
-    titre: "Office du Baccalauréat du Cameroun (OBC), Probatoire, Baccalauréat, BT",
+    titre: "Office du Baccalauréat du Cameroun (OBC) — Probatoire, Baccalauréat, BT",
     url: "https://www.obc.cm",
   },
   GCEB: {
-    titre: "Cameroon GCE Board, GCE O Level / A Level",
+    titre: "Cameroon GCE Board — GCE O Level / A Level",
     url: "https://www.camgceb.org",
   },
   UY1: {
@@ -31,7 +31,7 @@ export const SOURCES = {
     url: "https://concours.enam.cm",
   },
   INS: {
-    titre: "Institut National de la Statistique (INS), annuaires et enquêtes",
+    titre: "Institut National de la Statistique (INS) — annuaires et enquêtes",
     url: "https://ins-cameroun.cm",
   },
   LOI_EDUCATION_1998: {
@@ -49,19 +49,19 @@ export const SOURCES = {
   },
   MINEFOP: {
     titre:
-      "Ministère de l'Emploi et de la Formation Professionnelle (MINEFOP), centres agréés, examens, bourses",
+      "Ministère de l'Emploi et de la Formation Professionnelle (MINEFOP) — centres agréés, examens, bourses",
     url: "https://www.minefop.gov.cm",
   },
   FNE: {
-    titre: "Fonds National de l'Emploi (FNE), emploi, stages, auto-emploi (services gratuits)",
+    titre: "Fonds National de l'Emploi (FNE) — emploi, stages, auto-emploi (services gratuits)",
     url: "https://fnecm.org",
   },
   MINEDUB: {
-    titre: "Ministère de l'Éducation de Base (MINEDUB), maternelle et primaire",
+    titre: "Ministère de l'Éducation de Base (MINEDUB) — maternelle et primaire",
     url: "https://www.minedub.cm",
   },
   MINJEC: {
-    titre: "Ministère de la Jeunesse et de l'Éducation Civique (MINJEC), insertion des jeunes",
+    titre: "Ministère de la Jeunesse et de l'Éducation Civique (MINJEC) — insertion des jeunes",
     url: "https://www.minjec.gov.cm",
   },
   UNIV_DOUALA: {
@@ -108,35 +108,36 @@ export const SOURCES = {
   UNIV_EBOLOWA: { titre: "Université d'Ebolowa (créée en 2022)" },
   UNIV_GAROUA: { titre: "Université de Garoua (créée en 2022)" },
   ENSPY: {
-    titre: "École Nationale Supérieure Polytechnique de Yaoundé (ENSPY), concours",
+    titre: "École Nationale Supérieure Polytechnique de Yaoundé (ENSPY) — concours",
     url: "https://polytechnique.cm",
   },
   ESSEC: {
-    titre: "ESSEC, École Supérieure des Sciences Économiques et Commerciales, Université de Douala",
+    titre:
+      "ESSEC — École Supérieure des Sciences Économiques et Commerciales, Université de Douala",
     url: "https://essec-douala.cm",
   },
   ESSTIC: {
     titre:
-      "ESSTIC, École Supérieure des Sciences et Techniques de l'Information et de la Communication (Université de Yaoundé II)",
+      "ESSTIC — École Supérieure des Sciences et Techniques de l'Information et de la Communication (Université de Yaoundé II)",
   },
   IRIC: {
-    titre: "IRIC, Institut des Relations Internationales du Cameroun (Université de Yaoundé II)",
+    titre: "IRIC — Institut des Relations Internationales du Cameroun (Université de Yaoundé II)",
   },
-  ENSTP: { titre: "ENSTP, École Nationale Supérieure des Travaux Publics, Yaoundé" },
+  ENSTP: { titre: "ENSTP — École Nationale Supérieure des Travaux Publics, Yaoundé" },
   MINSANTE: {
-    titre: "Ministère de la Santé Publique (MINSANTE), écoles de formation paramédicale",
+    titre: "Ministère de la Santé Publique (MINSANTE) — écoles de formation paramédicale",
     url: "https://www.minsante.cm",
   },
   MINDEF: {
-    titre: "Ministère de la Défense (MINDEF), EMIA et recrutements des forces de défense",
+    titre: "Ministère de la Défense (MINDEF) — EMIA et recrutements des forces de défense",
     url: "https://mindef.gov.cm",
   },
   DGSN: {
-    titre: "Délégation Générale à la Sûreté Nationale (DGSN), concours de la police",
+    titre: "Délégation Générale à la Sûreté Nationale (DGSN) — concours de la police",
     url: "https://www.dgsn.cm",
   },
   MINADER: {
-    titre: "Ministère de l'Agriculture et du Développement Rural (MINADER), écoles d'agriculture",
+    titre: "Ministère de l'Agriculture et du Développement Rural (MINADER) — écoles d'agriculture",
     url: "https://www.minader.cm",
   },
   MINEPIA: {
@@ -144,7 +145,7 @@ export const SOURCES = {
     url: "https://minepia.cm",
   },
   MINFOF: {
-    titre: "Ministère des Forêts et de la Faune (MINFOF), ENEF Mbalmayo, École de Faune de Garoua",
+    titre: "Ministère des Forêts et de la Faune (MINFOF) — ENEF Mbalmayo, École de Faune de Garoua",
     url: "https://www.minfof.gov.cm",
   },
   MINTP: { titre: "Ministère des Travaux Publics (MINTP)", url: "https://mintp.cm" },
@@ -153,15 +154,15 @@ export const SOURCES = {
     url: "https://www.minpostel.gov.cm",
   },
   MINFI: {
-    titre: "Ministère des Finances (MINFI), impôts, douanes, trésor",
+    titre: "Ministère des Finances (MINFI) — impôts, douanes, trésor",
     url: "https://minfi.gov.cm",
   },
   MINJUSTICE: {
-    titre: "Ministère de la Justice, textes de loi (LEGALIS), professions judiciaires",
+    titre: "Ministère de la Justice — textes de loi (LEGALIS), professions judiciaires",
     url: "http://www.minjustice.gov.cm",
   },
   ISSEA: {
-    titre: "Institut Sous-régional de Statistique et d'Économie Appliquée (ISSEA, Yaoundé, CEMAC)",
+    titre: "Institut Sous-régional de Statistique et d'Économie Appliquée (ISSEA, Yaoundé — CEMAC)",
     url: "https://www.issea-cemac.org",
   },
   CONSEILLER: {

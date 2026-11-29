@@ -860,7 +860,7 @@ export function DimensionnerOnduleur() {
       </Panel>
       <p className="text-[11px] text-muted-foreground">
         Le calcul en trois temps : on additionne les watts, on divise par 0,6 pour obtenir des{" "}
-        <strong>VA</strong> c&apos;est dans cette unité que les onduleurs sont vendus, puis on
+        <strong>VA</strong> (c&apos;est dans cette unité que les onduleurs sont vendus) puis on
         ajoute 30 % de marge et on prend le modèle immédiatement supérieur.
       </p>
 

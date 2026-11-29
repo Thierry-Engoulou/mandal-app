@@ -719,7 +719,7 @@ Variable
               Regarde ce tableau : chaque <strong>case du tableau</strong> est une{" "}
               <strong>ligne</strong>, chaque <strong>champ de l&apos;enregistrement</strong> est une{" "}
               <strong>colonne</strong>. C&apos;est trait pour trait une{" "}
-              <strong>table de base de données</strong> et ce n&apos;est pas un hasard : le module
+              <strong>table de base de données</strong>, et ce n&apos;est pas un hasard : le module
               précédent et celui-ci décrivent la même chose, l&apos;un pour le disque, l&apos;autre
               pour la mémoire.
             </Verdict>
@@ -857,7 +857,7 @@ export function ParcoursTableau() {
           {(NOTES.reduce((s, v) => s + v, 0) / n).toLocaleString("fr-FR", {
             maximumFractionDigits: 2,
           })}
-          . <strong>Initialiser, accumuler, exploiter</strong> le premier temps n&apos;est pas
+          . <strong>Initialiser, accumuler, exploiter</strong>, le premier temps n&apos;est pas
           décoratif.
         </Verdict>
       ) : debordement && i > n ? (
@@ -1028,7 +1028,7 @@ export function RechercheSequentielle() {
               <strong>position {positionVraie}</strong>. L&apos;incrémentation s&apos;est exécutée
               aussi au tour où l&apos;on a trouvé, et <span className="font-mono">i</span> désigne
               maintenant la case <strong>suivante</strong>. C&apos;est pour cela qu&apos;elle doit
-              rester dans le <strong>Sinon</strong> et c&apos;est exactement la question 2.3 du
+              rester dans le <strong>Sinon</strong>, et c&apos;est exactement la question 2.3 du
               Baccalauréat 2023.
             </Verdict>
           ) : (

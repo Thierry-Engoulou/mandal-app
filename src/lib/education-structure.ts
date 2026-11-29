@@ -591,7 +591,7 @@ export const TECHNIQUE_COMMERCIAL: Section[] = [
       ),
       filiere(
         "tc1-sh",
-        "SH - Service hôtelier",
+        "SH, Service hôtelier",
         "1er cycle",
         "",
         "Mathématiques, accueil, service hôtelier, communication professionnelle",

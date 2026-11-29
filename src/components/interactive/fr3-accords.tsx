@@ -107,7 +107,7 @@ const SUJETS: ReadonlyArray<Releve> = [
     consigne: "Clique sur le sujet du verbe « s'achèvent ».",
     combien: 2,
     bilan:
-      "Après un adverbe en tête, ainsi, peut-être, sans doute, à peine, le sujet s'inverse souvent.",
+      "Après un adverbe en tête (ainsi, peut-être, sans doute, à peine) le sujet s'inverse souvent.",
     jetons: [
       { mot: "Ainsi" },
       { mot: "s'achèvent", cliquable: false },
@@ -127,7 +127,7 @@ export function TrouverLeSujet() {
       releves={SUJETS}
       conclusion={
         <>
-          Tu viens de rencontrer les quatre cas du <strong>sujet inversé</strong> après un
+          Tu viens de rencontrer les quatre cas du <strong>sujet inversé</strong>, après un
           complément en tête, dans une incise, après un adverbe, et les trois{" "}
           <strong>écrans</strong> qui se glissent entre le sujet et son verbe : le pronom
           complément, le complément du nom, la proposition relative. Dans tous les cas, le remède
@@ -634,7 +634,7 @@ export function TempsIndicatif() {
 
       <div className="rounded-lg border border-border bg-background p-3">
         <p className="text-xs text-muted-foreground">
-          <span className="font-semibold text-foreground">{v.infinitif}</span> temps simple :{" "}
+          <span className="font-semibold text-foreground">{v.infinitif}</span>, temps simple :{" "}
           {t.label} → temps composé à construire :{" "}
           <span className="font-semibold text-foreground">{t.compose}</span>
         </p>
@@ -762,7 +762,7 @@ const TABLEAUX_PS: ReadonlyArray<Conjugaison> = [
     temps: "passé simple de l'indicatif",
     groupe: "3e groupe, série en -i",
     formes: ["pris", "pris", "prit", "prîmes", "prîtes", "prirent"],
-    piege: "Même modèle pour mettre, je mis, il mit, ils mirent, et pour dire, faire, voir.",
+    piege: "Même modèle pour mettre (je mis, il mit, ils mirent) et pour dire, faire, voir.",
   },
   {
     id: "p8",

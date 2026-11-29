@@ -237,7 +237,7 @@ export function InterfaceAccess() {
 
       <div className="rounded-lg border border-border bg-secondary/20 p-2.5 text-[11px] text-muted-foreground">
         La distinction à retenir pour l&apos;examen : le <strong>mode Création</strong> règle la{" "}
-        <strong>structure</strong> quels champs, de quel type, avec quelles propriétés, et le{" "}
+        <strong>structure</strong> (quels champs, de quel type, avec quelles propriétés) et le{" "}
         <strong>mode Feuille de données</strong> règle le <strong>contenu</strong>. On ne peut pas
         changer un type de champ en mode Feuille de données, et on ne peut pas saisir un élève en
         mode Création.

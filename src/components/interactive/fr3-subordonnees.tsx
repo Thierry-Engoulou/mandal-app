@@ -621,7 +621,7 @@ const ANALYSES: ReadonlyArray<AnalyseRel> = [
     principale: "Mon voisin est enseignant.",
     pieges: ["est enseignant.", "Mon voisin."],
     commentaire:
-      "Le « de » porte ici sur un NOM, le fils DE mon voisin, et non sur un verbe. La plupart des copies écrivent « complément d'objet indirect » par réflexe, et perdent le point.",
+      "Le « de » porte ici sur un NOM (le fils DE mon voisin) et non sur un verbe. La plupart des copies écrivent « complément d'objet indirect » par réflexe, et perdent le point.",
   },
   {
     id: "a4",
@@ -719,7 +719,7 @@ const ANALYSES: ReadonlyArray<AnalyseRel> = [
     principale: "Les habitants ont déménagé.",
     pieges: ["ont déménagé."],
     commentaire:
-      "Et regarde le participe : « prévenus », avec un s. Le complément d'objet direct, « que », qui remplace « les habitants », est placé AVANT le verbe, donc le participe s'accorde.",
+      "Et regarde le participe : « prévenus », avec un s. Le complément d'objet direct, « que », qui remplace « les habitants » Est placé AVANT le verbe, donc le participe s'accorde.",
   },
   {
     id: "a11",
@@ -1417,7 +1417,7 @@ const LES_QUE: ReadonlyArray<ItemTri> = [
     texte: "J'ai l'impression qu'il ment.",
     bonne: "completive",
     pourquoi:
-      "Il y a un nom avant, « l'impression », mais le « que » ne le remplace pas : « il ment l'impression » n'a pas de sens. Complétive complément du nom.",
+      "Il y a un nom avant, « l'impression » Mais le « que » ne le remplace pas : « il ment l'impression » n'a pas de sens. Complétive complément du nom.",
   },
   {
     id: "q15",

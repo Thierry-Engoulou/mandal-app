@@ -1192,7 +1192,7 @@ export function ElectrolyseEau() {
         />
         <rect x={130} y={34 + hMax - hO2} width={40} height={hO2} fill="#fca5a5" opacity={0.75} />
         <text x={150} y={24} textAnchor="middle" fontSize={11} fontWeight={700} fill="#b91c1c">
-          O₂ - anode (+)
+          O₂, anode (+)
         </text>
         <text x={150} y={216} textAnchor="middle" fontSize={11} fill={PALETTE.slate}>
           {fmt(vO2, 0)} mL
@@ -1209,7 +1209,7 @@ export function ElectrolyseEau() {
         />
         <rect x={270} y={34 + hMax - hH2} width={40} height={hH2} fill="#86efac" opacity={0.75} />
         <text x={290} y={24} textAnchor="middle" fontSize={11} fontWeight={700} fill="#15803d">
-          H₂ - cathode (−)
+          H₂, cathode (−)
         </text>
         <text x={290} y={216} textAnchor="middle" fontSize={11} fontWeight={700} fill="#15803d">
           {fmt(vH2, 0)} mL
@@ -1507,7 +1507,7 @@ export function Corrosion() {
       {sel ? (
         <Verdict tone="warn">
           Le chlorure de sodium accélère la corrosion. C&apos;est ce qui explique que les régions
-          humides et les côtes littorales, Douala, Limbé, Kribi, soient si propices à la rouille.
+          humides et les côtes littorales (Douala, Limbé, Kribi) soient si propices à la rouille.
         </Verdict>
       ) : null}
     </div>

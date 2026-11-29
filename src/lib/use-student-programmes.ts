@@ -8,7 +8,7 @@ import { useProfile } from "@/lib/use-profile";
  *
  * Note typage : les embeds imbriqués à 3 niveaux (programmes→chapitres→concepts)
  * dépassent ce que l'inférence de @supabase/supabase-js gère proprement (l'API
- * PostgREST renvoie les bonnes données, vérifié, mais le typage côté client
+ * PostgREST renvoie les bonnes données (vérifié) mais le typage côté client
  * retombe sur `unknown`/`any` pour ce genre de requête). On isole donc le cast
  * à un seul endroit par requête (normalizeXxx), juste après l'appel réseau, et
  * tout le reste du fichier + les composants restent strictement typés.

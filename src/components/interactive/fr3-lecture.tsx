@@ -15,7 +15,7 @@ const CHAMPS: ReadonlyArray<Releve> = [
     consigne: "Relève QUATRE mots ou expressions du champ lexical du marché.",
     combien: 4,
     bilan:
-      "Un champ lexical ne contient pas que des noms. Prendre un verbe, « marchandaient », prouve que tu l'as compris.",
+      "Un champ lexical ne contient pas que des noms. Prendre un verbe, « marchandaient » Prouve que tu l'as compris.",
     jetons: [
       { mot: "Il" },
       { mot: "était" },
@@ -56,7 +56,7 @@ const CHAMPS: ReadonlyArray<Releve> = [
       "Relève TROIS éléments qui expriment l'angoisse de Mariam. Attention : le mot « angoisse » n'est pas dans le texte.",
     combien: 3,
     bilan:
-      "Le champ lexical dit le thème SANS le nommer. Ici tout passe par le corps, la poitrine, les mains, et par la disproportion entre la somme et la liste.",
+      "Le champ lexical dit le thème SANS le nommer. Ici tout passe par le corps (la poitrine, les mains) et par la disproportion entre la somme et la liste.",
     jetons: [
       { mot: "Mariam" },
       { mot: "avançait" },
@@ -94,7 +94,7 @@ const CHAMPS: ReadonlyArray<Releve> = [
   {
     id: "cl3",
     consigne:
-      "Le tri. Relève les QUATRE mots qui appartiennent à la FAMILLE du mot « terre », pas au champ lexical.",
+      "Le tri. Relève les QUATRE mots qui appartiennent à la FAMILLE du mot « terre » Pas au champ lexical.",
     combien: 4,
     bilan:
       "La famille de mots se voit avec les yeux, par la racine. Le champ lexical se voit avec la tête, par le sens. Ne les confonds jamais : ce sont deux questions différentes du BEPC.",
@@ -358,7 +358,7 @@ const MONTRER: ReadonlyArray<Question> = [
         texte: "Elle était rouge de colère.",
         bonne: false,
         retour:
-          "Le corps y est, « rouge », mais tu as gardé le mot. Enlève-le et il reste « elle était rouge ».",
+          "Le corps y est, « rouge » Mais tu as gardé le mot. Enlève-le et il reste « elle était rouge ».",
       },
     ],
   },
@@ -389,7 +389,7 @@ const MONTRER: ReadonlyArray<Question> = [
           "Ma grand-mère ne dit rien. Elle posa ses deux mains sur mes joues, longtemps, et je sentis qu'elles tremblaient un peu.",
         bonne: true,
         retour:
-          "Elle ne contient aucun mot de sentiment, et pourtant tout y est. Le détail, « longtemps », « un peu », fait le travail.",
+          "Elle ne contient aucun mot de sentiment, et pourtant tout y est. Le détail, « longtemps », « un peu » Fait le travail.",
       },
       {
         texte: "Ma grand-mère était très contente de me revoir.",
@@ -421,7 +421,7 @@ const MONTRER: ReadonlyArray<Question> = [
   {
     id: "m6",
     enonce:
-      "À la question 4 du BEPC, « quels sentiments le narrateur exprime-t-il ? », que doit contenir ta réponse ?",
+      "À la question 4 du BEPC, « quels sentiments le narrateur exprime-t-il ? » Que doit contenir ta réponse ?",
     options: [
       {
         texte:
@@ -476,7 +476,7 @@ const LECTURE: ReadonlyArray<Etape> = [
       "Texte : « La route était longue. Il marchait depuis l'aube… Il pensait à sa mère… Il pensait au cousin… Il pensait au travail… Puis il cessa de penser, car la poussière entrait dans sa bouche. » Première question : qui parle ?",
     options: [
       {
-        texte: "Un narrateur extérieur, il dit « il », mais qui connaît les pensées du personnage.",
+        texte: "Un narrateur extérieur, il dit « il » Mais qui connaît les pensées du personnage.",
         bonne: true,
         retour:
           "Bien vu. Ce n'est pas un « je », et pourtant on entre dans sa tête : c'est une focalisation interne avec un narrateur à la troisième personne.",
@@ -553,7 +553,7 @@ const LECTURE: ReadonlyArray<Etape> = [
           "En quelques lignes, il donne au personnage un passé, un présent et un avenir, puis il les fait taire par la fatigue. Le lecteur comprend que ce départ coûte, avant même que la ville soit atteinte.",
         bonne: true,
         retour:
-          "Une conclusion dit ce que le texte fait et comment. Celle-ci relie les deux relevés, la répétition et le passé simple final, en un seul mouvement.",
+          "Une conclusion dit ce que le texte fait et comment. Celle-ci relie les deux relevés (la répétition et le passé simple final) en un seul mouvement.",
       },
       {
         texte: "Ce texte raconte un homme qui marche vers la ville.",
@@ -750,11 +750,11 @@ const EPREUVE: ReadonlyArray<Question> = [
   {
     id: "ep1",
     enonce:
-      "PARTIE I, question 1 (2 pts). Texte : des paysans attendent depuis quatre heures du matin ; l'inspecteur sort à neuf heures, examine le cacao de Banda en trois gestes et dit « deuxième choix » sans le regarder., Propose un titre et justifie.",
+      "PARTIE I, question 1 (2 pts). Texte : des paysans attendent depuis quatre heures du matin ; l'inspecteur sort à neuf heures, examine le cacao de Banda en trois gestes et dit « deuxième choix » sans le regarder. Propose un titre et justifie.",
     options: [
       {
         texte:
-          "« L'attente », parce que le texte est construit sur une attente, le mot « attendait » revenant trois fois, et qu'elle s'achève sur une décision subie.",
+          "« L'attente » Parce que le texte est construit sur une attente, le mot « attendait » revenant trois fois, et qu'elle s'achève sur une décision subie.",
         bonne: true,
         retour:
           "1 point pour le titre, 1 point pour la justification. Un titre sans justification ne vaut que la moitié : c'est l'erreur la plus fréquente à cette question.",
@@ -778,7 +778,7 @@ const EPREUVE: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Très rapidement et sans attention : « il en ouvrit un, prit une poignée de fèves, la laissa couler entre ses doigts », trois gestes en une phrase, et « sans le regarder ».",
+          "Très rapidement et sans attention : « il en ouvrit un, prit une poignée de fèves, la laissa couler entre ses doigts » Trois gestes en une phrase, et « sans le regarder ».",
         bonne: true,
         retour:
           "1 point pour l'idée, 1 point pour la citation. Toute réponse de compréhension doit s'appuyer sur le texte.",
@@ -798,7 +798,7 @@ const EPREUVE: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "D'abord l'espoir et la volonté de se défendre, « Banda se leva », « il voulait expliquer », puis l'impuissance : « Il ouvrit la bouche », et la phrase s'arrête là.",
+          "D'abord l'espoir et la volonté de se défendre, « Banda se leva », « il voulait expliquer » Puis l'impuissance : « Il ouvrit la bouche », et la phrase s'arrête là.",
         bonne: true,
         retour:
           "Deux sentiments nommés ET justifiés, 1 point chacun. Remarque la finesse : c'est l'interruption de la phrase qui dit l'impuissance.",
@@ -846,7 +846,7 @@ const EPREUVE: ReadonlyArray<Question> = [
           "L'ensemble des produits agricoles ramassés à la fin d'une saison de culture : ici, le cacao que Banda a cultivé et séché pendant l'année.",
         bonne: true,
         retour:
-          "Genre prochain, « l'ensemble des produits agricoles », plus différence spécifique, « ramassés à la fin d'une saison ». C'est la construction qui rapporte.",
+          "Genre prochain, « l'ensemble des produits agricoles » Plus différence spécifique, « ramassés à la fin d'une saison ». C'est la construction qui rapporte.",
       },
       {
         texte: "C'est ce qu'on récolte.",
@@ -922,7 +922,7 @@ const EPREUVE: ReadonlyArray<Question> = [
           "Principale : « Puis il se rassit sur ses sacs ». Subordonnée conjonctive circonstancielle de cause : « parce qu'il n'y avait rien d'autre à faire », complément circonstanciel de cause de « se rassit ».",
         bonne: true,
         retour:
-          "Deux verbes conjugués, « se rassit » et « avait », donc deux propositions ; « à faire » est un infinitif et ne compte pas. 0,5 point par élément.",
+          "Deux verbes conjugués, « se rassit » et « avait » Donc deux propositions ; « à faire » est un infinitif et ne compte pas. 0,5 point par élément.",
       },
       {
         texte: "Trois propositions, à cause de « à faire ».",

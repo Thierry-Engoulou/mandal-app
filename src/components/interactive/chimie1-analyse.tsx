@@ -511,7 +511,7 @@ export function AnalyseElementaire() {
 
       <Verdict tone={coherent ? "ok" : "bad"}>
         {coherent
-          ? "%C = (3/11) × m(CO₂)/m × 100, parce que dans 44 g de CO₂ il y a 12 g de carbone. %H = (1/9) × m(H₂O)/m × 100, parce que dans 18 g d'eau il y a 2 g d'hydrogène. L'oxygène se déduit par différence : on ne le dose jamais directement."
+          ? "%C = (3/11) × m(CO₂)/m × 100 (parce que dans 44 g de CO₂ il y a 12 g de carbone. %H = (1/9) × m(H₂O)/m × 100) parce que dans 18 g d'eau il y a 2 g d'hydrogène. L'oxygène se déduit par différence : on ne le dose jamais directement."
           : "La somme dépasse 100 % : ces masses sont impossibles pour un échantillon de cette masse. Vérifie tes données, c'est exactement le réflexe à avoir en examen."}
       </Verdict>
     </div>
