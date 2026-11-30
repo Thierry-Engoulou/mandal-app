@@ -45,7 +45,7 @@ function binome(v: number): string {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Diviseurs communs, PGCD et PPCM                        */
+/* Chapitre 1, Diviseurs communs, PGCD et PPCM                        */
 /* ------------------------------------------------------------------ */
 
 export function DiviseursCommuns() {
@@ -154,7 +154,7 @@ export function DiviseursCommuns() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Les deux algorithmes du PGCD                           */
+/* Chapitre 1, Les deux algorithmes du PGCD                           */
 /* ------------------------------------------------------------------ */
 
 export function AlgoEuclide() {
@@ -257,7 +257,7 @@ export function AlgoEuclide() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Rendre une fraction irréductible                       */
+/* Chapitre 1, Rendre une fraction irréductible                       */
 /* ------------------------------------------------------------------ */
 
 export function FractionIrreductible() {
@@ -352,7 +352,7 @@ export function FractionIrreductible() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 2 — Les radicaux                                           */
+/* Chapitre 2, Les radicaux                                           */
 /* ------------------------------------------------------------------ */
 
 export function Radicaux() {
@@ -444,7 +444,7 @@ export function Radicaux() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 2 — Comparer et encadrer des nombres réels                 */
+/* Chapitre 2, Comparer et encadrer des nombres réels                 */
 /* ------------------------------------------------------------------ */
 
 export function ComparerReels() {
@@ -562,7 +562,7 @@ export function ComparerReels() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 2 — Les puissances d'exposant entier relatif               */
+/* Chapitre 2, Les puissances d'exposant entier relatif               */
 /* ------------------------------------------------------------------ */
 
 export function PuissancesRelatives() {
@@ -576,7 +576,7 @@ export function PuissancesRelatives() {
   const quotient = n - m;
 
   function ecrit(v: number): string {
-    if (!Number.isFinite(v)) return "—";
+    if (!Number.isFinite(v)) return "-";
     if (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-4 && v !== 0)) return v.toExponential(3);
     return fmt(v, 6);
   }
@@ -667,7 +667,7 @@ export function PuissancesRelatives() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Développer par le modèle des aires                     */
+/* Chapitre 3, Développer par le modèle des aires                     */
 /* ------------------------------------------------------------------ */
 
 export function DevelopperAires() {
@@ -888,7 +888,7 @@ export function DevelopperAires() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Polynômes : degré, valeur, racine                      */
+/* Chapitre 3, Polynômes : degré, valeur, racine                      */
 /* ------------------------------------------------------------------ */
 
 export function Polynomes() {
@@ -1012,7 +1012,7 @@ export function Polynomes() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Fractions rationnelles et valeurs interdites           */
+/* Chapitre 3, Fractions rationnelles et valeurs interdites           */
 /* ------------------------------------------------------------------ */
 
 export function FractionRationnelle() {
@@ -1131,7 +1131,7 @@ export function FractionRationnelle() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — La balance pour résoudre une équation                  */
+/* Chapitre 4, La balance pour résoudre une équation                  */
 /* ------------------------------------------------------------------ */
 
 export function BalanceEquation() {
@@ -1292,7 +1292,7 @@ export function BalanceEquation() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — Équation produit et équation quotient                  */
+/* Chapitre 4, Équation produit et équation quotient                  */
 /* ------------------------------------------------------------------ */
 
 export function EquationProduit() {
@@ -1446,7 +1446,7 @@ export function EquationProduit() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — Application affine par intervalles                     */
+/* Chapitre 6, Application affine par intervalles                     */
 /* ------------------------------------------------------------------ */
 
 export function AffineMorceaux() {
@@ -1640,7 +1640,7 @@ export function AffineMorceaux() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Les diagrammes statistiques                            */
+/* Chapitre 7, Les diagrammes statistiques                            */
 /* ------------------------------------------------------------------ */
 
 export function DiagrammesStats() {
@@ -1711,7 +1711,7 @@ export function DiagrammesStats() {
                   fill={couleurs[i] ?? PALETTE.slate}
                 />
                 <text x={272} y={56 + i * 28} fontSize={11} fill={PALETTE.ink}>
-                  {noms[i]} — {fmt((v / Math.max(total, 1)) * 360, 0)}°
+                  {noms[i]}, {fmt((v / Math.max(total, 1)) * 360, 0)}°
                 </text>
               </g>
             ))}
@@ -1797,7 +1797,7 @@ export function DiagrammesStats() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 13 — Coordonnées d'un vecteur                              */
+/* Chapitre 13, Coordonnées d'un vecteur                              */
 /* ------------------------------------------------------------------ */
 
 export function CoordonneesVecteur() {
@@ -1981,7 +1981,7 @@ export function CoordonneesVecteur() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 15 — La droite passant par deux points                     */
+/* Chapitre 15, La droite passant par deux points                     */
 /* ------------------------------------------------------------------ */
 
 export function DroiteDeuxPoints() {
@@ -2127,7 +2127,7 @@ export function DroiteDeuxPoints() {
         />
         <Stat
           label="Ordonnée à l'origine"
-          value={verticale ? "—" : fmt(p, 3)}
+          value={verticale ? "-" : fmt(p, 3)}
           color={PALETTE.blue}
         />
         <Stat

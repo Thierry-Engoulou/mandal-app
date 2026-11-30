@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Choice, PALETTE, Panel, Stat, Verdict } from "./controls";
 import { Console } from "./inf7-noyau";
 
-/** Informatique Terminale C et D — chapitre 11 : réaliser un petit réseau local. */
+/** Informatique Terminale C et D, chapitre 11 : réaliser un petit réseau local. */
 
 function masqueValide(m: string) {
   return ["255.0.0.0", "255.255.0.0", "255.255.255.0"].includes(m);
@@ -22,7 +22,7 @@ function ipValide(ip: string) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — La fenêtre des propriétés TCP/IPv4                    */
+/* Chapitre 11, La fenêtre des propriétés TCP/IPv4                    */
 /* ------------------------------------------------------------------ */
 
 const DEFAUTS = [
@@ -65,7 +65,7 @@ export function CarteReseau() {
       voitVoisins
         ? "Réponse de 192.168.1.20 : octets=32 temps<1 ms"
         : doublon
-          ? "Conflit d'adresse IP détecté sur le réseau — réponse incohérente"
+          ? "Conflit d'adresse IP détecté sur le réseau, réponse incohérente"
           : "Hôte de destination inaccessible.",
     );
     lignes.push("> ping 192.168.1.1   (la passerelle)");
@@ -173,7 +173,7 @@ export function CarteReseau() {
               value={atteintNom ? "oui" : "non"}
               color={atteintNom ? PALETTE.green : PALETTE.red}
             />
-            <Stat label="Réseau du poste" value={monReseau || "—"} />
+            <Stat label="Réseau du poste" value={monReseau || "-"} />
           </Panel>
 
           {doublon ? (
@@ -187,13 +187,13 @@ export function CarteReseau() {
             <Verdict tone="bad">
               Le masque est différent de celui des voisins : ce poste croit appartenir au réseau{" "}
               <span className="font-mono">{monReseau}</span> quand les autres sont sur{" "}
-              <span className="font-mono">{refReseau}</span>. L&apos;adresse est pourtant correcte —
+              <span className="font-mono">{refReseau}</span>. L&apos;adresse est pourtant correcte,
               et c&apos;est ce qui rend l&apos;erreur si difficile à voir. Le masque doit être{" "}
               <strong>le même sur toutes les machines du réseau</strong>.
             </Verdict>
           ) : sansPasserelle ? (
             <Verdict tone="warn">
-              Sans passerelle, le poste parle parfaitement à ses voisins — regarde le premier ping —
+              Sans passerelle, le poste parle parfaitement à ses voisins, regarde le premier ping,
               mais ne sort pas du réseau local. C&apos;est le symptôme exact : « le réseau marche,
               mais pas Internet ». La passerelle est la porte de sortie.
             </Verdict>
@@ -201,7 +201,7 @@ export function CarteReseau() {
             <Verdict tone="ok">
               Les quatre tests passent. Et remarque l&apos;ordre : voisins, puis passerelle, puis
               Internet par adresse, puis Internet par nom.{" "}
-              <strong>La première ligne qui échoue désigne la panne</strong> — c&apos;est toute la
+              <strong>La première ligne qui échoue désigne la panne</strong>, c&apos;est toute la
               méthode du diagnostic réseau.
             </Verdict>
           ) : (
@@ -223,7 +223,7 @@ export function CarteReseau() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — Monter le réseau de trois postes                      */
+/* Chapitre 11, Monter le réseau de trois postes                      */
 /* ------------------------------------------------------------------ */
 
 type Poste = { nom: string; ip: string; masque: string; cable: boolean };
@@ -417,7 +417,7 @@ export function MonterReseau() {
         <Verdict tone="bad">
           Les parties réseau diffèrent : {Array.from(new Set(reseaux)).join(" et ")}. Ces postes
           sont sur deux réseaux distincts et ne se verront pas, même reliés au même commutateur. Il
-          faudrait un routeur — ou, plus simplement ici, le même préfixe pour les trois.
+          faudrait un routeur, ou, plus simplement ici, le même préfixe pour les trois.
         </Verdict>
       ) : marche ? (
         <Verdict tone="ok">
@@ -437,7 +437,7 @@ export function MonterReseau() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — L'invite de commandes                                 */
+/* Chapitre 11, L'invite de commandes                                 */
 /* ------------------------------------------------------------------ */
 
 const MACHINES = [
@@ -457,7 +457,7 @@ const MACHINES = [
     label: "Carte désactivée",
     ipconfig: ["   Carte Ethernet : média déconnecté"],
     echoue: "local",
-    diag: "Le ping 127.0.0.1 passe — la pile TCP/IP du poste est saine — mais le ping de la propre adresse échoue, et pour cause : la carte n'a plus d'adresse. Réactive-la dans le gestionnaire de périphériques.",
+    diag: "Le ping 127.0.0.1 passe (la pile TCP/IP du poste est saine) mais le ping de la propre adresse échoue, et pour cause : la carte n'a plus d'adresse. Réactive-la dans le gestionnaire de périphériques.",
   },
   {
     id: "m2",
@@ -623,7 +623,7 @@ export function CommandesReseau() {
         <p className="text-xs font-semibold">La chaîne de diagnostic, dans l&apos;ordre</p>
         {ETAPES.map((e, k) => (
           <p key={e.cle} className="font-mono text-[10px] text-muted-foreground">
-            {k + 1}. {e.cmd} — <span className="font-sans">{e.quoi}</span>
+            {k + 1}. {e.cmd}, <span className="font-sans">{e.quoi}</span>
           </p>
         ))}
         <p className="mt-1 text-[11px] text-muted-foreground">

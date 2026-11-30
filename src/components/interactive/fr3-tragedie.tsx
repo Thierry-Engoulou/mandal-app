@@ -3,7 +3,7 @@ import { PALETTE, Choice, Ctrl, Verdict } from "./controls";
 import { Citation, JeuTri, Parcours, type Etape, type ItemTri } from "./philo-noyau";
 import { Surligner, type Releve } from "./fr3-noyau";
 
-/** Français 3ème — chapitres 21 et 22 : modalisation, tragédie classique. */
+/** Français 3ème, chapitres 21 et 22 : modalisation, tragédie classique. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Relever les modalisateurs                                        */
@@ -34,7 +34,7 @@ const RELEVES_MODAL: ReadonlyArray<Releve> = [
       {
         mot: "vite",
         pourquoi:
-          "Piège : « vite » porte sur le FAIT — la manière de rouler — et non sur l'adhésion du locuteur. Ce n'est pas un modalisateur.",
+          "Piège : « vite » porte sur le FAIT (la manière de rouler) et non sur l'adhésion du locuteur. Ce n'est pas un modalisateur.",
       },
       { mot: "et" },
       { mot: "n'a" },
@@ -97,7 +97,7 @@ const RELEVES_MODAL: ReadonlyArray<Releve> = [
   },
   {
     id: "rm4",
-    consigne: "Relève les verbes modaux — ceux que les élèves oublient le plus.",
+    consigne: "Relève les verbes modaux, ceux que les élèves oublient le plus.",
     jetons: [
       { mot: "Il" },
       {
@@ -119,7 +119,7 @@ const RELEVES_MODAL: ReadonlyArray<Releve> = [
     ],
     combien: 0,
     bilan:
-      "Les verbes modaux — devoir, pouvoir, falloir, sembler, paraître — sont la famille la plus oubliée au relevé. Pense à eux après les adverbes.",
+      "Les verbes modaux (devoir, pouvoir, falloir, sembler, paraître) sont la famille la plus oubliée au relevé. Pense à eux après les adverbes.",
   },
   {
     id: "rm5",
@@ -208,7 +208,7 @@ const RELEVES_MODAL: ReadonlyArray<Releve> = [
     ],
     combien: 0,
     bilan:
-      "Les suffixes péjoratifs — -ard, -asse, -âtre, -aille — et les diminutifs sont petits, très efficaces, et presque jamais relevés par les élèves.",
+      "Les suffixes péjoratifs (-ard, -asse, -âtre, -aille) et les diminutifs sont petits, très efficaces, et presque jamais relevés par les élèves.",
   },
   {
     id: "rm8",
@@ -364,7 +364,7 @@ const DEGRES: ReadonlyArray<{ outil: string; recu: string; note: string }> = [
   },
 ];
 
-const DEGRE_DEFAUT = { outil: "—", recu: "—", note: "—" };
+const DEGRE_DEFAUT = { outil: "-", recu: "-", note: "-" };
 
 type FaitBase = {
   id: string;
@@ -428,7 +428,7 @@ const FAITS: ReadonlyArray<FaitBase> = [
   },
 ];
 
-const FAIT_DEFAUT: FaitBase = { id: "", phrase: "—", rendu: [] };
+const FAIT_DEFAUT: FaitBase = { id: "", phrase: "-", rendu: [] };
 
 type DevinerDegre = {
   id: string;
@@ -465,7 +465,7 @@ const DEVINER: ReadonlyArray<DevinerDegre> = [
   { id: "dd10", phrase: "Il est évident que personne n'a vérifié.", degre: 0 },
 ];
 
-const DEVINER_DEFAUT: DevinerDegre = { id: "", phrase: "—", degre: 0 };
+const DEVINER_DEFAUT: DevinerDegre = { id: "", phrase: "-", degre: 0 };
 
 export function DegreAdhesion() {
   const [atelier, setAtelier] = useState<"regler" | "deviner">("regler");
@@ -549,7 +549,7 @@ export function DegreAdhesion() {
               max={DEGRES.length - 1}
               step={1}
               onChange={(v) => setChoix(Math.round(v))}
-              display={DEGRES[choix ?? 0]?.outil ?? "—"}
+              display={DEGRES[choix ?? 0]?.outil ?? "-"}
               color={PALETTE.orange}
             />
           </div>
@@ -726,7 +726,7 @@ const MOTS_EVAL: ReadonlyArray<ItemTri> = [
     texte: "« Quelle efficacité remarquable », après six semaines sans ramassage",
     bonne: "depreciatif",
     pourquoi:
-      "PIÈGE : l'adjectif est appréciatif de FORME, mais employé ironiquement — donc dépréciatif de SENS. On le repère à l'écart entre le mot et ce que le texte raconte.",
+      "PIÈGE : l'adjectif est appréciatif de FORME, mais employé ironiquement, donc dépréciatif de SENS. On le repère à l'écart entre le mot et ce que le texte raconte.",
   },
   { id: "me22", texte: "une décision", bonne: "neutre", pourquoi: "Terme descriptif." },
   {
@@ -756,9 +756,9 @@ export function AppreciatifDepreciatif() {
       conclusion={
         <Citation auteur="ne pas seulement relever, mais montrer ce que le relevé dessine">
           Dans un texte, les termes appréciatifs vont presque toujours à un camp et les dépréciatifs
-          à l'autre. Le signaler — « l'auteur donne à la commune un vocabulaire de mots et aux
-          habitants un vocabulaire d'actes » — est ce qui sépare une réponse à un point d'une
-          réponse à deux points.
+          à l'autre. Le signaler, « l'auteur donne à la commune un vocabulaire de mots et aux
+          habitants un vocabulaire d'actes » Est ce qui sépare une réponse à un point d'une réponse
+          à deux points.
         </Citation>
       }
     />
@@ -779,7 +779,7 @@ const SCENES: ReadonlyArray<SceneTrag> = [
   { id: "s1", texte: "Oreste arrive en Épire et réclame Astyanax au nom des Grecs.", acte: 1 },
   {
     id: "s2",
-    texte: "Pyrrhus refuse de livrer l'enfant — mais c'est son moyen de pression.",
+    texte: "Pyrrhus refuse de livrer l'enfant, mais c'est son moyen de pression.",
     acte: 1,
   },
   { id: "s3", texte: "Hermione reçoit Oreste et feint l'indifférence pour Pyrrhus.", acte: 2 },
@@ -800,16 +800,16 @@ const ACTES: ReadonlyArray<{ n: number; nom: string; role: string }> = [
   {
     n: 1,
     nom: "Acte I",
-    role: "L'EXPOSITION — qui est qui, où l'on est, ce qui s'est passé avant, et quel est le problème. Tout doit être dit ici.",
+    role: "L'EXPOSITION, qui est qui, où l'on est, ce qui s'est passé avant, et quel est le problème. Tout doit être dit ici.",
   },
-  { n: 2, nom: "Acte II", role: "LE NŒUD — la situation se complique, les intérêts s'opposent." },
+  { n: 2, nom: "Acte II", role: "LE NŒUD, la situation se complique, les intérêts s'opposent." },
   {
     n: 3,
     nom: "Acte III",
-    role: "LES PÉRIPÉTIES — les retournements s'enchaînent ; on croit plusieurs fois que cela va s'arranger.",
+    role: "LES PÉRIPÉTIES, les retournements s'enchaînent ; on croit plusieurs fois que cela va s'arranger.",
   },
-  { n: 4, nom: "Acte IV", role: "LE POINT DE NON-RETOUR — une décision irréversible est prise." },
-  { n: 5, nom: "Acte V", role: "LE DÉNOUEMENT — le malheur arrive, et il est raconté." },
+  { n: 4, nom: "Acte IV", role: "LE POINT DE NON-RETOUR, une décision irréversible est prise." },
+  { n: 5, nom: "Acte V", role: "LE DÉNOUEMENT, le malheur arrive, et il est raconté." },
 ];
 
 const UNITES: ReadonlyArray<{ nom: string; regle: string; dansLaPiece: string }> = [
@@ -829,12 +829,12 @@ const UNITES: ReadonlyArray<{ nom: string; regle: string; dansLaPiece: string }>
     nom: "Unité de LIEU",
     regle: "Un seul décor, où tous les personnages peuvent se croiser vraisemblablement.",
     dansLaPiece:
-      "Une salle du palais de Pyrrhus, en Épire. Tous y passent, et même le meurtre se produit ailleurs — au temple, hors scène.",
+      "Une salle du palais de Pyrrhus, en Épire. Tous y passent, et même le meurtre se produit ailleurs, au temple, hors scène.",
   },
 ];
 
 const VOCABULAIRE: ReadonlyArray<{ terme: string; def: string; exemple: string }> = [
-  { terme: "une réplique", def: "ce que dit un personnage", exemple: "— Qui te l'a dit ?" },
+  { terme: "une réplique", def: "ce que dit un personnage", exemple: "- Qui te l'a dit ?" },
   {
     terme: "une tirade",
     def: "une longue réplique ininterrompue",
@@ -873,7 +873,7 @@ const VOCABULAIRE: ReadonlyArray<{ terme: string; def: string; exemple: string }
   },
 ];
 
-const SCENE_VIDE: SceneTrag = { id: "", texte: "—", acte: 1 };
+const SCENE_VIDE: SceneTrag = { id: "", texte: "-", acte: 1 };
 
 export function StructureTragedie() {
   const [atelier, setAtelier] = useState<"actes" | "unites" | "vocabulaire">("actes");
@@ -891,7 +891,7 @@ export function StructureTragedie() {
   function placer(acte: number) {
     if (acte > s.acte + 1) {
       setAlerte(
-        `Trop loin. L'acte ${acte} est celui ${ACTES[acte - 1]?.role.split(" — ")[0]?.toLowerCase() ?? ""}, et cette scène n'y a pas sa place : la logique du récit se casserait.`,
+        `Trop loin. L'acte ${acte} est celui ${ACTES[acte - 1]?.role.split(", ")[0]?.toLowerCase() ?? ""}, et cette scène n'y a pas sa place : la logique du récit se casserait.`,
       );
       return;
     }
@@ -985,7 +985,7 @@ export function StructureTragedie() {
       {atelier === "unites" ? (
         <div className="rounded-lg border border-border bg-background p-3">
           <p className="text-sm font-semibold" style={{ color: PALETTE.blue }}>
-            {u?.nom ?? "—"}
+            {u?.nom ?? "-"}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">{u?.regle ?? ""}</p>
           <div
@@ -1009,7 +1009,7 @@ export function StructureTragedie() {
             style={{ backgroundColor: "rgba(202,138,4,0.12)", color: "#78350f" }}
           >
             <span className="font-semibold">Pourquoi ces règles ? </span>
-            Pour la vraisemblance — et parce qu'elles resserrent. En vingt-quatre heures, les
+            Pour la vraisemblance, et parce qu'elles resserrent. En vingt-quatre heures, les
             personnages n'ont le temps de rien : ils doivent décider maintenant. La contrainte crée
             l'urgence, et l'urgence crée la tragédie.
           </p>
@@ -1018,7 +1018,7 @@ export function StructureTragedie() {
 
       {atelier === "vocabulaire" ? (
         <div className="rounded-lg border border-border bg-background p-3">
-          <p className="text-sm text-foreground">{v?.def ?? "—"}</p>
+          <p className="text-sm text-foreground">{v?.def ?? "-"}</p>
           <p className="mt-1 text-[11px] italic text-muted-foreground">{v?.exemple ?? ""}</p>
 
           <div className="mt-3 flex flex-wrap gap-1.5">
@@ -1061,7 +1061,7 @@ export function StructureTragedie() {
       ) : null}
 
       <Citation auteur="l'interdiction a produit un art">
-        La bienséance interdit de montrer la mort sur scène. Il a donc fallu la raconter — et le «
+        La bienséance interdit de montrer la mort sur scène. Il a donc fallu la raconter, et le «
         récit » est devenu le plus beau morceau de la tragédie classique, celui où l'auteur fait
         voir avec des mots ce que le spectateur ne verra pas.
       </Citation>
@@ -1098,7 +1098,7 @@ const PORTES: ReadonlyArray<Porte> = [
         texte: "Elle a épousé la famille du meurtrier d'Hector. Son mari mort est trahi.",
       },
     ],
-    perte: "LA FIDÉLITÉ À HECTOR — un devoir absolu, et non négociable.",
+    perte: "LA FIDÉLITÉ À HECTOR, un devoir absolu, et non négociable.",
   },
   {
     id: "p2",
@@ -1111,11 +1111,11 @@ const PORTES: ReadonlyArray<Porte> = [
         texte: "Son fils meurt sous ses yeux, et la lignée d'Hector s'éteint avec lui.",
       },
     ],
-    perte: "LA VIE DE SON FILS — un devoir absolu, et non négociable.",
+    perte: "LA VIE DE SON FILS, un devoir absolu, et non négociable.",
   },
 ];
 
-const PORTE_VIDE: Porte = { id: "", titre: "—", consequences: [], perte: "—" };
+const PORTE_VIDE: Porte = { id: "", titre: "-", consequences: [], perte: "-" };
 
 type Maillon = { id: string; nom: string; aime: string };
 
@@ -1183,7 +1183,7 @@ export function DilemmeAndromaque() {
                       {p.consequences.map((c) => (
                         <p key={c.acte} className="text-[11px]">
                           <span className="font-semibold" style={{ color: PALETTE.slate }}>
-                            {c.acte} —
+                            {c.acte},
                           </span>{" "}
                           <span className="text-muted-foreground">{c.texte}</span>
                         </p>
@@ -1214,7 +1214,7 @@ export function DilemmeAndromaque() {
                 onClick={() => setTroisieme(true)}
                 className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
               >
-                Ouvrir la troisième porte — celle que Racine a inventée
+                Ouvrir la troisième porte, celle que Racine a inventée
               </button>
             </div>
           ) : null}
@@ -1229,12 +1229,12 @@ export function DilemmeAndromaque() {
               </p>
               <div className="mt-2 space-y-1.5 text-[11px] text-muted-foreground">
                 <p>
-                  <span className="font-semibold">Le mariage a lieu</span> — donc Pyrrhus est
-                  engagé, et Astyanax est sauvé.
+                  <span className="font-semibold">Le mariage a lieu</span>, donc Pyrrhus est engagé,
+                  et Astyanax est sauvé.
                 </p>
                 <p>
-                  <span className="font-semibold">La mort suit immédiatement</span> — donc le
-                  mariage n'est jamais consommé, et Hector n'est pas trahi.
+                  <span className="font-semibold">La mort suit immédiatement</span>, donc le mariage
+                  n'est jamais consommé, et Hector n'est pas trahi.
                 </p>
                 <p>
                   <span className="font-semibold">Les deux devoirs sont honorés</span>, au prix de
@@ -1244,7 +1244,7 @@ export function DilemmeAndromaque() {
               <p className="mt-2 text-[11px] italic text-foreground">
                 Ce n'est ni un compromis ni une ruse : c'est un sacrifice qui honore les deux
                 obligations à la fois. Et c'est pourquoi Andromaque est le personnage le plus élevé
-                de la pièce — la seule qui ne pense pas à son propre bonheur, et la seule qui survit
+                de la pièce, la seule qui ne pense pas à son propre bonheur, et la seule qui survit
                 et règne.
               </p>
               <button
@@ -1298,7 +1298,7 @@ export function DilemmeAndromaque() {
             <div className="mt-3 space-y-2">
               <Verdict tone={chaineJuste ? "ok" : "bad"}>
                 <span className="font-semibold">La chaîne. </span>
-                Oreste aime Hermione, qui aime Pyrrhus, qui aime Andromaque, qui aime Hector — mort.
+                Oreste aime Hermione, qui aime Pyrrhus, qui aime Andromaque, qui aime Hector, mort.
                 Quatre maillons, et le dernier ne mène nulle part.
               </Verdict>
 
@@ -1354,7 +1354,7 @@ export function DilemmeAndromaque() {
 
 const ETAPES_SCENE: ReadonlyArray<Etape> = [
   {
-    titre: "Temps 1 — Où en est-on ?",
+    titre: "Temps 1, Où en est-on ?",
     question:
       "Tu lis : « Andromaque, acte III, scène 7. Pyrrhus détient Astyanax et pose son ultimatum. » Que t'apprend ce chapeau ?",
     options: [
@@ -1379,7 +1379,7 @@ const ETAPES_SCENE: ReadonlyArray<Etape> = [
     ],
   },
   {
-    titre: "Temps 2 — Qui parle, et combien ?",
+    titre: "Temps 2, Qui parle, et combien ?",
     question: "Pyrrhus prononce quatorze vers, Andromaque deux. Que révèle ce déséquilibre ?",
     options: [
       {
@@ -1404,7 +1404,7 @@ const ETAPES_SCENE: ReadonlyArray<Etape> = [
     ],
   },
   {
-    titre: "Temps 3 — La forme de l'échange",
+    titre: "Temps 3, La forme de l'échange",
     question:
       "Après la longue tirade de Pyrrhus, l'échange passe à des répliques d'un vers chacune. Comment nomme-t-on cela, et qu'est-ce que cela produit ?",
     options: [
@@ -1429,12 +1429,12 @@ const ETAPES_SCENE: ReadonlyArray<Etape> = [
     ],
   },
   {
-    titre: "Temps 4 — Scander un alexandrin",
+    titre: "Temps 4, Scander un alexandrin",
     question:
       "« Vous couronner, Madame, ou le perdre à vos yeux. » Combien de syllabes, et où tombe la césure ?",
     options: [
       {
-        texte: "Douze syllabes, césure après « Madame » — six et six.",
+        texte: "Douze syllabes, césure après « Madame » Six et six.",
         bonne: true,
         retour:
           "Vous-cou-ron-ner-Ma-dame (6) ‖ ou-le-per-dre-à-vos-yeux (6, avec « perdre » en deux syllabes et le e muet final non compté). La césure sépare les deux branches de l'alternative : couronner d'un côté, perdre de l'autre.",
@@ -1453,7 +1453,7 @@ const ETAPES_SCENE: ReadonlyArray<Etape> = [
     ],
   },
   {
-    titre: "Temps 5 — Les champs lexicaux, avec leur sens du XVIIe siècle",
+    titre: "Temps 5, Les champs lexicaux, avec leur sens du XVIIe siècle",
     question: "Dans la tragédie classique, que signifie le mot « flamme » ? Et « fers » ?",
     options: [
       {
@@ -1461,7 +1461,7 @@ const ETAPES_SCENE: ReadonlyArray<Etape> = [
           "« Flamme » signifie la passion amoureuse ; « fers » signifie les chaînes de l'amour.",
         bonne: true,
         retour:
-          "Un texte ancien se lit avec son vocabulaire, pas avec le nôtre. De même, « charmes » signifie « pouvoir magique » — ce qui est bien plus fort que « séduction ».",
+          "Un texte ancien se lit avec son vocabulaire, pas avec le nôtre. De même, « charmes » signifie « pouvoir magique » Ce qui est bien plus fort que « séduction ».",
       },
       {
         texte: "Le feu, et les barreaux d'une prison.",
@@ -1477,7 +1477,7 @@ const ETAPES_SCENE: ReadonlyArray<Etape> = [
     ],
   },
   {
-    titre: "Temps 6 — Le mouvement de la scène",
+    titre: "Temps 6, Le mouvement de la scène",
     question: "Comment décrit-on le mouvement d'une scène, en trois temps ?",
     options: [
       {
@@ -1501,7 +1501,7 @@ const ETAPES_SCENE: ReadonlyArray<Etape> = [
     ],
   },
   {
-    titre: "Temps 7 — Le moule de réponse",
+    titre: "Temps 7, Le moule de réponse",
     question: "Quels éléments doit contenir une réponse complète sur une scène de théâtre ?",
     options: [
       {
@@ -1535,7 +1535,7 @@ export function LireSceneTragedie() {
         <Citation auteur="« Qui te l'a dit ? »">
           Quatre mots, aucun mot rare, aucune image, aucun effet de style. Toute la violence du vers
           vient de la situation : Hermione a ordonné elle-même ce meurtre, et elle demande qui le
-          lui a dit. C'est cela, le théâtre — les mots les plus simples placés à l'endroit où ils
+          lui a dit. C'est cela, le théâtre, les mots les plus simples placés à l'endroit où ils
           font le plus de mal.
         </Citation>
       }

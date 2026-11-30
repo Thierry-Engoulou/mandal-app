@@ -408,7 +408,7 @@ export function Panel({ children }: { children: ReactNode }) {
 
 /** Arrondi d'affichage : enlève les zéros inutiles. */
 export function fmt(v: number, digits = 2): string {
-  if (!Number.isFinite(v)) return "—";
+  if (!Number.isFinite(v)) return "-";
   const r = Number(v.toFixed(digits));
   if (Object.is(r, -0)) return "0";
   return String(r).replace(".", ",").replace("-", "−");

@@ -17,7 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export const Route = createFileRoute("/_authenticated/etudiant/epreuves/")({
   component: StudentEpreuvesPage,
   head: () => ({
-    meta: [{ title: "Épreuves à composer — M'Andal" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Épreuves à composer, M'Andal" }, { name: "robots", content: "noindex" }],
   }),
 });
 

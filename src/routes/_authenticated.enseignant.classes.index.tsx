@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_authenticated/enseignant/classes/")({
   component: TeacherClassesPage,
   head: () => ({
     meta: [
-      { title: "Mes classes — M'Andal" },
+      { title: "Mes classes, M'Andal" },
       { name: "description", content: "Gérez vos classes et leurs examens sur M'Andal." },
       { name: "robots", content: "noindex" },
     ],

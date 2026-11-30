@@ -33,7 +33,7 @@ export const Route = createFileRoute("/_authenticated/admin/banque")({
   component: AdminBanquePage,
   head: () => ({
     meta: [
-      { title: "Banque d'épreuves — Administration M'Andal" },
+      { title: "Banque d'épreuves, Administration M'Andal" },
       { name: "robots", content: "noindex" },
     ],
   }),

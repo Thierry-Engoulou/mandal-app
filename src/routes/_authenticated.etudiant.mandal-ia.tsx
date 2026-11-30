@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/mandal-ia")({
   component: avecGardeMajorite(MandalIAPage),
   head: () => ({
     meta: [
-      { title: "Mandal IA — votre répétiteur numérique" },
+      { title: "Mandal IA, votre répétiteur numérique" },
       {
         name: "description",
         content: "Posez vos questions de cours, d'exercices et d'orientation à Mandal IA.",

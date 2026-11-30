@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/examens/")({
   component: StudentExamsPage,
   head: () => ({
     meta: [
-      { title: "Examens — MANDAL" },
+      { title: "Examens, MANDAL" },
       { name: "description", content: "Passez vos examens chronométrés MANDAL." },
       { name: "robots", content: "noindex" },
     ],

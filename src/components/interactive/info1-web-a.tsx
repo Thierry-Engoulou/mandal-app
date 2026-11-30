@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 import { RenduHtml, analyserHtml } from "./info1-html";
 
-/** Informatique 1ère A, C et D — chapitres 13 à 15 : HTML, texte, images, liens, listes, tableaux. */
+/** Informatique 1ère A, C et D, chapitres 13 à 15 : HTML, texte, images, liens, listes, tableaux. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 13 — L'éditeur HTML                                        */
+/* Chapitre 13, L'éditeur HTML                                        */
 /* ------------------------------------------------------------------ */
 
 const EXEMPLES: ReadonlyArray<{ label: string; code: string }> = [
@@ -95,7 +95,7 @@ export function EditeurHtml() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 13 — Construire le squelette                               */
+/* Chapitre 13, Construire le squelette                               */
 /* ------------------------------------------------------------------ */
 
 type Emplacement = "dehors" | "head" | "body";
@@ -168,7 +168,7 @@ export function StructurePage() {
           strokeDasharray="4 3"
         />
         <text x={24} y={33} fontSize={10} fontWeight={700} fill="#64748b">
-          avant &lt;html&gt; — {dans("dehors").length} élément(s)
+          avant &lt;html&gt;, {dans("dehors").length} élément(s)
         </text>
 
         <rect
@@ -196,7 +196,7 @@ export function StructurePage() {
           strokeWidth={1.2}
         />
         <text x={40} y={94} fontSize={10} fontFamily="monospace" fontWeight={700} fill="#9d174d">
-          &lt;head&gt; — invisible
+          &lt;head&gt;, invisible
         </text>
         {dans("head").map((a, k) => (
           <text
@@ -222,7 +222,7 @@ export function StructurePage() {
           strokeWidth={1.2}
         />
         <text x={40} y={164} fontSize={10} fontFamily="monospace" fontWeight={700} fill="#14532d">
-          &lt;body&gt; — ce que le visiteur voit
+          &lt;body&gt;, ce que le visiteur voit
         </text>
         {dans("body").map((a, k) => (
           <text
@@ -293,7 +293,7 @@ export function StructurePage() {
       ) : (
         <Verdict tone="warn">
           Pose-toi une seule question pour chaque ligne : le visiteur la voit-il dans la fenêtre ?
-          Si oui, elle va dans le body. Sinon, dans le head — sauf le DOCTYPE, qui précède tout.
+          Si oui, elle va dans le body. Sinon, dans le head, sauf le DOCTYPE, qui précède tout.
         </Verdict>
       )}
     </div>
@@ -301,7 +301,7 @@ export function StructurePage() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 14 — Les balises de texte                                  */
+/* Chapitre 14, Les balises de texte                                  */
 /* ------------------------------------------------------------------ */
 
 const TAGS_TEXTE = ["h1", "h2", "h3", "p", "strong", "em"] as const;
@@ -444,8 +444,7 @@ export function BalisesTexte() {
           <RenduHtml source={sourceEspaces} />
           <Verdict tone="warn">
             Le HTML ignore les espaces multiples et les retours à la ligne de ton fichier. Pour
-            aérer une page, il faut des balises — &lt;p&gt; ou &lt;br&gt; — et non des touches
-            Entrée.
+            aérer une page, il faut des balises (&lt;p&gt; ou &lt;br&gt;) et non des touches Entrée.
           </Verdict>
         </div>
       ) : null}
@@ -454,7 +453,7 @@ export function BalisesTexte() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 14 — Insérer une image                                     */
+/* Chapitre 14, Insérer une image                                     */
 /* ------------------------------------------------------------------ */
 
 const ARBO: ReadonlyArray<{ chemin: string; label: string }> = [
@@ -628,13 +627,13 @@ export function BaliseImage() {
       ) : !trouve ? (
         <Verdict tone="bad">
           L&apos;image n&apos;est pas là. Un chemin faux est la première cause d&apos;image qui ne
-          s&apos;affiche pas — et c&apos;est justement dans ce cas que l&apos;attribut{" "}
+          s&apos;affiche pas, et c&apos;est justement dans ce cas que l&apos;attribut{" "}
           <code>alt</code> rend service.
         </Verdict>
       ) : deforme ? (
         <Verdict tone="bad">
           L&apos;image est déformée : tu as donné les deux dimensions, et elles ne respectent pas
-          ses proportions. Remets height à « non donné » — le navigateur calculera la hauteur tout
+          ses proportions. Remets height à « non donné » Le navigateur calculera la hauteur tout
           seul.
         </Verdict>
       ) : (
@@ -650,7 +649,7 @@ export function BaliseImage() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 14 — Fabriquer des liens                                   */
+/* Chapitre 14, Fabriquer des liens                                   */
 /* ------------------------------------------------------------------ */
 
 type Besoin = { titre: string; bon: string; candidats: ReadonlyArray<string>; note: string };
@@ -660,7 +659,7 @@ const BESOINS: ReadonlyArray<Besoin> = [
     titre: "Un lien vers la page exercices.html, rangée dans le même dossier.",
     bon: "exercices.html",
     candidats: ["exercices.html", "https://exercices.html", "/exercices.html", "#exercices"],
-    note: "Juste le nom du fichier : ni https://, ni barre oblique initiale — celle-ci partirait de la racine du site.",
+    note: "Juste le nom du fichier : ni https://, ni barre oblique initiale, celle-ci partirait de la racine du site.",
   },
   {
     titre: "Un lien vers le site externe www.mandal.cm.",
@@ -763,7 +762,7 @@ export function BaliseLien() {
       {nouvelOnglet ? (
         <Verdict tone="warn">
           Le lien s&apos;ouvrira dans un nouvel onglet. C&apos;est le bon réflexe pour les liens{" "}
-          <strong>externes</strong>, afin que le visiteur ne perde pas ta page — et inutile, voire
+          <strong>externes</strong>, afin que le visiteur ne perde pas ta page, et inutile, voire
           agaçant, pour les liens internes à ton propre site.
         </Verdict>
       ) : null}
@@ -780,7 +779,7 @@ export function BaliseLien() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 15 — Construire des listes                                 */
+/* Chapitre 15, Construire des listes                                 */
 /* ------------------------------------------------------------------ */
 
 type GenreListe = "ul" | "ol" | "dl";
@@ -810,7 +809,7 @@ const ENUMERATIONS: ReadonlyArray<{
       "Mettre le bracelet antistatique",
     ],
     bon: "ol",
-    note: "L'ordre est capital — mettre le bracelet après avoir touché les composants ne sert à rien. Et les numéros sont ajoutés par le navigateur.",
+    note: "L'ordre est capital, mettre le bracelet après avoir touché les composants ne sert à rien. Et les numéros sont ajoutés par le navigateur.",
   },
   {
     titre: "Un glossaire : RAM, POST",
@@ -910,8 +909,8 @@ export function ListesHtml() {
         ) : (
           <Verdict tone="bad">
             Le li s&apos;est fermé trop tôt, et la sous-liste se retrouve posée directement dans le
-            ol — ce qui est interdit : un ul ou un ol ne contient que des li. Regarde la
-            numérotation de la suite, elle ne tient plus.
+            ol, ce qui est interdit : un ul ou un ol ne contient que des li. Regarde la numérotation
+            de la suite, elle ne tient plus.
           </Verdict>
         )}
       </div>
@@ -920,7 +919,7 @@ export function ListesHtml() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 15 — Construire un tableau                                 */
+/* Chapitre 15, Construire un tableau                                 */
 /* ------------------------------------------------------------------ */
 
 const ENTETES = ["Matière", "Note", "Coefficient", "Appréciation"];
@@ -997,7 +996,7 @@ export function TableauxHtml() {
           display={`${bord} px`}
         />
         <Ctrl
-          label="cellpadding — l'espace DEDANS"
+          label="cellpadding, l'espace DEDANS"
           value={pad}
           min={0}
           max={20}
@@ -1009,7 +1008,7 @@ export function TableauxHtml() {
       </Panel>
 
       <Ctrl
-        label="cellspacing — l'espace ENTRE les cellules"
+        label="cellspacing, l'espace ENTRE les cellules"
         value={esp}
         min={0}
         max={20}
@@ -1118,8 +1117,8 @@ export function TableauxHtml() {
         </Verdict>
       ) : (
         <Verdict tone="ok">
-          {nl + 1} lignes de {nc} cellules, soit {nc * (nl + 1)} cellules — compte toujours ligne
-          par ligne. Et retiens que les cellules vivent toujours dans un <code>tr</code>, jamais
+          {nl + 1} lignes de {nc} cellules, soit {nc * (nl + 1)} cellules, compte toujours ligne par
+          ligne. Et retiens que les cellules vivent toujours dans un <code>tr</code>, jamais
           directement dans le <code>table</code>.
         </Verdict>
       )}

@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 
-/** Chimie 1ère C, D et E — chapitres 11 et 12 : pétroles, gaz naturels et engrais. */
+/** Chimie 1ère C, D et E, chapitres 11 et 12 : pétroles, gaz naturels et engrais. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — Explorer un gisement                                  */
+/* Chapitre 11, Explorer un gisement                                  */
 /* ------------------------------------------------------------------ */
 
 export function GisementPetrole() {
@@ -20,7 +20,7 @@ export function GisementPetrole() {
   const assezVieux = duree >= 20;
   const produit = !assezVieux ? "rien" : temp < 60 ? "rien" : temp <= 150 ? "petrole" : "gaz";
 
-  // le réservoir : gaz 2,0–2,5 km, pétrole 2,5–3,4 km, eau en dessous
+  // le réservoir : gaz 2,0-2,5 km, pétrole 2,5-3,4 km, eau en dessous
   const touche = forage < 2.0 ? "roche" : forage < 2.5 ? "gaz" : forage < 3.4 ? "petrole" : "eau";
 
   const W = 440;
@@ -56,7 +56,7 @@ export function GisementPetrole() {
 
         <rect x={16} y={26} width={408} height={yKm(2) - 26} fill="#78716c" />
         <text x={220} y={44} textAnchor="middle" fontSize={10} fontWeight={700} fill="#ffffff">
-          ROCHE IMPERMÉABLE — le couvercle qui piège tout
+          ROCHE IMPERMÉABLE, le couvercle qui piège tout
         </text>
 
         <rect x={16} y={yKm(2)} width={408} height={yKm(2.5) - yKm(2)} fill="#fca5a5" />
@@ -186,19 +186,19 @@ export function GisementPetrole() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — La colonne à plateaux                                 */
+/* Chapitre 11, La colonne à plateaux                                 */
 /* ------------------------------------------------------------------ */
 
 type Coupe = { nom: string; temp: string; usage: string; couleur: string };
 
 const COUPES: ReadonlyArray<Coupe> = [
   {
-    nom: "Gaz (C1–C4)",
+    nom: "Gaz (C1-C4)",
     temp: "moins de 20 °C",
     usage: "butane, propane domestiques",
     couleur: "#dc2626",
   },
-  { nom: "Essences (C5–C10)", temp: "20 à 180 °C", usage: "moteurs à essence", couleur: "#ea580c" },
+  { nom: "Essences (C5-C10)", temp: "20 à 180 °C", usage: "moteurs à essence", couleur: "#ea580c" },
   {
     nom: "Pétrole lampant",
     temp: "180 à 250 °C",
@@ -311,15 +311,15 @@ export function DistillationPetrole() {
           FROID
         </text>
         <text x={85} y={276} textAnchor="middle" fontSize={9} fontWeight={700} fill={PALETTE.red}>
-          CHAUD — brut injecté vers 350–400 °C
+          CHAUD, brut injecté vers 350-400 °C
         </text>
       </Board>
 
       <Verdict tone="ok">
         Chaque plateau condense les molécules dont la température d&apos;ébullition correspond à la
         sienne : c&apos;est la distillation fractionnée. Les coupes obtenues ne sont PAS des corps
-        purs, mais des mélanges de corps purs de températures d&apos;ébullition voisines —
-        c&apos;est une erreur fréquente en examen.
+        purs, mais des mélanges de corps purs de températures d&apos;ébullition voisines, c&apos;est
+        une erreur fréquente en examen.
       </Verdict>
 
       <Verdict tone="warn">
@@ -334,7 +334,7 @@ export function DistillationPetrole() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — Améliorer un carburant                                */
+/* Chapitre 11, Améliorer un carburant                                */
 /* ------------------------------------------------------------------ */
 
 export function IndiceOctane() {
@@ -501,7 +501,7 @@ export function IndiceOctane() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 11 — La bouteille de gaz et la cuisine                     */
+/* Chapitre 11, La bouteille de gaz et la cuisine                     */
 /* ------------------------------------------------------------------ */
 
 export function CampingGaz() {
@@ -633,7 +633,7 @@ export function CampingGaz() {
             fontWeight={700}
             fill={PALETTE.red}
           >
-            ⚠ combustion incomplète — du monoxyde de carbone se forme
+            ⚠ combustion incomplète, du monoxyde de carbone se forme
           </text>
         ) : (
           <text x={W / 2} y={204} textAnchor="middle" fontSize={11} fill={PALETTE.slate}>
@@ -654,7 +654,7 @@ export function CampingGaz() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Le sol qui retient, le sol qui lessive                */
+/* Chapitre 12, Le sol qui retient, le sol qui lessive                */
 /* ------------------------------------------------------------------ */
 
 type Sol = { value: string; label: string; retention: number; note: string };
@@ -762,7 +762,7 @@ export function ComplexeArgiloHumique() {
         })}
 
         <text x={30} y={56} fontSize={11} fontWeight={700} fill="#78350f">
-          sol — complexe argilo-humique : {fmt(s.retention * 100, 0)} %
+          sol, complexe argilo-humique : {fmt(s.retention * 100, 0)} %
         </text>
 
         <rect x={244} y={190} width={176} height={24} rx={6} fill="#ecfdf5" />
@@ -785,7 +785,7 @@ export function ComplexeArgiloHumique() {
       <Verdict tone={perteRel > 0.4 ? "bad" : "ok"}>{s.note}</Verdict>
       <Verdict tone="warn">
         {perteRel > 0.4
-          ? "L'engrais lessivé est perdu deux fois : pour le planteur, qui l'a payé, et pour la rivière, qu'il pollue. Sur un sol pauvre, on commence par apporter de la matière organique — on amende — avant de fertiliser."
+          ? "L'engrais lessivé est perdu deux fois : pour le planteur, qui l'a payé, et pour la rivière, qu'il pollue. Sur un sol pauvre, on commence par apporter de la matière organique (on amende) avant de fertiliser."
           : "Un sol bien pourvu en complexe argilo-humique retient les éléments et les restitue peu à peu. C'est ce qui permet d'espacer les apports."}
       </Verdict>
     </div>
@@ -793,7 +793,7 @@ export function ComplexeArgiloHumique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Nourrir une plante                                    */
+/* Chapitre 12, Nourrir une plante                                    */
 /* ------------------------------------------------------------------ */
 
 export function RoleNpk() {
@@ -938,14 +938,14 @@ export function RoleNpk() {
             ? "Manque de PHOSPHORE : la plante pousse bien mais ne donne presque pas de fruits. Le phosphore facilite les échanges énergétiques et favorise la floraison et la fructification."
             : potassium < 30
               ? "Manque de POTASSIUM : la plante tient debout tant que tout va bien, mais le premier coup de sécheresse la couche. Le potassium active la photosynthèse et augmente la résistance."
-              : "Les trois éléments sont présents : feuillage fourni, fruits nombreux, plante résistante. Coupe un seul des trois curseurs et regarde ce qui se dégrade — c'est le meilleur moyen de retenir leurs rôles."}
+              : "Les trois éléments sont présents : feuillage fourni, fruits nombreux, plante résistante. Coupe un seul des trois curseurs et regarde ce qui se dégrade, c'est le meilleur moyen de retenir leurs rôles."}
       </Verdict>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Calculer un apport d'engrais                          */
+/* Chapitre 12, Calculer un apport d'engrais                          */
 /* ------------------------------------------------------------------ */
 
 export function EngraisNpk() {
@@ -1028,10 +1028,10 @@ export function EngraisNpk() {
           ENGRAIS
         </text>
         <text x={100} y={82} textAnchor="middle" fontSize={22} fontWeight={700} fill={PALETTE.ink}>
-          {tn} – {tp} – {tk}
+          {tn}-{tp}-{tk}
         </text>
         <text x={100} y={104} textAnchor="middle" fontSize={11} fontWeight={700} fill="#166534">
-          N – P₂O₅ – K₂O
+          N-P₂O₅-K₂O
         </text>
         <text x={100} y={122} textAnchor="middle" fontSize={10} fill={PALETTE.slate}>
           pour 100 kg d&apos;engrais
@@ -1040,7 +1040,7 @@ export function EngraisNpk() {
         <g fontSize={11}>
           <rect x={198} y={18} width={222} height={56} rx={8} fill="#eff6ff" />
           <text x={208} y={36} fill="#1e3a8a" fontWeight={700}>
-            AZOTE — aucune conversion
+            AZOTE, aucune conversion
           </text>
           <text x={208} y={52} fill={PALETTE.slate}>
             m = {tn} × {fmt(me, 1)} / 100
@@ -1051,7 +1051,7 @@ export function EngraisNpk() {
 
           <rect x={198} y={80} width={222} height={66} rx={8} fill="#fef9c3" />
           <text x={208} y={98} fill="#78350f" fontWeight={700}>
-            PHOSPHORE — il faut convertir
+            PHOSPHORE, il faut convertir
           </text>
           <text x={208} y={114} fill={PALETTE.slate}>
             2M(P)/M(P₂O₅) = 62/142 = {fmt(K_P, 3)}
@@ -1065,7 +1065,7 @@ export function EngraisNpk() {
 
           <rect x={198} y={152} width={222} height={66} rx={8} fill="#ecfdf5" />
           <text x={208} y={170} fill="#14532d" fontWeight={700}>
-            POTASSIUM — il faut convertir
+            POTASSIUM, il faut convertir
           </text>
           <text x={208} y={186} fill={PALETTE.slate}>
             2M(K)/M(K₂O) = 78,2/94,2 = {fmt(K_K, 3)}
@@ -1097,7 +1097,7 @@ export function EngraisNpk() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Choisir le bon engrais                                */
+/* Chapitre 12, Choisir le bon engrais                                */
 /* ------------------------------------------------------------------ */
 
 type Culture = { value: string; label: string; n: number; p: number; k: number; note: string };

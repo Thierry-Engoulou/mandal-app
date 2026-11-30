@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/orientation/filie
   component: StudentTracksPage,
   head: () => ({
     meta: [
-      { title: "Filières — M'Andal" },
+      { title: "Filières, M'Andal" },
       {
         name: "description",
         content: "Séries, filières, concours et écoles au Cameroun, avec leurs références.",

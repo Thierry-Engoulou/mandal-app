@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 
-/** Informatique Terminale C et D — chapitres 7 et 8 : familles, topologies, architectures. */
+/** Informatique Terminale C et D, chapitres 7 et 8 : familles, topologies, architectures. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Ce que le réseau fait économiser                       */
+/* Chapitre 7, Ce que le réseau fait économiser                       */
 /* ------------------------------------------------------------------ */
 
 export function PourquoiReseau() {
@@ -102,7 +102,7 @@ export function PourquoiReseau() {
       ) : (
         <Verdictelement
           tone="warn"
-          texte={`${relies} postes reliés, ${isoles} encore isolés. Les isolés gardent leur imprimante, leur abonnement, et leur clé USB — c'est-à-dire tout le problème. Un réseau à moitié fait économise peu.`}
+          texte={`${relies} postes reliés, ${isoles} encore isolés. Les isolés gardent leur imprimante, leur abonnement, et leur clé USB, c'est-à-dire tout le problème. Un réseau à moitié fait économise peu.`}
         />
       )}
     </div>
@@ -114,7 +114,7 @@ function Verdictelement({ tone, texte }: { tone: "ok" | "warn" | "bad"; texte: s
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — PAN, LAN, MAN, WAN                                     */
+/* Chapitre 7, PAN, LAN, MAN, WAN                                     */
 /* ------------------------------------------------------------------ */
 
 const SITUATIONS_ETENDUE = [
@@ -253,15 +253,15 @@ export function EtendueReseaux() {
         <Stat label="Portée réelle de ce cas" value={s.portee} />
         <Stat
           label="Sigle complet"
-          value={rep ? `${sansFil ? "W" : ""}${e.label}` : "—"}
+          value={rep ? `${sansFil ? "W" : ""}${e.label}` : "-"}
           color={PALETTE.blue}
         />
       </Panel>
 
       {rep === null ? (
         <Verdict tone="warn">
-          Deux questions, dans cet ordre : <strong>quelle portée</strong> — un mètre, un bâtiment,
-          une ville, un pays ? — puis <strong>quel support</strong>. La portée donne les trois
+          Deux questions, dans cet ordre : <strong>quelle portée</strong>, un mètre, un bâtiment,
+          une ville, un pays ? Puis <strong>quel support</strong>. La portée donne les trois
           lettres, le sans-fil ajoute le W devant.
         </Verdict>
       ) : juste ? (
@@ -290,7 +290,7 @@ export function EtendueReseaux() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Internet, intranet, extranet                           */
+/* Chapitre 7, Internet, intranet, extranet                           */
 /* ------------------------------------------------------------------ */
 
 const RESSOURCES = [
@@ -510,7 +510,7 @@ export function InternetIntranetExtranet() {
         ) : (
           <Verdict tone="warn">
             Choisis un visiteur : tu verras les trois zones s&apos;ouvrir ou se fermer devant lui.
-            C&apos;est la seule chose qui distingue internet, intranet et extranet — non pas la
+            C&apos;est la seule chose qui distingue internet, intranet et extranet, non pas la
             technologie, qui est la même, mais <strong>qui a le droit d&apos;entrer</strong>.
           </Verdict>
         )}
@@ -520,7 +520,7 @@ export function InternetIntranetExtranet() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 8 — Les trois topologies physiques                         */
+/* Chapitre 8, Les trois topologies physiques                         */
 /* ------------------------------------------------------------------ */
 
 type Topo = "bus" | "etoile" | "anneau";
@@ -544,11 +544,11 @@ export function TopologiesPhysiques() {
   const tombes = coupe === null ? 0 : topo === "bus" ? postes : topo === "anneau" ? postes : 1;
 
   const MOTS: Record<Topo, string> = {
-    bus: "Un seul câble, et tout le monde y est accroché. Le câble coupé, le réseau entier tombe — et la panne est difficile à localiser, puisque tous les postes se taisent en même temps. C'est le défaut qui l'a fait disparaître des installations neuves.",
+    bus: "Un seul câble, et tout le monde y est accroché. Le câble coupé, le réseau entier tombe, et la panne est difficile à localiser, puisque tous les postes se taisent en même temps. C'est le défaut qui l'a fait disparaître des installations neuves.",
     etoile:
       "Chaque poste a son propre câble vers le commutateur. Un câble coupé ne fait tomber qu'un poste, et la panne se localise immédiatement. En revanche, si le commutateur tombe, tout tombe : le point central est le point faible.",
     anneau:
-      "Chaque poste est relié à ses deux voisins et le signal circule en boucle. Une coupure brise l'anneau et tout le trafic s'arrête — sauf si l'on double l'anneau, ce qui coûte le double de câble.",
+      "Chaque poste est relié à ses deux voisins et le signal circule en boucle. Une coupure brise l'anneau et tout le trafic s'arrête, sauf si l'on double l'anneau, ce qui coûte le double de câble.",
   };
 
   return (
@@ -792,7 +792,7 @@ function SchemaTopo({
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 8 — Ethernet contre le jeton                               */
+/* Chapitre 8, Ethernet contre le jeton                               */
 /* ------------------------------------------------------------------ */
 
 export function TopologiesLogiques() {
@@ -848,7 +848,7 @@ export function TopologiesLogiques() {
               }
             >
               Poste {k + 1}
-              {methode === "jeton" && jeton === k ? " — a le jeton" : ""}
+              {methode === "jeton" && jeton === k ? ", a le jeton" : ""}
             </button>
           );
         })}
@@ -866,9 +866,9 @@ export function TopologiesLogiques() {
           <Verdict tone="ok">
             Un seul poste détient le jeton, et lui seul peut émettre. Les trois autres attendent
             leur tour, même s&apos;ils ont quelque chose à dire.{" "}
-            <strong>Aucune collision n&apos;est possible</strong> — c&apos;est la grande qualité de
-            la méthode — mais chaque poste perd du temps à attendre le bâton de parole, même quand
-            le réseau est désert.
+            <strong>Aucune collision n&apos;est possible</strong>, c&apos;est la grande qualité de
+            la méthode, mais chaque poste perd du temps à attendre le bâton de parole, même quand le
+            réseau est désert.
           </Verdict>
         </>
       ) : (
@@ -884,25 +884,25 @@ export function TopologiesLogiques() {
               </Verdict>
               <div className="space-y-1 rounded-lg border border-border bg-background p-3 text-[11px] text-muted-foreground">
                 <p>
-                  <strong className="text-foreground">1. Écoute</strong> — chaque poste écoute avant
+                  <strong className="text-foreground">1. Écoute</strong>, chaque poste écoute avant
                   d&apos;émettre. C&apos;est le CS de CSMA/CD : <em>Carrier Sense</em>.
                 </p>
                 <p>
-                  <strong className="text-foreground">2. Détection</strong> — les deux ont cru le
+                  <strong className="text-foreground">2. Détection</strong>, les deux ont cru le
                   support libre au même instant. Ils détectent la collision : c&apos;est le CD,{" "}
                   <em>Collision Detection</em>.
                 </p>
                 <p>
-                  <strong className="text-foreground">3. Arrêt</strong> — les deux cessent
+                  <strong className="text-foreground">3. Arrêt</strong>, les deux cessent
                   d&apos;émettre immédiatement.
                 </p>
                 <p>
-                  <strong className="text-foreground">4. Attente aléatoire</strong> — chacun tire un
+                  <strong className="text-foreground">4. Attente aléatoire</strong>, chacun tire un
                   délai <em>au hasard</em>. C&apos;est ce hasard qui évite qu&apos;ils ne
                   recommencent ensemble.
                 </p>
                 <p>
-                  <strong className="text-foreground">5. Reprise</strong> — le premier dont le délai
+                  <strong className="text-foreground">5. Reprise</strong>, le premier dont le délai
                   s&apos;écoule réémet, l&apos;autre trouve le support occupé et patiente.
                 </p>
               </div>
@@ -910,7 +910,7 @@ export function TopologiesLogiques() {
           ) : emetteurs.length === 1 ? (
             <Verdict tone="ok">
               Un seul poste émet : le support est libre, la trame passe tout de suite. C&apos;est
-              pour cela qu&apos;Ethernet est imbattable quand le réseau est peu chargé — aucune
+              pour cela qu&apos;Ethernet est imbattable quand le réseau est peu chargé, aucune
               attente, aucun protocole à respecter.
             </Verdict>
           ) : (
@@ -947,7 +947,7 @@ export function TopologiesLogiques() {
           <Verdict tone="warn">
             À {charge} % de charge, Ethernet ne rend plus que {utileEthernet} % : les collisions se
             multiplient, et le temps passé à recommencer dépasse le temps passé à transmettre. Le
-            jeton, lui, tient ses {utileJeton} % — il est lent mais il ne s&apos;écroule jamais.
+            jeton, lui, tient ses {utileJeton} %, il est lent mais il ne s&apos;écroule jamais.
             C&apos;est la réponse à « quelle méthode pour un réseau très chargé ».
           </Verdict>
         ) : (
@@ -963,7 +963,7 @@ export function TopologiesLogiques() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 8 — Poste à poste contre client-serveur                    */
+/* Chapitre 8, Poste à poste contre client-serveur                    */
 /* ------------------------------------------------------------------ */
 
 export function ArchitecturesReseau() {
@@ -1102,7 +1102,7 @@ export function ArchitecturesReseau() {
           {postes} postes en poste à poste : {comptes} comptes à créer et à maintenir, et {admin}{" "}
           heures d&apos;administration par semaine. Chaque poste gère ses propres utilisateurs et
           ses propres partages. Au-delà d&apos;une dizaine de machines, cette architecture devient
-          ingérable — c&apos;est la limite exacte qu&apos;on demande en examen.
+          ingérable, c&apos;est la limite exacte qu&apos;on demande en examen.
         </Verdict>
       ) : archi === "p2p" ? (
         <Verdict tone="ok">

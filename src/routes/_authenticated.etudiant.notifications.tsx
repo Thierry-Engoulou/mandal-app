@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/notifications")({
   component: StudentNotificationsPage,
   head: () => ({
     meta: [
-      { title: "Notifications — MANDAL" },
+      { title: "Notifications, MANDAL" },
       { name: "description", content: "Vos notifications MANDAL." },
       { name: "robots", content: "noindex" },
     ],

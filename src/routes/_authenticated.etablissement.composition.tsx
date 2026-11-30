@@ -13,13 +13,13 @@ export const Route = createFileRoute("/_authenticated/etablissement/composition"
   component: CompositionPage,
   head: () => ({
     meta: [
-      { title: "Composition de classe — MANDAL" },
+      { title: "Composition de classe, MANDAL" },
       {
         name: "description",
         content: "Fusionnez plusieurs classes existantes en une classe composite.",
       },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Composition de classe — MANDAL" },
+      { property: "og:title", content: "Composition de classe, MANDAL" },
       {
         property: "og:description",
         content: "Fusionnez plusieurs classes existantes en une classe composite.",
@@ -169,20 +169,20 @@ function CompositionPage() {
             <dl className="mt-4 space-y-3 text-sm">
               <div>
                 <dt className="text-muted-foreground">Nom</dt>
-                <dd className="font-medium text-foreground">{nom || "—"}</dd>
+                <dd className="font-medium text-foreground">{nom || "-"}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">Année scolaire</dt>
-                <dd className="font-medium text-foreground">{annee || "—"}</dd>
+                <dd className="font-medium text-foreground">{annee || "-"}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">Description</dt>
-                <dd className="font-medium text-foreground">{description || "—"}</dd>
+                <dd className="font-medium text-foreground">{description || "-"}</dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">Classes fusionnées</dt>
                 <dd className="font-medium text-foreground">
-                  {sources.map((c) => c.nom).join(", ") || "—"}
+                  {sources.map((c) => c.nom).join(", ") || "-"}
                 </dd>
               </div>
               <div>

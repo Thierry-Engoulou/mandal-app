@@ -1476,7 +1476,7 @@ export const INTERACTIFS = [
     label: "L'oxydoréduction dans l'industrie",
     description: "Haut fourneau, aluminothermie, alumine, eau de javel et dismutation.",
   },
-  // informatique 1ere — materiel
+  // informatique 1ere, materiel
   {
     value: "schema-fonctionnel",
     label: "Ranger les périphériques",
@@ -1485,7 +1485,7 @@ export const INTERACTIFS = [
   {
     value: "unites-mesure",
     label: "À chaque composant son unité",
-    description: "Hertz, octet, pouce, ppp — et pourquoi 500 Go n'en font que 465.",
+    description: "Hertz, octet, pouce, ppp, et pourquoi 500 Go n'en font que 465.",
   },
   {
     value: "composants-uc",
@@ -1512,7 +1512,7 @@ export const INTERACTIFS = [
     label: "Le démarrage étape par étape",
     description: "Le BIOS, la séquence POST, et les bips quand un composant manque.",
   },
-  // informatique 1ere — maintenance
+  // informatique 1ere, maintenance
   {
     value: "types-maintenance",
     label: "Corrective ou préventive ?",
@@ -1556,7 +1556,7 @@ export const INTERACTIFS = [
   {
     value: "scan-antivirus",
     label: "Analyser et nettoyer",
-    description: "Réparer, supprimer, quarantaine ou ignorer — et les faux positifs.",
+    description: "Réparer, supprimer, quarantaine ou ignorer, et les faux positifs.",
   },
   {
     value: "defragmentation",
@@ -1573,7 +1573,7 @@ export const INTERACTIFS = [
     label: "Rendre sa vitesse à une machine",
     description: "Espace libéré, programmes au démarrage, temps de démarrage.",
   },
-  // informatique 1ere — algo-a
+  // informatique 1ere, algo-a
   {
     value: "parties-algorithme",
     label: "Reconstituer un algorithme",
@@ -1582,7 +1582,7 @@ export const INTERACTIFS = [
   {
     value: "analyse-probleme",
     label: "Analyser un problème",
-    description: "Entrées, traitement, sorties — avant d'écrire la moindre ligne.",
+    description: "Entrées, traitement, sorties, avant d'écrire la moindre ligne.",
   },
   {
     value: "choix-types",
@@ -1599,7 +1599,7 @@ export const INTERACTIFS = [
     label: "div, mod et les opérateurs logiques",
     description: "La division posée, le test de parité, et les tables de vérité.",
   },
-  // informatique 1ere — algo-b
+  // informatique 1ere, algo-b
   {
     value: "si-alors-sinon",
     label: "Suivre le chemin d'un Si",
@@ -1618,7 +1618,7 @@ export const INTERACTIFS = [
   {
     value: "boucle-tantque",
     label: "La boucle TantQue",
-    description: "Initialisation, condition, progression — et la boucle infinie.",
+    description: "Initialisation, condition, progression, et la boucle infinie.",
   },
   {
     value: "boucle-pour",
@@ -1633,9 +1633,9 @@ export const INTERACTIFS = [
   {
     value: "tableaux",
     label: "Parcourir un tableau",
-    description: "Somme, comptage, maximum en un seul passage — et les bornes.",
+    description: "Somme, comptage, maximum en un seul passage, et les bornes.",
   },
-  // informatique 1ere — algo-c
+  // informatique 1ere, algo-c
   {
     value: "fonction-procedure",
     label: "Procédure ou fonction ?",
@@ -1651,7 +1651,7 @@ export const INTERACTIFS = [
     label: "La récursivité en action",
     description: "La pile des appels, le cas de base, et ce qui arrive sans lui.",
   },
-  // informatique 1ere — web-a
+  // informatique 1ere, web-a
   {
     value: "editeur-html",
     label: "Ton premier éditeur HTML",
@@ -1665,7 +1665,7 @@ export const INTERACTIFS = [
   {
     value: "balises-texte",
     label: "Les balises de texte",
-    description: "Titres, paragraphes, strong et em — et la surprise des espaces.",
+    description: "Titres, paragraphes, strong et em, et la surprise des espaces.",
   },
   {
     value: "balise-image",
@@ -1687,7 +1687,7 @@ export const INTERACTIFS = [
     label: "Construire un tableau",
     description: "tr, th, td, colspan, et cellpadding contre cellspacing.",
   },
-  // informatique 1ere — web-b
+  // informatique 1ere, web-b
   {
     value: "formulaire-html",
     label: "get ou post ?",
@@ -1706,7 +1706,7 @@ export const INTERACTIFS = [
   {
     value: "syntaxe-css",
     label: "La syntaxe CSS",
-    description: "Sélecteur, propriété, valeur — et le point-virgule oublié.",
+    description: "Sélecteur, propriété, valeur, et le point-virgule oublié.",
   },
   {
     value: "placements-css",
@@ -1718,7 +1718,7 @@ export const INTERACTIFS = [
     label: "Habiller une page",
     description: "Couleurs, police, bordure, et padding contre margin, coloriés.",
   },
-  // informatique 1ere — infographie
+  // informatique 1ere, infographie
   {
     value: "pixels-definition",
     label: "Définition, résolution et poids",
@@ -1742,7 +1742,7 @@ export const INTERACTIFS = [
   {
     value: "retouche-image",
     label: "Retoucher une photographie",
-    description: "Luminosité, contraste, recadrage, calques — puis l'aplatissement.",
+    description: "Luminosité, contraste, recadrage, calques, puis l'aplatissement.",
   },
   {
     value: "photomontage",
@@ -1846,7 +1846,7 @@ export const INTERACTIFS = [
     value: "mise-en-forme-cellule",
     label: "Mettre en forme un bulletin",
     description:
-      "Bordures, fusion, orientation, retour à la ligne — avec l'aperçu avant impression.",
+      "Bordures, fusion, orientation, retour à la ligne, avec l'aperçu avant impression.",
   },
   {
     value: "zone-impression",
@@ -1948,7 +1948,7 @@ export const INTERACTIFS = [
   {
     value: "monter-reseau",
     label: "Monter un réseau de trois postes",
-    description: "Câbler, adresser, tester — et voir refuser les plans d'adressage impossibles.",
+    description: "Câbler, adresser, tester, et voir refuser les plans d'adressage impossibles.",
   },
   {
     value: "commandes-reseau",
@@ -2046,7 +2046,7 @@ export const INTERACTIFS = [
   {
     value: "operateurs-sql",
     label: "Construire une condition",
-    description: "Comparaisons, AND, OR, BETWEEN, IN, LIKE, IS NULL — et les deux pièges.",
+    description: "Comparaisons, AND, OR, BETWEEN, IN, LIKE, IS NULL, et les deux pièges.",
   },
   // inf7-access
   {
@@ -2100,7 +2100,7 @@ export const INTERACTIFS = [
   {
     value: "parcours-tableau",
     label: "Parcourir un tableau",
-    description: "Initialiser, accumuler, exploiter — et voir ce que donne un accumulateur oublié.",
+    description: "Initialiser, accumuler, exploiter, et voir ce que donne un accumulateur oublié.",
   },
   {
     value: "recherche-sequentielle",
@@ -2143,7 +2143,7 @@ export const INTERACTIFS = [
   {
     value: "constantes-c",
     label: "Constantes et adresses",
-    description: "#define contre const, et ce que scanf fait du & — ou sans lui.",
+    description: "#define contre const, et ce que scanf fait du &, ou sans lui.",
   },
   {
     value: "printf-scanf",
@@ -2201,7 +2201,7 @@ export const INTERACTIFS = [
   {
     value: "courants-philo-africaine",
     label: "Les trois courants, et la querelle jouée",
-    description: "Ethnophilosophie, critique, troisième voie — puis répondre aux objections.",
+    description: "Ethnophilosophie, critique, troisième voie, puis répondre aux objections.",
   },
   // philo-methode
   {
@@ -2224,7 +2224,7 @@ export const INTERACTIFS = [
     value: "quatre-taches-texte",
     label: "Les quatre tâches de la partie I",
     description:
-      "Thème, problème, thèse, structure logique — et les paraphrases qui coûtent des points.",
+      "Thème, problème, thèse, structure logique, et les paraphrases qui coûtent des points.",
   },
   {
     value: "definir-concept",
@@ -2239,7 +2239,7 @@ export const INTERACTIFS = [
   {
     value: "structure-texte",
     label: "La structure logique d'un texte",
-    description: "Postulat, arguments, objection, exemple, conclusion — puis le paragraphe rédigé.",
+    description: "Postulat, arguments, objection, exemple, conclusion, puis le paragraphe rédigé.",
   },
   // philo-conscience
   {
@@ -2250,7 +2250,7 @@ export const INTERACTIFS = [
   {
     value: "doute-cartesien",
     label: "Mener le doute cartésien",
-    description: "Les sens, le calcul, le corps, le malin génie — puis essayer de nier le cogito.",
+    description: "Les sens, le calcul, le corps, le malin génie, puis essayer de nier le cogito.",
   },
   {
     value: "topiques-freud",
@@ -2260,7 +2260,7 @@ export const INTERACTIFS = [
   {
     value: "connaitre-autrui",
     label: "Connaître autrui",
-    description: "Intuition, analogie, dialogue — et la limite que Sartre et Hegel discutent.",
+    description: "Intuition, analogie, dialogue, et la limite que Sartre et Hegel discutent.",
   },
   {
     value: "etat-de-nature",
@@ -2428,7 +2428,7 @@ export const INTERACTIFS = [
   {
     value: "propositions-bepc",
     label: "La question 5 du BEPC",
-    description: "Relever, nommer, donner la fonction — la méthode en trois gestes.",
+    description: "Relever, nommer, donner la fonction, la méthode en trois gestes.",
   },
   // fr3-accords
   {
@@ -2480,7 +2480,7 @@ export const INTERACTIFS = [
   {
     value: "lecture-methodique",
     label: "Les quatre temps de la lecture",
-    description: "Situer, repérer, interpréter, conclure — et l'étape que les copies sautent.",
+    description: "Situer, repérer, interpréter, conclure, et l'étape que les copies sautent.",
   },
   {
     value: "fiche-lecture",
@@ -2506,7 +2506,7 @@ export const INTERACTIFS = [
   {
     value: "point-de-vue",
     label: "La même scène, trois points de vue",
-    description: "Externe, interne, omnisciente — et la rupture à débusquer.",
+    description: "Externe, interne, omnisciente, et la rupture à débusquer.",
   },
   {
     value: "raconter-oral",
@@ -2589,7 +2589,7 @@ export const INTERACTIFS = [
   {
     value: "denote-connote",
     label: "Dénotation ou connotation ?",
-    description: "Le dictionnaire, puis les images — dont celles propres à notre culture.",
+    description: "Le dictionnaire, puis les images, dont celles propres à notre culture.",
   },
   {
     value: "echelle-connotation",
@@ -2635,7 +2635,7 @@ export const INTERACTIFS = [
   {
     value: "intervention-orale",
     label: "Construire son intervention",
-    description: "Quatre blocs, deux minutes, les silences — et le traqueur de tics.",
+    description: "Quatre blocs, deux minutes, les silences, et le traqueur de tics.",
   },
   {
     value: "contredire-poliment",
@@ -2666,7 +2666,7 @@ export const INTERACTIFS = [
   {
     value: "ponctuer-dialogue",
     label: "Ponctuer un dialogue",
-    description: "Deux-points, guillemets, tirets, virgules d'incise — et les verbes de parole.",
+    description: "Deux-points, guillemets, tirets, virgules d'incise, et les verbes de parole.",
   },
   {
     value: "direct-indirect",
@@ -2676,7 +2676,7 @@ export const INTERACTIFS = [
   {
     value: "formes-discours",
     label: "Les quatre formes du même épisode",
-    description: "Direct, indirect, indirect libre, narrativisé — et ce que chacune fait au récit.",
+    description: "Direct, indirect, indirect libre, narrativisé, et ce que chacune fait au récit.",
   },
   // fr3-grammatical
   {
@@ -2733,7 +2733,7 @@ export const INTERACTIFS = [
   {
     value: "dilemme-andromaque",
     label: "Le dilemme d'Andromaque",
-    description: "Deux portes, aucune tenable — puis la troisième, que Racine a inventée.",
+    description: "Deux portes, aucune tenable, puis la troisième, que Racine a inventée.",
   },
   {
     value: "lire-scene-tragedie",
@@ -2744,7 +2744,7 @@ export const INTERACTIFS = [
   {
     value: "hierarchiser-arguments",
     label: "Hiérarchiser ses arguments",
-    description: "Éliminer d'abord, classer ensuite — et entendre l'ordre inverse.",
+    description: "Éliminer d'abord, classer ensuite, et entendre l'ordre inverse.",
   },
   {
     value: "rediger-transition",
@@ -2754,7 +2754,7 @@ export const INTERACTIFS = [
   {
     value: "paragraphe-argumentatif",
     label: "Bâtir le paragraphe",
-    description: "Argument, explication, exemple, mini-conclusion — et six à réparer.",
+    description: "Argument, explication, exemple, mini-conclusion, et six à réparer.",
   },
   {
     value: "exprimer-opinion",

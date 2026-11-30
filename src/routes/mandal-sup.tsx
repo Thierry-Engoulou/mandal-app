@@ -8,7 +8,7 @@ import { BOURSES, CONCOURS_NATIONAUX, UNIVERSITES, type Universite } from "@/lib
 export const Route = createFileRoute("/mandal-sup")({
   head: () => ({
     meta: [
-      { title: "M'Andal'Sup : universités, grandes écoles et bourses — M'ANDAL" },
+      { title: "M'Andal'Sup : universités, grandes écoles et bourses, M'ANDAL" },
       {
         name: "description",
         content:
@@ -181,7 +181,7 @@ function CarteUniversite({ universite: u, numero }: { universite: Universite; nu
             {u.ecoles.map((e) => (
               <li key={`${e.sigle}-${e.nom}`} className="text-sm">
                 <span className="font-semibold">{e.sigle}</span>
-                {e.sigle !== e.nom ? <span> — {e.nom}</span> : null}
+                {e.sigle !== e.nom ? <span>, {e.nom}</span> : null}
                 {e.precision ? (
                   <span className="text-muted-foreground"> ({e.precision})</span>
                 ) : null}

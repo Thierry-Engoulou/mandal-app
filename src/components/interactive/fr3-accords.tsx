@@ -10,7 +10,7 @@ import {
   type Segment,
 } from "./fr3-noyau";
 
-/** Français 3ème — chapitres 3 et 4 : accords du sujet, temps de l'indicatif. */
+/** Français 3ème, chapitres 3 et 4 : accords du sujet, temps de l'indicatif. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Qui est-ce qui ?                                                 */
@@ -107,7 +107,7 @@ const SUJETS: ReadonlyArray<Releve> = [
     consigne: "Clique sur le sujet du verbe « s'achèvent ».",
     combien: 2,
     bilan:
-      "Après un adverbe en tête — ainsi, peut-être, sans doute, à peine — le sujet s'inverse souvent.",
+      "Après un adverbe en tête (ainsi, peut-être, sans doute, à peine) le sujet s'inverse souvent.",
     jetons: [
       { mot: "Ainsi" },
       { mot: "s'achèvent", cliquable: false },
@@ -127,8 +127,8 @@ export function TrouverLeSujet() {
       releves={SUJETS}
       conclusion={
         <>
-          Tu viens de rencontrer les quatre cas du <strong>sujet inversé</strong> — après un
-          complément en tête, dans une incise, après un adverbe — et les trois{" "}
+          Tu viens de rencontrer les quatre cas du <strong>sujet inversé</strong>, après un
+          complément en tête, dans une incise, après un adverbe, et les trois{" "}
           <strong>écrans</strong> qui se glissent entre le sujet et son verbe : le pronom
           complément, le complément du nom, la proposition relative. Dans tous les cas, le remède
           est le même et il n'y en a pas d'autre : pose la question.
@@ -171,7 +171,7 @@ const COLLECTIFS: ReadonlyArray<Question> = [
     enonce: "« La plupart des élèves … arrivés en retard. »",
     options: [
       {
-        texte: "sont — « la plupart de » impose toujours le pluriel",
+        texte: "sont, « la plupart de » impose toujours le pluriel",
         bonne: true,
         retour:
           "C'est une exception à apprendre telle quelle, malgré l'envie d'accorder avec « plupart », qui est pourtant singulier.",
@@ -189,7 +189,7 @@ const COLLECTIFS: ReadonlyArray<Question> = [
     enonce: "« Le groupe de danseurs … sur la scène. »",
     options: [
       {
-        texte: "est entré — l'article défini « le » désigne un groupe précis, donc un bloc",
+        texte: "est entré, l'article défini « le » désigne un groupe précis, donc un bloc",
         bonne: true,
         retour:
           "Compare avec « UN groupe de danseurs sont entrés », où le pluriel passe aussi. C'est l'article qui change tout.",
@@ -207,7 +207,7 @@ const COLLECTIFS: ReadonlyArray<Question> = [
     enonce: "« C'est moi qui … raison. »",
     options: [
       {
-        texte: "ai — le pronom relatif « qui » prend la personne de son antécédent, ici « moi »",
+        texte: "ai, le pronom relatif « qui » prend la personne de son antécédent, ici « moi »",
         bonne: true,
         retour:
           "C'est nous qui AVONS gagné, c'est toi qui AS oublié, c'est vous qui ÊTES en retard. Cherche l'antécédent et conjugue comme si tu l'avais pour sujet.",
@@ -226,7 +226,7 @@ const COLLECTIFS: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "ont — l'antécédent est « élèves » : ce sont les élèves qui ont réussi, et il est l'un d'eux",
+          "ont, l'antécédent est « élèves » : ce sont les élèves qui ont réussi, et il est l'un d'eux",
         bonne: true,
         retour:
           "Le piège de « un des… qui ». Demande-toi qui a réellement fait l'action : pas un seul élève, mais ceux qui ont réussi.",
@@ -290,7 +290,7 @@ export function AccordCollectif() {
       questions={COLLECTIFS}
       conclusion={
         <>
-          Pour les <strong>collectifs</strong>, les deux accords se défendent en général — sauf avec
+          Pour les <strong>collectifs</strong>, les deux accords se défendent en général, sauf avec
           l'article défini, qui impose le singulier, et sauf « la plupart de », « beaucoup de », «
           un grand nombre de », « peu de », qui imposent le pluriel. Pour le pronom relatif{" "}
           <strong>qui</strong>, une seule règle : il prend la personne et le nombre de son
@@ -445,7 +445,7 @@ const CHASSES: ReadonlyArray<Releve> = [
 export function ChasseAccords() {
   return (
     <Surligner
-      consigne="Trois textes truffés de fautes d'accord. Clique les verbes mal accordés — et seulement eux : des verbes parfaitement corrects sont glissés au milieu, comme en correction réelle."
+      consigne="Trois textes truffés de fautes d'accord. Clique les verbes mal accordés, et seulement eux : des verbes parfaitement corrects sont glissés au milieu, comme en correction réelle."
       releves={CHASSES}
       conclusion={
         <>
@@ -494,7 +494,7 @@ const VERBES: ReadonlyArray<VerbeFiche> = [
     auxiliaire: "être",
     participe: "parti",
     pourquoi:
-      "Verbe de mouvement : auxiliaire ÊTRE. Le participe s'accorde donc avec le sujet — je suis partie, si le sujet est féminin.",
+      "Verbe de mouvement : auxiliaire ÊTRE. Le participe s'accorde donc avec le sujet, je suis partie, si le sujet est féminin.",
     composes: {
       present: "je suis parti",
       imparfait: "j'étais parti",
@@ -570,10 +570,10 @@ const TEMPS_SIMPLES = [
 
 const VERBE_DEFAUT: VerbeFiche = VERBES[0] ?? {
   id: "",
-  infinitif: "—",
+  infinitif: "-",
   auxiliaire: "avoir",
-  participe: "—",
-  pourquoi: "—",
+  participe: "-",
+  pourquoi: "-",
   composes: {},
 };
 
@@ -585,7 +585,7 @@ export function TempsIndicatif() {
   const v = VERBES[iv] ?? VERBE_DEFAUT;
   const t = TEMPS_SIMPLES[it] ?? TEMPS_SIMPLES[0];
   const bonAux = aux !== "" && aux === v.auxiliaire;
-  const forme = v.composes[t.cle] ?? "—";
+  const forme = v.composes[t.cle] ?? "-";
 
   return (
     <div className="space-y-3">
@@ -634,13 +634,13 @@ export function TempsIndicatif() {
 
       <div className="rounded-lg border border-border bg-background p-3">
         <p className="text-xs text-muted-foreground">
-          <span className="font-semibold text-foreground">{v.infinitif}</span> — temps simple :{" "}
+          <span className="font-semibold text-foreground">{v.infinitif}</span>, temps simple :{" "}
           {t.label} → temps composé à construire :{" "}
           <span className="font-semibold text-foreground">{t.compose}</span>
         </p>
 
         <p className="mt-3 text-[11px] font-medium text-muted-foreground">
-          Pièce 1 — quel auxiliaire ?
+          Pièce 1, quel auxiliaire ?
         </p>
         <div className="mt-1 flex gap-1.5">
           {(["avoir", "être"] as const).map((a) => {
@@ -671,8 +671,8 @@ export function TempsIndicatif() {
             </Verdict>
             <div className="rounded-lg bg-secondary/40 px-2.5 py-2">
               <p className="text-[11px] text-muted-foreground">
-                Pièce 2 — l'auxiliaire se met <strong>{t.aux}</strong>, comme le temps simple de
-                départ. Pièce 3 — on ajoute le participe passé <strong>{v.participe}</strong>.
+                Pièce 2, l'auxiliaire se met <strong>{t.aux}</strong>, comme le temps simple de
+                départ. Pièce 3, on ajoute le participe passé <strong>{v.participe}</strong>.
               </p>
               <p
                 className="mt-1.5 font-mono text-sm font-semibold"
@@ -692,7 +692,7 @@ export function TempsIndicatif() {
       </Citation>
       <p className="text-[11px] leading-snug text-muted-foreground">
         Les verbes qui prennent <strong>être</strong> : tous les pronominaux, plus la liste des
-        verbes de mouvement ou de changement d'état — aller, venir, arriver, partir, entrer, sortir,
+        verbes de mouvement ou de changement d'état, aller, venir, arriver, partir, entrer, sortir,
         monter, descendre, naître, mourir, rester, tomber, devenir, passer. Avec être, le participe
         s'accorde avec le sujet ; avec avoir, il ne s'accorde pas avec lui.
       </p>
@@ -709,16 +709,16 @@ const TABLEAUX_PS: ReadonlyArray<Conjugaison> = [
     id: "p1",
     verbe: "chanter",
     temps: "passé simple de l'indicatif",
-    groupe: "1er groupe — série en -ai : -ai, -as, -a, -âmes, -âtes, -èrent",
+    groupe: "1er groupe, série en -ai : -ai, -as, -a, -âmes, -âtes, -èrent",
     formes: ["chantai", "chantas", "chanta", "chantâmes", "chantâtes", "chantèrent"],
     piege:
-      "Deux pièges du 1er groupe : « je chantai » sans s — avec un s, ce serait l'imparfait — et « ils chantèrent » avec un accent grave.",
+      "Deux pièges du 1er groupe : « je chantai » sans s, avec un s, ce serait l'imparfait, et « ils chantèrent » avec un accent grave.",
   },
   {
     id: "p2",
     verbe: "finir",
     temps: "passé simple de l'indicatif",
-    groupe: "2e groupe — série en -i : -is, -is, -it, -îmes, -îtes, -irent",
+    groupe: "2e groupe, série en -i : -is, -is, -it, -îmes, -îtes, -irent",
     formes: ["finis", "finis", "finit", "finîmes", "finîtes", "finirent"],
     piege: "Les accents circonflexes des deux personnes du pluriel sont obligatoires.",
   },
@@ -726,7 +726,7 @@ const TABLEAUX_PS: ReadonlyArray<Conjugaison> = [
     id: "p3",
     verbe: "venir",
     temps: "passé simple de l'indicatif",
-    groupe: "3e groupe — série particulière en -in",
+    groupe: "3e groupe, série particulière en -in",
     formes: ["vins", "vins", "vint", "vînmes", "vîntes", "vinrent"],
     piege:
       "Venir et tenir sont les SEULS à faire -ins, -ins, -int, -înmes, -întes, -inrent. On écrit « ils vinrent », jamais « vindrent » ni « venirent ».",
@@ -735,7 +735,7 @@ const TABLEAUX_PS: ReadonlyArray<Conjugaison> = [
     id: "p4",
     verbe: "pouvoir",
     temps: "passé simple de l'indicatif",
-    groupe: "3e groupe — série en -u : -us, -us, -ut, -ûmes, -ûtes, -urent",
+    groupe: "3e groupe, série en -u : -us, -us, -ut, -ûmes, -ûtes, -urent",
     formes: ["pus", "pus", "put", "pûmes", "pûtes", "purent"],
     piege: "Même série pour vouloir, savoir, croire, lire, courir, devoir et vivre.",
   },
@@ -743,7 +743,7 @@ const TABLEAUX_PS: ReadonlyArray<Conjugaison> = [
     id: "p5",
     verbe: "être",
     temps: "passé simple de l'indicatif",
-    groupe: "auxiliaire — à savoir par cœur",
+    groupe: "auxiliaire, à savoir par cœur",
     formes: ["fus", "fus", "fut", "fûmes", "fûtes", "furent"],
     piege: "« Il fut » sans t supplémentaire, et « ils furent » sans accent.",
   },
@@ -751,7 +751,7 @@ const TABLEAUX_PS: ReadonlyArray<Conjugaison> = [
     id: "p6",
     verbe: "avoir",
     temps: "passé simple de l'indicatif",
-    groupe: "auxiliaire — à savoir par cœur",
+    groupe: "auxiliaire, à savoir par cœur",
     formes: ["eus", "eus", "eut", "eûmes", "eûtes", "eurent"],
     piege:
       "Ces formes se prononcent « u », ce qui explique les fautes d'orthographe. Écris-les souvent.",
@@ -760,15 +760,15 @@ const TABLEAUX_PS: ReadonlyArray<Conjugaison> = [
     id: "p7",
     verbe: "prendre",
     temps: "passé simple de l'indicatif",
-    groupe: "3e groupe — série en -i",
+    groupe: "3e groupe, série en -i",
     formes: ["pris", "pris", "prit", "prîmes", "prîtes", "prirent"],
-    piege: "Même modèle pour mettre — je mis, il mit, ils mirent — et pour dire, faire, voir.",
+    piege: "Même modèle pour mettre (je mis, il mit, ils mirent) et pour dire, faire, voir.",
   },
   {
     id: "p8",
     verbe: "descendre",
     temps: "passé simple de l'indicatif",
-    groupe: "3e groupe — série en -i",
+    groupe: "3e groupe, série en -i",
     formes: ["descendis", "descendis", "descendit", "descendîmes", "descendîtes", "descendirent"],
     piege: "Le verbe du texte d'entraînement du cours : « les voyageurs descendirent un par un ».",
   },
@@ -869,7 +869,7 @@ const RECITS: ReadonlyArray<Recit> = [
         passeSimple: "courut",
         bon: "passe",
         pourquoi:
-          "Troisième action. Et attention à la forme : courir suit la série en -u, comme pouvoir — « courut », pas « courit ».",
+          "Troisième action. Et attention à la forme : courir suit la série en -u, comme pouvoir, « courut », pas « courit ».",
       },
     ],
     fin: " vers la route.",
@@ -917,7 +917,7 @@ const RECITS: ReadonlyArray<Recit> = [
   },
 ];
 
-const RECIT_DEFAUT: Recit = RECITS[0] ?? { id: "", titre: "—", trous: [], fin: "" };
+const RECIT_DEFAUT: Recit = RECITS[0] ?? { id: "", titre: "-", trous: [], fin: "" };
 
 export function ImparfaitPasseSimple() {
   const [ir, setIr] = useState(0);

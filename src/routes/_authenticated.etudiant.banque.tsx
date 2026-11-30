@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/banque")({
   component: StudentBanquePage,
   head: () => ({
     meta: [
-      { title: "Banque d'épreuves — M'ANDAL" },
+      { title: "Banque d'épreuves, M'ANDAL" },
       { name: "description", content: "Épreuves d'examens et de devoirs à télécharger." },
       { name: "robots", content: "noindex" },
     ],

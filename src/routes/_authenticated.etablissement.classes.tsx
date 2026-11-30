@@ -27,13 +27,13 @@ export const Route = createFileRoute("/_authenticated/etablissement/classes")({
   component: ClassesPage,
   head: () => ({
     meta: [
-      { title: "Classes de l'établissement — MANDAL" },
+      { title: "Classes de l'établissement, MANDAL" },
       {
         name: "description",
         content: "Créez, modifiez et suivez les classes de votre établissement.",
       },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Classes de l'établissement — MANDAL" },
+      { property: "og:title", content: "Classes de l'établissement, MANDAL" },
       {
         property: "og:description",
         content: "Créez, modifiez et suivez les classes de votre établissement.",
@@ -250,8 +250,8 @@ function ClassesPage() {
                         </span>
                       )}
                     </TableCell>
-                    <TableCell>{c.niveau ?? "—"}</TableCell>
-                    <TableCell>{c.filiere ?? "—"}</TableCell>
+                    <TableCell>{c.niveau ?? "-"}</TableCell>
+                    <TableCell>{c.filiere ?? "-"}</TableCell>
                     <TableCell>{c.enseignant_nom ?? "Non assigné"}</TableCell>
                     <TableCell>{c.effectif}</TableCell>
                     <TableCell className="space-x-2 text-right">

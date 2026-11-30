@@ -15,9 +15,24 @@ export function sansSignature(text: string): string {
   return text.replace(SIGNATURE_FIN, "").trimEnd();
 }
 
-function signer(text: string): string {
-  return `${sansSignature(text)}\n\n**${SIGNATURE}**`;
+/** Remplace les tirets cadratins et demi-cadratins, typiques des textes générés :
+ *  « x — y » devient « x, y », les autres deviennent un trait d'union. */
+export function sansTiretsLongs(text: string): string {
+  return text
+    .replace(/\|[ \t]*[—–][ \t]*(?=\|)/g, "| - ") // cellule vide d'un tableau
+    .replace(/^([ \t]*)[—–][ \t]+/gm, "$1- ") // puce ou réplique en début de ligne
+    .replace(/([A-Z][a-z]?[₀-₉]*\)?)[ \t]*—[ \t]*(?=\(?[A-Z])/g, "$1 - ") // liaison chimique
+    .replace(/[ \t]+[—–][ \t]*,/g, ",")
+    .replace(/[ \t]+—[ \t]+/g, ", ")
+    .replace(/[—–]/g, "-");
 }
+
+function signer(text: string): string {
+  return `${sansTiretsLongs(sansSignature(text))}\n\n**${SIGNATURE}**`;
+}
+
+const CONSIGNE_STYLE =
+  "\n\nStyle : n'utilise jamais de tiret cadratin (—) ni de tiret demi-cadratin (–) ; préfère les virgules, les deux-points ou les parenthèses.";
 
 const API = "https://generativelanguage.googleapis.com/v1beta";
 const DEFAULT_MODEL = "gemini-flash-latest";
@@ -78,7 +93,7 @@ export async function generateWithGemini(options: {
   if (!apiKey)
     throw new Error("Mandal IA n'est pas encore configurée (clé GEMINI_API_KEY absente).");
   const body = JSON.stringify({
-    system_instruction: { parts: [{ text: options.system }] },
+    system_instruction: { parts: [{ text: options.system + CONSIGNE_STYLE }] },
     contents: options.messages.map((m) => ({
       role: m.role === "assistant" ? "model" : "user",
       parts: m.parts.map((p) =>

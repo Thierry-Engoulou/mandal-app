@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/mediatheque")({
   component: MediathequePage,
   head: () => ({
     meta: [
-      { title: "Médiathèque — MANDAL" },
+      { title: "Médiathèque, MANDAL" },
       { name: "description", content: "Vidéos, audios et documents pédagogiques MANDAL." },
       { name: "robots", content: "noindex" },
     ],

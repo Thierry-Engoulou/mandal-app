@@ -20,7 +20,7 @@ function clamp(v: number, lo: number, hi: number) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Module 1 — Incertitude sur une mesure                               */
+/* Module 1, Incertitude sur une mesure                               */
 /* ------------------------------------------------------------------ */
 
 export function IncertitudeMesure() {
@@ -140,7 +140,7 @@ export function IncertitudeMesure() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Module 1 — Loi de Hooke et limite élastique                         */
+/* Module 1, Loi de Hooke et limite élastique                         */
 /* ------------------------------------------------------------------ */
 
 export function LoiHooke() {
@@ -297,7 +297,7 @@ export function LoiHooke() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Module 2 — Travail d'une force                                      */
+/* Module 2, Travail d'une force                                      */
 /* ------------------------------------------------------------------ */
 
 export function TravailForce() {
@@ -430,7 +430,7 @@ export function TravailForce() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Module 2 — Énergie mécanique sur une piste                          */
+/* Module 2, Énergie mécanique sur une piste                          */
 /* ------------------------------------------------------------------ */
 
 export function EnergieMecanique() {
@@ -579,7 +579,7 @@ export function EnergieMecanique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Module 2 — Quantité de chaleur et changements d'état                */
+/* Module 2, Quantité de chaleur et changements d'état                */
 /* ------------------------------------------------------------------ */
 
 export function QuantiteChaleur() {
@@ -703,7 +703,7 @@ export function QuantiteChaleur() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Module 3 — Lentille mince                                           */
+/* Module 3, Lentille mince                                           */
 /* ------------------------------------------------------------------ */
 
 export function LentilleMince() {
@@ -868,12 +868,12 @@ export function LentilleMince() {
         />
         <Stat
           label="Grandissement γ"
-          value={Number.isFinite(gamma) ? fmt(gamma, 2) : "—"}
+          value={Number.isFinite(gamma) ? fmt(gamma, 2) : "-"}
           color={PALETTE.orange}
         />
         <Stat
           label="Taille de l'image"
-          value={Number.isFinite(hImage) ? `${fmt(Math.abs(hImage), 2)} cm` : "—"}
+          value={Number.isFinite(hImage) ? `${fmt(Math.abs(hImage), 2)} cm` : "-"}
         />
         <Stat
           label="Nature"
@@ -897,7 +897,7 @@ export function LentilleMince() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Module 3 — L'œil réduit et l'accommodation                          */
+/* Module 3, L'œil réduit et l'accommodation                          */
 /* ------------------------------------------------------------------ */
 
 export function OeilReduit() {
@@ -1068,7 +1068,7 @@ export function OeilReduit() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Module 4 — Générateur, récepteur et point de fonctionnement         */
+/* Module 4, Générateur, récepteur et point de fonctionnement         */
 /* ------------------------------------------------------------------ */
 
 export function PointFonctionnement() {
@@ -1213,7 +1213,7 @@ export function PointFonctionnement() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Module 4 — Énergie consommée et facture                             */
+/* Module 4, Énergie consommée et facture                             */
 /* ------------------------------------------------------------------ */
 
 const APPAREILS = [
@@ -1247,7 +1247,7 @@ export function EnergieElectrique() {
       <Board width={W} height={H}>
         <rect width={W} height={H} fill="#ffffff" />
         <text x={W / 2} y={28} textAnchor="middle" fontSize={14} fontWeight={700}>
-          {app.nom} — {P} W pendant {heures} h par jour
+          {app.nom}, {P} W pendant {heures} h par jour
         </text>
         {APPAREILS.map((a, i) => {
           const c = ((a.p * heures) / 1000) * prix * 30;

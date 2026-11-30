@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 
-/** Informatique Terminale C et D — chapitres 5 et 6 : le tableur. */
+/** Informatique Terminale C et D, chapitres 5 et 6 : le tableur. */
 
 /* ================================================================== */
 /* Un mini-tableur : grille, références, et les sept fonctions         */
@@ -464,7 +464,7 @@ function Feuille({
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 5 — Cellule, plage, feuilles du classeur                   */
+/* Chapitre 5, Cellule, plage, feuilles du classeur                   */
 /* ------------------------------------------------------------------ */
 
 const FEUILLES = [
@@ -579,7 +579,7 @@ export function ClasseurFeuille() {
       <Panel>
         <Stat
           label="Zone Nom"
-          value={mode === "plage" ? (sel ?? "—") : (clic ?? "—")}
+          value={mode === "plage" ? (sel ?? "-") : (clic ?? "-")}
           color={PALETTE.blue}
         />
         <Stat label="Feuille active" value={f.nom} />
@@ -636,7 +636,7 @@ export function ClasseurFeuille() {
         Les trois onglets du bas sont trois <strong>feuilles</strong> d&apos;un même{" "}
         <strong>classeur</strong>. Clique-les : la cellule B2 vaut{" "}
         {FEUILLES.map((x) => `${x.b2.toLocaleString("fr-FR")} dans ${x.nom}`).join(", ")}. Même
-        référence, trois valeurs — c&apos;est pourquoi une référence entre feuilles doit préciser la
+        référence, trois valeurs, c&apos;est pourquoi une référence entre feuilles doit préciser la
         feuille : <span className="font-mono">Trimestre1!B2</span>.
       </div>
     </div>
@@ -644,7 +644,7 @@ export function ClasseurFeuille() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 5 — Mettre en forme un bulletin                            */
+/* Chapitre 5, Mettre en forme un bulletin                            */
 /* ------------------------------------------------------------------ */
 
 const BULLETIN_BRUT: Grille = [
@@ -753,22 +753,22 @@ export function MiseEnFormeCellule() {
 
       <div className="space-y-1 rounded-lg border border-border bg-background p-3 text-[11px] text-muted-foreground">
         <p>
-          <strong className="text-foreground">Bordures</strong> — elles s&apos;impriment, le
+          <strong className="text-foreground">Bordures</strong>, elles s&apos;impriment, le
           quadrillage non.
         </p>
         <p>
-          <strong className="text-foreground">Fusion</strong> — plusieurs cellules n&apos;en font
+          <strong className="text-foreground">Fusion</strong>, plusieurs cellules n&apos;en font
           plus qu&apos;une. Pour un titre, oui ; au milieu d&apos;un tableau de données, jamais : le
           tri et les formules s&apos;y perdent.
         </p>
         <p>
-          <strong className="text-foreground">Orientation</strong> — un en-tête long dans une
-          colonne étroite tient à la verticale.
+          <strong className="text-foreground">Orientation</strong>, un en-tête long dans une colonne
+          étroite tient à la verticale.
         </p>
         <p>
-          <strong className="text-foreground">Retour automatique à la ligne</strong> — le texte
-          passe à la ligne <em>dans</em> la cellule, et la hauteur de ligne s&apos;ajuste. Sans lui,
-          une appréciation longue est coupée net.
+          <strong className="text-foreground">Retour automatique à la ligne</strong>, le texte passe
+          à la ligne <em>dans</em> la cellule, et la hauteur de ligne s&apos;ajuste. Sans lui, une
+          appréciation longue est coupée net.
         </p>
       </div>
     </div>
@@ -776,7 +776,7 @@ export function MiseEnFormeCellule() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 5 — Zone d'impression et protection                        */
+/* Chapitre 5, Zone d'impression et protection                        */
 /* ------------------------------------------------------------------ */
 
 const FEUILLE_LONGUE: Grille = [
@@ -788,7 +788,7 @@ const FEUILLE_LONGUE: Grille = [
   ["Total", "", 17, 189],
   ["Moyenne", 11.12, "", ""],
   ["", "", "", ""],
-  ["— calculs intermédiaires —", "", "", ""],
+  ["- calculs intermédiaires,", "", "", ""],
   ["somme coef", 17, "", ""],
   ["somme pondérée", 189, "", ""],
   ["contrôle", "OK", "", ""],
@@ -825,8 +825,8 @@ export function ZoneImpression() {
           value={zone}
           options={[
             { value: "A1:D12", label: "Toute la feuille" },
-            { value: "A1:D7", label: "A1:D7 — le bulletin seul" },
-            { value: "A2:D6", label: "A2:D6 — le tableau sans titre" },
+            { value: "A1:D7", label: "A1:D7, le bulletin seul" },
+            { value: "A2:D6", label: "A2:D6, le tableau sans titre" },
           ]}
           onChange={setZone}
         />
@@ -852,7 +852,7 @@ export function ZoneImpression() {
 
       <div className="rounded-lg border-2 border-dashed border-slate-400 bg-white p-3">
         <p className="mb-2 text-[10px] uppercase tracking-wide text-slate-500">
-          Aperçu — page 1, {orientation}, {echelle} %
+          Aperçu, page 1, {orientation}, {echelle} %
         </p>
         <div style={{ fontSize: `${Math.max(70, echelle)}%` }}>
           <Feuille grille={grilleVue} colonnes={4} />
@@ -939,7 +939,7 @@ export function ZoneImpression() {
         {essai === null ? (
           <Verdict tone="warn">
             Déverrouille les cellules de saisie B3, B4 et B5, protège la feuille, puis essaie
-            d&apos;écrire dans D3 — qui contient une formule.
+            d&apos;écrire dans D3, qui contient une formule.
           </Verdict>
         ) : !protege ? (
           <Verdict tone="warn">
@@ -949,14 +949,14 @@ export function ZoneImpression() {
         ) : essaiFormule ? (
           <Verdict tone="bad">
             Refusé. « La cellule que vous essayez de modifier se trouve dans une feuille protégée. »{" "}
-            {essai} était verrouillée, donc intouchable. La formule est sauve — et c&apos;est tout
+            {essai} était verrouillée, donc intouchable. La formule est sauve, et c&apos;est tout
             l&apos;intérêt : on confie la feuille à quelqu&apos;un sans craindre qu&apos;il écrase
             un calcul.
           </Verdict>
         ) : (
           <Verdict tone="ok">
             {essai} accepte la saisie : tu l&apos;avais déverrouillée avant de protéger.
-            L&apos;ordre compte — toutes les cellules sont verrouillées par défaut, et la protection
+            L&apos;ordre compte, toutes les cellules sont verrouillées par défaut, et la protection
             ne fait que rendre ce verrou actif.
           </Verdict>
         )}
@@ -966,7 +966,7 @@ export function ZoneImpression() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — La recopie et le dollar                                */
+/* Chapitre 6, La recopie et le dollar                                */
 /* ------------------------------------------------------------------ */
 
 const DEVIS: Grille = [
@@ -1055,9 +1055,9 @@ export function ReferencesCellules() {
       {formule.includes("$B$1") ? (
         <Verdict tone="ok">
           Regarde la colonne : <span className="font-mono">B3</span> et{" "}
-          <span className="font-mono">C3</span> suivent la descente — elles sont{" "}
-          <strong>relatives</strong> — alors que <span className="font-mono">$B$1</span> ne bouge
-          pas d&apos;un millimètre. C&apos;est exactement l&apos;effet du dollar, et c&apos;est ce
+          <span className="font-mono">C3</span> suivent la descente, elles sont{" "}
+          <strong>relatives</strong>, alors que <span className="font-mono">$B$1</span> ne bouge pas
+          d&apos;un millimètre. C&apos;est exactement l&apos;effet du dollar, et c&apos;est ce
           qu&apos;il fallait ici : le taux de TVA est le même pour les trois articles.
         </Verdict>
       ) : formule.includes("B1") && tire > 0 ? (
@@ -1133,7 +1133,7 @@ export function ReferencesCellules() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — Les sept fonctions                                     */
+/* Chapitre 6, Les sept fonctions                                     */
 /* ------------------------------------------------------------------ */
 
 const FEUILLE_FN: Grille = [
@@ -1173,8 +1173,8 @@ export function FonctionsTableur() {
     plageTest !== "" && critere !== ""
       ? plage(FEUILLE_FN, plageTest).refs.map((r, k) => {
           const vTest = lire(FEUILLE_FN, r);
-          const refSomme = plageSomme !== "" ? (plage(FEUILLE_FN, plageSomme).refs[k] ?? "—") : r;
-          const vSomme = refSomme === "—" ? "" : lire(FEUILLE_FN, refSomme);
+          const refSomme = plageSomme !== "" ? (plage(FEUILLE_FN, plageSomme).refs[k] ?? "-") : r;
+          const vSomme = refSomme === "-" ? "" : lire(FEUILLE_FN, refSomme);
           return {
             r,
             vTest,
@@ -1278,7 +1278,7 @@ export function FonctionsTableur() {
                     <td className="border border-border px-2 py-1 text-right font-mono">
                       {d.ok && typeof d.vSomme === "number"
                         ? d.vSomme.toLocaleString("fr-FR")
-                        : "—"}
+                        : "-"}
                     </td>
                   </tr>
                 ))}
@@ -1296,7 +1296,7 @@ export function FonctionsTableur() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — Construire le bulletin                                 */
+/* Chapitre 6, Construire le bulletin                                 */
 /* ------------------------------------------------------------------ */
 
 const LIGNES_BULLETIN = [
@@ -1309,7 +1309,7 @@ const LIGNES_BULLETIN = [
 const A_REMPLIR = [
   {
     id: "d3",
-    label: "D3 — la note pondérée de la première matière",
+    label: "D3, la note pondérée de la première matière",
     bonnes: ["=B3*C3", "=PRODUIT(B3;C3)"],
     mauvaises: [
       { f: "=B3+C3", pourquoi: "Tu additionnes la note et le coefficient. Il faut multiplier." },
@@ -1319,7 +1319,7 @@ const A_REMPLIR = [
   },
   {
     id: "c7",
-    label: "C7 — le total des coefficients",
+    label: "C7, le total des coefficients",
     bonnes: ["=SOMME(C3:C6)"],
     mauvaises: [
       {
@@ -1332,7 +1332,7 @@ const A_REMPLIR = [
   },
   {
     id: "d7",
-    label: "D7 — le total des notes pondérées",
+    label: "D7, le total des notes pondérées",
     bonnes: ["=SOMME(D3:D6)"],
     mauvaises: [
       { f: "=MOYENNE(D3:D6)", pourquoi: "On veut le total, pas la moyenne des pondérées." },
@@ -1341,7 +1341,7 @@ const A_REMPLIR = [
   },
   {
     id: "d8",
-    label: "D8 — la moyenne générale",
+    label: "D8, la moyenne générale",
     bonnes: ["=D7/C7"],
     mauvaises: [
       {
@@ -1359,7 +1359,7 @@ const A_REMPLIR = [
   },
   {
     id: "e3",
-    label: "E3 — la mention de la matière",
+    label: "E3, la mention de la matière",
     bonnes: ['=SI(B3>=10;"Acquis";"Non acquis")'],
     mauvaises: [
       {
@@ -1372,7 +1372,7 @@ const A_REMPLIR = [
   },
   {
     id: "f3",
-    label: "F3 — le rang de l'élève dans la classe, formule recopiable",
+    label: "F3, le rang de l'élève dans la classe, formule recopiable",
     bonnes: ["=RANG(D8;$D$8:$D$47;0)"],
     mauvaises: [
       {
@@ -1414,9 +1414,9 @@ export function BulletinNotes() {
           <thead>
             <tr>
               <th className="border border-border bg-secondary/40 px-2 py-1 text-left">Matière</th>
-              <th className="border border-border bg-secondary/40 px-2 py-1">B — Note</th>
-              <th className="border border-border bg-secondary/40 px-2 py-1">C — Coef</th>
-              <th className="border border-border bg-secondary/40 px-2 py-1">D — Pondérée</th>
+              <th className="border border-border bg-secondary/40 px-2 py-1">B : Note</th>
+              <th className="border border-border bg-secondary/40 px-2 py-1">C : Coef</th>
+              <th className="border border-border bg-secondary/40 px-2 py-1">D : Pondérée</th>
             </tr>
           </thead>
           <tbody>
@@ -1432,7 +1432,7 @@ export function BulletinNotes() {
                     ? (l.note * l.coef).toLocaleString("fr-FR")
                     : k === 0
                       ? "D3 ?"
-                      : "—"}
+                      : "-"}
                 </td>
               </tr>
             ))}
@@ -1506,7 +1506,7 @@ export function BulletinNotes() {
           value={
             faits.includes("d8")
               ? (totalPond / totalCoef).toLocaleString("fr-FR", { maximumFractionDigits: 2 })
-              : "—"
+              : "-"
           }
           color={PALETTE.green}
         />

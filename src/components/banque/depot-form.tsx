@@ -177,7 +177,7 @@ function ListeFichiers({
           className="flex items-center gap-2 rounded-lg bg-secondary px-3 py-1.5"
         >
           <span className="min-w-0 flex-1 truncate">
-            {fichiers.length > 1 ? `Page ${i + 1} — ` : ""}
+            {fichiers.length > 1 ? `Page ${i + 1}, ` : ""}
             {f.name}
           </span>
           <span className="text-xs text-muted-foreground">

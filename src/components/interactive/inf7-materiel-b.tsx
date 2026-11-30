@@ -3,10 +3,10 @@ import { Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 import { JeuClassement } from "./info1-jeux";
 import { JeuCases, clamp } from "./inf7-noyau";
 
-/** Informatique Terminale C et D — chapitres 3 et 4 : dysfonctionnements et protection. */
+/** Informatique Terminale C et D, chapitres 3 et 4 : dysfonctionnements et protection. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Le symptôme et sa cause matérielle                     */
+/* Chapitre 3, Le symptôme et sa cause matérielle                     */
 /* ------------------------------------------------------------------ */
 
 const SYMPTOMES = [
@@ -168,10 +168,10 @@ export function CausesMaterielles() {
         </Panel>
         {temp >= seuil ? (
           <Verdict tone="bad">
-            {temp} °C : le processeur a atteint son seuil. Il se bride d&apos;abord — la machine
-            rame sans raison apparente — puis la coupure de sécurité éteint tout. C&apos;est le
-            scénario de la machine qui s&apos;éteint après une heure de travail : la chaleur met du
-            temps à monter, et c&apos;est ce délai qui trahit la cause.
+            {temp} °C : le processeur a atteint son seuil. Il se bride d&apos;abord, la machine rame
+            sans raison apparente, puis la coupure de sécurité éteint tout. C&apos;est le scénario
+            de la machine qui s&apos;éteint après une heure de travail : la chaleur met du temps à
+            monter, et c&apos;est ce délai qui trahit la cause.
           </Verdict>
         ) : temp >= 80 ? (
           <Verdict tone="warn">
@@ -181,7 +181,7 @@ export function CausesMaterielles() {
         ) : (
           <Verdict tone="ok">
             {temp} °C : une machine saine. C&apos;est l&apos;état qu&apos;un nettoyage trimestriel
-            maintient — et c&apos;est exactement cela, de la maintenance préventive.
+            maintient, et c&apos;est exactement cela, de la maintenance préventive.
           </Verdict>
         )}
       </div>
@@ -190,7 +190,7 @@ export function CausesMaterielles() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Matériel ou logiciel ?                                 */
+/* Chapitre 3, Matériel ou logiciel ?                                 */
 /* ------------------------------------------------------------------ */
 
 export function DiagnosticDysfonctionnement() {
@@ -269,7 +269,7 @@ export function DiagnosticDysfonctionnement() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Sécuriser une salle de quinze postes                   */
+/* Chapitre 3, Sécuriser une salle de quinze postes                   */
 /* ------------------------------------------------------------------ */
 
 const MESURES = [
@@ -448,7 +448,7 @@ export function RisquesPoste() {
                     className="font-semibold"
                     style={{ color: tenu ? PALETTE.green : PALETTE.red }}
                   >
-                    {tenu ? "Tenu" : "Sinistre"} —{" "}
+                    {tenu ? "Tenu" : "Sinistre"},{" "}
                   </span>
                   <span className="font-medium text-foreground">{x.texte}. </span>
                   <span className="text-muted-foreground">
@@ -484,7 +484,7 @@ export function RisquesPoste() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — Le bloc d'alimentation                                 */
+/* Chapitre 4, Le bloc d'alimentation                                 */
 /* ------------------------------------------------------------------ */
 
 const LIGNES_ALIM = [
@@ -573,7 +573,7 @@ export function BlocAlimentation() {
         <Verdict tone="bad">
           La machine demande {besoin} W et le bloc n&apos;en fournit que {puissance}. Résultat : des
           redémarrages au hasard, toujours sous charge et jamais au repos. C&apos;est le symptôme
-          qu&apos;on prend presque toujours pour un problème de système — et c&apos;est le bloc.
+          qu&apos;on prend presque toujours pour un problème de système, et c&apos;est le bloc.
         </Verdict>
       ) : marge < 80 ? (
         <Verdict tone="warn">
@@ -592,7 +592,7 @@ export function BlocAlimentation() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — Les neuf combinaisons                                  */
+/* Chapitre 4, Les neuf combinaisons                                  */
 /* ------------------------------------------------------------------ */
 
 const EQUIPEMENTS = [
@@ -692,7 +692,7 @@ const RESULTATS: Record<
       tension: "220 V sur batterie",
       survit: 15,
       grille: 0,
-      mot: "Il bascule sur sa batterie en une fraction de seconde. Tu as le temps d'enregistrer et d'éteindre proprement — ce qui est son vrai rôle, car l'autonomie se compte en minutes, pas en heures.",
+      mot: "Il bascule sur sa batterie en une fraction de seconde. Tu as le temps d'enregistrer et d'éteindre proprement, ce qui est son vrai rôle, car l'autonomie se compte en minutes, pas en heures.",
     },
   },
 };
@@ -794,7 +794,7 @@ export function EquipementsProtection() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — Dimensionner l'onduleur                                */
+/* Chapitre 4, Dimensionner l'onduleur                                */
 /* ------------------------------------------------------------------ */
 
 export function DimensionnerOnduleur() {
@@ -860,7 +860,7 @@ export function DimensionnerOnduleur() {
       </Panel>
       <p className="text-[11px] text-muted-foreground">
         Le calcul en trois temps : on additionne les watts, on divise par 0,6 pour obtenir des{" "}
-        <strong>VA</strong> — c&apos;est dans cette unité que les onduleurs sont vendus — puis on
+        <strong>VA</strong> (c&apos;est dans cette unité que les onduleurs sont vendus) puis on
         ajoute 30 % de marge et on prend le modèle immédiatement supérieur.
       </p>
 
@@ -919,7 +919,7 @@ export function DimensionnerOnduleur() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — Ce qu'un onduleur protège, et ce qu'il ne protège pas  */
+/* Chapitre 4, Ce qu'un onduleur protège, et ce qu'il ne protège pas  */
 /* ------------------------------------------------------------------ */
 
 export function RolesOnduleur() {
@@ -953,7 +953,7 @@ export function RolesOnduleur() {
           label: "Sauvegarder automatiquement les fichiers",
           bonne: false,
           pourquoi:
-            "Il ne touche pas aux données. Il te donne le temps de les enregistrer, c'est tout — et c'est pour cela que la sauvegarde reste une mesure à part.",
+            "Il ne touche pas aux données. Il te donne le temps de les enregistrer, c'est tout, et c'est pour cela que la sauvegarde reste une mesure à part.",
         },
         {
           id: "c5",

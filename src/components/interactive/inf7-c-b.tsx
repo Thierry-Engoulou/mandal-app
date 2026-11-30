@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 import { Cases, Code, Console } from "./inf7-noyau";
 
-/** Informatique Terminale C et D — chapitres 24 et 25 : structures de contrôle et tableaux en C. */
+/** Informatique Terminale C et D, chapitres 24 et 25 : structures de contrôle et tableaux en C. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 24 — if, else if, et le piège du =                         */
+/* Chapitre 24, if, else if, et le piège du =                         */
 /* ------------------------------------------------------------------ */
 
 export function IfElseC() {
@@ -151,7 +151,7 @@ export function IfElseC() {
         <Verdict tone="bad">
           <span className="font-mono">if (moy = 10)</span> ne compare rien. Il{" "}
           <strong>affecte</strong> 10 à <span className="font-mono">moy</span>, puis juge la valeur
-          10 — qui n&apos;est pas zéro, donc vraie. Résultat : le message « Admis » s&apos;affiche{" "}
+          10, qui n&apos;est pas zéro, donc vraie. Résultat : le message « Admis » s&apos;affiche{" "}
           <strong>toujours</strong>, quelle que soit la moyenne, et la vraie moyenne de {moy} vient
           d&apos;être <strong>écrasée</strong>. Et le compilateur n&apos;émet{" "}
           <strong>aucune erreur</strong> : c&apos;est ce qui rend cette faute si dangereuse, et
@@ -162,8 +162,8 @@ export function IfElseC() {
           Le point-virgule a donné au <span className="font-mono">if</span> un corps{" "}
           <strong>vide</strong> : il teste la condition, puis ne fait rien. Le bloc entre accolades
           n&apos;appartient plus au <span className="font-mono">if</span>, il s&apos;exécute{" "}
-          <strong>toujours</strong> — et le <span className="font-mono">else</span> qui suit est
-          même refusé par le compilateur, puisqu&apos;il n&apos;a plus de{" "}
+          <strong>toujours</strong>, et le <span className="font-mono">else</span> qui suit est même
+          refusé par le compilateur, puisqu&apos;il n&apos;a plus de{" "}
           <span className="font-mono">if</span> auquel se rattacher. Un seul caractère, et le
           programme ne fait plus du tout ce qu&apos;il dit.
         </Verdict>
@@ -181,7 +181,7 @@ export function IfElseC() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 24 — Le switch                                             */
+/* Chapitre 24, Le switch                                             */
 /* ------------------------------------------------------------------ */
 
 const CASES_MOIS = [
@@ -327,7 +327,7 @@ export function SwitchC() {
         <div className="space-y-2">
           <div className="grid gap-2 sm:grid-cols-2">
             <div className="space-y-1 rounded-lg border-2 border-rose-500/40 bg-rose-500/5 p-2.5">
-              <p className="text-xs font-semibold text-rose-700">En switch — impossible</p>
+              <p className="text-xs font-semibold text-rose-700">En switch, impossible</p>
               <pre className="font-mono text-[10px] text-muted-foreground">
                 {`switch (moy)
 {
@@ -342,7 +342,7 @@ export function SwitchC() {
               </p>
             </div>
             <div className="space-y-1 rounded-lg border-2 border-emerald-500/40 bg-emerald-500/5 p-2.5">
-              <p className="text-xs font-semibold text-emerald-700">En else if — correct</p>
+              <p className="text-xs font-semibold text-emerald-700">En else if, correct</p>
               <pre className="font-mono text-[10px] text-muted-foreground">
                 {`if (moy >= 16)
     printf("Tres bien\\n");
@@ -398,7 +398,7 @@ else
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 24 — Traduire les boucles                                  */
+/* Chapitre 24, Traduire les boucles                                  */
 /* ------------------------------------------------------------------ */
 
 const TRADUCTIONS = [
@@ -585,7 +585,7 @@ export function BouclesC() {
           <strong>Boucle infinie détectée.</strong> Le point-virgule a donné au{" "}
           <span className="font-mono">while</span> un corps vide : il tourne sur place, et le bloc
           entre accolades n&apos;est jamais atteint. <span className="font-mono">i</span> reste à 1
-          pour toujours. Aucun message du compilateur — c&apos;est le programme qui se bloque à
+          pour toujours. Aucun message du compilateur, c&apos;est le programme qui se bloque à
           l&apos;exécution. Remarque que le <span className="font-mono">do … while</span> est le{" "}
           <strong>seul</strong> endroit où un point-virgule après{" "}
           <span className="font-mono">while</span> est correct, et même obligatoire.
@@ -630,7 +630,7 @@ export function BouclesC() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 25 — Le tableau en C et le décalage des indices            */
+/* Chapitre 25, Le tableau en C et le décalage des indices            */
 /* ------------------------------------------------------------------ */
 
 const TAB_C = [12, 9, 15, 7, 18];
@@ -752,9 +752,9 @@ for (i = ${depart} ; i ${strict ? "<" : "<="} ${n} ; i++)
           Avec <span className="font-mono">i &lt;= {n}</span>, la boucle lit{" "}
           <span className="font-mono">tab[{n}]</span>, qui n&apos;existe pas dans un tableau de {n}{" "}
           cases : les indices valides vont de 0 à {n - 1}. Et le C <strong>ne vérifie rien</strong>{" "}
-          : il lit la mémoire voisine — ici 4217 — et continue comme si de rien n&apos;était. Dans
-          un vrai programme, cela donne un résultat absurde ou le fameux <em>segmentation fault</em>
-          . Écris <span className="font-mono">i &lt; n</span>, avec un{" "}
+          : il lit la mémoire voisine (ici 4217) et continue comme si de rien n&apos;était. Dans un
+          vrai programme, cela donne un résultat absurde ou le fameux <em>segmentation fault</em>.
+          Écris <span className="font-mono">i &lt; n</span>, avec un{" "}
           <strong>inférieur strict</strong>.
         </Verdict>
       ) : (
@@ -799,7 +799,7 @@ for (i = ${depart} ; i ${strict ? "<" : "<="} ${n} ; i++)
           <p className="text-[11px] text-muted-foreground">
             Le tableau s&apos;arrête à <span className="font-mono">tab[{n - 1}]</span>. Juste après
             commence autre chose : une autre variable, le compteur de la boucle, ou l&apos;adresse
-            de retour de la fonction. Écrire là, c&apos;est écraser cela — et c&apos;est pourquoi un
+            de retour de la fonction. Écrire là, c&apos;est écraser cela, et c&apos;est pourquoi un
             débordement de tableau peut produire des pannes qui n&apos;ont aucun rapport apparent
             avec le tableau.
           </p>
@@ -810,7 +810,7 @@ for (i = ${depart} ; i ${strict ? "<" : "<="} ${n} ; i++)
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 25 — La recherche séquentielle en C                        */
+/* Chapitre 25, La recherche séquentielle en C                        */
 /* ------------------------------------------------------------------ */
 
 const TAB_RECH_C = [4, 9, 7, 15, 2];
@@ -836,7 +836,7 @@ export function RechercheC() {
     }
   }
 
-  // Le déroulé C, de 0 à n-1 — ou mal décalé si l'élève a oublié.
+  // Le déroulé C, de 0 à n-1, ou mal décalé si l'élève a oublié.
   const base = decalage ? 0 : 1;
   const pasC: { i: number; trouve: boolean }[] = [{ i: base, trouve: false }];
   {
@@ -1015,7 +1015,7 @@ printf("position %d", i${plusUn ? " + 1" : ""});`}
         <Verdict tone="bad">
           Un seul signe égal : <span className="font-mono">if (tab[i] = {cible})</span>{" "}
           <strong>affecte</strong> {cible} à la case <span className="font-mono">tab[i]</span>, puis
-          juge la valeur {cible} — non nulle, donc vraie. Le programme « trouve » donc{" "}
+          juge la valeur {cible}, non nulle, donc vraie. Le programme « trouve » donc{" "}
           <strong>à la première case</strong>, quelle qu&apos;elle soit, et il a écrasé son contenu
           au passage. Le compilateur ne dit rien. Deux signes égal pour comparer.
         </Verdict>
@@ -1023,7 +1023,7 @@ printf("position %d", i${plusUn ? " + 1" : ""});`}
         <Verdict tone="bad">
           Décalage oublié : en C, <span className="font-mono">i = 1</span> désigne la{" "}
           <strong>deuxième</strong> valeur. La première case,{" "}
-          <span className="font-mono">tab[0]</span> = {TAB_RECH_C[0]}, n&apos;est jamais examinée —
+          <span className="font-mono">tab[0]</span> = {TAB_RECH_C[0]}, n&apos;est jamais examinée,
           cherche la valeur 4 pour le voir. Les indices du C vont de <strong>0 à n − 1</strong>.
         </Verdict>
       ) : !plusUn && posC > 0 ? (
@@ -1031,7 +1031,7 @@ printf("position %d", i${plusUn ? " + 1" : ""});`}
           Le <span className="font-mono">+ 1</span> à l&apos;affichage manque : le C annonce la
           position {posC} quand le LDA annonce {posLda}. La machine compte à partir de 0,
           l&apos;utilisateur à partir de 1. L&apos;algorithme est juste, c&apos;est{" "}
-          <strong>l&apos;affichage</strong> qui est faux — et cela coûte le même nombre de points.
+          <strong>l&apos;affichage</strong> qui est faux, et cela coûte le même nombre de points.
         </Verdict>
       ) : fini && accord ? (
         <Verdict tone="ok">
@@ -1056,7 +1056,7 @@ printf("position %d", i${plusUn ? " + 1" : ""});`}
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 25 — Le chasseur d'erreurs                                 */
+/* Chapitre 25, Le chasseur d'erreurs                                 */
 /* ------------------------------------------------------------------ */
 
 const PROGRAMMES = [
@@ -1143,7 +1143,7 @@ const PROGRAMMES = [
         ligne: 8,
         famille: "logique",
         msg: "main.c:9:5: warning: format '%d' expects argument of type 'int *'",
-        quoi: "Le & manque devant a et b. scanf a besoin de l'ADRESSE pour savoir où ranger ce que l'utilisateur tape ; sans &, il reçoit le contenu — une valeur imprévisible — et écrit n'importe où.",
+        quoi: "Le & manque devant a et b. scanf a besoin de l'ADRESSE pour savoir où ranger ce que l'utilisateur tape ; sans &, il reçoit le contenu (une valeur imprévisible) et écrit n'importe où.",
         fix: '    scanf("%d %d", &a, &b);',
       },
       {
@@ -1251,7 +1251,7 @@ export function ErreursC() {
         <Stat label="Erreurs corrigées" value={`${corrigees.length} / ${prog.erreurs.length}`} />
         <Stat
           label="Ligne examinée"
-          value={ligne !== null ? `${ligne + 1}` : "—"}
+          value={ligne !== null ? `${ligne + 1}` : "-"}
           color={PALETTE.blue}
         />
       </Panel>
@@ -1264,7 +1264,7 @@ export function ErreursC() {
         </Verdict>
       ) : !err ? (
         <Verdict tone="bad">
-          La ligne {ligne + 1} est correcte. Cherche ailleurs — et souviens-toi qu&apos;un
+          La ligne {ligne + 1} est correcte. Cherche ailleurs, et souviens-toi qu&apos;un
           point-virgule manquant est signalé à la ligne d&apos;après.
         </Verdict>
       ) : (
@@ -1304,7 +1304,7 @@ export function ErreursC() {
               </strong>
               .{" "}
               {err.msg.startsWith("(aucun")
-                ? "Le compilateur ne dit rien du tout — c'est le signe d'une erreur de logique."
+                ? "Le compilateur ne dit rien du tout, c'est le signe d'une erreur de logique."
                 : "Le compilateur refuse de produire l'exécutable : c'est de la syntaxe."}
             </Verdict>
           )}
@@ -1331,7 +1331,7 @@ export function ErreursC() {
         <Verdict tone="ok">
           Programme réparé. La méthode, à garder : <strong>lire le message</strong> et retenir la
           ligne ; <strong>regarder la ligne indiquée et celle du dessus</strong> ;{" "}
-          <strong>corriger la première erreur seulement</strong>, puis recompiler — une faute en
+          <strong>corriger la première erreur seulement</strong>, puis recompiler, une faute en
           entraîne souvent dix dans la liste ; et si le programme compile mais répond faux, faire la{" "}
           <strong>trace d&apos;exécution</strong>, ou laisser le débogueur de l&apos;IDE la faire.
         </Verdict>

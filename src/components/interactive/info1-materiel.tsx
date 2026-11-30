@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 
-/** Informatique 1ère A, C et D — chapitres 1 à 3 : l'ordinateur et son fonctionnement. */
+/** Informatique 1ère A, C et D, chapitres 1 à 3 : l'ordinateur et son fonctionnement. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Ranger les périphériques                               */
+/* Chapitre 1, Ranger les périphériques                               */
 /* ------------------------------------------------------------------ */
 
 type Famille = "entree" | "sortie" | "stockage";
@@ -196,7 +196,7 @@ export function SchemaFonctionnel() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 1 — Les unités de mesure                                   */
+/* Chapitre 1, Les unités de mesure                                   */
 /* ------------------------------------------------------------------ */
 
 const UNITES = ["hertz", "octet", "pouce", "point par pouce", "bit par seconde"] as const;
@@ -206,7 +206,7 @@ const COMPOSANTS: ReadonlyArray<{ nom: string; unite: Unite; exemple: string }> 
   {
     nom: "Processeur",
     unite: "hertz",
-    exemple: "2,5 GHz — des milliards d'opérations par seconde",
+    exemple: "2,5 GHz, des milliards d'opérations par seconde",
   },
   { nom: "Disque dur", unite: "octet", exemple: "500 Go" },
   { nom: "Mémoire vive", unite: "octet", exemple: "4 Go" },
@@ -255,8 +255,8 @@ export function UnitesMesure() {
 
       {r === undefined ? (
         <Verdict tone="warn">
-          Ces unités ne se devinent pas, elles s&apos;apprennent — et c&apos;est précisément
-          pourquoi la question tombe à presque chaque Probatoire.
+          Ces unités ne se devinent pas, elles s&apos;apprennent, et c&apos;est précisément pourquoi
+          la question tombe à presque chaque Probatoire.
         </Verdict>
       ) : juste ? (
         <Verdict tone="ok">
@@ -313,7 +313,7 @@ export function UnitesMesure() {
           <Stat label="En bits" value={`${fmt(bits, 0)}`} color={PALETTE.purple} />
         </Panel>
         <Verdict tone="warn">
-          Un disque vendu pour {go} Go par le fabricant — qui compte en base dix — n&apos;en affiche
+          Un disque vendu pour {go} Go par le fabricant (qui compte en base dix) n&apos;en affiche
           que {fmt(vendu, 1)} Go une fois branché, parce que l&apos;ordinateur compte en base deux,
           avec 1 024 et non 1 000.
         </Verdict>
@@ -323,7 +323,7 @@ export function UnitesMesure() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 2 — Ouvrir l'unité centrale                                */
+/* Chapitre 2, Ouvrir l'unité centrale                                */
 /* ------------------------------------------------------------------ */
 
 type PieceId = "cpu" | "ram" | "disque" | "extension" | "alim" | "ventilo" | "carte";
@@ -340,7 +340,7 @@ const PIECES: ReadonlyArray<{
     id: "cpu",
     nom: "Le microprocesseur",
     role: "Le cerveau. Il contient l'unité de contrôle, qui organise les travaux, et l'unité arithmétique et logique, qui calcule.",
-    unite: "le hertz — 2,5 GHz par exemple",
+    unite: "le hertz, 2,5 GHz par exemple",
     panne: "Rien ne démarre : aucun calcul n'est possible sans lui.",
     vital: true,
   },
@@ -348,7 +348,7 @@ const PIECES: ReadonlyArray<{
     id: "ram",
     nom: "La mémoire vive",
     role: "Le plan de travail. Elle conserve les informations traitées pendant la session, et elle est volatile : elle perd tout hors tension.",
-    unite: "l'octet — 4 Go par exemple",
+    unite: "l'octet, 4 Go par exemple",
     panne: "La machine bipe au démarrage et ne va pas plus loin.",
     vital: true,
   },
@@ -356,7 +356,7 @@ const PIECES: ReadonlyArray<{
     id: "disque",
     nom: "Le disque dur",
     role: "L'armoire de rangement. Lent mais permanent : il garde son contenu hors tension.",
-    unite: "l'octet — 500 Go par exemple",
+    unite: "l'octet, 500 Go par exemple",
     panne: "Le POST passe, mais aucun système d'exploitation n'est trouvé.",
     vital: false,
   },
@@ -364,7 +364,7 @@ const PIECES: ReadonlyArray<{
     id: "extension",
     nom: "Les connecteurs d'extension",
     role: "Des emplacements de la carte mère qui reçoivent des cartes ajoutant une fonctionnalité : carte graphique, carte son, carte réseau, carte TV.",
-    unite: "aucune — on les compte",
+    unite: "aucune, on les compte",
     panne: "La fonctionnalité ajoutée disparaît, mais la machine démarre.",
     vital: false,
   },
@@ -372,7 +372,7 @@ const PIECES: ReadonlyArray<{
     id: "alim",
     nom: "Le bloc d'alimentation",
     role: "Il transforme le courant de la prise en tensions utilisables par les composants.",
-    unite: "le watt — 450 W par exemple",
+    unite: "le watt, 450 W par exemple",
     panne: "Aucun voyant, aucun bruit : c'est le premier élément à vérifier.",
     vital: true,
   },
@@ -388,7 +388,7 @@ const PIECES: ReadonlyArray<{
     id: "carte",
     nom: "La carte mère",
     role: "La grande plaque sur laquelle tout se branche, et qui relie le tout par les bus.",
-    unite: "aucune — on parle de son format",
+    unite: "aucune, on parle de son format",
     panne: "Rien ne fonctionne : plus rien ne communique.",
     vital: true,
   },
@@ -644,7 +644,7 @@ export function ComposantsUc() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 2 — Les caractéristiques du processeur                     */
+/* Chapitre 2, Les caractéristiques du processeur                     */
 /* ------------------------------------------------------------------ */
 
 export function CaracteristiquesCpu() {
@@ -764,7 +764,7 @@ export function CaracteristiquesCpu() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Les quatre couches                                     */
+/* Chapitre 3, Les quatre couches                                     */
 /* ------------------------------------------------------------------ */
 
 const COUCHES: ReadonlyArray<{ nom: string; detail: string; couleur: string }> = [
@@ -776,7 +776,7 @@ const COUCHES: ReadonlyArray<{ nom: string; detail: string; couleur: string }> =
   {
     nom: "APPLICATION",
     detail:
-      "Word, le navigateur, un jeu. Elle sait ce qu'elle veut — écrire un fichier — mais pas comment parler au disque dur.",
+      "Word, le navigateur, un jeu. Elle sait ce qu'elle veut (écrire un fichier) mais pas comment parler au disque dur.",
     couleur: "#16a34a",
   },
   {
@@ -917,7 +917,7 @@ export function CouchesSysteme() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Les trois bus                                          */
+/* Chapitre 3, Les trois bus                                          */
 /* ------------------------------------------------------------------ */
 
 export function BusOrdinateur() {
@@ -1147,7 +1147,7 @@ export function BusOrdinateur() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 3 — Le démarrage et la séquence POST                       */
+/* Chapitre 3, Le démarrage et la séquence POST                       */
 /* ------------------------------------------------------------------ */
 
 type OrganeId = "alim" | "cpu" | "ram" | "clavier" | "video" | "disque";
@@ -1173,13 +1173,13 @@ const ETAPES_BOOT: ReadonlyArray<{ titre: string; detail: string }> = [
     titre: "Le BIOS prend la main",
     detail: "Il est logé sur la carte mère et démarre avant tout le reste.",
   },
-  { titre: "POST — test de la mémoire", detail: "Le BIOS compte et vérifie la mémoire vive." },
+  { titre: "POST, test de la mémoire", detail: "Le BIOS compte et vérifie la mémoire vive." },
   {
-    titre: "POST — test de l'affichage",
+    titre: "POST, test de l'affichage",
     detail: "La carte graphique est initialisée : c'est là que l'écran s'allume.",
   },
   {
-    titre: "POST — test du clavier",
+    titre: "POST, test du clavier",
     detail: "Le BIOS vérifie le clavier. Une touche bloquée est signalée ici.",
   },
   {
@@ -1249,7 +1249,7 @@ export function DemarrageBios() {
         ) : (
           <>
             <text x={144} y={60} fontSize={9} fontFamily="monospace" fill="#4ade80">
-              BIOS v2.1 — POST
+              BIOS v2.1, POST
             </text>
             {effective >= 3 ? (
               <text x={144} y={78} fontSize={9} fontFamily="monospace" fill="#4ade80">

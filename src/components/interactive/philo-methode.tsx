@@ -10,7 +10,7 @@ import {
   type Question,
 } from "./philo-noyau";
 
-/** Philosophie Terminale C et D — chapitres 2 et 3 : la méthodologie de l'épreuve. */
+/** Philosophie Terminale C et D, chapitres 2 et 3 : la méthodologie de l'épreuve. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Le barème de l'épreuve, et le temps                              */
@@ -19,55 +19,55 @@ import {
 const POSTES: ReadonlyArray<Poste> = [
   {
     id: "p1",
-    label: "Partie I · A1 — définir trois concepts du texte",
+    label: "Partie I · A1, définir trois concepts du texte",
     points: 3,
     aide: "Un point par concept. Genre prochain plus différence spécifique : trois lignes bien faites valent trois points sûrs.",
   },
   {
     id: "p2",
-    label: "Partie I · A2 — thème et problème philosophique",
+    label: "Partie I · A2, thème et problème philosophique",
     points: 2,
     aide: "Le thème est un groupe nominal, le problème une difficulté. Les confondre coûte les deux points.",
   },
   {
     id: "p3",
-    label: "Partie I · A2 — thèse de l'auteur",
+    label: "Partie I · A2, thèse de l'auteur",
     points: 1,
     aide: "Une phrase, attribuée à l'auteur, et qu'on puisse contredire. Si personne ne peut s'y opposer, ce n'est pas une thèse.",
   },
   {
     id: "p4",
-    label: "Partie I · A2 — structure logique du texte",
+    label: "Partie I · A2, structure logique du texte",
     points: 3,
     aide: "Rédigée en un seul paragraphe, avec des verbes de mouvement : il part de, il établit, il poursuit, il conclut. La répartition interne varie selon les sessions, 2+1+3 ou 2+2+2.",
   },
   {
     id: "p5",
-    label: "Partie II — la thèse",
+    label: "Partie II, la thèse",
     points: 3,
     aide: "Trois arguments appuyés sur des auteurs, pas trois reformulations du même.",
   },
   {
     id: "p6",
-    label: "Partie II — l'antithèse",
+    label: "Partie II, l'antithèse",
     points: 3,
     aide: "La position adverse sous sa forme la plus forte. Une antithèse faible fait perdre les points de la synthèse avec elle.",
   },
   {
     id: "p7",
-    label: "Partie II — la synthèse",
+    label: "Partie II, la synthèse",
     points: 3,
     aide: "C'est elle qui est le plus souvent sacrifiée faute de temps, et c'est elle qui sépare 5 de 8.",
   },
   {
     id: "p8",
-    label: "Présentation — respect de la structure demandée",
+    label: "Présentation, respect de la structure demandée",
     points: 1,
     aide: "Un point gratuit : les parties annoncées, séparées, dans l'ordre.",
   },
   {
     id: "p9",
-    label: "Présentation — aspect général de la copie",
+    label: "Présentation, aspect général de la copie",
     points: 1,
     aide: "Second point gratuit : écriture lisible, pas de ratures, marges respectées.",
   },
@@ -96,7 +96,7 @@ export function BaremeEpreuve() {
 
       <div className="space-y-3 border-t border-border pt-3">
         <p className="text-xs font-semibold text-foreground">
-          Second volet — quatre heures, et comment les dépenser
+          Second volet, quatre heures, et comment les dépenser
         </p>
         <p className="text-xs leading-snug text-muted-foreground">
           L'épreuve dure 240 minutes. Compte 20 minutes de relecture, non négociables. Fais glisser
@@ -145,7 +145,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   {
     id: "s1",
     enonce:
-      "Sujet : « Est-il légitime de penser que la raison du plus fort est toujours la meilleure ? » — Case 1 : les concepts-clés.",
+      "Sujet : « Est-il légitime de penser que la raison du plus fort est toujours la meilleure ? » Case 1 : les concepts-clés.",
     precision: "On attend les mots qu'il faut définir pour que le sujet devienne clair.",
     options: [
       {
@@ -170,7 +170,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   },
   {
     id: "s2",
-    enonce: "Même sujet — Case 2 : la reformulation.",
+    enonce: "Même sujet, Case 2 : la reformulation.",
     precision: "On redit le sujet avec ses propres mots, sans le trancher.",
     options: [
       {
@@ -194,7 +194,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   },
   {
     id: "s3",
-    enonce: "Même sujet — Case 3 : le présupposé.",
+    enonce: "Même sujet, Case 3 : le présupposé.",
     precision: "Ce que le sujet tient pour acquis sans le dire.",
     options: [
       {
@@ -220,7 +220,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   },
   {
     id: "s4",
-    enonce: "Même sujet — Case 5 : le problème philosophique.",
+    enonce: "Même sujet, Case 5 : le problème philosophique.",
     precision: "Attention au piège : le problème n'est pas le thème.",
     options: [
       {
@@ -245,7 +245,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   },
   {
     id: "s5",
-    enonce: "Même sujet — Case 6 : la problématique.",
+    enonce: "Même sujet, Case 6 : la problématique.",
     precision: "Une question, et qui porte une tension.",
     options: [
       {
@@ -272,7 +272,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   {
     id: "s6",
     enonce:
-      "Nouveau sujet : « Est-il légitime de penser que l'État est un mal nécessaire ? » — Quel est son présupposé ?",
+      "Nouveau sujet : « Est-il légitime de penser que l'État est un mal nécessaire ? » Quel est son présupposé ?",
     options: [
       {
         texte: "Que l'État est un mal ; le sujet ne discute que sa nécessité.",
@@ -296,7 +296,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   {
     id: "s7",
     enonce:
-      "Sujet : « Est-il légitime de penser que l'unité africaine est la condition du développement du continent ? » — Quel est le problème ?",
+      "Sujet : « Est-il légitime de penser que l'unité africaine est la condition du développement du continent ? » Quel est le problème ?",
     options: [
       {
         texte: "Les conditions du développement de l'Afrique.",
@@ -321,7 +321,7 @@ const ANALYSE: ReadonlyArray<Question> = [
   {
     id: "s8",
     enonce:
-      "Sujet : « Est-il légitime de penser que la science peut tout connaître ? » — Quelle est la meilleure problématique ?",
+      "Sujet : « Est-il légitime de penser que la science peut tout connaître ? » Quelle est la meilleure problématique ?",
     options: [
       {
         texte:
@@ -447,7 +447,7 @@ const ARGUMENTS_PLAN: ReadonlyArray<ItemTri> = [
   {
     id: "g12",
     texte:
-      "La Fontaine : « la raison du plus fort est toujours la meilleure » — c'est le libellé lui-même.",
+      "La Fontaine : « la raison du plus fort est toujours la meilleure » C'est le libellé lui-même.",
     bonne: "hors",
     pourquoi:
       "Citer le sujet n'est pas argumenter. En revanche, nommer sa source en introduction est bienvenu : la formule vient du Loup et l'Agneau.",
@@ -460,13 +460,13 @@ const FORME_SUJET: ReadonlyArray<Question> = [
     enonce: "Sujet : « Est-il légitime de penser que l'État est un mal nécessaire ? » Quel plan ?",
     options: [
       {
-        texte: "Thèse — antithèse — synthèse",
+        texte: "Thèse (antithèse) synthèse",
         bonne: true,
         retour:
           "Oui : c'est un sujet-question, donc le plan en trois tâches de la deuxième partie de l'épreuve.",
       },
       {
-        texte: "Explication de la pensée — limites — réinterprétation",
+        texte: "Explication de la pensée (limites) réinterprétation",
         bonne: false,
         retour:
           "Ce plan est réservé aux sujets-citation, qui citent un auteur. Ici aucun auteur n'est cité.",
@@ -479,13 +479,13 @@ const FORME_SUJET: ReadonlyArray<Question> = [
       "Sujet : « En te fondant sur ta culture philosophique, apprécie cette pensée de Rousseau : “céder à la force est un acte de nécessité, non de volonté.” »",
     options: [
       {
-        texte: "I. Explication et commentaire de la pensée — II. Limites — III. Réinterprétation",
+        texte: "I. Explication et commentaire de la pensée (II. Limites) III. Réinterprétation",
         bonne: true,
         retour:
           "Oui, et c'est exactement ce que le corrigé harmonisé national demande pour un sujet-citation. Beaucoup de candidats plaquent thèse-antithèse-synthèse et perdent des points de méthode.",
       },
       {
-        texte: "Thèse — antithèse — synthèse",
+        texte: "Thèse (antithèse) synthèse",
         bonne: false,
         retour:
           "C'est l'erreur la plus répandue sur ce type de sujet. Une citation ne se discute pas en trois positions : on l'explique, on en montre les limites, puis on la réinterprète.",
@@ -553,7 +553,7 @@ export function PlanDissertation() {
   return (
     <div className="space-y-4">
       <JeuTri
-        consigne="Sujet : « Est-il légitime de penser que la raison du plus fort est toujours la meilleure ? » Douze éléments en vrac. Place-les dans la thèse, l'antithèse ou la synthèse — et mets de côté ceux qui ne sont pas des arguments."
+        consigne="Sujet : « Est-il légitime de penser que la raison du plus fort est toujours la meilleure ? » Douze éléments en vrac. Place-les dans la thèse, l'antithèse ou la synthèse, et mets de côté ceux qui ne sont pas des arguments."
         categories={[
           { value: "these", label: "Thèse", aide: "oui, la force fonde le droit" },
           { value: "antithese", label: "Antithèse", aide: "non, elle ne le fonde pas" },
@@ -565,14 +565,14 @@ export function PlanDissertation() {
           <>
             Remarque la structure des trois arguments de synthèse : ils ne choisissent pas un camp,
             ils montrent que les deux parlaient d'autre chose. C'est le seul mouvement qui mérite le
-            nom de synthèse — une synthèse qui dit « il y a du vrai dans les deux » ne vaut pas un
+            nom de synthèse, une synthèse qui dit « il y a du vrai dans les deux » ne vaut pas un
             point.
           </>
         }
       />
       <div className="border-t border-border pt-3">
         <p className="mb-2 text-xs font-semibold text-foreground">
-          Second volet — reconnaître la forme du libellé, et rédiger les transitions
+          Second volet, reconnaître la forme du libellé, et rédiger les transitions
         </p>
         <Qcm
           consigne="Deux plans existent, et c'est le libellé qui décide lequel. Puis quatre transitions, dont trois ne transitent rien."
@@ -652,7 +652,7 @@ const TACHES: ReadonlyArray<Question> = [
           "L'opinion n'est pas une connaissance imparfaite qu'on pourrait affiner : elle est d'un autre ordre, et il faut la détruire avant de construire.",
         bonne: true,
         retour:
-          "Oui : une phrase, attribuée à l'auteur, et qu'on peut contredire — certains soutiennent justement que l'opinion est un premier pas.",
+          "Oui : une phrase, attribuée à l'auteur, et qu'on peut contredire, certains soutiennent justement que l'opinion est un premier pas.",
       },
       {
         texte: "L'auteur parle de l'opinion et de la science en deux phrases successives.",
@@ -813,7 +813,7 @@ const DEFINITIONS: ReadonlyArray<Question> = [
         texte: "Ce que l'État impose par la force.",
         bonne: false,
         retour:
-          "La force est le moyen de l'application, pas l'essence de la loi — et cette définition donnerait raison d'avance à la thèse du droit du plus fort.",
+          "La force est le moyen de l'application, pas l'essence de la loi, et cette définition donnerait raison d'avance à la thèse du droit du plus fort.",
       },
       {
         texte: "Une règle.",
@@ -884,7 +884,7 @@ const DEFINITIONS: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Le mot a deux sens : l'adjectif courant — qui n'a pas conscience — et le substantif freudien, instance psychique faite de représentations refoulées. Il faut donner celui du texte.",
+          "Le mot a deux sens : l'adjectif courant, qui n'a pas conscience, et le substantif freudien, instance psychique faite de représentations refoulées. Il faut donner celui du texte.",
         bonne: true,
         retour:
           "Oui : définir un concept dans un texte, c'est le définir tel que l'auteur l'emploie. Donner l'autre sens vaut zéro, même si la définition est juste en soi.",
@@ -914,8 +914,8 @@ export function DefinirConcept() {
         conclusion={
           <>
             La règle unique, et elle vaut trois points de l'épreuve : une définition se construit en
-            deux pièces, un <strong>genre prochain</strong> — le genre le plus proche qui contienne
-            le concept — et une <strong>différence spécifique</strong> — ce qui le distingue des
+            deux pièces, un <strong>genre prochain</strong>, le genre le plus proche qui contienne
+            le concept, et une <strong>différence spécifique</strong>, ce qui le distingue des
             autres membres de ce genre. Trop de genre, la définition est vide ; pas de différence,
             elle ne définit rien ; le mot lui-même dans la définition, c'est un cercle.
           </>
@@ -971,7 +971,7 @@ const REPONSES_CANDIDATS: ReadonlyArray<ItemTri> = [
     texte: "« Le fondement du droit. »",
     bonne: "probleme",
     pourquoi:
-      "Le problème : il nomme ce qui fait difficulté — d'où le droit tire-t-il son autorité ?",
+      "Le problème : il nomme ce qui fait difficulté, d'où le droit tire-t-il son autorité ?",
   },
   {
     id: "r7",
@@ -1018,7 +1018,7 @@ export function ThemeProblemeThese() {
   return (
     <div className="space-y-3">
       <JeuTri
-        consigne="Douze réponses de candidats. Dis à quelle question chacune répond — le thème, le problème, la thèse — ou si elle ne répond à rien du tout."
+        consigne="Douze réponses de candidats. Dis à quelle question chacune répond (le thème, le problème, la thèse) ou si elle ne répond à rien du tout."
         categories={[
           { value: "theme", label: "Thème", aide: "un groupe nominal, sans difficulté" },
           { value: "probleme", label: "Problème", aide: "un groupe nominal, mais une difficulté" },
@@ -1051,7 +1051,7 @@ export function ThemeProblemeThese() {
 const PARAGRAPHES: ReadonlyArray<ItemTri> = [
   {
     id: "s1",
-    texte: "« Tout bien et tout mal résident dans la sensation. »  —  début du texte d'Épicure",
+    texte: "« Tout bien et tout mal résident dans la sensation. » Début du texte d'Épicure",
     bonne: "postulat",
     pourquoi:
       "Posé sans être démontré, et tout le reste s'appuie dessus : c'est le postulat de départ.",
@@ -1117,7 +1117,7 @@ const REDACTION: ReadonlyArray<Question> = [
           "« L'auteur part du postulat que tout bien et tout mal résident dans la sensation… »",
         bonne: true,
         retour:
-          "Oui : un verbe de mouvement — il part de — et le contenu du postulat. C'est la forme attendue.",
+          "Oui : un verbe de mouvement (il part de) et le contenu du postulat. C'est la forme attendue.",
       },
       {
         texte: "« Dans le premier paragraphe, l'auteur dit que… »",
@@ -1185,7 +1185,7 @@ const REDACTION: ReadonlyArray<Question> = [
         texte: "« … pour conclure que la mort n'est rien pour nous. »",
         bonne: true,
         retour:
-          "Oui. Le paragraphe est complet : un postulat, deux arguments, une objection écartée, une conclusion — et tout tient en une phrase longue.",
+          "Oui. Le paragraphe est complet : un postulat, deux arguments, une objection écartée, une conclusion, et tout tient en une phrase longue.",
       },
       {
         texte: "« … et voilà la fin du texte. »",
@@ -1207,7 +1207,7 @@ export function StructureTexte() {
   return (
     <div className="space-y-4">
       <JeuTri
-        consigne="Un texte d'Épicure, découpé en huit moments. Étiquette chacun : postulat, argument, objection, exemple, conclusion. Les connecteurs sont tes indices — mais le contenu tranche, pas le mot."
+        consigne="Un texte d'Épicure, découpé en huit moments. Étiquette chacun : postulat, argument, objection, exemple, conclusion. Les connecteurs sont tes indices, mais le contenu tranche, pas le mot."
         categories={[
           { value: "postulat", label: "Postulat", aide: "posé sans preuve, au départ" },
           { value: "argument", label: "Argument", aide: "une raison, souvent après or, en effet" },
@@ -1219,7 +1219,7 @@ export function StructureTexte() {
         conclusion={
           <>
             Deux pièges viennent d'être tendus. Le premier : un <strong>exemple</strong> n'est pas
-            un argument — il rend sensible sans établir, et le prendre pour une preuve coûte des
+            un argument, il rend sensible sans établir, et le prendre pour une preuve coûte des
             points. Le second : une <strong>objection</strong> que l'auteur se fait à lui-même n'est
             pas sa thèse, et le « mais, dira-t-on » est là pour le signaler.
           </>
@@ -1258,10 +1258,10 @@ export function StructureTexte() {
 
       <div className="border-t border-border pt-3">
         <p className="mb-2 text-xs font-semibold text-foreground">
-          Second volet — rédiger le paragraphe attendu, articulation par articulation
+          Second volet, rédiger le paragraphe attendu, articulation par articulation
         </p>
         <Qcm
-          consigne="Quatre articulations à choisir. On attend un seul paragraphe, rédigé, avec des verbes de mouvement — il part de, il établit, il envisage, il conclut."
+          consigne="Quatre articulations à choisir. On attend un seul paragraphe, rédigé, avec des verbes de mouvement, il part de, il établit, il envisage, il conclut."
           questions={REDACTION}
           conclusion={
             <>

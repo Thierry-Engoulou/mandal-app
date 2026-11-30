@@ -19,7 +19,7 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/citoyennete")({
   head: () => ({
     meta: [
-      { title: "Citoyenneté — M'ANDAL" },
+      { title: "Citoyenneté, M'ANDAL" },
       {
         name: "description",
         content: "Comprendre ses droits, ses devoirs et l'engagement civique sur M'ANDAL.",

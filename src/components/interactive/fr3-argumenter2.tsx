@@ -2,7 +2,7 @@ import { useState } from "react";
 import { PALETTE, Choice, Ctrl, Verdict } from "./controls";
 import { Citation } from "./philo-noyau";
 
-/** Français 3ème — chapitres 23 et 24 : hiérarchiser, transition, oral. */
+/** Français 3ème, chapitres 23 et 24 : hiérarchiser, transition, oral. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Hiérarchiser ses arguments                                       */
@@ -52,7 +52,7 @@ const SUJETS_HIER: ReadonlyArray<SujetHier> = [
         retournable: 1,
         valeur: 0,
         rang: 1,
-        note: "Appel à l'autorité, logiquement faible — mais utile en ouverture : il montre que la mesure est réalisable, ce qui répond par avance à l'objection « c'est impossible ».",
+        note: "Appel à l'autorité, logiquement faible, mais utile en ouverture : il montre que la mesure est réalisable, ce qui répond par avance à l'objection « c'est impossible ».",
       },
       {
         id: "a3",
@@ -83,7 +83,7 @@ const SUJETS_HIER: ReadonlyArray<SujetHier> = [
         retournable: 3,
         valeur: 3,
         rang: 4,
-        note: "Le plus fort : vérifiable, proche du lecteur — son quartier, sa saison des pluies — et il engage une valeur, la sécurité des habitants.",
+        note: "Le plus fort : vérifiable, proche du lecteur (son quartier, sa saison des pluies) et il engage une valeur, la sécurité des habitants.",
       },
     ],
     conclusion:
@@ -143,7 +143,7 @@ const SUJETS_HIER: ReadonlyArray<SujetHier> = [
         retournable: 3,
         valeur: 3,
         rang: 4,
-        note: "Le plus fort : il retourne l'argument adverse, il engage une valeur — la responsabilité publique — et il porte la conclusion.",
+        note: "Le plus fort : il retourne l'argument adverse, il engage une valeur (la responsabilité publique) et il porte la conclusion.",
       },
     ],
     conclusion: "« Ramasser soi-même ne soulage pas la commune : cela la dispense d'agir. »",
@@ -211,7 +211,7 @@ const SUJETS_HIER: ReadonlyArray<SujetHier> = [
   },
 ];
 
-const SUJET_HIER_VIDE: SujetHier = { id: "", enonce: "—", args: [], conclusion: "—" };
+const SUJET_HIER_VIDE: SujetHier = { id: "", enonce: "-", args: [], conclusion: "-" };
 
 export function HierarchiserArguments() {
   const [i, setI] = useState(0);
@@ -454,7 +454,7 @@ const TRANSITIONS: ReadonlyArray<CoupleParties> = [
     modele:
       "Les deux positions semblent donc également fondées, et c'est bien ce qui rend la question difficile. En réalité, elles partagent un présupposé que ni l'une ni l'autre n'interroge : toutes deux admettent que le choix se pose entre la moto et rien. C'est ce présupposé qu'il faut examiner.",
     analyse:
-      "Cette transition ouvre la synthèse, et elle est plus ambitieuse. Elle ne départage pas les deux parties — ce serait prendre parti trop tôt — mais elle nomme ce qu'elles ont EN COMMUN sans le voir. Et c'est ce point commun qui sera déplacé en partie III.",
+      "Cette transition ouvre la synthèse, et elle est plus ambitieuse. Elle ne départage pas les deux parties (ce serait prendre parti trop tôt) mais elle nomme ce qu'elles ont EN COMMUN sans le voir. Et c'est ce point commun qui sera déplacé en partie III.",
   },
   {
     id: "tr3",
@@ -485,7 +485,7 @@ const TRANSITIONS: ReadonlyArray<CoupleParties> = [
     partieB: "III. La question n'est pas quelle langue, mais à quel moment.",
     synthese: true,
     modele:
-      "Chacune des deux positions paraît donc imparable dans son ordre. En réalité, elles posent toutes deux la même question — quelle langue choisir — comme s'il fallait choisir une fois pour toutes. C'est cette simultanéité qu'il faut interroger.",
+      "Chacune des deux positions paraît donc imparable dans son ordre. En réalité, elles posent toutes deux la même question (quelle langue choisir) comme s'il fallait choisir une fois pour toutes. C'est cette simultanéité qu'il faut interroger.",
     analyse:
       "Le déplacement porte ici sur le TEMPS : de « laquelle » à « quand ». C'est un déplacement très sûr, parce qu'il ne contredit aucune des deux parties.",
   },
@@ -498,7 +498,7 @@ const TRANSITIONS: ReadonlyArray<CoupleParties> = [
     modele:
       "On ne mesure donc pas ce qu'il faudrait mesurer. Mais un mauvais indicateur ne suffit pas à expliquer un taux de survie de dix pour cent : encore faut-il savoir qui aurait dû agir entre la plantation et la photographie. C'est la seconde question.",
     analyse:
-      "Dans un plan thématique, les transitions existent aussi — et elles enchaînent les arguments au lieu d'opposer des parties. Le mouvement est le même : acquis, limite, annonce.",
+      "Dans un plan thématique, les transitions existent aussi, et elles enchaînent les arguments au lieu d'opposer des parties. Le mouvement est le même : acquis, limite, annonce.",
   },
   {
     id: "tr7",
@@ -509,7 +509,7 @@ const TRANSITIONS: ReadonlyArray<CoupleParties> = [
     modele:
       "Les perturbations en classe sont donc avérées. Toutefois, interdire un objet revient à interdire tous ses usages, et nous n'avons parlé que d'un seul. Il faut examiner les autres.",
     analyse:
-      "Le deuxième temps énonce un principe général — interdire un objet, c'est interdire tous ses usages — qui vaut bien au-delà de ce sujet. Une transition peut ainsi élever le débat.",
+      "Le deuxième temps énonce un principe général, interdire un objet, c'est interdire tous ses usages, qui vaut bien au-delà de ce sujet. Une transition peut ainsi élever le débat.",
   },
   {
     id: "tr8",
@@ -553,7 +553,7 @@ const TRANSITIONS: ReadonlyArray<CoupleParties> = [
     modele:
       "Les dégâts sont donc établis, et de plusieurs ordres. Mais une mesure juste dans son principe peut être injuste dans son application, selon qui la supporte. Il faut donc voir sur qui elle pèserait.",
     analyse:
-      "Le deuxième temps énonce un principe — juste dans son principe, injuste dans son application — qui annonce exactement le contenu du II.",
+      "Le deuxième temps énonce un principe (juste dans son principe, injuste dans son application) qui annonce exactement le contenu du II.",
   },
   {
     id: "tr12",
@@ -562,7 +562,7 @@ const TRANSITIONS: ReadonlyArray<CoupleParties> = [
     partieB: "III. Interdire la production et l'importation, non la détention.",
     synthese: true,
     modele:
-      "L'opposition paraît donc insoluble : d'un côté la ville inondée, de l'autre le vendeur ruiné. En réalité, les deux positions discutent du même bout de la chaîne — celui qui tient le sachet — sans s'interroger sur celui qui le fabrique. C'est l'autre bout qu'il faut regarder.",
+      "L'opposition paraît donc insoluble : d'un côté la ville inondée, de l'autre le vendeur ruiné. En réalité, les deux positions discutent du même bout de la chaîne (celui qui tient le sachet) sans s'interroger sur celui qui le fabrique. C'est l'autre bout qu'il faut regarder.",
     analyse:
       "Le déplacement porte sur le MAILLON de la chaîne, et il règle l'objection du II : si l'on tarit la source, le petit commerçant n'a plus rien à se reprocher.",
   },
@@ -570,12 +570,12 @@ const TRANSITIONS: ReadonlyArray<CoupleParties> = [
 
 const TRANSITION_VIDE: CoupleParties = {
   id: "",
-  sujet: "—",
-  partieA: "—",
-  partieB: "—",
+  sujet: "-",
+  partieA: "-",
+  partieB: "-",
   synthese: false,
-  modele: "—",
-  analyse: "—",
+  modele: "-",
+  analyse: "-",
 };
 
 export function RedigerTransition() {
@@ -616,7 +616,7 @@ export function RedigerTransition() {
         </div>
 
         <p className="mt-2 text-[11px] font-semibold text-muted-foreground">
-          ↓ TA TRANSITION {t.synthese ? "— elle ouvre la synthèse, c'est la plus importante" : ""}
+          ↓ TA TRANSITION {t.synthese ? "- elle ouvre la synthèse, c'est la plus importante" : ""}
         </p>
         <textarea
           value={saisie}
@@ -702,7 +702,7 @@ export function RedigerTransition() {
       </div>
 
       <Citation auteur="écris tes transitions au brouillon, avant de rédiger les parties">
-        Si tu n'arrives pas à les écrire, c'est que ton plan ne tient pas — et il vaut mieux s'en
+        Si tu n'arrives pas à les écrire, c'est que ton plan ne tient pas, et il vaut mieux s'en
         apercevoir à ce moment-là.
       </Citation>
     </div>
@@ -776,9 +776,9 @@ const SUJETS_PARA: ReadonlyArray<SujetPara> = [
 
 const SUJET_PARA_VIDE: SujetPara = {
   id: "",
-  these: "—",
-  consigne: "—",
-  modele: { arg: "—", exp: "—", ex: "—", concl: "—" },
+  these: "-",
+  consigne: "-",
+  modele: { arg: "-", exp: "-", ex: "-", concl: "-" },
   motsCles: [],
 };
 
@@ -795,7 +795,7 @@ const A_REPARER: ReadonlyArray<CasseParagraphe> = [
     texte:
       "Il faut dire aussi que les jeunes qui ramassent les ordures c'est bien mais que ça pose problème parce que la mairie devrait le faire et aussi parce que ça coûte du temps aux gens qui travaillent. Dans mon quartier il y a eu des problèmes. C'est vraiment pas normal.",
     defaut:
-      "DEUX IDÉES dans un seul paragraphe — la mairie devrait le faire, et cela coûte du temps —, pas d'argument en tête, pas d'explication, un exemple vide, et une mini-conclusion qui n'est qu'un jugement. Sans compter le registre familier : « c'est pas normal ».",
+      "DEUX IDÉES dans un seul paragraphe (la mairie devrait le faire, et cela coûte du temps), pas d'argument en tête, pas d'explication, un exemple vide, et une mini-conclusion qui n'est qu'un jugement. Sans compter le registre familier : « c'est pas normal ».",
     reparation: "Il faut le couper en DEUX paragraphes, et développer chacun.",
   },
   {
@@ -803,7 +803,7 @@ const A_REPARER: ReadonlyArray<CasseParagraphe> = [
     texte:
       "Les sachets plastiques polluent beaucoup. C'est un gros problème pour l'environnement. Il faudrait vraiment faire quelque chose. Tout le monde le sait.",
     defaut:
-      "AUCUN EXEMPLE. Quatre phrases d'idées générales, sans un seul fait concret — ni lieu, ni date, ni chiffre. C'est la copie la plus fréquente du BEPC, et elle plafonne.",
+      "AUCUN EXEMPLE. Quatre phrases d'idées générales, sans un seul fait concret, ni lieu, ni date, ni chiffre. C'est la copie la plus fréquente du BEPC, et elle plafonne.",
     reparation:
       "Garder l'argument, ajouter une explication qui dit POURQUOI, et surtout un exemple situé et chiffré.",
   },
@@ -814,14 +814,14 @@ const A_REPARER: ReadonlyArray<CasseParagraphe> = [
     defaut:
       "L'ORDRE est inversé : l'exemple arrive en tête, l'argument après. Le lecteur reçoit un fait sans savoir ce qu'il prouve, et doit faire le lien lui-même.",
     reparation:
-      "Mettre l'argument en tête — « les sachets bouchent les caniveaux » — puis l'explication, puis l'exemple.",
+      "Mettre l'argument en tête, « les sachets bouchent les caniveaux » Puis l'explication, puis l'exemple.",
   },
   {
     id: "rp4",
     texte:
       "D'abord, le ramassage est un service public. Les habitants paient des taxes. Le bac a été retiré en janvier.",
     defaut:
-      "TROP COURT, et sans mini-conclusion. Les trois éléments y sont — argument, explication, exemple — mais chacun tient en une phrase sèche, et rien ne rattache le paragraphe à la thèse.",
+      "TROP COURT, et sans mini-conclusion. Les trois éléments y sont (argument, explication, exemple) mais chacun tient en une phrase sèche, et rien ne rattache le paragraphe à la thèse.",
     reparation:
       "Développer l'explication en deux ou trois phrases, et ajouter une dernière phrase qui reprend un mot de la thèse.",
   },
@@ -839,13 +839,13 @@ const A_REPARER: ReadonlyArray<CasseParagraphe> = [
     texte:
       "Enfin, le téléphone est utile aux élèves. Par exemple, mon cousin l'utilise beaucoup. C'est donc un bon outil pour tout le monde.",
     defaut:
-      "L'EXEMPLE est vide — « mon cousin l'utilise beaucoup » ne situe rien, ne date rien, ne chiffre rien — et la mini-conclusion généralise abusivement à partir d'un seul cas.",
+      "L'EXEMPLE est vide, « mon cousin l'utilise beaucoup » ne situe rien, ne date rien, ne chiffre rien, et la mini-conclusion généralise abusivement à partir d'un seul cas.",
     reparation:
       "Donner un usage précis et vérifiable, et resserrer la conclusion sur ce que l'exemple prouve réellement.",
   },
 ];
 
-const CASSE_VIDE: CasseParagraphe = { id: "", texte: "—", defaut: "—", reparation: "—" };
+const CASSE_VIDE: CasseParagraphe = { id: "", texte: "-", defaut: "-", reparation: "-" };
 
 export function ParagrapheArgumentatif() {
   const [atelier, setAtelier] = useState<"batir" | "reparer">("batir");
@@ -880,7 +880,7 @@ export function ParagrapheArgumentatif() {
       aide: "Deux ou trois phrases : POURQUOI c'est vrai. C'est ce que les élèves sautent.",
       ok: expOk,
       raison:
-        "Trop court. Il faut deux ou trois phrases pour dire pourquoi l'argument est vrai — sinon le lecteur ne voit pas le raisonnement.",
+        "Trop court. Il faut deux ou trois phrases pour dire pourquoi l'argument est vrai, sinon le lecteur ne voit pas le raisonnement.",
     },
     {
       cle: "ex" as const,
@@ -1062,7 +1062,7 @@ export function ParagrapheArgumentatif() {
 
       <Citation auteur="si tu ne devais retenir qu'une chose">
         Écris la dernière phrase de chaque paragraphe en la rattachant à ta thèse. Cinq secondes, et
-        ta copie change de niveau — parce que le lecteur a l'impression que chaque paragraphe fait
+        ta copie change de niveau, parce que le lecteur a l'impression que chaque paragraphe fait
         AVANCER la démonstration, au lieu de s'ajouter aux précédents.
       </Citation>
     </div>
@@ -1099,7 +1099,7 @@ const SITUATIONS_ENG: ReadonlyArray<SituationEngagement> = [
     nature: "fait vérifié",
     affirmation: "le bac a été retiré en janvier",
     juste: 4,
-    reactionTrop: "—",
+    reactionTrop: "-",
     reactionPeu:
       "Tu l'as vu de tes yeux : pourquoi hésiter ? Un engagement trop faible sur un fait vérifié donne l'impression que tu doutes de toi, et ton interlocuteur doutera aussi.",
     reactionJuste: "Tu as un fait, tu l'affirmes. C'est exactement l'usage de l'engagement fort.",
@@ -1112,8 +1112,8 @@ const SITUATIONS_ENG: ReadonlyArray<SituationEngagement> = [
     affirmation: "le camion passe moins souvent",
     juste: 0,
     reactionTrop:
-      "Tu présentes une impression comme une certitude. Si quelqu'un a compté les passages et te contredit, tu perds toute ta crédibilité — y compris sur ce que tu sais vraiment.",
-    reactionPeu: "—",
+      "Tu présentes une impression comme une certitude. Si quelqu'un a compté les passages et te contredit, tu perds toute ta crédibilité, y compris sur ce que tu sais vraiment.",
+    reactionPeu: "-",
     reactionJuste:
       "Tu dis ce que tu sais, et tu dis que tu n'as pas vérifié. Un interlocuteur pardonne une erreur ; il ne pardonne pas qu'on lui ait présenté une supposition comme une certitude.",
   },
@@ -1125,7 +1125,7 @@ const SITUATIONS_ENG: ReadonlyArray<SituationEngagement> = [
     juste: 0,
     reactionTrop:
       "C'est une accusation grave fondée sur un ouï-dire. Jamais. Transforme-la en demande : « je voudrais qu'on nous explique l'écart entre la somme et les travaux ».",
-    reactionPeu: "—",
+    reactionPeu: "-",
     reactionJuste:
       "Et même à ce niveau, mieux vaut encore ne pas accuser : constate l'écart, et demande une explication. Une accusation se nie ; une demande d'explication est difficile à refuser.",
   },
@@ -1150,7 +1150,7 @@ const SITUATIONS_ENG: ReadonlyArray<SituationEngagement> = [
     juste: 1,
     reactionTrop:
       "Tu juges les gens sans preuve. Et le reproche se retourne : peut-être est-ce la présentation qui a manqué de clarté.",
-    reactionPeu: "—",
+    reactionPeu: "-",
     reactionJuste:
       "« Je crois que » convient à une impression fondée sur de l'observation. Et déplace le reproche : « je me demande si la manière dont on l'a présenté n'y est pas pour quelque chose ».",
   },
@@ -1169,13 +1169,13 @@ const SITUATIONS_ENG: ReadonlyArray<SituationEngagement> = [
 
 const SITUATION_ENG_VIDE: SituationEngagement = {
   id: "",
-  ceQueJeSais: "—",
+  ceQueJeSais: "-",
   nature: "impression",
-  affirmation: "—",
+  affirmation: "-",
   juste: 0,
-  reactionTrop: "—",
-  reactionPeu: "—",
-  reactionJuste: "—",
+  reactionTrop: "-",
+  reactionPeu: "-",
+  reactionJuste: "-",
 };
 
 type PhraseRegistre = {
@@ -1240,7 +1240,7 @@ const REGISTRES: ReadonlyArray<PhraseRegistre> = [
   },
 ];
 
-const REGISTRE_VIDE: PhraseRegistre = { id: "", familier: "—", soigne: "—", marques: [] };
+const REGISTRE_VIDE: PhraseRegistre = { id: "", familier: "-", soigne: "-", marques: [] };
 
 export function ExprimerOpinion() {
   const [atelier, setAtelier] = useState<"engagement" | "registre">("engagement");
@@ -1287,7 +1287,7 @@ export function ExprimerOpinion() {
                 setNiveau(Math.round(v));
                 setValide(false);
               }}
-              display={ENGAGEMENTS[niveau]?.formule ?? "—"}
+              display={ENGAGEMENTS[niveau]?.formule ?? "-"}
               color={PALETTE.purple}
             />
           </div>
@@ -1376,9 +1376,9 @@ export function ExprimerOpinion() {
             style={{ backgroundColor: "rgba(202,138,4,0.12)", color: "#78350f" }}
           >
             <span className="font-semibold">Les trois marques à surveiller. </span>
-            La négation incomplète — « c'est pas » → « ce n'est pas ». Le sujet redoublé — « les
-            gens ils disent » → « les gens disent ». L'interrogation sans inversion — « tu viens
-            quand ? » → « quand viens-tu ? ». Aucune ne demande de vocabulaire nouveau.
+            La négation incomplète, « c'est pas » → « ce n'est pas ». Le sujet redoublé, « les gens
+            ils disent » → « les gens disent ». L'interrogation sans inversion, « tu viens quand ? »
+            → « quand viens-tu ? ». Aucune ne demande de vocabulaire nouveau.
           </p>
         </div>
       )}
@@ -1445,7 +1445,7 @@ const PROJETS: ReadonlyArray<ProjetStand> = [
       probleme:
         "Le camion passe une fois par semaine chez nous, quand il passe. Le bac déborde au bout de trois jours, et ce qui déborde finit dans le caniveau. En septembre, le caniveau bouché nous met les pieds dans l'eau. Or sur ce qui déborde, la moitié n'avait rien à faire là.",
       solution:
-        "Voilà le composteur. C'est un bac en bois d'un mètre sur un mètre. On y met les épluchures, les feuilles, un peu de terre, et on remue une fois par semaine. Au bout de trois mois, ça donne ça — prenez, ça ne sent rien, ça sent la terre. Celui qu'on a installé derrière l'école reçoit les déchets de douze familles ; depuis janvier, leur bac ne déborde plus.",
+        "Voilà le composteur. C'est un bac en bois d'un mètre sur un mètre. On y met les épluchures, les feuilles, un peu de terre, et on remue une fois par semaine. Au bout de trois mois, ça donne ça, prenez, ça ne sent rien, ça sent la terre. Celui qu'on a installé derrière l'école reçoit les déchets de douze familles ; depuis janvier, leur bac ne déborde plus.",
       demande:
         "Nous cherchons cinq familles de plus pour en installer un deuxième au carrefour. Si ça vous dit, écrivez votre nom et votre maison sur cette feuille ; je passerai samedi. Et si vous préférez voir avant de décider, venez derrière l'école un matin, n'importe lequel.",
     },
@@ -1462,7 +1462,7 @@ const PROJETS: ReadonlyArray<ProjetStand> = [
       {
         texte: "Le bidon de vingt litres posé sur la table du stand.",
         bon: true,
-        pourquoi: "Un objet qu'on peut soulever — et qui pèse vingt kilos.",
+        pourquoi: "Un objet qu'on peut soulever, et qui pèse vingt kilos.",
       },
       {
         texte: "Le visiteur aura essayé de porter le bidon sur dix pas.",
@@ -1538,7 +1538,7 @@ const PROJETS: ReadonlyArray<ProjetStand> = [
       probleme:
         "Vingt-trois élèves viennent à vélo. Nous avons vérifié tous les freins en deux récréations : onze ne tenaient pas. Aucun de ces élèves n'a d'argent pour aller chez le réparateur.",
       solution:
-        "L'atelier ouvre le mercredi après-midi. Deux élèves formés, une caisse d'outils, et on apprend au propriétaire à le faire lui-même — c'est la seule façon que ça tienne. Voilà un vélo réparé mardi ; prenez la clé, serrez le frein vous-même.",
+        "L'atelier ouvre le mercredi après-midi. Deux élèves formés, une caisse d'outils, et on apprend au propriétaire à le faire lui-même, c'est la seule façon que ça tienne. Voilà un vélo réparé mardi ; prenez la clé, serrez le frein vous-même.",
       demande:
         "Nous cherchons des outils : clés plates, démonte-pneus, rustines. Si vous en avez qui dorment, apportez-les mercredi. La boîte est là.",
     },
@@ -1547,9 +1547,9 @@ const PROJETS: ReadonlyArray<ProjetStand> = [
 
 const PROJET_VIDE: ProjetStand = {
   id: "",
-  titre: "—",
+  titre: "-",
   troisChoses: [],
-  modeles: { accroche: "—", probleme: "—", solution: "—", demande: "—" },
+  modeles: { accroche: "-", probleme: "-", solution: "-", demande: "-" },
 };
 
 export function PresenterStand() {
@@ -1654,23 +1654,23 @@ export function PresenterStand() {
               [
                 {
                   cle: "accroche" as const,
-                  label: "0 — 20 s · L'ACCROCHE",
+                  label: "0, 20 s · L'ACCROCHE",
                   aide: "un chiffre, un objet tendu, ou une question",
                 },
                 {
                   cle: "probleme" as const,
-                  label: "20 s — 1 min · LE PROBLÈME",
+                  label: "20 s, 1 min · LE PROBLÈME",
                   aide: "à quoi ça sert, et pour qui",
                 },
                 {
                   cle: "solution" as const,
-                  label: "1 — 2 min 30 · LA SOLUTION",
+                  label: "1, 2 min 30 · LA SOLUTION",
                   aide: "on montre, on fait toucher, on prouve",
                 },
                 {
                   cle: "demande" as const,
-                  label: "2 min 30 — 3 · LA DEMANDE",
-                  aide: "ce que tu veux du visiteur — le temps que tout le monde oublie",
+                  label: "2 min 30, 3 · LA DEMANDE",
+                  aide: "ce que tu veux du visiteur, le temps que tout le monde oublie",
                 },
               ] as const
             ).map((b) => {
@@ -1715,7 +1715,7 @@ export function PresenterStand() {
 
           <div className="mt-3">
             <p className="text-[11px] font-semibold text-foreground">
-              L'affiche — sept mots, pas un de plus
+              L'affiche, sept mots, pas un de plus
             </p>
             <input
               value={affiche}
@@ -1731,7 +1731,7 @@ export function PresenterStand() {
             >
               {motsAffiche} mot{motsAffiche > 1 ? "s" : ""}
               {motsAffiche > 7
-                ? " — trop. Une affiche couverte de texte ne se lit jamais debout : si tu as besoin de plus, c'est qu'elle fait ton travail à ta place."
+                ? ", trop. Une affiche couverte de texte ne se lit jamais debout : si tu as besoin de plus, c'est qu'elle fait ton travail à ta place."
                 : ""}
             </p>
             {motsAffiche > 0 && motsAffiche <= 7 ? (
@@ -1775,7 +1775,7 @@ export function PresenterStand() {
 
       <Citation auteur="une présentation sans demande est un coup d'épée dans l'eau">
         On présente, on remercie, et le visiteur repart sans savoir quoi faire. Dis-lui ce que tu
-        attends de lui — précisément — et offre-lui une seconde porte de sortie s'il hésite.
+        attends de lui (précisément) et offre-lui une seconde porte de sortie s'il hésite.
       </Citation>
     </div>
   );
@@ -1803,7 +1803,7 @@ const QUESTIONS_PUBLIC: ReadonlyArray<QuestionPublic> = [
     modele:
       "Environ quinze mille francs pour le bac. C'est le bois et les clous ; la main-d'œuvre, c'est nous. Celui de l'école nous a coûté douze mille parce qu'on a récupéré des planches. Est-ce que cela répond à votre question ?",
     commentaire:
-      "Réponse courte d'abord — « quinze mille francs » — puis le développement. Celui qui développe avant de répondre donne l'impression d'éviter la question.",
+      "Réponse courte d'abord, « quinze mille francs » Puis le développement. Celui qui développe avant de répondre donne l'impression d'éviter la question.",
   },
   {
     id: "qp2",
@@ -1811,9 +1811,9 @@ const QUESTIONS_PUBLIC: ReadonlyArray<QuestionPublic> = [
     genre: "attendue",
     reformulation: "Vous vous demandez si le compost attire les nuisibles ?",
     modele:
-      "C'est la question qu'on nous pose à chaque fois, et c'est normal. Non, à condition de n'y mettre ni viande ni poisson — ce sont eux qui attirent les rats. Épluchures, feuilles, coquilles d'œuf : ça ne les intéresse pas. Celui de l'école tourne depuis janvier, vous pouvez aller voir.",
+      "C'est la question qu'on nous pose à chaque fois, et c'est normal. Non, à condition de n'y mettre ni viande ni poisson, ce sont eux qui attirent les rats. Épluchures, feuilles, coquilles d'œuf : ça ne les intéresse pas. Celui de l'école tourne depuis janvier, vous pouvez aller voir.",
     commentaire:
-      "C'est l'objection principale : elle doit être préparée. Le « c'est normal » désamorce — la personne ne se sent pas sotte d'avoir posé la question, et elle écoute la réponse.",
+      "C'est l'objection principale : elle doit être préparée. Le « c'est normal » désamorce, la personne ne se sent pas sotte d'avoir posé la question, et elle écoute la réponse.",
   },
   {
     id: "qp3",
@@ -1823,7 +1823,7 @@ const QUESTIONS_PUBLIC: ReadonlyArray<QuestionPublic> = [
     modele:
       "Vous pensez à des projets précis qui ont échoué ici ? Lesquels ? … Je comprends. Ce que nous faisons différemment, c'est que le bac appartient aux douze familles qui s'en servent, et qu'il n'y a pas d'argent extérieur à gérer. C'est peut-être ce qui a manqué aux autres.",
     commentaire:
-      "Ne te défends pas et ne réponds pas à l'agressivité : cherche la question dans la phrase. Tu transformes une attaque en information utile — et c'est souvent ce que la personne voulait : être entendue sur ce qui l'a déçue.",
+      "Ne te défends pas et ne réponds pas à l'agressivité : cherche la question dans la phrase. Tu transformes une attaque en information utile, et c'est souvent ce que la personne voulait : être entendue sur ce qui l'a déçue.",
   },
   {
     id: "qp4",
@@ -1833,7 +1833,7 @@ const QUESTIONS_PUBLIC: ReadonlyArray<QuestionPublic> = [
     modele:
       "Je ne sais pas. Je peux demander au menuisier qui a fait le premier et vous le dire samedi, si vous repassez. Ce que je sais, c'est que celui de l'école est dehors depuis janvier, qu'il a pris toute la saison des pluies, et qu'il n'a pas bougé.",
     commentaire:
-      "Trois temps : on le dit, on propose, on donne ce qu'on a. Cette réponse vaut mieux qu'une réponse inventée qui serait juste — celui qui t'écoute retiendra que tu n'inventes pas, et il croira tout le reste.",
+      "Trois temps : on le dit, on propose, on donne ce qu'on a. Cette réponse vaut mieux qu'une réponse inventée qui serait juste, celui qui t'écoute retiendra que tu n'inventes pas, et il croira tout le reste.",
   },
   {
     id: "qp5",
@@ -1841,7 +1841,7 @@ const QUESTIONS_PUBLIC: ReadonlyArray<QuestionPublic> = [
     genre: "horssujet",
     reformulation: "Vous parlez de l'accès à l'eau, qui est un autre sujet ?",
     modele:
-      "Ça, c'est un autre problème, et il est réel — le comité s'en occupe de son côté. Pour ce qui nous occupe ici, le compost ne demande pas d'eau : c'est même son avantage.",
+      "Ça, c'est un autre problème, et il est réel, le comité s'en occupe de son côté. Pour ce qui nous occupe ici, le compost ne demande pas d'eau : c'est même son avantage.",
     commentaire:
       "Réponds brièvement, reconnais que la question est légitime, puis ramène. Ne balaie jamais : la personne a posé la question parce qu'elle lui tient à cœur.",
   },
@@ -1851,7 +1851,7 @@ const QUESTIONS_PUBLIC: ReadonlyArray<QuestionPublic> = [
     genre: "dejaposee",
     reformulation: "Vous revenez sur l'odeur ?",
     modele:
-      "Oui — et je vais le dire d'une autre façon, parce que je n'ai peut-être pas été clair. Ce qui sent, c'est la viande et le manque d'air. Ici, il n'y a ni l'une ni l'autre : on ne met que du végétal, et on remue. Tenez, sentez vous-même.",
+      "Oui, et je vais le dire d'une autre façon, parce que je n'ai peut-être pas été clair. Ce qui sent, c'est la viande et le manque d'air. Ici, il n'y a ni l'une ni l'autre : on ne met que du végétal, et on remue. Tenez, sentez vous-même.",
     commentaire:
       "Ne fais jamais remarquer que tu viens de répondre. « Je viens de le dire » perd la salle ; « je n'ai peut-être pas été clair » la gagne entièrement.",
   },
@@ -1873,7 +1873,7 @@ const QUESTIONS_PUBLIC: ReadonlyArray<QuestionPublic> = [
     modele:
       "Nous sommes quatre élèves du lycée et deux parents du quartier. Il n'y a pas d'association déclarée : c'est un groupe de voisins. Est-ce que cela vous pose un problème ?",
     commentaire:
-      "Une question d'identité se répond court et franchement. Et la question finale — « est-ce que cela vous pose un problème ? » — montre que tu ne crains pas la réponse.",
+      "Une question d'identité se répond court et franchement. Et la question finale, « est-ce que cela vous pose un problème ? » Montre que tu ne crains pas la réponse.",
   },
   {
     id: "qp9",
@@ -1893,17 +1893,17 @@ const QUESTIONS_PUBLIC: ReadonlyArray<QuestionPublic> = [
     modele:
       "Je ne sais pas si le dossier est remonté jusqu'au service technique. Je peux me renseigner et vous le dire. Ce que je sais, c'est que nous avons déposé une lettre au bureau du quartier en février, et que nous avons le récépissé.",
     commentaire:
-      "Deuxième question sans réponse, et la même méthode. Ne jamais inventer : celui qui pose la question connaît souvent la réponse — c'est même parfois pour cela qu'il la pose.",
+      "Deuxième question sans réponse, et la même méthode. Ne jamais inventer : celui qui pose la question connaît souvent la réponse, c'est même parfois pour cela qu'il la pose.",
   },
 ];
 
 const QUESTION_PUBLIC_VIDE: QuestionPublic = {
   id: "",
-  question: "—",
+  question: "-",
   genre: "simple",
-  reformulation: "—",
-  modele: "—",
-  commentaire: "—",
+  reformulation: "-",
+  modele: "-",
+  commentaire: "-",
 };
 
 const NOM_GENRE: Record<QuestionPublic["genre"], string> = {
@@ -1935,7 +1935,7 @@ export function RepondreQuestions() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        Une présentation peut être apprise. Une réponse ne peut pas — et c'est à tes réponses qu'on
+        Une présentation peut être apprise. Une réponse ne peut pas, et c'est à tes réponses qu'on
         jugera si tu maîtrises ton sujet.
       </p>
 
@@ -1950,7 +1950,7 @@ export function RepondreQuestions() {
         {geste === 0 ? (
           <div className="mt-3 space-y-2">
             <p className="text-[11px] text-muted-foreground">
-              GESTE 1 — écouter jusqu'au bout. La tentation est de répondre dès qu'on a compris le
+              GESTE 1, écouter jusqu'au bout. La tentation est de répondre dès qu'on a compris le
               début : tu répondrais à une autre question, et cela se voit.
             </p>
             <button
@@ -1966,7 +1966,7 @@ export function RepondreQuestions() {
         {geste === 1 ? (
           <div className="mt-3 space-y-2">
             <p className="text-[11px] text-muted-foreground">
-              GESTE 2 — reformuler. Cela te donne trois secondes, montre que tu as écouté, et évite
+              GESTE 2, reformuler. Cela te donne trois secondes, montre que tu as écouté, et évite
               de répondre à côté.
             </p>
             <p
@@ -1988,8 +1988,8 @@ export function RepondreQuestions() {
         {geste >= 2 ? (
           <div className="mt-3 space-y-2">
             <p className="text-[11px] text-muted-foreground">
-              GESTE 3 — répondre court, puis développer. GESTE 4 — vérifier : « est-ce que cela
-              répond à votre question ? »
+              GESTE 3 (répondre court, puis développer. GESTE 4) vérifier : « est-ce que cela répond
+              à votre question ? »
             </p>
             <textarea
               value={saisie}
@@ -2010,7 +2010,7 @@ export function RepondreQuestions() {
                 >
                   {court
                     ? "longueur tenue"
-                    : "trop long — une réponse de trois minutes à une question de dix secondes épuise tout le monde"}
+                    : "trop long, une réponse de trois minutes à une question de dix secondes épuise tout le monde"}
                 </span>
                 {attaquePersonne ? (
                   <span
@@ -2025,7 +2025,7 @@ export function RepondreQuestions() {
                     className="rounded px-2 py-0.5"
                     style={{ backgroundColor: "rgba(185,28,28,0.12)", color: "#7f1d1d" }}
                   >
-                    tu inventes une réponse — ici, tu ne sais pas
+                    tu inventes une réponse, ici, tu ne sais pas
                   </span>
                 ) : null}
               </div>
@@ -2096,7 +2096,7 @@ export function RepondreQuestions() {
 
       <Citation auteur="ce qu'il ne faut jamais faire">
         Couper celui qui pose la question. Répondre à la personne au lieu de répondre à la question.
-        S'énerver — celui qui s'énerve a perdu, même s'il a raison. Et parler trop longtemps.
+        S'énerver, celui qui s'énerve a perdu, même s'il a raison. Et parler trop longtemps.
       </Citation>
     </div>
   );

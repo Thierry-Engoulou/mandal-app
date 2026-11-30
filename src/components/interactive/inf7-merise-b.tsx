@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Choice, PALETTE, Panel, Stat, Verdict } from "./controls";
 
-/** Informatique Terminale C et D — chapitre 14 : du MCD au MLD. */
+/** Informatique Terminale C et D, chapitre 14 : du MCD au MLD. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 14 — Clé primaire, clé étrangère                           */
+/* Chapitre 14, Clé primaire, clé étrangère                           */
 /* ------------------------------------------------------------------ */
 
 const T_CLASSE = [
@@ -221,7 +221,7 @@ export function ClesTables() {
                 className="mt-1 font-mono text-[11px]"
                 style={{ color: ins.ok ? "#4ade80" : "#fb7185" }}
               >
-                {ins.ok ? "✓ " : "✗ ERREUR 1062/1452 — "}
+                {ins.ok ? "✓ " : "✗ ERREUR 1062/1452, "}
                 {ins.contrainte}
               </p>
             </div>
@@ -240,7 +240,7 @@ export function ClesTables() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 14 — Les quatre règles de passage                          */
+/* Chapitre 14, Les quatre règles de passage                          */
 /* ------------------------------------------------------------------ */
 
 type Card = "(0,1)" | "(1,1)" | "(0,n)" | "(1,n)";
@@ -248,25 +248,25 @@ type Card = "(0,1)" | "(1,1)" | "(0,n)" | "(1,n)";
 const REGLES = [
   {
     id: "r1",
-    nom: "Règle 1 — toute entité devient une table",
+    nom: "Règle 1, toute entité devient une table",
     quand: "Toujours",
     quoi: "Chaque entité du MCD devient une table ; son identifiant devient la clé primaire, ses propriétés deviennent les colonnes.",
   },
   {
     id: "r2",
-    nom: "Règle 2 — un côté (1,1) ou (0,1) : la clé migre",
+    nom: "Règle 2, un côté (1,1) ou (0,1) : la clé migre",
     quand: "Au moins un maximum à 1",
     quoi: "L'association disparaît. La clé primaire de l'entité du côté « plusieurs » devient clé étrangère dans la table du côté « un ». Pas de table nouvelle.",
   },
   {
     id: "r3",
-    nom: "Règle 3 — les deux côtés à n : une table d'association",
+    nom: "Règle 3, les deux côtés à n : une table d'association",
     quand: "Les deux maximums à n",
     quoi: "L'association devient une table à part. Sa clé primaire est composée des deux clés étrangères, et elle reçoit les propriétés portées par l'association.",
   },
   {
     id: "r4",
-    nom: "Règle 4 — les propriétés de l'association suivent",
+    nom: "Règle 4, les propriétés de l'association suivent",
     quand: "L'association porte des propriétés",
     quoi: "Elles vont dans la table d'association si elle existe, sinon dans la table qui reçoit la clé étrangère.",
   },
@@ -314,14 +314,14 @@ export function PassageMcdMld() {
           <p className="text-xs font-bold">ELEVE</p>
         </div>
         <span className="font-mono text-xs font-bold text-primary">{c1}</span>
-        <span className="text-muted-foreground">—</span>
+        <span className="text-muted-foreground">-</span>
         <div className="rounded-lg border-2 border-amber-500 bg-amber-500/10 px-3 py-2 text-center">
           <p className="text-[11px] font-bold">INSCRIRE</p>
           {prop ? (
             <p className="font-mono text-[9px] text-muted-foreground">DateInscription</p>
           ) : null}
         </div>
-        <span className="text-muted-foreground">—</span>
+        <span className="text-muted-foreground">-</span>
         <span className="font-mono text-xs font-bold text-primary">{c2}</span>
         <div className="rounded-lg border-2 border-blue-500 bg-blue-500/10 px-3 py-2">
           <p className="text-xs font-bold">CLASSE</p>
@@ -370,8 +370,8 @@ export function PassageMcdMld() {
         label="1. Quelle règle s'applique ?"
         value={regle ?? ""}
         options={[
-          { value: "r2", label: "Règle 2 — la clé migre" },
-          { value: "r3", label: "Règle 3 — table d'association" },
+          { value: "r2", label: "Règle 2, la clé migre" },
+          { value: "r3", label: "Règle 3, table d'association" },
         ]}
         onChange={setRegle}
       />
@@ -387,7 +387,7 @@ export function PassageMcdMld() {
           <p className="text-[11px] text-rose-600">
             Non. Regarde les <strong>maximums</strong> : {max1} et {max2}.{" "}
             {plusieursAPlusieurs ? "Deux n : règle 3." : "Au moins un 1 : règle 2."} Les minimums, 0
-            ou 1, ne décident jamais de la règle — ils décident seulement si la clé étrangère pourra
+            ou 1, ne décident jamais de la règle, ils décident seulement si la clé étrangère pourra
             être vide.
           </p>
         )
@@ -462,7 +462,7 @@ export function PassageMcdMld() {
       <div className="space-y-1 rounded-lg border border-border bg-background p-3">
         {REGLES.map((r) => (
           <p key={r.id} className="text-[11px] text-muted-foreground">
-            <span className="font-semibold text-foreground">{r.nom} </span>({r.quand}) — {r.quoi}
+            <span className="font-semibold text-foreground">{r.nom} </span>({r.quand}), {r.quoi}
           </p>
         ))}
       </div>
@@ -471,7 +471,7 @@ export function PassageMcdMld() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 14 — Normaliser un MCD                                     */
+/* Chapitre 14, Normaliser un MCD                                     */
 /* ------------------------------------------------------------------ */
 
 const MCD_DEFECTUEUX = [

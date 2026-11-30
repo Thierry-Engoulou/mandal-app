@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/correction")({
   component: avecGardeMajorite(CorrectionPage),
   head: () => ({
     meta: [
-      { title: "Corriger ma copie — Mandal IA" },
+      { title: "Corriger ma copie, Mandal IA" },
       {
         name: "description",
         content: "Envoyez la photo ou le scan de votre copie : Mandal IA la corrige.",
@@ -181,7 +181,7 @@ function CorrectionPage() {
               onChange={(e) => setMatiere(e.target.value)}
               className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm"
             >
-              <option value="">— Choisir —</option>
+              <option value="">Choisir…</option>
               {MATIERES.map((m) => (
                 <option key={m} value={m}>
                   {m}
@@ -197,7 +197,7 @@ function CorrectionPage() {
               onChange={(e) => setSujetTexte(e.target.value)}
               rows={2}
               maxLength={4000}
-              placeholder="Ex. : Exercice 2 — Résoudre l'équation 2x² − 3x + 1 = 0"
+              placeholder="Ex. : Exercice 2, Résoudre l'équation 2x² − 3x + 1 = 0"
               className="w-full resize-y rounded-xl border border-border bg-background p-3 text-sm"
             />
           </div>
@@ -421,7 +421,7 @@ function HistoryItem({
           />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-foreground">
-              {matiere || "Copie"} — {new Date(date).toLocaleDateString("fr-FR")}
+              {matiere || "Copie"}, {new Date(date).toLocaleDateString("fr-FR")}
             </p>
             {note ? <p className="truncate text-xs text-muted-foreground">{note}</p> : null}
           </div>

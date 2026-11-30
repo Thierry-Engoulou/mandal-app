@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 import { JeuClassement } from "./info1-jeux";
 
-/** Informatique 1ère A, C et D — chapitres 4 à 7 : maintenance, pannes, virus, optimisation. */
+/** Informatique 1ère A, C et D, chapitres 4 à 7 : maintenance, pannes, virus, optimisation. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — Corrective ou préventive ?                             */
+/* Chapitre 4, Corrective ou préventive ?                             */
 /* ------------------------------------------------------------------ */
 
 export function TypesMaintenance() {
@@ -70,7 +70,7 @@ export function TypesMaintenance() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — L'arbre de la maintenance à compléter                  */
+/* Chapitre 4, L'arbre de la maintenance à compléter                  */
 /* ------------------------------------------------------------------ */
 
 const ETIQUETTES = [
@@ -237,9 +237,9 @@ export function ArbreMaintenance() {
       {complet && bons === 5 ? (
         <Verdict tone="ok">
           L&apos;arbre est juste. Retiens la frontière la plus confondue : la{" "}
-          <strong>conditionnelle</strong> réagit à un seuil franchi — « le disque dépasse 90 % » —
-          tandis que la <strong>prévisionnelle</strong> extrapole une tendance pour prévoir la date
-          — « il perd deux secteurs par semaine, il sera mort en avril ».
+          <strong>conditionnelle</strong> réagit à un seuil franchi, « le disque dépasse 90 % »,
+          tandis que la <strong>prévisionnelle</strong> extrapole une tendance pour prévoir la date,
+          « il perd deux secteurs par semaine, il sera mort en avril ».
         </Verdict>
       ) : complet ? (
         <Verdict tone="bad">
@@ -258,7 +258,7 @@ export function ArbreMaintenance() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 4 — La maintenance logicielle                              */
+/* Chapitre 4, La maintenance logicielle                              */
 /* ------------------------------------------------------------------ */
 
 export function MaintenanceLogicielle() {
@@ -321,7 +321,7 @@ export function MaintenanceLogicielle() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 5 — Protéger une salle informatique                        */
+/* Chapitre 5, Protéger une salle informatique                        */
 /* ------------------------------------------------------------------ */
 
 type Protection = "rien" | "regulateur" | "parasurtenseur" | "onduleur";
@@ -501,7 +501,7 @@ export function ProtectionElectrique() {
         })}
 
         <text x={24} y={152} fontSize={10} fill={PALETTE.slate}>
-          {p.label} — {p.role}
+          {p.label}, {p.role}
         </text>
         <text
           x={24}
@@ -539,7 +539,7 @@ export function ProtectionElectrique() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 5 — Diagnostiquer une panne                                */
+/* Chapitre 5, Diagnostiquer une panne                                */
 /* ------------------------------------------------------------------ */
 
 type VerifId =
@@ -693,7 +693,7 @@ export function DiagnosticPanne() {
 
       <div className="space-y-1.5">
         <p className="text-xs font-medium text-muted-foreground">
-          Tes vérifications — chacune compte, cherche la plus rapide d&apos;abord
+          Tes vérifications, chacune compte, cherche la plus rapide d&apos;abord
         </p>
         <div className="flex flex-wrap gap-1.5">
           {VERIFS.map((v) => (
@@ -720,7 +720,7 @@ export function DiagnosticPanne() {
             const res = m.resultats[v];
             return (
               <p key={v} className="text-xs">
-                <span className="font-semibold">{lib} — </span>
+                <span className="font-semibold">{lib}, </span>
                 {res ?? "Rien d'anormal de ce côté."}
               </p>
             );
@@ -763,7 +763,7 @@ export function DiagnosticPanne() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 5 — La boîte à outils                                      */
+/* Chapitre 5, La boîte à outils                                      */
 /* ------------------------------------------------------------------ */
 
 type OutilId =
@@ -856,7 +856,7 @@ export function BoiteOutils() {
     <div className="space-y-3">
       <div className="space-y-1.5">
         <p className="text-xs font-medium text-muted-foreground">
-          Outils matériels — clique pour les mettre dans la sacoche
+          Outils matériels, clique pour les mettre dans la sacoche
         </p>
         <div className="flex flex-wrap gap-1.5">
           {OUTILS.filter((o) => o.genre === "materiel").map((o) => (
@@ -932,7 +932,7 @@ export function BoiteOutils() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — Reconnaître les types de virus                         */
+/* Chapitre 6, Reconnaître les types de virus                         */
 /* ------------------------------------------------------------------ */
 
 export function TypesVirus() {
@@ -994,7 +994,7 @@ export function TypesVirus() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — La machine est-elle infectée ?                         */
+/* Chapitre 6, La machine est-elle infectée ?                         */
 /* ------------------------------------------------------------------ */
 
 export function MachineInfectee() {
@@ -1054,7 +1054,7 @@ export function MachineInfectee() {
             "Le document Word du devoir ne s'ouvre plus et affiche des caractères illisibles.",
           bonne: "autre",
           pourquoi:
-            "Un seul fichier abîmé est le plus souvent un fichier corrompu — clé retirée pendant l'écriture, coupure de courant. Un virus s'attaque rarement à un seul document.",
+            "Un seul fichier abîmé est le plus souvent un fichier corrompu, clé retirée pendant l'écriture, coupure de courant. Un virus s'attaque rarement à un seul document.",
         },
       ]}
     />
@@ -1062,7 +1062,7 @@ export function MachineInfectee() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — Analyser et nettoyer                                   */
+/* Chapitre 6, Analyser et nettoyer                                   */
 /* ------------------------------------------------------------------ */
 
 type Decision = "attente" | "reparer" | "supprimer" | "quarantaine" | "ignorer";
@@ -1279,7 +1279,7 @@ export function ScanAntivirus() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Défragmenter un disque                                 */
+/* Chapitre 7, Défragmenter un disque                                 */
 /* ------------------------------------------------------------------ */
 
 const NB_BLOCS = 48;
@@ -1441,7 +1441,7 @@ export function Defragmentation() {
 
       {ssd ? (
         <Verdict tone="warn">
-          Sur un SSD, le bouton est désactivé — comme le font les systèmes récents. Regarde le temps
+          Sur un SSD, le bouton est désactivé, comme le font les systèmes récents. Regarde le temps
           de lecture : il ne bouge pas, quelle que soit la fragmentation, parce qu&apos;un SSD
           n&apos;a pas de tête de lecture à déplacer et accède partout à la même vitesse.
           Défragmenter ne gagnerait rien et userait sa mémoire pour rien.
@@ -1464,7 +1464,7 @@ export function Defragmentation() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Partitionner un disque                                 */
+/* Chapitre 7, Partitionner un disque                                 */
 /* ------------------------------------------------------------------ */
 
 type Scenario = "reinstall" | "virus" | "panne";
@@ -1493,7 +1493,7 @@ export function Partitionnement() {
       : sc === "virus"
         ? ou === "C"
           ? "Le virus a chiffré le contenu de C:, où se trouvaient tes documents. Ils sont inaccessibles."
-          : "Ce virus-là ne s'est attaqué qu'au volume système. Tes documents sur D: ont échappé — mais ce n'est pas une règle : beaucoup de rançongiciels parcourent tous les volumes."
+          : "Ce virus-là ne s'est attaqué qu'au volume système. Tes documents sur D: ont échappé, mais ce n'est pas une règle : beaucoup de rançongiciels parcourent tous les volumes."
         : "Le disque est mort physiquement. C: et D: étaient deux parties du MÊME disque : les deux disparaissent ensemble. Une partition n'est pas une sauvegarde.";
 
   return (
@@ -1539,7 +1539,7 @@ export function Partitionnement() {
           C:
         </text>
         <text x={20 + largC / 2} y={72} textAnchor="middle" fontSize={9} fill="#1e40af">
-          {tailleC} Go — système
+          {tailleC} Go, système
         </text>
         <text
           x={20 + largC + (larg - largC) / 2}
@@ -1558,7 +1558,7 @@ export function Partitionnement() {
           fontSize={9}
           fill="#166534"
         >
-          {tailleD} Go — données
+          {tailleD} Go, données
         </text>
 
         <text x={20} y={104} fontSize={10} fill={PALETTE.slate}>
@@ -1627,7 +1627,7 @@ export function Partitionnement() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Rendre sa vitesse à une machine                        */
+/* Chapitre 7, Rendre sa vitesse à une machine                        */
 /* ------------------------------------------------------------------ */
 
 type OpId = "temp" | "cache" | "corbeille" | "desinstall" | "demarrage" | "antivirus" | "defrag";
@@ -1715,7 +1715,7 @@ export function NettoyageDisque() {
       <Board width={W} height={H}>
         <rect width={W} height={H} fill="#ffffff" />
         <text x={20} y={24} fontSize={11} fontWeight={700} fill={PALETTE.ink}>
-          Disque dur — {fmt(occupe, 0)} Go occupés sur {capacite}
+          Disque dur, {fmt(occupe, 0)} Go occupés sur {capacite}
         </text>
 
         <rect
@@ -1804,7 +1804,7 @@ export function NettoyageDisque() {
       ) : demarrage <= 30 ? (
         <Verdict tone="ok">
           {demarrage} secondes au démarrage : objectif atteint. Remarque lequel des boutons a fait
-          la vraie différence — désactiver les programmes au démarrage ne libère pas un seul
+          la vraie différence, désactiver les programmes au démarrage ne libère pas un seul
           gigaoctet, et c&apos;est pourtant lui qui a le plus accéléré la machine.
         </Verdict>
       ) : (
@@ -1819,7 +1819,7 @@ export function NettoyageDisque() {
         <div className="space-y-1 rounded-lg border border-border bg-background p-3">
           {OPERATIONS.filter((o) => faites.includes(o.id)).map((o) => (
             <p key={o.id} className="text-[11px] text-muted-foreground">
-              <span className="font-semibold text-foreground">{o.label} — </span>
+              <span className="font-semibold text-foreground">{o.label}, </span>
               {o.note}
             </p>
           ))}

@@ -8,7 +8,7 @@ export const CURATED_COURSES_DETAILS: Record<string, ProgrammeDetailResponse> = 
   "curated-bac-maths": {
     programme: {
       id: "curated-bac-maths",
-      titre: "Mathématiques Générales — Terminale C & D",
+      titre: "Mathématiques Générales, Terminale C & D",
       description:
         "Analyse réelle, limites & continuité, dérivabilité, primitives & intégrales, fonctions exponentielles et logarithmiques, suites numériques, nombres complexes, probabilités et géométrie spatiale.",
       matiereNom: "Mathématiques",
@@ -171,7 +171,7 @@ $$\\int_a^b u'(x) v(x) dx = [u(x)v(x)]_a^b - \\int_a^b u(x) v'(x) dx$$
   "curated-bac-physique": {
     programme: {
       id: "curated-bac-physique",
-      titre: "Physique Générale — Terminale C, D & TI",
+      titre: "Physique Générale, Terminale C, D & TI",
       description:
         "Cinématique et dynamique newtonienne, mouvement dans un champ uniforme, oscillateurs mécaniques, circuits RLC en régime sinusoïdal forcé, résonance, optique ondulatoire et interférences.",
       matiereNom: "Physique-Chimie",
@@ -259,7 +259,7 @@ $$\\omega_0 = \\frac{1}{\\sqrt{LC}} \\quad \\text{ou} \\quad f_0 = \\frac{1}{2\\
   "curated-prob-maths": {
     programme: {
       id: "curated-prob-maths",
-      titre: "Mathématiques Générales — Première C & D",
+      titre: "Mathématiques Générales, Première C & D",
       description:
         "Polynômes du second degré, barycentres, produit scalaire, trigonométrie, dérivation et études de fonctions rationnelles.",
       matiereNom: "Mathématiques",
@@ -298,7 +298,7 @@ Le discriminant est donné par : $\\Delta = b^2 - 4ac$.
   "curated-bepc-maths": {
     programme: {
       id: "curated-bepc-maths",
-      titre: "Mathématiques — Classe de 3ème / BEPC",
+      titre: "Mathématiques, Classe de 3ème / BEPC",
       description:
         "Calcul numérique, théorème de Thalès, trigonométrie dans le triangle rectangle, équations et inéquations du premier degré, géométrie dans l'espace.",
       matiereNom: "Mathématiques",

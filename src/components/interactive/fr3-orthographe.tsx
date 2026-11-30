@@ -3,7 +3,7 @@ import { PALETTE, Choice, Ctrl, Verdict } from "./controls";
 import { Citation, JeuTri, type ItemTri } from "./philo-noyau";
 import { Transformer, type Transformation } from "./fr3-noyau";
 
-/** Français 3ème — chapitres 11 et 12 : homophones lexicaux et conditionnel. */
+/** Français 3ème, chapitres 11 et 12 : homophones lexicaux et conditionnel. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Le mot qui convient                                              */
@@ -75,7 +75,7 @@ const TROUS: ReadonlyArray<TrouHomophone> = [
     bon: "ver",
     nature: "nom",
     pourquoi:
-      "Un article, donc un nom ; et il s'agit de l'animal. La famille le confirme : vermine, vermisseau — un seul r, pas de d, pas de s.",
+      "Un article, donc un nom ; et il s'agit de l'animal. La famille le confirme : vermine, vermisseau, un seul r, pas de d, pas de s.",
   },
   {
     id: "h4",
@@ -310,12 +310,12 @@ const TROUS: ReadonlyArray<TrouHomophone> = [
 
 const TROU_VIDE: TrouHomophone = {
   id: "",
-  avant: "—",
-  apres: "—",
+  avant: "-",
+  apres: "-",
   candidats: [],
   bon: "",
   nature: "nom",
-  pourquoi: "—",
+  pourquoi: "-",
 };
 
 export function HomophoneContexte() {
@@ -448,7 +448,7 @@ const FAMILLES_MOTS: ReadonlyArray<Transformation> = [
     depart: "ver… (la couleur)",
     attendues: ["verdir", "verdure", "verdâtre", "verdoyant", "verdoyer"],
     explication:
-      "VERDIR, VERDURE, VERDÂTRE. Le d muet de « vert » se réveille dans sa famille — et il prouve du même coup que ce n'est ni « verre », ni « vers », ni « ver ».",
+      "VERDIR, VERDURE, VERDÂTRE. Le d muet de « vert » se réveille dans sa famille, et il prouve du même coup que ce n'est ni « verre », ni « vers », ni « ver ».",
     aide: "Pense à ce que fait une plante au début de la saison des pluies.",
   },
   {
@@ -470,7 +470,7 @@ const FAMILLES_MOTS: ReadonlyArray<Transformation> = [
       {
         quand: /courette|courtisan/i,
         message:
-          "Attention, courette et courtisan sont la famille de LA COUR — l'espace d'une école ou d'un palais, pas le cours d'eau.",
+          "Attention, courette et courtisan sont la famille de LA COUR, l'espace d'une école ou d'un palais, pas le cours d'eau.",
       },
     ],
   },
@@ -541,7 +541,7 @@ const FAMILLES_MOTS: ReadonlyArray<Transformation> = [
     depart: "voi… (celle qui chante)",
     attendues: ["vocal", "vocale", "vocalise", "vocalique"],
     explication:
-      "VOCAL, VOCALISE. Le x de « voix » est l'héritier d'un c latin — et c'est pourquoi il ne s'écrit pas comme « la voie », de la famille de CONVOI.",
+      "VOCAL, VOCALISE. Le x de « voix » est l'héritier d'un c latin, et c'est pourquoi il ne s'écrit pas comme « la voie », de la famille de CONVOI.",
   },
   {
     id: "f13",
@@ -588,7 +588,7 @@ const FAMILLES_MOTS: ReadonlyArray<Transformation> = [
     depart: "cham…",
     attendues: ["champêtre", "champignon", "champagne"],
     explication:
-      "CHAMPÊTRE. Le p se réveille, et il distingue le champ du « chant » que l'on chante — lequel donne CHANTER.",
+      "CHAMPÊTRE. Le p se réveille, et il distingue le champ du « chant » que l'on chante, lequel donne CHANTER.",
   },
 ];
 
@@ -600,7 +600,7 @@ export function FamilleDeMots() {
       conclusion={
         <Citation auteur="la liste à garder">
           Note les mots qui t'ont résisté : ce sont les tiens, et ce sont ceux qu'il faudra relire
-          la veille de l'examen. Pour un adjectif, essaie d'abord le féminin — « bavard, bavarde » —
+          la veille de l'examen. Pour un adjectif, essaie d'abord le féminin, « bavard, bavarde »,
           c'est le test le plus court de tous.
         </Citation>
       }
@@ -857,7 +857,7 @@ const DICTEES: ReadonlyArray<TexteDicte> = [
 
 const DICTEE_VIDE: TexteDicte = {
   id: "",
-  titre: "—",
+  titre: "-",
   avant: "",
   mots: [],
   liaisons: [],
@@ -887,8 +887,8 @@ export function DicteeHomophones() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        Un texte, ses homophones surlignés. Pour chacun, dis s'il est juste ou s'il faut le corriger
-        — et clique dessus pour que la simulation te propose le test qui convient.
+        Un texte, ses homophones surlignés. Pour chacun, dis s'il est juste ou s'il faut le
+        corriger, et clique dessus pour que la simulation te propose le test qui convient.
       </p>
 
       <div className="rounded-lg border border-border bg-background p-3">
@@ -930,7 +930,7 @@ export function DicteeHomophones() {
         {ouvert !== null && d.mots[ouvert] ? (
           <div className="mt-3 rounded-md border border-border/60 p-2.5">
             <p className="text-xs font-semibold text-foreground">
-              « {d.mots[ouvert]?.ecrit ?? ""} » — le test
+              « {d.mots[ouvert]?.ecrit ?? ""} » Le test
             </p>
             <p className="mt-1 text-xs text-muted-foreground">{d.mots[ouvert]?.test ?? ""}</p>
             <div className="mt-2 flex gap-2">
@@ -972,7 +972,7 @@ export function DicteeHomophones() {
         <p className="mt-3 text-[11px] text-muted-foreground">
           {traites} / {d.mots.length} mots jugés
           {traites > 0
-            ? ` — ${bons} jugement${bons > 1 ? "s" : ""} exact${bons > 1 ? "s" : ""}`
+            ? `, ${bons} jugement${bons > 1 ? "s" : ""} exact${bons > 1 ? "s" : ""}`
             : ""}
           {traites === d.mots.length
             ? `. Ce texte contenait ${fautes} faute${fautes > 1 ? "s" : ""}.`
@@ -995,7 +995,7 @@ export function DicteeHomophones() {
       <Citation auteur="la proportion d'une vraie copie">
         Environ une faute sur deux mots à risque : c'est ce que trouve un correcteur dans une copie
         moyenne. Et chacune se corrigeait par un test de trois secondes. Tes cinq dernières minutes
-        de relecture valent donc cent tests — fais-les.
+        de relecture valent donc cent tests, fais-les.
       </Citation>
     </div>
   );
@@ -1207,12 +1207,12 @@ const PHRASES_FC: ReadonlyArray<PhraseFC> = [
 
 const PHRASE_FC_VIDE: PhraseFC = {
   id: "",
-  avant: "—",
-  apres: "—",
-  radical: "—",
+  avant: "-",
+  apres: "-",
+  radical: "-",
   futur: true,
-  testIl: "—",
-  pourquoi: "—",
+  testIl: "-",
+  pourquoi: "-",
 };
 
 export function FuturOuConditionnel() {
@@ -1316,7 +1316,7 @@ export function FuturOuConditionnel() {
       {sansTest > 0 ? (
         <p className="text-[11px] text-muted-foreground">
           Réponses données sans le test : {sansTest}. Trois secondes de test évitent la faute la
-          plus fréquente de tout le français écrit — chez les élèves comme chez les adultes.
+          plus fréquente de tout le français écrit, chez les élèves comme chez les adultes.
         </p>
       ) : null}
 
@@ -1470,8 +1470,8 @@ export function ValeursConditionnel() {
       conclusion={
         <Citation auteur="une nuance à connaître pour lire la presse">
           Quand vous entendez un conditionnel dans un bulletin d'information, le journaliste vous
-          avertit qu'il n'a pas vérifié. C'est un usage professionnel, précis et honnête — et le
-          jour où il écrira « l'accident A FAIT trois blessés », c'est qu'il aura vérifié.
+          avertit qu'il n'a pas vérifié. C'est un usage professionnel, précis et honnête, et le jour
+          où il écrira « l'accident A FAIT trois blessés », c'est qu'il aura vérifié.
         </Citation>
       }
     />
@@ -1516,11 +1516,11 @@ const SYSTEMES: ReadonlyArray<Systeme> = [
 ];
 
 const SYSTEME_DEFAUT: Systeme = {
-  nom: "—",
-  si: "—",
-  principale: "—",
-  exemple: "—",
-  creux: "—",
+  nom: "-",
+  si: "-",
+  principale: "-",
+  exemple: "-",
+  creux: "-",
 };
 
 type ExoSi = {
@@ -1609,7 +1609,7 @@ const EXOS_SI: ReadonlyArray<ExoSi> = [
     systeme: "interrogation indirecte",
     piege: true,
     explication:
-      "Test : « dis-moi oui ou non tu peux venir » a du sens. Interrogation indirecte, conditionnel autorisé — et il apporte ici la nuance de politesse.",
+      "Test : « dis-moi oui ou non tu peux venir » a du sens. Interrogation indirecte, conditionnel autorisé, et il apporte ici la nuance de politesse.",
   },
   {
     id: "s9",
@@ -1646,7 +1646,7 @@ const EXOS_SI: ReadonlyArray<ExoSi> = [
     systeme: "interrogation indirecte",
     piege: true,
     explication:
-      "Interrogation indirecte — « il ignore oui ou non le camion passera » — donc le futur y est permis, alors qu'après un « si » de condition il serait impossible.",
+      "Interrogation indirecte, « il ignore oui ou non le camion passera » Donc le futur y est permis, alors qu'après un « si » de condition il serait impossible.",
   },
   {
     id: "s13",
@@ -1665,7 +1665,7 @@ const EXOS_SI: ReadonlyArray<ExoSi> = [
     systeme: "autre tournure",
     piege: true,
     explication:
-      "« Au cas où » appelle régulièrement le conditionnel — c'est la seule tournure d'hypothèse qui le fasse. Note aussi l'élision : on écrit « s'il », jamais « si il ».",
+      "« Au cas où » appelle régulièrement le conditionnel, c'est la seule tournure d'hypothèse qui le fasse. Note aussi l'élision : on écrit « s'il », jamais « si il ».",
   },
   {
     id: "s15",
@@ -1709,12 +1709,12 @@ const EXOS_SI: ReadonlyArray<ExoSi> = [
 
 const EXO_SI_VIDE: ExoSi = {
   id: "",
-  consigne: "—",
-  phrase: "—",
-  attendu: "—",
-  systeme: "—",
+  consigne: "-",
+  phrase: "-",
+  attendu: "-",
+  systeme: "-",
   piege: false,
-  explication: "—",
+  explication: "-",
 };
 
 export function SystemeHypothetique() {
@@ -1786,7 +1786,7 @@ export function SystemeHypothetique() {
 
       <div className="rounded-lg border border-border bg-background p-3">
         <p className="text-xs font-semibold text-foreground">
-          Phrase {i + 1} / {EXOS_SI.length} — {e.consigne}
+          Phrase {i + 1} / {EXOS_SI.length}, {e.consigne}
         </p>
         <p className="mt-1 text-base text-foreground">{e.phrase}</p>
         {e.piege ? (

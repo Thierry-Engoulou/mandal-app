@@ -5,7 +5,7 @@ import { SITE_INFO } from "@/lib/site-info";
 export const Route = createFileRoute("/conditions-utilisation")({
   head: () => ({
     meta: [
-      { title: "Conditions d'utilisation — M'ANDAL" },
+      { title: "Conditions d'utilisation, M'ANDAL" },
       { name: "description", content: "Les règles d'utilisation de la plateforme M'ANDAL." },
     ],
   }),

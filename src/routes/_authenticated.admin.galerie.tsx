@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/admin/galerie")({
   component: AdminGaleriePage,
   head: () => ({
     meta: [
-      { title: "Galerie photos — Administration M'Andal" },
+      { title: "Galerie photos, Administration M'Andal" },
       { name: "robots", content: "noindex" },
     ],
   }),

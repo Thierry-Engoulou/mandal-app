@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict } from "./controls";
 import { JeuClassement } from "./info1-jeux";
 
-/** Informatique 1ère A, C et D — chapitre 12 : procédures, fonctions, récursivité. */
+/** Informatique 1ère A, C et D, chapitre 12 : procédures, fonctions, récursivité. */
 
 function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Procédure ou fonction ?                               */
+/* Chapitre 12, Procédure ou fonction ?                               */
 /* ------------------------------------------------------------------ */
 
 export function FonctionProcedure() {
@@ -82,7 +82,7 @@ export function FonctionProcedure() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — Passer des paramètres                                 */
+/* Chapitre 12, Passer des paramètres                                 */
 /* ------------------------------------------------------------------ */
 
 type TypeParam = "chaine" | "reel";
@@ -129,7 +129,7 @@ export function ProcedureParametres() {
         <rect width={W} height={H} fill="#ffffff" />
 
         <text x={14} y={22} fontSize={10} fill={PALETTE.slate}>
-          La déclaration — ses paramètres sont dits FORMELS : ce sont des noms, pas des valeurs.
+          La déclaration, ses paramètres sont dits FORMELS : ce sont des noms, pas des valeurs.
         </text>
         <rect x={14} y={30} width={412} height={26} rx={4} fill="#dbeafe" />
         <text x={24} y={47} fontSize={11} fontFamily="monospace" fontWeight={700} fill="#1e3a8a">
@@ -138,7 +138,7 @@ export function ProcedureParametres() {
         </text>
 
         <text x={14} y={82} fontSize={10} fill={PALETTE.slate}>
-          Ton appel — ses paramètres sont dits EFFECTIFS : ce sont de vraies valeurs.
+          Ton appel, ses paramètres sont dits EFFECTIFS : ce sont de vraies valeurs.
         </text>
         <rect x={14} y={90} width={412} height={26} rx={4} fill={valide ? "#dcfce7" : "#fee2e2"} />
         <text
@@ -180,7 +180,7 @@ export function ProcedureParametres() {
         <rect x={14} y={132} width={412} height={82} rx={6} fill="#0f172a" />
         {!lance ? (
           <text x={220} y={178} textAnchor="middle" fontSize={11} fill="#64748b">
-            écran — clique sur Exécuter l&apos;appel
+            écran, clique sur Exécuter l&apos;appel
           </text>
         ) : !valide ? (
           <>
@@ -268,7 +268,7 @@ export function ProcedureParametres() {
       ) : (
         <Verdict tone="ok">
           L&apos;appel passe. À l&apos;entrée de la procédure, {f1.nom} vaut {a1.texte} et {f2.nom}{" "}
-          vaut {a2.texte} ; à la sortie, les deux disparaissent — ce sont des paramètres, et ils
+          vaut {a2.texte} ; à la sortie, les deux disparaissent, ce sont des paramètres, et ils
           n&apos;existent que pendant l&apos;exécution, comme les variables locales.
         </Verdict>
       )}
@@ -277,8 +277,8 @@ export function ProcedureParametres() {
         <p className="text-xs font-semibold">Une variable locale, en une phrase</p>
         <p className="text-[11px] text-muted-foreground">
           Une variable déclarée à l&apos;intérieur d&apos;un sous-programme naît à l&apos;entrée et
-          meurt à la sortie. Le programme principal ne la voit pas — et c&apos;est heureux : un
-          autre <code>i</code> ailleurs n&apos;entre pas en conflit avec celui-ci.
+          meurt à la sortie. Le programme principal ne la voit pas, et c&apos;est heureux : un autre{" "}
+          <code>i</code> ailleurs n&apos;entre pas en conflit avec celui-ci.
         </p>
       </div>
     </div>
@@ -286,7 +286,7 @@ export function ProcedureParametres() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 12 — La récursivité                                        */
+/* Chapitre 12, La récursivité                                        */
 /* ------------------------------------------------------------------ */
 
 type Recursive = "factorielle" | "somme" | "fibonacci";
@@ -500,9 +500,9 @@ export function Recursivite() {
         </Verdict>
       ) : (
         <Verdict tone="ok">
-          Fibonacci appelle deux fois par niveau — la vraie pile est donc un arbre, et non la
-          colonne simplifiée dessinée ici. C&apos;est pour cela que cette version devient très lente
-          dès n = 30 : elle recalcule mille fois les mêmes valeurs.
+          Fibonacci appelle deux fois par niveau, la vraie pile est donc un arbre, et non la colonne
+          simplifiée dessinée ici. C&apos;est pour cela que cette version devient très lente dès n =
+          30 : elle recalcule mille fois les mêmes valeurs.
         </Verdict>
       )}
 

@@ -11,7 +11,7 @@ import {
   type Question,
 } from "./philo-noyau";
 
-/** Philosophie Terminale C et D — chapitres 4 et 5 :
+/** Philosophie Terminale C et D, chapitres 4 et 5 :
  *  la conscience et l'inconscient, autrui et la morale. */
 
 /* ------------------------------------------------------------------ */
@@ -38,14 +38,14 @@ const SITUATIONS: ReadonlyArray<ItemTri> = [
     texte: "En plein exposé, je voulais dire « ouvrir la séance » et j'ai dit « clore la séance ».",
     bonne: "inconscient",
     pourquoi:
-      "Un lapsus. Pour Freud, ce n'est pas un hasard : un désir que je ne m'avoue pas — en finir avec cet exposé — a trouvé la parole.",
+      "Un lapsus. Pour Freud, ce n'est pas un hasard : un désir que je ne m'avoue pas (en finir avec cet exposé) a trouvé la parole.",
   },
   {
     id: "n4",
     texte: "Je conduis depuis vingt minutes et je ne me rappelle rien du trajet.",
     bonne: "psy",
     pourquoi:
-      "Attention au piège : c'est l'automatisme, et il relève de l'inconscient au sens COURANT — ce dont on n'a pas conscience. Rien n'y est refoulé, donc rien de freudien. On le classe comme un bas degré de conscience psychologique.",
+      "Attention au piège : c'est l'automatisme, et il relève de l'inconscient au sens COURANT, ce dont on n'a pas conscience. Rien n'y est refoulé, donc rien de freudien. On le classe comme un bas degré de conscience psychologique.",
   },
   {
     id: "n5",
@@ -94,7 +94,7 @@ const SITUATIONS: ReadonlyArray<ItemTri> = [
     texte: "Un enfant de quatre ans prend un fruit, voit le regard de sa mère, et le repose.",
     bonne: "morale",
     pourquoi:
-      "La conscience morale en train de se former — chez Freud, par intériorisation de l'interdit : c'est la naissance du surmoi.",
+      "La conscience morale en train de se former, chez Freud, par intériorisation de l'interdit : c'est la naissance du surmoi.",
   },
   {
     id: "n12",
@@ -102,7 +102,7 @@ const SITUATIONS: ReadonlyArray<ItemTri> = [
       "Je crois avoir choisi ce métier librement, et je découvre que c'était celui de mon père.",
     bonne: "inconscient",
     pourquoi:
-      "Le cas qui fait les bons sujets : ma décision avait des raisons que je ne connaissais pas. Spinoza dirait la même chose sans Freud — on se croit libre faute de connaître les causes.",
+      "Le cas qui fait les bons sujets : ma décision avait des raisons que je ne connaissais pas. Spinoza dirait la même chose sans Freud, on se croit libre faute de connaître les causes.",
   },
 ];
 
@@ -122,7 +122,7 @@ export function NotionsConscience() {
             Le critère qui tranche entre les deux consciences : la psychologique{" "}
             <strong>constate</strong> un fait, la morale <strong>juge</strong> une valeur. Et le
             critère qui tranche entre les deux sens d'« inconscient » : le sens courant désigne une
-            simple absence — l'automatisme, le sommeil —, le sens freudien désigne une instance{" "}
+            simple absence, l'automatisme, le sommeil, le sens freudien désigne une instance{" "}
             <strong>active</strong>, qui veut quelque chose et agit contre ma volonté déclarée.
           </>
         }
@@ -247,7 +247,7 @@ const DOUTE: ReadonlyArray<Etape> = [
           "Que je doute. Et si je doute, je pense ; et si je pense, je suis. Même trompé, il faut que je sois pour être trompé.",
         bonne: true,
         retour:
-          "Oui : le cogito. Et voyez l'élégance — plus le malin génie est puissant, plus il me faut exister pour être sa victime. Le doute se retourne en certitude.",
+          "Oui : le cogito. Et voyez l'élégance, plus le malin génie est puissant, plus il me faut exister pour être sa victime. Le doute se retourne en certitude.",
       },
       {
         texte: "Rien. Le doute est total, il faut s'arrêter là.",
@@ -293,7 +293,7 @@ export function DouteCartesien() {
           <div className="rounded-lg border border-primary/40 bg-primary/5 p-3 text-xs leading-relaxed">
             <p className="font-semibold text-foreground">« Je n'existe pas. »</p>
             <p className="mt-1 text-muted-foreground">
-              Qui vient de l'affirmer ? Pour nier mon existence, il faut que je la nie — donc que je
+              Qui vient de l'affirmer ? Pour nier mon existence, il faut que je la nie, donc que je
               pense, donc que je sois. La proposition se détruit en étant énoncée.
             </p>
             <p className="mt-1 text-muted-foreground">
@@ -302,9 +302,9 @@ export function DouteCartesien() {
             </p>
           </div>
           <Citation auteur="Descartes, Méditations métaphysiques">
-            Il faut enfin conclure, et tenir pour constant que cette proposition — je suis, j'existe
-            — est nécessairement vraie toutes les fois que je la prononce ou que je la conçois en
-            mon esprit.
+            Il faut enfin conclure, et tenir pour constant que cette proposition, je suis, j'existe,
+            est nécessairement vraie toutes les fois que je la prononce ou que je la conçois en mon
+            esprit.
           </Citation>
           <Verdict tone="warn">
             Une limite à connaître pour l'antithèse : le cogito établit qu'il y a de la pensée, non
@@ -324,39 +324,39 @@ export function DouteCartesien() {
 const TOPIQUES: ReadonlyArray<ItemTri> = [
   {
     id: "tp1",
-    texte: "Le conscient — ce dont je m'aperçois à l'instant.",
+    texte: "Le conscient, ce dont je m'aperçois à l'instant.",
     bonne: "t1",
     pourquoi: "Première topique, qui décrit des LIEUX psychiques selon leur accès à la conscience.",
   },
   {
     id: "tp2",
-    texte: "Le préconscient — ce dont je ne m'aperçois pas, mais que je peux rappeler à volonté.",
+    texte: "Le préconscient, ce dont je ne m'aperçois pas, mais que je peux rappeler à volonté.",
     bonne: "t1",
     pourquoi:
       "Première topique. C'est la pièce que les copies oublient le plus souvent, et elle est décisive : elle montre que tout ce qui n'est pas conscient n'est pas refoulé.",
   },
   {
     id: "tp3",
-    texte: "L'inconscient — ce qui a été refoulé et ne revient pas sur commande.",
+    texte: "L'inconscient, ce qui a été refoulé et ne revient pas sur commande.",
     bonne: "t1",
     pourquoi: "Première topique, et son objet propre.",
   },
   {
     id: "tp4",
-    texte: "Le ça — le réservoir des pulsions, qui ne connaît que le plaisir.",
+    texte: "Le ça, le réservoir des pulsions, qui ne connaît que le plaisir.",
     bonne: "t2",
     pourquoi:
       "Seconde topique, qui décrit des INSTANCES selon leur fonction, et non plus des lieux.",
   },
   {
     id: "tp5",
-    texte: "Le moi — qui compose avec le réel et arbitre les conflits.",
+    texte: "Le moi, qui compose avec le réel et arbitre les conflits.",
     bonne: "t2",
     pourquoi: "Seconde topique. Freud dit qu'il est « serviteur de trois maîtres ».",
   },
   {
     id: "tp6",
-    texte: "Le surmoi — les interdits intériorisés, qui jugent et punissent.",
+    texte: "Le surmoi, les interdits intériorisés, qui jugent et punissent.",
     bonne: "t2",
     pourquoi:
       "Seconde topique. Il se forme par intériorisation des interdits parentaux : c'est la version freudienne de la conscience morale.",
@@ -393,7 +393,7 @@ const INSTANCES: ReadonlyArray<Question> = [
         texte: "Le surmoi",
         bonne: true,
         retour:
-          "Oui, et il est en train de se former : l'interdit est encore extérieur — ce regard — et deviendra intérieur.",
+          "Oui, et il est en train de se former : l'interdit est encore extérieur (ce regard) et deviendra intérieur.",
       },
       { texte: "Le ça", bonne: false, retour: "Le ça voulait le fruit ; il vient d'être arrêté." },
       {
@@ -480,7 +480,7 @@ export function TopiquesFreud() {
   return (
     <div className="space-y-4">
       <JeuTri
-        consigne="Six éléments, deux topiques. Place chacun dans la bonne — et surtout, ne les mélange jamais dans une même phrase de copie : c'est l'erreur que les correcteurs repèrent immédiatement."
+        consigne="Six éléments, deux topiques. Place chacun dans la bonne, et surtout, ne les mélange jamais dans une même phrase de copie : c'est l'erreur que les correcteurs repèrent immédiatement."
         categories={[
           {
             value: "t1",
@@ -500,7 +500,7 @@ export function TopiquesFreud() {
         }
       />
       <div className="border-t border-border pt-3">
-        <p className="mb-2 text-xs font-semibold text-foreground">Second volet — qui a parlé ?</p>
+        <p className="mb-2 text-xs font-semibold text-foreground">Second volet, qui a parlé ?</p>
         <Qcm
           consigne="Cinq conduites et questions. Dis quelle instance agit, puis affronte les deux objections au programme."
           questions={INSTANCES}
@@ -530,8 +530,7 @@ const AUTRUI: ReadonlyArray<Question> = [
       "Un camarade entre dans la classe en silence et s'assoit au fond. Que fais-tu de ce signe ?",
     options: [
       {
-        texte:
-          "Je sens tout de suite qu'il va mal — je n'ai besoin d'aucun raisonnement pour cela.",
+        texte: "Je sens tout de suite qu'il va mal, je n'ai besoin d'aucun raisonnement pour cela.",
         bonne: true,
         retour:
           "C'est la voie de l'INTUITION, défendue par Bergson : une saisie immédiate, sans détour par le calcul. Elle est rapide, et elle est parfois juste.",
@@ -575,7 +574,7 @@ const AUTRUI: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Elle suppose qu'autrui soit comme moi. Dès qu'il diffère, elle le manque — et elle le manque d'autant plus sûrement qu'elle semble marcher.",
+          "Elle suppose qu'autrui soit comme moi. Dès qu'il diffère, elle le manque, et elle le manque d'autant plus sûrement qu'elle semble marcher.",
         bonne: true,
         retour:
           "Exactement, et c'est là que tout le chapitre se joue. L'analogie ne me fait pas connaître autrui : elle me renvoie mon propre portrait sous son nom.",
@@ -669,7 +668,7 @@ export function ConnaitreAutrui() {
           et inverifiable. L'<strong>analogie</strong> est raisonnée mais me renvoie mon propre
           portrait. Le <strong>dialogue</strong> est la seule voie où autrui parle, et il reste
           exposé au mensonge et au malentendu. Aucune ne donne une connaissance certaine : autrui
-          n'est pas un objet qu'on connaît, c'est quelqu'un qu'on rencontre — et c'est pourquoi
+          n'est pas un objet qu'on connaît, c'est quelqu'un qu'on rencontre, et c'est pourquoi
           Gabriel Marcel distingue le « tu » du « il ».
         </>
       }
@@ -777,13 +776,13 @@ export function EtatDeNature() {
         <Verdict tone="ok">
           Avec des vivres en abondance et de l'espace, <strong>Rousseau</strong> a raison : les
           naufragés s'évitent, s'aident à l'occasion, et nul n'a de raison d'attaquer. L'homme n'est
-          pas mauvais ici — et pourtant c'est le même homme que tout à l'heure.
+          pas mauvais ici, et pourtant c'est le même homme que tout à l'heure.
         </Verdict>
       ) : (
         <Verdict tone="warn">
           Zone intermédiaire : les deux descriptions tiennent à la fois, et c'est le point le plus
           intéressant du réglage. Pousse un seul curseur et tu feras basculer le groupe dans un camp
-          ou dans l'autre — sans avoir changé la nature de personne.
+          ou dans l'autre, sans avoir changé la nature de personne.
         </Verdict>
       )}
 
@@ -791,7 +790,7 @@ export function EtatDeNature() {
         Ni Hobbes ni Rousseau n'a observé un état de nature : tous deux construisent une hypothèse
         pour fonder une politique. Hobbes, qui a vécu la guerre civile anglaise, craint le désordre.
         Rousseau, qui voit la société de son temps, craint la corruption. Chacun bâtit l'homme dont
-        sa politique a besoin — et c'est ce renversement qui fait une bonne troisième partie.
+        sa politique a besoin, et c'est ce renversement qui fait une bonne troisième partie.
       </Citation>
     </div>
   );
@@ -815,7 +814,7 @@ const MAXIMES: ReadonlyArray<Maxime> = [
     id: "m1",
     texte: "« Je peux mentir quand cela m'arrange. »",
     universel:
-      "Tout le monde mentirait dès que cela l'arrange. Plus personne ne croirait personne. Il n'y aurait plus de parole à laquelle se fier — donc plus de mensonge possible, puisque mentir suppose qu'on soit cru.",
+      "Tout le monde mentirait dès que cela l'arrange. Plus personne ne croirait personne. Il n'y aurait plus de parole à laquelle se fier, donc plus de mensonge possible, puisque mentir suppose qu'on soit cru.",
     survit: false,
     verdict:
       "La maxime se détruit en s'universalisant. Elle n'a pas besoin d'être condamnée du dehors : elle supprime la condition de son propre succès.",
@@ -831,7 +830,7 @@ const MAXIMES: ReadonlyArray<Maxime> = [
     verdict:
       "C'est l'exemple de Kant lui-même, dans les Fondements de la métaphysique des mœurs. La fausse promesse universalisée abolit la promesse.",
     utilitaire:
-      "L'utilitariste objecterait : et si l'emprunt sauvait une vie et que le prêteur est riche ? Kant répond que l'acte serait alors bon par ses suites, non par son principe — et qu'on ne peut pas fonder une morale sur des suites qu'on ne maîtrise pas.",
+      "L'utilitariste objecterait : et si l'emprunt sauvait une vie et que le prêteur est riche ? Kant répond que l'acte serait alors bon par ses suites, non par son principe, et qu'on ne peut pas fonder une morale sur des suites qu'on ne maîtrise pas.",
   },
   {
     id: "m3",
@@ -842,7 +841,7 @@ const MAXIMES: ReadonlyArray<Maxime> = [
     verdict:
       "Même mécanisme : la maxime a besoin que les autres jouent honnêtement. Elle se nourrit de ce qu'elle détruit, et c'est à cela qu'on reconnaît une injustice.",
     utilitaire:
-      "Le calcul utilitariste hésite : un tricheur isolé ne nuit presque à personne. C'est pourquoi le test kantien est plus sûr — il juge le principe, pas le cas.",
+      "Le calcul utilitariste hésite : un tricheur isolé ne nuit presque à personne. C'est pourquoi le test kantien est plus sûr, il juge le principe, pas le cas.",
   },
   {
     id: "m4",
@@ -859,7 +858,7 @@ const MAXIMES: ReadonlyArray<Maxime> = [
     id: "m5",
     texte: "« Je peux ne jamais aider personne. »",
     universel:
-      "Personne n'aiderait personne. Le monde tiendrait — logiquement, rien ne s'effondre — mais je ne peux pas vouloir y vivre, car j'aurai moi-même besoin d'aide.",
+      "Personne n'aiderait personne. Le monde tiendrait, logiquement, rien ne s'effondre, mais je ne peux pas vouloir y vivre, car j'aurai moi-même besoin d'aide.",
     survit: false,
     verdict:
       "Cas plus subtil, et Kant le distingue : ici la maxime n'est pas contradictoire, elle est seulement impossible à vouloir. Kant appelle les premiers des devoirs stricts et ceux-ci des devoirs larges.",
@@ -870,7 +869,7 @@ const MAXIMES: ReadonlyArray<Maxime> = [
     id: "m6",
     texte: "« Je peux mentir à un assassin qui me demande où se cache sa victime. »",
     universel:
-      "Tout le monde mentirait aux assassins. La parole resterait fiable entre honnêtes gens — mais Kant, lui, répond que le devoir de vérité ne souffre aucune exception, car dès qu'on en admet une, chacun décidera des siennes.",
+      "Tout le monde mentirait aux assassins. La parole resterait fiable entre honnêtes gens, mais Kant, lui, répond que le devoir de vérité ne souffre aucune exception, car dès qu'on en admet une, chacun décidera des siennes.",
     survit: false,
     verdict:
       "Le cas célèbre, et il est embarrassant. Kant maintient l'interdiction du mensonge et affirme qu'on n'est pas responsable des suites quand on a dit le vrai.",
@@ -881,11 +880,11 @@ const MAXIMES: ReadonlyArray<Maxime> = [
 
 const MAXIME_VIDE: Maxime = {
   id: "",
-  texte: "—",
-  universel: "—",
+  texte: "-",
+  universel: "-",
   survit: false,
-  verdict: "—",
-  utilitaire: "—",
+  verdict: "-",
+  utilitaire: "-",
 };
 
 export function ImperatifCategorique() {
@@ -970,7 +969,7 @@ export function ImperatifCategorique() {
         Pour l'antithèse, garde la maxime 6 en réserve : <strong>Benjamin Constant</strong> a
         objecté à Kant qu'on ne peut pas livrer un innocent au nom de la véracité, et Kant a répondu
         par écrit en maintenant sa position. C'est l'un des rares endroits où un grand philosophe
-        paraît avoir tort à presque tout le monde — et c'est un excellent matériau de copie.
+        paraît avoir tort à presque tout le monde, et c'est un excellent matériau de copie.
       </p>
     </div>
   );

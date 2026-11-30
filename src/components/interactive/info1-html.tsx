@@ -125,7 +125,7 @@ export function analyserHtml(source: string): { arbre: Noeud[]; erreurs: Erreur[
         });
       } else if (haut.tag !== tag) {
         erreurs.push({
-          message: `Les balises se croisent : tu fermes </${tag}> alors que <${haut.tag}> est encore ouverte. Elles se ferment comme des parenthèses — la dernière ouverte est la première fermée.`,
+          message: `Les balises se croisent : tu fermes </${tag}> alors que <${haut.tag}> est encore ouverte. Elles se ferment comme des parenthèses, la dernière ouverte est la première fermée.`,
         });
         // on referme quand même pour continuer l'analyse
         const fini = pile.pop();

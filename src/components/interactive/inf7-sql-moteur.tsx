@@ -222,25 +222,25 @@ function verifier(base: Base, t: Table, ligne: Ligne, ignorer?: Ligne): string |
 
     if ((c.pk || c.notNull) && (v === null || v === "")) {
       return c.pk
-        ? `ERREUR 1048 — la colonne « ${c.nom} » est clé primaire : elle ne peut pas être vide.`
-        : `ERREUR 1048 — la colonne « ${c.nom} » est déclarée NOT NULL : elle ne peut pas être vide.`;
+        ? `ERREUR 1048, la colonne « ${c.nom} » est clé primaire : elle ne peut pas être vide.`
+        : `ERREUR 1048, la colonne « ${c.nom} » est déclarée NOT NULL : elle ne peut pas être vide.`;
     }
 
     if (c.pk && v !== null) {
       const double = t.lignes.some((l) => l !== ignorer && String(l[c.nom]) === String(v));
       if (double) {
-        return `ERREUR 1062 — doublon « ${String(v)} » pour la clé primaire ${c.nom}. Une clé primaire est unique.`;
+        return `ERREUR 1062, doublon « ${String(v)} » pour la clé primaire ${c.nom}. Une clé primaire est unique.`;
       }
     }
 
     if (c.fk && v !== null && v !== "") {
       const cible = trouver(base, c.fk.table);
       if (!cible) {
-        return `ERREUR 1452 — la table référencée ${c.fk.table} n'existe pas.`;
+        return `ERREUR 1452, la table référencée ${c.fk.table} n'existe pas.`;
       }
       const existe = cible.lignes.some((l) => String(l[c.fk?.col ?? ""]) === String(v));
       if (!existe) {
-        return `ERREUR 1452 — contrainte de clé étrangère : la valeur ${String(v)} de ${c.nom} n'existe pas dans ${c.fk.table}(${c.fk.col}).`;
+        return `ERREUR 1452, contrainte de clé étrangère : la valeur ${String(v)} de ${c.nom} n'existe pas dans ${c.fk.table}(${c.fk.col}).`;
       }
     }
 
@@ -249,13 +249,13 @@ function verifier(base: Base, t: Table, ligne: Ligne, ignorer?: Ligne): string |
         (c.check.min !== undefined && v < c.check.min) ||
         (c.check.max !== undefined && v > c.check.max)
       ) {
-        return `ERREUR 3819 — règle de validation violée sur ${c.nom} : ${c.check.texte}`;
+        return `ERREUR 3819, règle de validation violée sur ${c.nom} : ${c.check.texte}`;
       }
     }
 
     if (/^(INT|NUMBER|DECIMAL|FLOAT)/i.test(c.type) && v !== null && v !== "") {
       if (typeof v === "string" && Number.isNaN(Number(v.replace(",", ".")))) {
-        return `ERREUR 1366 — valeur « ${v} » incorrecte pour la colonne ${c.nom} de type ${c.type}.`;
+        return `ERREUR 1366, valeur « ${v} » incorrecte pour la colonne ${c.nom} de type ${c.type}.`;
       }
     }
   }
@@ -285,7 +285,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
   if (m) {
     const nom = m[1] ?? "";
     if (trouver(base, nom)) {
-      return { base, ok: false, message: `ERREUR 1050 — la table ${nom} existe déjà.` };
+      return { base, ok: false, message: `ERREUR 1050, la table ${nom} existe déjà.` };
     }
     const defs = decouperVirgules(m[2] ?? "");
     if (defs.some((d) => d === "")) {
@@ -293,7 +293,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
         base,
         ok: false,
         message:
-          "Erreur de syntaxe : une virgule n'est suivie de rien. C'est la virgule de trop après la dernière colonne — la faute la plus fréquente du CREATE TABLE.",
+          "Erreur de syntaxe : une virgule n'est suivie de rien. C'est la virgule de trop après la dernière colonne, la faute la plus fréquente du CREATE TABLE.",
       };
     }
     const cols: Col[] = [];
@@ -330,7 +330,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
         return {
           base,
           ok: false,
-          message: `ERREUR 1072 — la colonne ${p} de la clé primaire n'existe pas dans la table.`,
+          message: `ERREUR 1072, la colonne ${p} de la clé primaire n'existe pas dans la table.`,
         };
       }
       c.pk = true;
@@ -338,13 +338,13 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
     for (const f of fks) {
       const c = cols.find((x) => x.nom.toUpperCase() === f.col.toUpperCase());
       if (!c) {
-        return { base, ok: false, message: `ERREUR 1072 — la colonne ${f.col} n'existe pas.` };
+        return { base, ok: false, message: `ERREUR 1072, la colonne ${f.col} n'existe pas.` };
       }
       if (!trouver(base, f.table)) {
         return {
           base,
           ok: false,
-          message: `ERREUR 1824 — la table ${f.table} n'existe pas encore. Une table référencée doit être créée AVANT celle qui la référence.`,
+          message: `ERREUR 1824, la table ${f.table} n'existe pas encore. Une table référencée doit être créée AVANT celle qui la référence.`,
         };
       }
       c.fk = { table: f.table, col: f.cible };
@@ -355,7 +355,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
         base,
         ok: false,
         message:
-          "Table refusée : aucune clé primaire. Elle serait techniquement créée par MySQL, mais le programme et le correcteur l'exigent — sans clé primaire, rien n'empêche les doublons.",
+          "Table refusée : aucune clé primaire. Elle serait techniquement créée par MySQL, mais le programme et le correcteur l'exigent, sans clé primaire, rien n'empêche les doublons.",
       };
     }
 
@@ -368,7 +368,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
   if (m) {
     const nom = m[1] ?? "";
     const t = trouver(base, nom);
-    if (!t) return { base, ok: false, message: `ERREUR 1051 — table ${nom} inconnue.` };
+    if (!t) return { base, ok: false, message: `ERREUR 1051, table ${nom} inconnue.` };
     const dependante = base.find(
       (x) => x !== t && x.cols.some((c) => c.fk && c.fk.table.toUpperCase() === nom.toUpperCase()),
     );
@@ -376,13 +376,13 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
       return {
         base,
         ok: false,
-        message: `ERREUR 3730 — impossible de supprimer ${nom} : la table ${dependante.nom} la référence par une clé étrangère. Supprime d'abord ${dependante.nom}, ou sa contrainte.`,
+        message: `ERREUR 3730, impossible de supprimer ${nom} : la table ${dependante.nom} la référence par une clé étrangère. Supprime d'abord ${dependante.nom}, ou sa contrainte.`,
       };
     }
     return {
       base: base.filter((x) => x !== t),
       ok: true,
-      message: `Table ${nom} supprimée — structure et données. Rien ne se récupère.`,
+      message: `Table ${nom} supprimée, structure et données. Rien ne se récupère.`,
     };
   }
 
@@ -390,10 +390,10 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
   m = /^ALTER TABLE (\w+) ADD(?: COLUMN)? (\w+) ([A-Za-z]+(?:\s*\(\s*\d+\s*\))?)(.*)$/i.exec(sql);
   if (m) {
     const t = trouver(base, m[1] ?? "");
-    if (!t) return { base, ok: false, message: `ERREUR 1146 — table ${m[1]} inconnue.` };
+    if (!t) return { base, ok: false, message: `ERREUR 1146, table ${m[1]} inconnue.` };
     const nomCol = m[2] ?? "";
     if (t.cols.some((c) => c.nom.toUpperCase() === nomCol.toUpperCase())) {
-      return { base, ok: false, message: `ERREUR 1060 — la colonne ${nomCol} existe déjà.` };
+      return { base, ok: false, message: `ERREUR 1060, la colonne ${nomCol} existe déjà.` };
     }
     t.cols.push({ nom: nomCol, type: (m[3] ?? "").replace(/\s+/g, "") });
     t.lignes.forEach((l) => {
@@ -402,17 +402,17 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
     return {
       base,
       ok: true,
-      message: `Colonne ${nomCol} ajoutée à ${t.nom}. Les ${t.lignes.length} lignes existantes la reçoivent à NULL — ALTER touche la STRUCTURE, pas les données.`,
+      message: `Colonne ${nomCol} ajoutée à ${t.nom}. Les ${t.lignes.length} lignes existantes la reçoivent à NULL, ALTER touche la STRUCTURE, pas les données.`,
     };
   }
 
   m = /^ALTER TABLE (\w+) DROP(?: COLUMN)? (\w+)$/i.exec(sql);
   if (m) {
     const t = trouver(base, m[1] ?? "");
-    if (!t) return { base, ok: false, message: `ERREUR 1146 — table ${m[1]} inconnue.` };
+    if (!t) return { base, ok: false, message: `ERREUR 1146, table ${m[1]} inconnue.` };
     const nomCol = m[2] ?? "";
     const c = t.cols.find((x) => x.nom.toUpperCase() === nomCol.toUpperCase());
-    if (!c) return { base, ok: false, message: `ERREUR 1091 — colonne ${nomCol} inconnue.` };
+    if (!c) return { base, ok: false, message: `ERREUR 1091, colonne ${nomCol} inconnue.` };
     if (c.pk) {
       return {
         base,
@@ -434,9 +434,9 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
   m = /^ALTER TABLE (\w+) MODIFY(?: COLUMN)? (\w+) ([A-Za-z]+(?:\s*\(\s*\d+\s*\))?)$/i.exec(sql);
   if (m) {
     const t = trouver(base, m[1] ?? "");
-    if (!t) return { base, ok: false, message: `ERREUR 1146 — table ${m[1]} inconnue.` };
+    if (!t) return { base, ok: false, message: `ERREUR 1146, table ${m[1]} inconnue.` };
     const c = t.cols.find((x) => x.nom.toUpperCase() === (m?.[2] ?? "").toUpperCase());
-    if (!c) return { base, ok: false, message: `ERREUR 1054 — colonne ${m[2]} inconnue.` };
+    if (!c) return { base, ok: false, message: `ERREUR 1054, colonne ${m[2]} inconnue.` };
     c.type = (m[3] ?? "").replace(/\s+/g, "");
     return { base, ok: true, message: `Type de ${c.nom} changé en ${c.type}.` };
   }
@@ -445,7 +445,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
   m = /^INSERT INTO (\w+)\s*(?:\(([^)]*)\))?\s*VALUES\s*\((.*)\)$/is.exec(sql);
   if (m) {
     const t = trouver(base, m[1] ?? "");
-    if (!t) return { base, ok: false, message: `ERREUR 1146 — la table ${m[1]} n'existe pas.` };
+    if (!t) return { base, ok: false, message: `ERREUR 1146, la table ${m[1]} n'existe pas.` };
     const nomsCols = m[2] ? decouperVirgules(m[2]).map((x) => x.trim()) : t.cols.map((c) => c.nom);
     const valeurs = decouperVirgules(m[3] ?? "");
 
@@ -453,7 +453,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
       return {
         base,
         ok: false,
-        message: `ERREUR 1136 — ${valeurs.length} valeur(s) pour ${nomsCols.length} colonne(s). Le nombre de valeurs doit correspondre exactement, et dans le même ordre.`,
+        message: `ERREUR 1136, ${valeurs.length} valeur(s) pour ${nomsCols.length} colonne(s). Le nombre de valeurs doit correspondre exactement, et dans le même ordre.`,
       };
     }
 
@@ -465,7 +465,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
         return {
           base,
           ok: false,
-          message: `ERREUR 1054 — colonne « ${nc} » inconnue dans ${t.nom}.`,
+          message: `ERREUR 1054, colonne « ${nc} » inconnue dans ${t.nom}.`,
         };
       }
       const brut = (valeurs[i] ?? "").trim();
@@ -479,7 +479,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
         return {
           base,
           ok: false,
-          message: `ERREUR 1054 — « ${brut} » est pris pour un nom de colonne. Une valeur texte s'écrit entre apostrophes : '${brut}'.`,
+          message: `ERREUR 1054, « ${brut} » est pris pour un nom de colonne. Une valeur texte s'écrit entre apostrophes : '${brut}'.`,
         };
       }
       if (/^\d+\s+\d+/.test(brut)) {
@@ -506,7 +506,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
   m = /^UPDATE (\w+) SET (.+?)(?: WHERE (.+))?$/is.exec(sql);
   if (m) {
     const t = trouver(base, m[1] ?? "");
-    if (!t) return { base, ok: false, message: `ERREUR 1146 — table ${m[1]} inconnue.` };
+    if (!t) return { base, ok: false, message: `ERREUR 1146, table ${m[1]} inconnue.` };
     const cond = m[3] ?? "";
     const cibles = t.lignes.filter((l) => evaluerCondition(cond, l));
 
@@ -526,7 +526,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
         const am = /^(\w+)\s*=\s*(.+)$/s.exec(a.trim());
         if (!am) return { base, ok: false, message: `Erreur de syntaxe près de « ${a} ».` };
         const col = t.cols.find((c) => c.nom.toUpperCase() === (am[1] ?? "").toUpperCase());
-        if (!col) return { base, ok: false, message: `ERREUR 1054 — colonne ${am[1]} inconnue.` };
+        if (!col) return { base, ok: false, message: `ERREUR 1054, colonne ${am[1]} inconnue.` };
         const expr = (am[2] ?? "").trim();
         const calc = /^(\w+)\s*([+\-*/])\s*(.+)$/.exec(expr);
         if (calc && t.cols.some((c) => c.nom.toUpperCase() === (calc[1] ?? "").toUpperCase())) {
@@ -554,7 +554,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
     return {
       base,
       ok: true,
-      message: `${cibles.length} ligne(s) modifiée(s).${cond === "" ? " Toute la table a changé — c'est le danger d'un UPDATE sans WHERE." : ""}`,
+      message: `${cibles.length} ligne(s) modifiée(s).${cond === "" ? " Toute la table a changé, c'est le danger d'un UPDATE sans WHERE." : ""}`,
     };
   }
 
@@ -562,7 +562,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
   m = /^DELETE FROM (\w+)(?: WHERE (.+))?$/is.exec(sql);
   if (m) {
     const t = trouver(base, m[1] ?? "");
-    if (!t) return { base, ok: false, message: `ERREUR 1146 — table ${m[1]} inconnue.` };
+    if (!t) return { base, ok: false, message: `ERREUR 1146, table ${m[1]} inconnue.` };
     const cond = m[2] ?? "";
     const cibles = t.lignes.filter((l) => evaluerCondition(cond, l));
 
@@ -570,7 +570,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
       return {
         base: base0,
         ok: false,
-        message: `Attention : ce DELETE n'a pas de clause WHERE. Il viderait les ${t.lignes.length} lignes de ${t.nom}, en laissant la table — structure et colonnes — en place. Confirme si c'est bien ce que tu veux.`,
+        message: `Attention : ce DELETE n'a pas de clause WHERE. Il viderait les ${t.lignes.length} lignes de ${t.nom}, en laissant la table (structure et colonnes) en place. Confirme si c'est bien ce que tu veux.`,
         avertissement: `${t.lignes.length} lignes seraient supprimées`,
       };
     }
@@ -593,7 +593,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
         return {
           base: base0,
           ok: false,
-          message: `ERREUR 1451 — la ligne ${String(l[pk.nom])} est référencée par la table ${bloquante.nom}. La supprimer laisserait des lignes pointant vers le vide : c'est l'intégrité référentielle qui refuse.`,
+          message: `ERREUR 1451, la ligne ${String(l[pk.nom])} est référencée par la table ${bloquante.nom}. La supprimer laisserait des lignes pointant vers le vide : c'est l'intégrité référentielle qui refuse.`,
         };
       }
     }
@@ -618,7 +618,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
     const tabs: Table[] = [];
     for (const n of tablesDemandees) {
       const t = trouver(base, n);
-      if (!t) return { base, ok: false, message: `ERREUR 1146 — la table ${n} n'existe pas.` };
+      if (!t) return { base, ok: false, message: `ERREUR 1146, la table ${n} n'existe pas.` };
       tabs.push(t);
     }
 
@@ -649,7 +649,7 @@ export function executer(base0: Base, sqlBrut: string, confirme = false): Result
     for (const c of cols) {
       const existe = tabs.some((t) => t.cols.some((x) => x.nom.toUpperCase() === c.toUpperCase()));
       if (!existe) {
-        return { base, ok: false, message: `ERREUR 1054 — colonne « ${c} » inconnue.` };
+        return { base, ok: false, message: `ERREUR 1054, colonne « ${c} » inconnue.` };
       }
     }
 

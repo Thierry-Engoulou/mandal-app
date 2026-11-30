@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/classement")({
   component: StudentRankingPage,
   head: () => ({
     meta: [
-      { title: "Classement — MANDAL" },
+      { title: "Classement, MANDAL" },
       {
         name: "description",
         content: "Votre position et celle de votre établissement sur MANDAL.",
@@ -47,7 +47,7 @@ function StudentRankingPage() {
           rank: index + 1,
           id: p.id,
           name: [p.prenom, p.nom].filter(Boolean).join(" ") || p.full_name || "Élève",
-          school: (p as { etablissements?: { nom?: string } }).etablissements?.nom ?? "—",
+          school: (p as { etablissements?: { nom?: string } }).etablissements?.nom ?? "-",
           xp: p.xp_total,
         })),
         badges: badges.data?.length ?? 0,
@@ -69,7 +69,7 @@ function StudentRankingPage() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         {[
-          { icon: Crown, label: "Votre rang", value: myRank ? `${myRank}e` : "—" },
+          { icon: Crown, label: "Votre rang", value: myRank ? `${myRank}e` : "-" },
           {
             icon: TrendingUp,
             label: "Vos XP",

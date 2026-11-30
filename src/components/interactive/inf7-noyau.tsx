@@ -113,7 +113,7 @@ export function JeuCases({
                 className="font-semibold"
                 style={{ color: c.bonne ? PALETTE.green : PALETTE.red }}
               >
-                {c.bonne ? "Oui" : "Non"} — {c.label} :{" "}
+                {c.bonne ? "Oui" : "Non"}, {c.label} :{" "}
               </span>
               {c.pourquoi}
             </p>
@@ -335,7 +335,7 @@ export function Deroule({
                     key={v}
                     className="border border-border px-2 py-1 text-center font-mono font-semibold"
                   >
-                    {x.vars[v] ?? "—"}
+                    {x.vars[v] ?? "-"}
                   </td>
                 ))}
               </tr>

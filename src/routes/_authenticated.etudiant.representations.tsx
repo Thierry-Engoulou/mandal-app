@@ -6,7 +6,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/representations")
   component: StudentRepresentationsPage,
   head: () => ({
     meta: [
-      { title: "Représentations — MANDAL" },
+      { title: "Représentations, MANDAL" },
       { name: "description", content: "Vos badges, statistiques et progression sur MANDAL." },
       { name: "robots", content: "noindex" },
     ],

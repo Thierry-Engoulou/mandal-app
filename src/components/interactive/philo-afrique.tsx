@@ -12,7 +12,7 @@ import {
   type Question,
 } from "./philo-noyau";
 
-/** Philosophie Terminale C et D — chapitre 1 : la philosophie africaine. */
+/** Philosophie Terminale C et D, chapitre 1 : la philosophie africaine. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Proverbe, sagesse, philosophie : les trois critères              */
@@ -48,7 +48,7 @@ const ENONCES: ReadonlyArray<Enonce> = [
     argument: true,
     refutable: true,
     verdict:
-      "Les trois critères passent : un auteur nommé, une raison donnée — l'art n'a pas de limite atteinte —, et une thèse qu'on peut discuter. C'est le texte que les africanistes opposent à l'idée d'une Afrique sans écriture philosophique.",
+      "Les trois critères passent : un auteur nommé, une raison donnée, l'art n'a pas de limite atteinte, et une thèse qu'on peut discuter. C'est le texte que les africanistes opposent à l'idée d'une Afrique sans écriture philosophique.",
   },
   {
     id: "e3",
@@ -58,7 +58,7 @@ const ENONCES: ReadonlyArray<Enonce> = [
     argument: true,
     refutable: true,
     verdict:
-      "Philosophie au sens plein : un auteur, une démonstration qui précède la formule, et des objections réelles — on lui a reproché de conclure à une substance là où il n'y avait qu'un acte.",
+      "Philosophie au sens plein : un auteur, une démonstration qui précède la formule, et des objections réelles, on lui a reproché de conclure à une substance là où il n'y avait qu'un acte.",
   },
   {
     id: "e4",
@@ -79,7 +79,7 @@ const ENONCES: ReadonlyArray<Enonce> = [
     argument: true,
     refutable: true,
     verdict:
-      "C'est bien de la philosophie, et c'est précisément pour cela qu'on peut la réfuter — ce que Cheikh Anta Diop a fait avec des documents. Un énoncé philosophique n'est pas un énoncé vrai : c'est un énoncé qu'on peut attaquer avec des raisons.",
+      "C'est bien de la philosophie, et c'est précisément pour cela qu'on peut la réfuter, ce que Cheikh Anta Diop a fait avec des documents. Un énoncé philosophique n'est pas un énoncé vrai : c'est un énoncé qu'on peut attaquer avec des raisons.",
   },
   {
     id: "e6",
@@ -120,7 +120,7 @@ const ENONCES: ReadonlyArray<Enonce> = [
     argument: true,
     refutable: true,
     verdict:
-      "Réfutable, et réfutée — par son propre auteur. Lévy-Bruhl est revenu sur cette thèse dans ses Carnets, à la fin de sa vie. C'est le modèle de l'honnêteté philosophique.",
+      "Réfutable, et réfutée, par son propre auteur. Lévy-Bruhl est revenu sur cette thèse dans ses Carnets, à la fin de sa vie. C'est le modèle de l'honnêteté philosophique.",
   },
   {
     id: "e10",
@@ -152,18 +152,18 @@ const ENONCES: ReadonlyArray<Enonce> = [
     argument: true,
     refutable: true,
     verdict:
-      "Philosophie camerounaise, et au programme. On lui objecte qu'elle fait porter aux individus ce qui relève des structures — l'objection est bonne, et c'est ainsi qu'une thèse vit.",
+      "Philosophie camerounaise, et au programme. On lui objecte qu'elle fait porter aux individus ce qui relève des structures, l'objection est bonne, et c'est ainsi qu'une thèse vit.",
   },
 ];
 
 const ENONCE_VIDE: Enonce = {
   id: "",
-  texte: "—",
-  source: "—",
+  texte: "-",
+  source: "-",
   auteur: false,
   argument: false,
   refutable: false,
-  verdict: "—",
+  verdict: "-",
 };
 
 function Critere({
@@ -329,7 +329,7 @@ const AUTEURS_CH1: ReadonlyArray<Auteur> = [
     dates: "1906-1977",
     oeuvre: "La Philosophie bantoue, 1945",
     these:
-      "Les Bantous auraient une ontologie implicite de la force vitale : être, c'est être une force. Acte fondateur de l'ethnophilosophie — et sa principale faiblesse, car l'auteur est un missionnaire belge.",
+      "Les Bantous auraient une ontologie implicite de la force vitale : être, c'est être une force. Acte fondateur de l'ethnophilosophie, et sa principale faiblesse, car l'auteur est un missionnaire belge.",
     camp: "ethnophilosophie",
   },
   {
@@ -347,7 +347,7 @@ const AUTEURS_CH1: ReadonlyArray<Auteur> = [
     dates: "1931-2014",
     oeuvre: "Essai sur la problématique philosophique dans l'Afrique actuelle, 1971",
     these:
-      "L'ethnophilosophie enferme l'Africain dans son passé. Il faut une philosophie critique, qui pense les tâches du présent — quitte à rompre avec la tradition.",
+      "L'ethnophilosophie enferme l'Africain dans son passé. Il faut une philosophie critique, qui pense les tâches du présent, quitte à rompre avec la tradition.",
     camp: "critique",
   },
   {
@@ -386,7 +386,7 @@ const ATTRIBUTIONS: ReadonlyArray<Question> = [
         texte: "Lévy-Bruhl",
         bonne: false,
         retour:
-          "Non. Lévy-Bruhl parle du « mental prélogique », pas de l'absence d'histoire — et il est anthropologue, pas philosophe de l'histoire.",
+          "Non. Lévy-Bruhl parle du « mental prélogique », pas de l'absence d'histoire, et il est anthropologue, pas philosophe de l'histoire.",
       },
       {
         texte: "Tempels",
@@ -486,7 +486,7 @@ const ATTRIBUTIONS: ReadonlyArray<Question> = [
         texte: "Heidegger",
         bonne: false,
         retour:
-          "Non. Heidegger soutient que la philosophie est grecque par essence — autre thèse, autre argument.",
+          "Non. Heidegger soutient que la philosophie est grecque par essence, autre thèse, autre argument.",
       },
       {
         texte: "Tempels",
@@ -562,7 +562,7 @@ export function TheseAuteurAfricaine() {
   return (
     <div className="space-y-4">
       <Qcm
-        consigne="Six thèses te sont servies sans le nom de leur auteur. Attribue-les. Chaque erreur t'explique pourquoi la thèse ne peut pas être de celui que tu as désigné — et c'est souvent plus instructif que la bonne réponse."
+        consigne="Six thèses te sont servies sans le nom de leur auteur. Attribue-les. Chaque erreur t'explique pourquoi la thèse ne peut pas être de celui que tu as désigné, et c'est souvent plus instructif que la bonne réponse."
         questions={ATTRIBUTIONS}
         conclusion={
           <>
@@ -574,7 +574,7 @@ export function TheseAuteurAfricaine() {
       />
       <div>
         <p className="mb-2 text-xs font-semibold text-foreground">
-          Les huit auteurs du chapitre — clique pour ouvrir la fiche
+          Les huit auteurs du chapitre, clique pour ouvrir la fiche
         </p>
         <Galerie auteurs={AUTEURS_CH1} />
       </div>
@@ -589,67 +589,67 @@ export function TheseAuteurAfricaine() {
 const FRISE: ReadonlyArray<ElementOrdre> = [
   {
     id: "ptah",
-    texte: "Ptahhotep — Maximes (Égypte, env. 2400 av. notre ère)",
+    texte: "Ptahhotep, Maximes (Égypte, env. 2400 av. notre ère)",
     rang: 1,
     pourquoi: "C'est le plus ancien texte de sagesse argumentée que nous possédions.",
   },
   {
     id: "baba",
-    texte: "Ahmed Baba — Tombouctou, logique et droit (1556-1627)",
+    texte: "Ahmed Baba, Tombouctou, logique et droit (1556-1627)",
     rang: 2,
     pourquoi: "Savant de l'empire songhaï, auteur de dizaines d'ouvrages, dont sur la logique.",
   },
   {
     id: "yacob",
-    texte: "Zera Yacob — Hatata (Éthiopie, 1667)",
+    texte: "Zera Yacob, Hatata (Éthiopie, 1667)",
     rang: 3,
     pourquoi: "Treize ans après les Méditations de Descartes, et avec le même geste de doute.",
   },
   {
     id: "amo",
-    texte: "Anton Wilhelm Amo — enseigne la philosophie en Allemagne (1703-1759)",
+    texte: "Anton Wilhelm Amo, enseigne la philosophie en Allemagne (1703-1759)",
     rang: 4,
     pourquoi: "Né au Ghana, docteur à Wittenberg, il enseigne à Halle et à Iéna.",
   },
   {
     id: "tempels",
-    texte: "Placide Tempels — La Philosophie bantoue (1945)",
+    texte: "Placide Tempels, La Philosophie bantoue (1945)",
     rang: 5,
     pourquoi: "L'acte de naissance de l'ethnophilosophie, et de la querelle qui suit.",
   },
   {
     id: "diop",
-    texte: "Cheikh Anta Diop — Nations nègres et culture (1954)",
+    texte: "Cheikh Anta Diop, Nations nègres et culture (1954)",
     rang: 6,
     pourquoi: "La réponse documentée à Hegel.",
   },
   {
     id: "kagame",
-    texte: "Alexis Kagame — La Philosophie bantu-rwandaise de l'Être (1956)",
+    texte: "Alexis Kagame, La Philosophie bantu-rwandaise de l'Être (1956)",
     rang: 7,
     pourquoi: "L'ethnophilosophie reprise par un Africain, avec les outils de la linguistique.",
   },
   {
     id: "njoh",
-    texte: "Njoh Mouelle — De la médiocrité à l'excellence (1970)",
+    texte: "Njoh Mouelle, De la médiocrité à l'excellence (1970)",
     rang: 8,
     pourquoi: "Un an avant Towa, et sur un tout autre terrain : celui du développement.",
   },
   {
     id: "towa",
-    texte: "Marcien Towa — Essai sur la problématique philosophique (1971)",
+    texte: "Marcien Towa, Essai sur la problématique philosophique (1971)",
     rang: 9,
     pourquoi: "La critique politique de l'ethnophilosophie.",
   },
   {
     id: "hount",
-    texte: "Paulin Hountondji — Sur la « philosophie africaine » (1976)",
+    texte: "Paulin Hountondji, Sur la « philosophie africaine » (1976)",
     rang: 10,
     pourquoi: "La critique formelle, cinq ans après Towa.",
   },
   {
     id: "eboussi",
-    texte: "Eboussi Boulaga — La crise du Muntu (1977)",
+    texte: "Eboussi Boulaga, La crise du Muntu (1977)",
     rang: 11,
     pourquoi: "La troisième voie, un an après Hountondji.",
   },
@@ -821,7 +821,7 @@ const QUERELLE: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Il montre que les deux camps acceptent la même question — l'Afrique a-t-elle une philosophie ? — et que cette question est posée par le regard colonial.",
+          "Il montre que les deux camps acceptent la même question, l'Afrique a-t-elle une philosophie ? Et que cette question est posée par le regard colonial.",
         bonne: true,
         retour:
           "Oui, et c'est le mouvement d'une vraie synthèse : non pas trancher entre les deux, mais montrer ce qu'ils ont en commun sans le voir.",
@@ -861,7 +861,7 @@ export function CourantsPhiloAfricaine() {
       />
       <div className="border-t border-border pt-3">
         <p className="mb-2 text-xs font-semibold text-foreground">
-          Second volet — la querelle jouée
+          Second volet, la querelle jouée
         </p>
         <Qcm
           consigne="Tu choisis un camp, la simulation te sert l'objection adverse, et tu dois y répondre. C'est exactement le mouvement d'une dissertation : présenter la thèse, encaisser l'objection, répondre sans caricaturer."
@@ -869,7 +869,7 @@ export function CourantsPhiloAfricaine() {
           conclusion={
             <>
               Note ce qui vient d'arriver : les mauvaises réponses n'étaient pas des erreurs de
-              connaissance, c'étaient des fautes de raisonnement — attaque personnelle, appel à la
+              connaissance, c'étaient des fautes de raisonnement, attaque personnelle, appel à la
               majorité, caricature de sa propre thèse. Le chapitre 13 les nommera une par une.
             </>
           }

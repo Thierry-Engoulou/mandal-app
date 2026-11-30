@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/enseignant/messages")({
   component: TeacherMessagesPage,
   head: () => ({
     meta: [
-      { title: "Messages — M'Andal" },
+      { title: "Messages, M'Andal" },
       { name: "description", content: "Questions des élèves et salons de matière sur M'Andal." },
       { name: "robots", content: "noindex" },
     ],
@@ -147,7 +147,7 @@ function Disponibilite({ myId }: { myId: string }) {
       <span
         className={cn("size-2.5 rounded-full", disponible ? "bg-emerald-500" : "bg-amber-500")}
       />
-      {disponible ? "Disponible" : "Indisponible — Mandal IA répond"}
+      {disponible ? "Disponible" : "Indisponible, Mandal IA répond"}
       {!disponible ? <Bot className="size-4" /> : null}
     </button>
   );
@@ -235,7 +235,7 @@ function FilsEnseignant({ myId }: { myId: string }) {
         {active ? (
           <div className="space-y-2">
             <p className="text-sm font-semibold text-foreground">
-              {active.eleveNom} — {active.sujet}
+              {active.eleveNom}, {active.sujet}
             </p>
             <FilView
               key={active.id}

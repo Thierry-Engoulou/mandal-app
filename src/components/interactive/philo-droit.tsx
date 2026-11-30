@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Choice, Ctrl, PALETTE, Stat, Verdict } from "./controls";
 import { Citation, JeuTri, Jauges, Qcm, type ItemTri, type Question } from "./philo-noyau";
 
-/** Philosophie Terminale C et D — chapitres 6 et 7 :
+/** Philosophie Terminale C et D, chapitres 6 et 7 :
  *  droit et justice, l'État et le pouvoir. */
 
 /* ------------------------------------------------------------------ */
@@ -34,7 +34,7 @@ const CAS: ReadonlyArray<Cas> = [
     legal: false,
     legitime: true,
     pourquoi:
-      "La diagonale inverse : illégal et légitime. Sans droit naturel, cet acte serait indéfendable — on ne pourrait lui opposer que la loi, qu'il viole.",
+      "La diagonale inverse : illégal et légitime. Sans droit naturel, cet acte serait indéfendable, on ne pourrait lui opposer que la loi, qu'il viole.",
   },
   {
     id: "l3",
@@ -98,7 +98,7 @@ const CAS: ReadonlyArray<Cas> = [
     legal: true,
     legitime: false,
     pourquoi:
-      "L'exemple décisif de tout le chapitre. Parfaitement légal pendant des siècles, et déclaré injuste — au nom de quoi ? De rien qui fût écrit dans ce Code. Il a fallu un critère extérieur à la loi.",
+      "L'exemple décisif de tout le chapitre. Parfaitement légal pendant des siècles, et déclaré injuste, au nom de quoi ? De rien qui fût écrit dans ce Code. Il a fallu un critère extérieur à la loi.",
   },
   {
     id: "l11",
@@ -118,7 +118,7 @@ const CAS: ReadonlyArray<Cas> = [
   },
 ];
 
-const CAS_VIDE: Cas = { id: "", texte: "—", legal: false, legitime: false, pourquoi: "—" };
+const CAS_VIDE: Cas = { id: "", texte: "-", legal: false, legitime: false, pourquoi: "-" };
 
 function DeuxAxes({
   legal,
@@ -195,7 +195,7 @@ export function LegalLegitime() {
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
         Douze situations, et deux questions indépendantes pour chacune : est-ce légal, est-ce
-        légitime ? Les quatre cases du tableau existent vraiment, y compris les deux diagonales — et
+        légitime ? Les quatre cases du tableau existent vraiment, y compris les deux diagonales, et
         c'est de leur existence que dépend tout le chapitre.
       </p>
 
@@ -374,7 +374,7 @@ export function DroitPlusFort() {
         </ul>
         <p className="mt-2 text-[11px] italic text-muted-foreground">
           {forceA >= 65 || forceA <= 35
-            ? `Les quatre lois profitent au groupe ${dominant}, qui est le plus fort. « Le juste est partout ce qui profite au plus fort » — Thrasymaque, dans La République.`
+            ? `Les quatre lois profitent au groupe ${dominant}, qui est le plus fort. « Le juste est partout ce qui profite au plus fort » Thrasymaque, dans La République.`
             : "Forces équilibrées : les lois deviennent des compromis. Remarque qu'aucune des deux thèses du cours ne prévoyait ce cas."}
         </p>
       </div>
@@ -475,7 +475,7 @@ const ABOLITIONS: ReadonlyArray<Question> = [
         texte: "Parce que les femmes sont devenues plus instruites.",
         bonne: false,
         retour:
-          "C'est accepter la prémisse adverse — que le droit de vote se mériterait par l'instruction. Le raisonnement se retournerait contre bien des électeurs.",
+          "C'est accepter la prémisse adverse, que le droit de vote se mériterait par l'instruction. Le raisonnement se retournerait contre bien des électeurs.",
       },
     ],
   },
@@ -486,10 +486,10 @@ const ABOLITIONS: ReadonlyArray<Question> = [
     options: [
       {
         texte:
-          "Au nom de la dignité et de la protection due à qui ne peut pas se défendre — un principe que le contrat de travail, pourtant librement signé, ne donnait pas.",
+          "Au nom de la dignité et de la protection due à qui ne peut pas se défendre, un principe que le contrat de travail, pourtant librement signé, ne donnait pas.",
         bonne: true,
         retour:
-          "Oui. Et notez le point : le contrat était formellement libre. C'est l'argument de Lacordaire — entre le fort et le faible, c'est la liberté qui opprime et la loi qui affranchit.",
+          "Oui. Et notez le point : le contrat était formellement libre. C'est l'argument de Lacordaire, entre le fort et le faible, c'est la liberté qui opprime et la loi qui affranchit.",
       },
       {
         texte: "Parce que les machines ont rendu les enfants inutiles.",
@@ -572,7 +572,7 @@ export function DroitPerfectible() {
       conclusion={
         <>
           Le droit n'est ni juste ni injuste par nature : il est <strong>perfectible</strong>. Son
-          histoire est celle d'un écart entre ce qui est et ce qui devrait être — et c'est cet écart
+          histoire est celle d'un écart entre ce qui est et ce qui devrait être, et c'est cet écart
           qui le rend à la fois critiquable et améliorable. Un droit parfait n'aurait pas besoin de
           juristes ; un droit sans aucune justice ne pourrait pas être réformé, faute de critère.
         </>
@@ -690,7 +690,7 @@ const NOTIONS_ETAT: ReadonlyArray<ItemTri> = [
 export function NotionsEtat() {
   return (
     <JeuTri
-      consigne="Quinze énoncés. Désigne pour chacun ce dont il s'agit. Un cas au moins piège presque tout le monde — cherche-le."
+      consigne="Quinze énoncés. Désigne pour chacun ce dont il s'agit. Un cas au moins piège presque tout le monde, cherche-le."
       categories={[
         { value: "etat", label: "L'État", aide: "personne morale souveraine, permanente" },
         { value: "gouvernement", label: "Le gouvernement", aide: "l'organe exécutif, temporaire" },
@@ -742,7 +742,7 @@ const CONTRATS: ReadonlyArray<Contrat> = [
     etatDetail:
       "Le souverain n'est pas partie au contrat : il n'a donc rien promis, et on ne peut rien lui reprocher. Son pouvoir ne connaît pas de limite interne.",
     revolte:
-      "Illégitime, et toujours. Se révolter, c'est rompre le pacte et ramener la guerre — même contre un tyran, car la pire tyrannie vaut encore mieux que l'état de nature.",
+      "Illégitime, et toujours. Se révolter, c'est rompre le pacte et ramener la guerre, même contre un tyran, car la pire tyrannie vaut encore mieux que l'état de nature.",
     revolteTon: "bad",
     oeuvre: "Le Léviathan, 1651",
     crainte: "Hobbes a vécu la guerre civile anglaise : il craint le désordre.",
@@ -754,7 +754,7 @@ const CONTRATS: ReadonlyArray<Contrat> = [
       "Les hommes y ont déjà la vie, la liberté et la propriété. Ce n'est pas une guerre : simplement, chacun étant juge en sa propre cause, personne ne garantit ces droits.",
     contrat: "Un dépôt",
     contratDetail:
-      "Chacun confie la garantie de droits qu'il CONSERVE. Ce qui est déposé reste à moi — et c'est toute la différence avec Hobbes.",
+      "Chacun confie la garantie de droits qu'il CONSERVE. Ce qui est déposé reste à moi, et c'est toute la différence avec Hobbes.",
     etat: "Un pouvoir limité",
     etatDetail:
       "Le pouvoir a reçu une mission : garantir des droits qui lui préexistent. Il est donc borné par l'objet même de son mandat.",
@@ -785,16 +785,16 @@ const CONTRATS: ReadonlyArray<Contrat> = [
 
 const CONTRAT_DEFAUT: Contrat = CONTRATS[0] ?? {
   id: "hobbes",
-  nature: "—",
-  natureDetail: "—",
-  contrat: "—",
-  contratDetail: "—",
-  etat: "—",
-  etatDetail: "—",
-  revolte: "—",
+  nature: "-",
+  natureDetail: "-",
+  contrat: "-",
+  contratDetail: "-",
+  etat: "-",
+  etatDetail: "-",
+  revolte: "-",
   revolteTon: "warn",
-  oeuvre: "—",
-  crainte: "—",
+  oeuvre: "-",
+  crainte: "-",
 };
 
 export function TroisContrats() {
@@ -872,7 +872,7 @@ export function TroisContrats() {
             <p className="mt-1">
               Essaie les deux autres : la même situation reçoit trois réponses opposées, et la
               différence vient uniquement de ce qu'on a cédé au départ. Chez Hobbes on a{" "}
-              <strong>donné</strong>, chez Locke on a <strong>déposé</strong> — ce qui est donné
+              <strong>donné</strong>, chez Locke on a <strong>déposé</strong>, ce qui est donné
               n'est plus à moi, ce qui est déposé le reste.
             </p>
           </div>
@@ -1028,7 +1028,7 @@ export function QuelEtat() {
         Ce que le réglage t'apprend : la seule manière d'avoir à la fois la sécurité et la liberté
         est de monter la police <em>et</em> les contre-pouvoirs. C'est pourquoi la question « l'État
         est-il un bien ou un mal ? » est mal posée : un État n'est pas une essence, c'est une
-        institution — la vraie question est <strong>lequel</strong>.
+        institution, la vraie question est <strong>lequel</strong>.
       </p>
     </div>
   );

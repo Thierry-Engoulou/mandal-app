@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 
-/** Chimie 1ère C, D et E — chapitres 13, 14 et 15 : oxydoréduction, couples et piles. */
+/** Chimie 1ère C, D et E, chapitres 13, 14 et 15 : oxydoréduction, couples et piles. */
 
 export type CoupleMetal = {
   value: string;
@@ -45,7 +45,7 @@ export function trouverCouple(v: string): CoupleMetal {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 13 — Quel métal l'acide attaque-t-il ?                     */
+/* Chapitre 13, Quel métal l'acide attaque-t-il ?                     */
 /* ------------------------------------------------------------------ */
 
 const METAUX_ACIDE = ["al", "mg", "zn", "fe", "ni", "pb", "cu", "ag", "au"];
@@ -173,7 +173,7 @@ export function AcideMetal() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 13 — Identifier un ion métallique                          */
+/* Chapitre 13, Identifier un ion métallique                          */
 /* ------------------------------------------------------------------ */
 
 type IonTest = {
@@ -291,7 +291,7 @@ export function TestsIons() {
           fontWeight={700}
           fill={PALETTE.ink}
         >
-          bécher n° {idx + 1} — solution inconnue
+          bécher n° {idx + 1}, solution inconnue
         </text>
 
         <path
@@ -345,7 +345,7 @@ export function TestsIons() {
         </Verdict>
       ) : (
         <Verdict tone="warn">
-          Les trois précipités BLANCS — aluminium, zinc, magnésium — ne se départagent pas à
+          Les trois précipités BLANCS (aluminium, zinc, magnésium) ne se départagent pas à
           l&apos;œil. Il faut deux tests de plus : l&apos;excès de soude, puis l&apos;ammoniac.
         </Verdict>
       )}
@@ -364,7 +364,7 @@ export function TestsIons() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 14 — Qui prend, qui donne                                  */
+/* Chapitre 14, Qui prend, qui donne                                  */
 /* ------------------------------------------------------------------ */
 
 type DemiEq = { texte: string; oxydation: boolean; espece: string };
@@ -485,7 +485,7 @@ export function OxydantReducteur() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 14 — Construire un couple                                  */
+/* Chapitre 14, Construire un couple                                  */
 /* ------------------------------------------------------------------ */
 
 const METAUX_PLONGE = ["zn", "fe", "ni", "pb", "cu", "ag"];
@@ -597,7 +597,7 @@ function pgcdSimple(a: number, b: number): number {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 15 — Construire sa propre pile                             */
+/* Chapitre 15, Construire sa propre pile                             */
 /* ------------------------------------------------------------------ */
 
 const METAUX_PILE = ["mg", "al", "zn", "fe", "ni", "sn", "pb", "cu", "ag", "au"];
@@ -727,8 +727,8 @@ export function ConstruirePile() {
       </Board>
 
       <div className="grid grid-cols-3 gap-2">
-        <Stat label="Pôle négatif" value={marche ? negatif.metal : "—"} color={PALETTE.red} />
-        <Stat label="Pôle positif" value={marche ? positif.metal : "—"} color={PALETTE.green} />
+        <Stat label="Pôle négatif" value={marche ? negatif.metal : "-"} color={PALETTE.red} />
+        <Stat label="Pôle positif" value={marche ? positif.metal : "-"} color={PALETTE.green} />
         <Stat
           label="Force électromotrice"
           value={marche ? `${fmt(fem, 2)} V` : "0 V"}
@@ -741,14 +741,14 @@ export function ConstruirePile() {
           ? "Sans pont salin, le circuit n'est pas fermé : les charges se déséquilibrent instantanément de part et d'autre et le courant tombe à zéro. Le pont assure le contact entre les deux solutions tout en évitant leur mélange."
           : a.value === b.value
             ? "Deux demi-piles identiques : la différence de potentiel est nulle, donc la pile ne débite pas. Il faut deux métaux différents."
-            : `⊖ ${negatif.metal} | ${negatif.ion} ‖ ${positif.ion} | ${positif.metal} ⊕ — la f.é.m. vaut E°(pôle +) − E°(pôle −) = ${fmt(positif.e0, 2)} − (${fmt(negatif.e0, 2)}) = ${fmt(fem, 2)} V. Le pôle négatif est toujours le métal le PLUS réducteur, celui dont le potentiel est le plus bas.`}
+            : `⊖ ${negatif.metal} | ${negatif.ion} ‖ ${positif.ion} | ${positif.metal} ⊕, la f.é.m. vaut E°(pôle +) − E°(pôle −) = ${fmt(positif.e0, 2)} − (${fmt(negatif.e0, 2)}) = ${fmt(fem, 2)} V. Le pôle négatif est toujours le métal le PLUS réducteur, celui dont le potentiel est le plus bas.`}
       </Verdict>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 15 — Lire le tableau des potentiels                        */
+/* Chapitre 15, Lire le tableau des potentiels                        */
 /* ------------------------------------------------------------------ */
 
 export function PotentielsStandards() {
@@ -883,7 +883,7 @@ export function PotentielsStandards() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 15 — Suivre la masse des électrodes                        */
+/* Chapitre 15, Suivre la masse des électrodes                        */
 /* ------------------------------------------------------------------ */
 
 export function MasseElectrodes() {
@@ -1018,7 +1018,7 @@ export function MasseElectrodes() {
           ? "Deux fois le même métal : la pile ne débite pas. Choisis deux métaux différents."
           : negatif.n === positif.n
             ? `Les deux demi-équations échangent le même nombre d'électrons : les quantités de matière sont égales, et |Δm₁|/M₁ = |Δm₂|/M₂. C'est le cas simple, celui de la pile Daniell.`
-            : `Attention : ${negatif.metal} cède ${negatif.n} électrons mais ${positif.ion} n'en capte que ${positif.n}. Les quantités de matière ne sont PAS égales — il faut repasser par les coefficients de l'équation-bilan. C'est exactement le piège que tend l'examinateur.`}
+            : `Attention : ${negatif.metal} cède ${negatif.n} électrons mais ${positif.ion} n'en capte que ${positif.n}. Les quantités de matière ne sont PAS égales, il faut repasser par les coefficients de l'équation-bilan. C'est exactement le piège que tend l'examinateur.`}
       </Verdict>
     </div>
   );

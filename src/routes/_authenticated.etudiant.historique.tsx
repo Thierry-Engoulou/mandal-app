@@ -5,7 +5,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/historique")({
   component: StudentHistoryPage,
   head: () => ({
     meta: [
-      { title: "Historique — M'Andal" },
+      { title: "Historique, M'Andal" },
       { name: "description", content: "Historique sur la plateforme M'Andal." },
       { name: "robots", content: "noindex" },
     ],

@@ -39,7 +39,7 @@ export const Route = createFileRoute("/_authenticated/courses/new")({
   component: NewCoursePage,
   head: () => ({
     meta: [
-      { title: "Nouveau module — M'Andal" },
+      { title: "Nouveau module, M'Andal" },
       { name: "description", content: "Créez un nouveau module de cours M'Andal." },
     ],
   }),

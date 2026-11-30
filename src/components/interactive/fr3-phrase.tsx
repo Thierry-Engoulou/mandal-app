@@ -3,7 +3,7 @@ import { PALETTE, Verdict } from "./controls";
 import { Citation, JeuTri, Qcm, type ItemTri, type Question } from "./philo-noyau";
 import { Surligner, Transformer, type Releve, type Transformation } from "./fr3-noyau";
 
-/** Français 3ème — chapitres 1 et 2 : la phrase. */
+/** Français 3ème, chapitres 1 et 2 : la phrase. */
 
 /* ------------------------------------------------------------------ */
 /* 1. Reconnaître le type d'une phrase                                 */
@@ -21,7 +21,7 @@ const PHRASES_TYPE: ReadonlyArray<ItemTri> = [
     texte: "Viens-tu au marché avec moi",
     bonne: "interrogatif",
     pourquoi:
-      "Elle pose une question, et par inversion du sujet — la forme soutenue, celle qu'on attend à l'écrit. Ponctuation : un point d'interrogation.",
+      "Elle pose une question, et par inversion du sujet, la forme soutenue, celle qu'on attend à l'écrit. Ponctuation : un point d'interrogation.",
   },
   {
     id: "t3",
@@ -106,8 +106,8 @@ export function TypesDePhrases() {
       items={PHRASES_TYPE}
       conclusion={
         <>
-          Une phrase a un type, <strong>et un seul</strong>. Elle cumule ensuite plusieurs formes —
-          négative, passive, emphatique — mais cela ne change pas son type. Et retiens les trois
+          Une phrase a un type, <strong>et un seul</strong>. Elle cumule ensuite plusieurs formes,
+          négative, passive, emphatique, mais cela ne change pas son type. Et retiens les trois
           pièges rencontrés : un ordre peut porter un point d'exclamation, une question peut n'avoir
           que l'intonation, et une déclarative peut se dire sur un ton dépité sans devenir
           exclamative.
@@ -185,7 +185,7 @@ const TRANSFOS: ReadonlyArray<Transformation> = [
       {
         quand: /est inauguré|a été inauguré/i,
         message:
-          "Le temps a changé. Le verbe de départ est au futur — « inaugurera » — donc il faut « sera inauguré ».",
+          "Le temps a changé. Le verbe de départ est au futur, « inaugurera » Donc il faut « sera inauguré ».",
       },
     ],
   },
@@ -250,7 +250,7 @@ const TRANSFOS: ReadonlyArray<Transformation> = [
     ],
     explication:
       "Les formes se cumulent : la phrase est maintenant déclarative, négative et emphatique en même temps. Le type, lui, n'a pas bougé.",
-    aide: "Commence par l'emphase — « c'est mon frère qui a pris le car » — puis nie le présentatif : « ce n'est pas… ».",
+    aide: "Commence par l'emphase, « c'est mon frère qui a pris le car » Puis nie le présentatif : « ce n'est pas… ».",
   },
 ];
 
@@ -294,36 +294,36 @@ const PHRASES_TEST: ReadonlyArray<PhraseTest> = [
         mots: "Ce matin",
         obligatoire: false,
         fonction: "complément circonstanciel de temps",
-        suppression: "Les élèves nettoient la cour avec soin. — la phrase tient.",
-        deplacement: "Les élèves nettoient la cour avec soin ce matin. — il bouge.",
+        suppression: "Les élèves nettoient la cour avec soin. La phrase tient.",
+        deplacement: "Les élèves nettoient la cour avec soin ce matin. Il bouge.",
       },
       {
         mots: "les élèves",
         obligatoire: true,
         fonction: "sujet",
-        suppression: "Ce matin, nettoient la cour avec soin. — plus personne pour agir.",
+        suppression: "Ce matin, nettoient la cour avec soin. Plus personne pour agir.",
         deplacement: "Impossible de le déplacer sans casser la phrase.",
       },
       {
         mots: "nettoient",
         obligatoire: true,
         fonction: "verbe, noyau du prédicat",
-        suppression: "Ce matin, les élèves la cour avec soin. — il n'y a plus d'action.",
+        suppression: "Ce matin, les élèves la cour avec soin. Il n'y a plus d'action.",
         deplacement: "Le verbe ne se déplace pas librement.",
       },
       {
         mots: "la cour",
         obligatoire: true,
         fonction: "complément d'objet direct",
-        suppression: "Ce matin, les élèves nettoient avec soin. — on attend ce qu'ils nettoient.",
-        deplacement: "La cour, les élèves nettoient avec soin. — cela ne se dit pas.",
+        suppression: "Ce matin, les élèves nettoient avec soin. On attend ce qu'ils nettoient.",
+        deplacement: "La cour, les élèves nettoient avec soin. Cela ne se dit pas.",
       },
       {
         mots: "avec soin",
         obligatoire: false,
         fonction: "complément circonstanciel de manière",
-        suppression: "Ce matin, les élèves nettoient la cour. — la phrase tient.",
-        deplacement: "Avec soin, les élèves nettoient la cour ce matin. — il bouge.",
+        suppression: "Ce matin, les élèves nettoient la cour. La phrase tient.",
+        deplacement: "Avec soin, les élèves nettoient la cour ce matin. Il bouge.",
       },
     ],
   },
@@ -334,14 +334,14 @@ const PHRASES_TEST: ReadonlyArray<PhraseTest> = [
         mots: "Depuis la rentrée",
         obligatoire: false,
         fonction: "complément circonstanciel de temps",
-        suppression: "Mon petit frère apporte son goûter au collège. — tient.",
-        deplacement: "Mon petit frère apporte son goûter au collège depuis la rentrée. — bouge.",
+        suppression: "Mon petit frère apporte son goûter au collège. Tient.",
+        deplacement: "Mon petit frère apporte son goûter au collège depuis la rentrée. Bouge.",
       },
       {
         mots: "mon petit frère",
         obligatoire: true,
         fonction: "sujet",
-        suppression: "Depuis la rentrée, apporte son goûter au collège. — personne n'agit.",
+        suppression: "Depuis la rentrée, apporte son goûter au collège. Personne n'agit.",
         deplacement: "Impossible.",
       },
       {
@@ -355,15 +355,15 @@ const PHRASES_TEST: ReadonlyArray<PhraseTest> = [
         mots: "son goûter",
         obligatoire: true,
         fonction: "complément d'objet direct",
-        suppression: "Mon petit frère apporte au collège. — on attend ce qu'il apporte.",
+        suppression: "Mon petit frère apporte au collège. On attend ce qu'il apporte.",
         deplacement: "Impossible.",
       },
       {
         mots: "au collège",
         obligatoire: false,
         fonction: "complément circonstanciel de lieu",
-        suppression: "Mon petit frère apporte son goûter. — tient.",
-        deplacement: "Au collège, mon petit frère apporte son goûter. — bouge très bien.",
+        suppression: "Mon petit frère apporte son goûter. Tient.",
+        deplacement: "Au collège, mon petit frère apporte son goûter. Bouge très bien.",
       },
     ],
   },
@@ -374,14 +374,14 @@ const PHRASES_TEST: ReadonlyArray<PhraseTest> = [
         mots: "Hier soir",
         obligatoire: false,
         fonction: "complément circonstanciel de temps",
-        suppression: "Ma mère a préparé du koki pour la fête. — tient.",
-        deplacement: "Ma mère a préparé du koki pour la fête hier soir. — bouge.",
+        suppression: "Ma mère a préparé du koki pour la fête. Tient.",
+        deplacement: "Ma mère a préparé du koki pour la fête hier soir. Bouge.",
       },
       {
         mots: "ma mère",
         obligatoire: true,
         fonction: "sujet",
-        suppression: "Hier soir, a préparé du koki. — personne n'agit.",
+        suppression: "Hier soir, a préparé du koki. Personne n'agit.",
         deplacement: "Impossible.",
       },
       {
@@ -395,15 +395,15 @@ const PHRASES_TEST: ReadonlyArray<PhraseTest> = [
         mots: "du koki",
         obligatoire: true,
         fonction: "complément d'objet direct",
-        suppression: "Hier soir, ma mère a préparé pour la fête. — on attend quoi.",
+        suppression: "Hier soir, ma mère a préparé pour la fête. On attend quoi.",
         deplacement: "Impossible.",
       },
       {
         mots: "pour la fête",
         obligatoire: false,
         fonction: "complément circonstanciel de but",
-        suppression: "Hier soir, ma mère a préparé du koki. — tient.",
-        deplacement: "Pour la fête, ma mère a préparé du koki hier soir. — bouge.",
+        suppression: "Hier soir, ma mère a préparé du koki. Tient.",
+        deplacement: "Pour la fête, ma mère a préparé du koki hier soir. Bouge.",
       },
     ],
   },
@@ -411,11 +411,11 @@ const PHRASES_TEST: ReadonlyArray<PhraseTest> = [
 
 const PT_VIDE: PhraseTest = { id: "", groupes: [] };
 const GROUPE_VIDE: Groupe = {
-  mots: "—",
+  mots: "-",
   obligatoire: false,
-  fonction: "—",
-  suppression: "—",
-  deplacement: "—",
+  fonction: "-",
+  suppression: "-",
+  deplacement: "-",
 };
 
 export function ConstituantsPhrase() {
@@ -511,7 +511,7 @@ export function ConstituantsPhrase() {
           {verdict !== null ? (
             <Verdict tone={bon ? "ok" : "bad"}>
               <span className="font-semibold">
-                {g.obligatoire ? "Obligatoire" : "Facultatif"} — fonction : {g.fonction}.{" "}
+                {g.obligatoire ? "Obligatoire" : "Facultatif"}, fonction : {g.fonction}.{" "}
               </span>
               {g.obligatoire
                 ? "Non supprimable, non déplaçable."
@@ -600,7 +600,7 @@ const RELEVES_VERBES: ReadonlyArray<Releve> = [
     consigne: "Attention au piège. Clique uniquement sur les verbes CONJUGUÉS.",
     combien: 0,
     bilan:
-      "Une seule proposition, donc une phrase simple — malgré ses deux verbes et sa longueur. C'est le piège le plus courant de l'exercice.",
+      "Une seule proposition, donc une phrase simple, malgré ses deux verbes et sa longueur. C'est le piège le plus courant de l'exercice.",
     jetons: [
       { mot: "Mon" },
       { mot: "père" },
@@ -622,7 +622,7 @@ const RELEVES_VERBES: ReadonlyArray<Releve> = [
     consigne: "Encore un piège, d'un autre genre.",
     combien: 0,
     bilan:
-      "Deux propositions. « Ayant terminé » est un participe, il ne compte pas — pas plus qu'un infinitif.",
+      "Deux propositions. « Ayant terminé » est un participe, il ne compte pas, pas plus qu'un infinitif.",
     jetons: [
       {
         mot: "Ayant",
@@ -724,7 +724,7 @@ const LIENS: ReadonlyArray<Question> = [
         texte: "Par juxtaposition : une simple virgule, aucun mot de liaison.",
         bonne: true,
         retour:
-          "Oui. La juxtaposition se fait par une virgule, un point-virgule ou deux points — jamais par un mot.",
+          "Oui. La juxtaposition se fait par une virgule, un point-virgule ou deux points, jamais par un mot.",
       },
       {
         texte: "Par coordination",
@@ -772,7 +772,7 @@ const LIENS: ReadonlyArray<Question> = [
           "Trois propositions : les deux premières juxtaposées par un point-virgule, les deux dernières coordonnées par « car ».",
         bonne: true,
         retour:
-          "Exactement. Trois verbes conjugués — ouvrent, arrivent, est — donc trois propositions, et deux procédés différents dans la même phrase.",
+          "Exactement. Trois verbes conjugués (ouvrent, arrivent, est) donc trois propositions, et deux procédés différents dans la même phrase.",
       },
       {
         texte: "Deux propositions coordonnées",
@@ -827,7 +827,7 @@ const LIENS: ReadonlyArray<Question> = [
         texte: "Oui, puisque le sens est le même",
         bonne: false,
         retour:
-          "Le sens ne décide de rien en grammaire. Teste la séparation : « Parce qu'il pleut » tout seul ne tient pas, « Car il pleut » non plus d'ailleurs — mais « car » relie deux propositions qui, elles, tiennent chacune.",
+          "Le sens ne décide de rien en grammaire. Teste la séparation : « Parce qu'il pleut » tout seul ne tient pas, « Car il pleut » non plus d'ailleurs, mais « car » relie deux propositions qui, elles, tiennent chacune.",
       },
     ],
   },
@@ -839,7 +839,7 @@ const LIENS: ReadonlyArray<Question> = [
         texte: "La coordination, par l'adverbe de liaison « puis ».",
         bonne: true,
         retour:
-          "Les adverbes de liaison — puis, ensuite, cependant, pourtant, alors, enfin — coordonnent au même titre que les sept conjonctions.",
+          "Les adverbes de liaison (puis, ensuite, cependant, pourtant, alors, enfin) coordonnent au même titre que les sept conjonctions.",
       },
       {
         texte: "La juxtaposition, à cause de la virgule",
@@ -864,8 +864,8 @@ export function JuxtapositionCoordination() {
       conclusion={
         <>
           Dans une phrase composée, les propositions sont <strong>à égalité</strong>. Elles sont
-          soit <strong>juxtaposées</strong> — par une virgule, un point-virgule ou deux points —
-          soit <strong>coordonnées</strong> — par l'une des sept conjonctions, ou par un adverbe de
+          soit <strong>juxtaposées</strong>, par une virgule, un point-virgule ou deux points, soit{" "}
+          <strong>coordonnées</strong>, par l'une des sept conjonctions, ou par un adverbe de
           liaison. Le test qui tranche est toujours le même : essaie de les séparer en deux phrases.
         </>
       }

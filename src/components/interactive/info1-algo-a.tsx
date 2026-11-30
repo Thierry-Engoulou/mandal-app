@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 import { JeuClassement } from "./info1-jeux";
 
-/** Informatique 1ère A, C et D — chapitres 8 et 9 : notions d'algorithmique, variables. */
+/** Informatique 1ère A, C et D, chapitres 8 et 9 : notions d'algorithmique, variables. */
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 8 — Reconstituer un algorithme                             */
+/* Chapitre 8, Reconstituer un algorithme                             */
 /* ------------------------------------------------------------------ */
 
 type Ligne = { id: number; texte: string; bloc: "entete" | "declaration" | "corps" };
@@ -33,9 +33,9 @@ const COULEUR_BLOC = {
 } as const;
 
 const NOM_BLOC = {
-  entete: "l'en-tête — il nomme",
-  declaration: "les déclarations — elles réservent la place",
-  corps: "le corps — il travaille",
+  entete: "l'en-tête, il nomme",
+  declaration: "les déclarations, elles réservent la place",
+  corps: "le corps, il travaille",
 } as const;
 
 export function PartiesAlgorithme() {
@@ -170,8 +170,8 @@ export function PartiesAlgorithme() {
         <Verdict tone="bad">{faute}</Verdict>
       ) : (
         <Verdict tone="warn">
-          Trois questions pour t&apos;orienter : qui ? — l&apos;en-tête. Avec quoi ? — les
-          déclarations. Comment ? — le corps, entre Début et Fin.
+          Trois questions pour t&apos;orienter : qui ? L&apos;en-tête. Avec quoi ? Les déclarations.
+          Comment ? Le corps, entre Début et Fin.
         </Verdict>
       )}
     </div>
@@ -179,7 +179,7 @@ export function PartiesAlgorithme() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 8 — Analyser un problème                                   */
+/* Chapitre 8, Analyser un problème                                   */
 /* ------------------------------------------------------------------ */
 
 type Role = "entree" | "traitement" | "sortie";
@@ -345,8 +345,8 @@ export function AnalyseProbleme() {
       ) : (
         <Verdict tone="warn">
           Une grandeur que l&apos;algorithme ne peut pas deviner est une entrée. Une grandeur que
-          l&apos;utilisateur attend est une sortie. Tout le reste — constantes, calculs
-          intermédiaires, décisions — est du traitement.
+          l&apos;utilisateur attend est une sortie. Tout le reste, constantes, calculs
+          intermédiaires, décisions, est du traitement.
         </Verdict>
       )}
 
@@ -400,7 +400,7 @@ function ScoreAnalyse({ bons, total }: { bons: number; total: number }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — Choisir le bon type                                    */
+/* Chapitre 9, Choisir le bon type                                    */
 /* ------------------------------------------------------------------ */
 
 export function ChoixTypes() {
@@ -485,7 +485,7 @@ export function ChoixTypes() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — Dérouler un algorithme                                 */
+/* Chapitre 9, Dérouler un algorithme                                 */
 /* ------------------------------------------------------------------ */
 
 type Etat = Record<string, string>;
@@ -499,7 +499,7 @@ type Programme = {
   tone: "ok" | "bad";
 };
 
-const VIDE = "—";
+const VIDE = "-";
 
 const PROGRAMMES: ReadonlyArray<Programme> = [
   {
@@ -515,7 +515,7 @@ const PROGRAMMES: ReadonlyArray<Programme> = [
       { a: "7", b: "7" },
     ],
     conclusion:
-      "L'algorithme affiche 7 7 : il n'échange rien. Dès la ligne a ← b, l'ancienne valeur de a — le 3 — a été écrasée, et il n'existe plus nulle part. C'est le casier du vestiaire : une seule chose à la fois.",
+      "L'algorithme affiche 7 7 : il n'échange rien. Dès la ligne a ← b, l'ancienne valeur de a (le 3) a été écrasée, et il n'existe plus nulle part. C'est le casier du vestiaire : une seule chose à la fois.",
     tone: "bad",
   },
   {
@@ -707,7 +707,7 @@ export function TraceVariables() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 9 — div, mod et les opérateurs logiques                    */
+/* Chapitre 9, div, mod et les opérateurs logiques                    */
 /* ------------------------------------------------------------------ */
 
 export function Operateurs() {
@@ -810,7 +810,7 @@ export function Operateurs() {
       <Verdict tone="warn">
         Ne confonds pas <code>div</code> et <code>/</code> : {a} div {b} donne {q}, un entier,
         tandis que {a} / {b} donne {fmt(a / b, 3)}. Et retiens que <code>n mod 2 = 0</code> est la
-        façon de tester si un nombre est pair — c&apos;est la question la plus fréquente du
+        façon de tester si un nombre est pair, c&apos;est la question la plus fréquente du
         Probatoire, et elle tient en un mod.
       </Verdict>
 

@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_authenticated/admin/demandes")({
   component: ApplicationsPage,
   head: () => ({
     meta: [
-      { title: "Demandes d'inscription — M'Andal" },
+      { title: "Demandes d'inscription, M'Andal" },
       { name: "description", content: "Suivi des demandes d'inscription étudiantes M'Andal." },
       { name: "robots", content: "noindex" },
     ],

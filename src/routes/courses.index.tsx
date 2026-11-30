@@ -12,12 +12,12 @@ export const Route = createFileRoute("/courses/")({
   component: CoursesPage,
   head: () => ({
     meta: [
-      { title: "Modules de cours — MANDAL" },
+      { title: "Modules de cours, MANDAL" },
       {
         name: "description",
         content: "Découvrez les modules de cours MANDAL par pilier et niveau.",
       },
-      { property: "og:title", content: "Modules de cours — MANDAL" },
+      { property: "og:title", content: "Modules de cours, MANDAL" },
       {
         property: "og:description",
         content: "Découvrez les modules de cours MANDAL par pilier et niveau.",

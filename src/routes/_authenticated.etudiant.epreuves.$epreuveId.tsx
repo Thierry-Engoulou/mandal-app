@@ -36,7 +36,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/etudiant/epreuves/$epreuveId")({
   component: ComposerPage,
   head: () => ({
-    meta: [{ title: "Composer une épreuve — M'Andal" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Composer une épreuve, M'Andal" }, { name: "robots", content: "noindex" }],
   }),
 });
 
@@ -78,7 +78,7 @@ function alerter(message: string) {
   try {
     navigator.vibrate?.([300, 150, 300]);
     if ("Notification" in window && Notification.permission === "granted") {
-      new Notification("M'Andal — épreuve en cours", { body: message });
+      new Notification("M'Andal, épreuve en cours", { body: message });
     }
   } catch {
     // notifications indisponibles : le message à l'écran suffit

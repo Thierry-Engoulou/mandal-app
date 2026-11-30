@@ -130,15 +130,15 @@ export function libellePage(page: string): string {
     "/auth": "Connexion",
     "/courses": "Catalogue des cours",
     "/courses/:id": "Page d'un cours",
-    "/etudiant": "Espace élève — accueil",
+    "/etudiant": "Espace élève, accueil",
     "/etudiant/mandal-ia": "Mandal IA",
     "/etudiant/banque": "Banque d'épreuves (élève)",
     "/etudiant/cours": "Mes cours",
     "/etudiant/correction": "Corriger ma copie",
     "/etudiant/sujets": "Épreuves blanches IA",
-    "/etudiant/orientation/conseiller": "Orientation — Conseiller IA",
-    "/etudiant/orientation/filieres": "Orientation — Filières",
-    "/etudiant/orientation/metiers": "Orientation — Métiers",
+    "/etudiant/orientation/conseiller": "Orientation, Conseiller IA",
+    "/etudiant/orientation/filieres": "Orientation, Filières",
+    "/etudiant/orientation/metiers": "Orientation, Métiers",
   };
   return noms[page] ?? page;
 }

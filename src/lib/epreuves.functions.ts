@@ -79,7 +79,7 @@ export const preCorrigerComposition = createServerFn({ method: "POST" })
           role: "user",
           parts: [
             {
-              text: `Épreuve « ${epreuve.titre} » — ${epreuve.matiere}, niveau ${epreuve.niveau}.${
+              text: `Épreuve « ${epreuve.titre} » ${epreuve.matiere}, niveau ${epreuve.niveau}.${
                 epreuve.consignes ? `\nConsignes : ${epreuve.consignes}` : ""
               }\nVoici le sujet :`,
             },

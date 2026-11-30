@@ -10,7 +10,7 @@ import {
   type Question,
 } from "./philo-noyau";
 
-/** Philosophie Terminale C et D — chapitres 10 et 11 :
+/** Philosophie Terminale C et D, chapitres 10 et 11 :
  *  la science, l'existence et la mort. */
 
 /* ------------------------------------------------------------------ */
@@ -23,7 +23,7 @@ const ENONCES_SC: ReadonlyArray<ItemTri> = [
     texte: "La Terre tourne autour du Soleil.",
     bonne: "science",
     pourquoi:
-      "Rationnelle, méthodique, vérifiable. Et réfutable : on sait ce qui la démentirait — des parallaxes stellaires incompatibles, par exemple.",
+      "Rationnelle, méthodique, vérifiable. Et réfutable : on sait ce qui la démentirait, des parallaxes stellaires incompatibles, par exemple.",
   },
   {
     id: "o2",
@@ -44,7 +44,7 @@ const ENONCES_SC: ReadonlyArray<ItemTri> = [
     texte: "Dieu existe.",
     bonne: "croyance",
     pourquoi:
-      "Une croyance assumée comme telle, et c'est ce qui la distingue de l'opinion : elle ne revendique pas de preuve. Kant le dit autrement — Dieu n'est pas un objet d'expérience possible, donc pas un objet de connaissance.",
+      "Une croyance assumée comme telle, et c'est ce qui la distingue de l'opinion : elle ne revendique pas de preuve. Kant le dit autrement, Dieu n'est pas un objet d'expérience possible, donc pas un objet de connaissance.",
   },
   {
     id: "o5",
@@ -113,14 +113,14 @@ const ENONCES_SC: ReadonlyArray<ItemTri> = [
     texte: "Le mental des « primitifs » est prélogique.",
     bonne: "opinion",
     pourquoi:
-      "Elle s'est présentée comme une science en 1910, et son propre auteur l'a retirée. Un énoncé scientifique n'est pas un énoncé vrai : c'est un énoncé qui s'expose au démenti — et celui-ci a été démenti.",
+      "Elle s'est présentée comme une science en 1910, et son propre auteur l'a retirée. Un énoncé scientifique n'est pas un énoncé vrai : c'est un énoncé qui s'expose au démenti, et celui-ci a été démenti.",
   },
   {
     id: "o15",
     texte: "Les faits sociaux doivent être traités « comme des choses ».",
     bonne: "science",
     pourquoi:
-      "Une règle de méthode, celle de Durkheim. Elle est discutée — Weber lui oppose la compréhension du sens — et c'est la marque d'un énoncé scientifique.",
+      "Une règle de méthode, celle de Durkheim. Elle est discutée (Weber lui oppose la compréhension du sens) et c'est la marque d'un énoncé scientifique.",
   },
 ];
 
@@ -177,7 +177,7 @@ const POPPER_TEST: ReadonlyArray<Question> = [
         texte: "Elle se mesure au nombre de faits qu'elle explique.",
         bonne: false,
         retour:
-          "C'est le piège : les doctrines les plus faibles sont souvent celles qui expliquent le plus — précisément parce que rien ne peut les démentir.",
+          "C'est le piège : les doctrines les plus faibles sont souvent celles qui expliquent le plus, précisément parce que rien ne peut les démentir.",
       },
     ],
   },
@@ -187,7 +187,7 @@ export function OpinionCroyanceScience() {
   return (
     <div className="space-y-4">
       <JeuTri
-        consigne="Quinze énoncés. Classe-les — et fais attention : deux d'entre eux ne sont ni opinion, ni croyance, ni science."
+        consigne="Quinze énoncés. Classe-les, et fais attention : deux d'entre eux ne sont ni opinion, ni croyance, ni science."
         categories={[
           { value: "opinion", label: "Opinion", aide: "sans raisons, et qui se croit un savoir" },
           { value: "croyance", label: "Croyance", aide: "sans preuve, et qui l'assume" },
@@ -202,7 +202,7 @@ export function OpinionCroyanceScience() {
         conclusion={
           <>
             Deux leçons. La première : l'<strong>opinion</strong> se croit un savoir, la{" "}
-            <strong>croyance</strong> s'assume comme croyance — et c'est l'opinion, non la croyance,
+            <strong>croyance</strong> s'assume comme croyance, et c'est l'opinion, non la croyance,
             qui fait obstacle à la science. Bachelard : « l'opinion pense mal ; elle ne pense pas ».
             La seconde : les <strong>jugements de valeur</strong> ne sont pas des énoncés
             scientifiques manqués, ils sont d'un autre ordre, et aucune expérience ne les tranchera.
@@ -211,7 +211,7 @@ export function OpinionCroyanceScience() {
       />
       <div className="border-t border-border pt-3">
         <p className="mb-2 text-xs font-semibold text-foreground">
-          Second volet — qu'est-ce qui le rendrait faux ?
+          Second volet, qu'est-ce qui le rendrait faux ?
         </p>
         <Qcm
           consigne="Trois questions, et un critère que tu vas découvrir en l'appliquant avant qu'on te l'enseigne."
@@ -220,8 +220,8 @@ export function OpinionCroyanceScience() {
             <>
               Ce critère a un nom : la <strong>falsifiabilité</strong>, et il est de{" "}
               <strong>Karl Popper</strong>. Est scientifique un énoncé dont on peut dire ce qui le
-              rendrait faux. Puisque la vérification complète est impossible — il faudrait examiner
-              tous les cas, y compris futurs — mais qu'une seule observation suffit à réfuter, la
+              rendrait faux. Puisque la vérification complète est impossible, il faudrait examiner
+              tous les cas, y compris futurs, mais qu'une seule observation suffit à réfuter, la
               vérité scientifique est toujours <strong>provisoire</strong> : une conjecture qui a
               survécu aux tests jusqu'ici.
             </>
@@ -240,7 +240,7 @@ const ENQUETE: ReadonlyArray<Etape> = [
   {
     titre: "L'observation",
     question:
-      "Fait observé : les lapins qui arrivent du marché ont une urine acide, comme les carnivores — alors qu'ils mangent de l'herbe. Que fais-tu de ce fait ?",
+      "Fait observé : les lapins qui arrivent du marché ont une urine acide, comme les carnivores, alors qu'ils mangent de l'herbe. Que fais-tu de ce fait ?",
     options: [
       {
         texte:
@@ -269,7 +269,7 @@ const ENQUETE: ReadonlyArray<Etape> = [
     options: [
       {
         texte:
-          "Ces lapins n'ont pas mangé depuis leur transport : à jeun, ils vivent de leurs propres réserves, donc de chair — la leur.",
+          "Ces lapins n'ont pas mangé depuis leur transport : à jeun, ils vivent de leurs propres réserves, donc de chair, la leur.",
         bonne: true,
         retour:
           "Voilà une hypothèse : elle explique le fait, et surtout elle est TESTABLE. On peut imaginer l'expérience qui la démentirait.",
@@ -297,7 +297,7 @@ const ENQUETE: ReadonlyArray<Etape> = [
           "Nourrir ces lapins d'herbe et mesurer à nouveau ; puis mettre à jeun des lapins bien nourris et mesurer encore.",
         bonne: true,
         retour:
-          "Parfait : les deux sens de l'épreuve, et c'est ici que l'esprit devient ACTIF — il ne subit plus le réel, il l'interroge dans des conditions qu'il contrôle.",
+          "Parfait : les deux sens de l'épreuve, et c'est ici que l'esprit devient ACTIF, il ne subit plus le réel, il l'interroge dans des conditions qu'il contrôle.",
       },
       {
         texte: "Observer encore d'autres lapins du marché, le plus grand nombre possible.",
@@ -380,7 +380,7 @@ const PROJETS: ReadonlyArray<Projet> = [
       "Le vaccin pourrait sauver des milliers de vies. Informer les sujets ralentirait l'essai de deux ans.",
     recommande: "non",
     dixAns:
-      "Autorisé, l'essai a sauvé des vies — et détruit la confiance : vingt ans plus tard, la population refuse toutes les campagnes de vaccination. Le gain immédiat a coûté plus qu'il n'a rapporté.",
+      "Autorisé, l'essai a sauvé des vies, et détruit la confiance : vingt ans plus tard, la population refuse toutes les campagnes de vaccination. Le gain immédiat a coûté plus qu'il n'a rapporté.",
     refus:
       "Refusé, l'essai a pris deux ans de plus et a été mené avec consentement. Le vaccin existe, et la confiance aussi.",
   },
@@ -411,7 +411,7 @@ const PROJETS: ReadonlyArray<Projet> = [
     detail: "Pour un couple qui a perdu un enfant et souhaite le retrouver.",
     recommande: "non",
     dixAns:
-      "Autorisé : l'enfant né a grandi comme le substitut d'un autre, chargé de ressembler à quelqu'un qu'il n'était pas. Il a été traité comme un moyen — exactement ce que Kant interdit.",
+      "Autorisé : l'enfant né a grandi comme le substitut d'un autre, chargé de ressembler à quelqu'un qu'il n'était pas. Il a été traité comme un moyen, exactement ce que Kant interdit.",
     refus:
       "Refusé. Le couple a reçu un accompagnement du deuil, et l'interdit protège un enfant qui n'avait pas de voix dans la décision.",
   },
@@ -421,7 +421,7 @@ const PROJETS: ReadonlyArray<Projet> = [
     detail: "Elle réduirait les pertes dans les rangs de celui qui l'emploie.",
     recommande: "non",
     dixAns:
-      "Autorisé : la machine a tiré sur un convoi civil, et aucun responsable n'a pu être désigné. Sans décision humaine, il n'y a plus de responsabilité — or sans responsabilité, il n'y a plus de droit de la guerre.",
+      "Autorisé : la machine a tiré sur un convoi civil, et aucun responsable n'a pu être désigné. Sans décision humaine, il n'y a plus de responsabilité, or sans responsabilité, il n'y a plus de droit de la guerre.",
     refus: "Refusé. La décision de tuer reste imputable à quelqu'un, et peut donc être jugée.",
   },
   {
@@ -460,11 +460,11 @@ const PROJETS: ReadonlyArray<Projet> = [
 
 const PROJET_VIDE: Projet = {
   id: "",
-  titre: "—",
-  detail: "—",
+  titre: "-",
+  detail: "-",
   recommande: "non",
-  dixAns: "—",
-  refus: "—",
+  dixAns: "-",
+  refus: "-",
 };
 
 export function ComiteEthique() {
@@ -483,8 +483,8 @@ export function ComiteEthique() {
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
         Huit projets de recherche arrivent sur ton bureau. Autorise ou refuse, en séparant à chaque
-        fois ce qui relève du <strong>vrai</strong> — ce que la science peut établir — et ce qui
-        relève du <strong>bien</strong> — ce que nous acceptons de faire. Attention : un refus coûte
+        fois ce qui relève du <strong>vrai</strong> (ce que la science peut établir) et ce qui
+        relève du <strong>bien</strong>, ce que nous acceptons de faire. Attention : un refus coûte
         aussi.
       </p>
 
@@ -568,7 +568,7 @@ const ETRES: ReadonlyArray<ItemTri> = [
     texte: "Un couteau",
     bonne: "essence",
     pourquoi:
-      "L'idée du couteau — ce qu'il doit faire — existe avant le couteau. C'est le modèle de l'artisan, et il vaut pour tout objet fabriqué.",
+      "L'idée du couteau, ce qu'il doit faire, existe avant le couteau. C'est le modèle de l'artisan, et il vaut pour tout objet fabriqué.",
   },
   {
     id: "x2",
@@ -615,7 +615,7 @@ const ETRES: ReadonlyArray<ItemTri> = [
     texte: "Un vieillard au terme de sa vie",
     bonne: "existence",
     pourquoi:
-      "Son essence est maintenant presque entière — mais elle est le RÉSULTAT de ses actes, non leur point de départ. C'est exactement la thèse de Sartre : l'homme n'est rien d'autre que la somme de ce qu'il a fait.",
+      "Son essence est maintenant presque entière, mais elle est le RÉSULTAT de ses actes, non leur point de départ. C'est exactement la thèse de Sartre : l'homme n'est rien d'autre que la somme de ce qu'il a fait.",
   },
   {
     id: "x9",
@@ -629,7 +629,7 @@ const ETRES: ReadonlyArray<ItemTri> = [
     texte: "Un homme qui dit : « je suis colérique, je n'y peux rien »",
     bonne: "existence",
     pourquoi:
-      "Il se traite lui-même comme un couteau — une chose dont la fonction est fixée d'avance. Mauvaise foi : invoquer son caractère pour se justifier, c'est se faire passer pour une chose.",
+      "Il se traite lui-même comme un couteau, une chose dont la fonction est fixée d'avance. Mauvaise foi : invoquer son caractère pour se justifier, c'est se faire passer pour une chose.",
   },
 ];
 
@@ -649,7 +649,7 @@ export function EssenceExistence() {
           <>
             Tu viens de vérifier le <strong>modèle de l'artisan</strong> : pour tout objet fabriqué,
             l'idée vient avant la chose. Et tu as vu le troisième cas, que l'on oublie : la pierre
-            n'a pas d'essence préalable et ne se fait pas non plus — elle est, sans rapport à son
+            n'a pas d'essence préalable et ne se fait pas non plus, elle est, sans rapport à son
             propre être. <em>Ex-sistere</em> signifie se tenir hors de soi : les choses sont,
             l'homme existe.
           </>
@@ -670,8 +670,8 @@ export function EssenceExistence() {
             </p>
             <p className="mt-1 text-muted-foreground">
               Le modèle de l'artisan suppose un artisan. Appliqué à l'homme, il suppose donc un
-              concepteur — Dieu, la nature, l'ordre du monde — qui aurait fixé d'avance ce qu'un
-              homme doit être.
+              concepteur, Dieu, la nature, l'ordre du monde, qui aurait fixé d'avance ce qu'un homme
+              doit être.
             </p>
             <p className="mt-2 text-muted-foreground">
               Sartre refuse cet artisan, et la conséquence tombe aussitôt :{" "}
@@ -679,8 +679,8 @@ export function EssenceExistence() {
               qu'il se fait, la somme de ses actes, et rien de plus.
             </p>
             <p className="mt-2 text-muted-foreground">
-              D'où la liberté — aucune définition ne me précède — et l'angoisse qui va avec : je
-              n'ai aucune excuse, puisque je n'ai aucune nature à invoquer.
+              D'où la liberté (aucune définition ne me précède) et l'angoisse qui va avec : je n'ai
+              aucune excuse, puisque je n'ai aucune nature à invoquer.
             </p>
           </div>
           <Verdict tone="warn">
@@ -849,7 +849,7 @@ const QUESTIONS_MORT: ReadonlyArray<QuestionMort> = [
       {
         sage: "Épicure",
         texte:
-          "Tu ne seras plus là pour souffrir de cet oubli — et je reconnais que mon argument répond mal à cette crainte, parce qu'il raisonne sur un individu séparé.",
+          "Tu ne seras plus là pour souffrir de cet oubli, et je reconnais que mon argument répond mal à cette crainte, parce qu'il raisonne sur un individu séparé.",
       },
       {
         sage: "Heidegger",
@@ -898,7 +898,7 @@ const QUESTIONS_MORT: ReadonlyArray<QuestionMort> = [
   },
 ];
 
-const QM_VIDE: QuestionMort = { id: "", question: "—", attendu: "Épicure", reponses: [] };
+const QM_VIDE: QuestionMort = { id: "", question: "-", attendu: "Épicure", reponses: [] };
 
 export function CinqAttitudesMort() {
   const [rang, setRang] = useState(0);
@@ -912,7 +912,7 @@ export function CinqAttitudesMort() {
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
         Un homme apprend qu'il va mourir et pose ses questions. Choisis qui répond : chacun répond
-        selon sa thèse, dans ses propres termes. Essaie plusieurs sages sur la même question — c'est
+        selon sa thèse, dans ses propres termes. Essaie plusieurs sages sur la même question, c'est
         là que le chapitre devient clair.
       </p>
 
@@ -1164,7 +1164,7 @@ export function VieSansFin() {
       {immortel && reports >= 5 ? (
         <Verdict tone="bad">
           Cinq reports, et rien ne s'est fait. Pourquoi le ferais-tu aujourd'hui ? Tu as tout le
-          temps. Avec un temps infini, <strong>rien n'est jamais urgent</strong> — et rien n'est
+          temps. Avec un temps infini, <strong>rien n'est jamais urgent</strong>, et rien n'est
           jamais urgent signifie que rien ne compte plus qu'autre chose.
         </Verdict>
       ) : null}
@@ -1179,7 +1179,7 @@ export function VieSansFin() {
       {!immortel && epuise ? (
         <Verdict tone={nbFaites >= 4 ? "ok" : "bad"}>
           Les occasions sont épuisées. Tu as fait {nbFaites} chose(s) sur six, et reporté {reports}{" "}
-          fois. Chaque report t'a coûté une occasion — c'est cela, un temps compté : il oblige à{" "}
+          fois. Chaque report t'a coûté une occasion, c'est cela, un temps compté : il oblige à{" "}
           <strong>choisir</strong>, et choisir, c'est donner un sens.
         </Verdict>
       ) : null}
@@ -1193,7 +1193,7 @@ export function VieSansFin() {
       ) : null}
 
       <Citation auteur="pour la synthèse">
-        La mort ne <em>donne</em> pas un sens — il serait étrange qu'un néant produise du sens — et
+        La mort ne <em>donne</em> pas un sens, il serait étrange qu'un néant produise du sens, et
         elle ne l'<em>ôte</em> pas non plus. Elle rend la question du sens inévitable. Un être
         immortel n'aurait jamais à se demander ce qu'il fait de son temps, puisqu'il en aurait
         toujours.

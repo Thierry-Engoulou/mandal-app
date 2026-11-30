@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Board, Choice, Ctrl, PALETTE, Panel, Stat, Verdict, fmt } from "./controls";
 
-/** Chimie 1ère C, D et E — chapitres 6, 7 et 8 : alcènes, alcynes et polymères. */
+/** Chimie 1ère C, D et E, chapitres 6, 7 et 8 : alcènes, alcynes et polymères. */
 
 function indiceSub(n: number): string {
   const c = "₀₁₂₃₄₅₆₇₈₉";
@@ -18,7 +18,7 @@ function racine(n: number): string {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — La géométrie des insaturés                             */
+/* Chapitre 6, La géométrie des insaturés                             */
 /* ------------------------------------------------------------------ */
 
 type Geom = {
@@ -111,7 +111,7 @@ export function StructureInsatures() {
           fontWeight={700}
           fill={PALETTE.ink}
         >
-          {g.nom} — {g.formule}
+          {g.nom}, {g.formule}
         </text>
 
         {Array.from({ length: g.liaisons }).map((_, i) => {
@@ -168,7 +168,7 @@ export function StructureInsatures() {
         ))}
 
         <text x={W / 2} y={cy - 46} textAnchor="middle" fontSize={11} fill={PALETTE.slate}>
-          C—C : {g.longueur} pm
+          C-C : {g.longueur} pm
         </text>
         <text
           x={W / 2}
@@ -178,7 +178,7 @@ export function StructureInsatures() {
           fontWeight={700}
           fill={PALETTE.blue}
         >
-          carbone {g.carbone} — angles {g.angle} — molécule {g.forme}
+          carbone {g.carbone}, angles {g.angle}, molécule {g.forme}
         </text>
 
         {essai ? (
@@ -191,7 +191,7 @@ export function StructureInsatures() {
             fill={g.rotation ? PALETTE.green : PALETTE.red}
           >
             {g.rotation
-              ? "la molécule tourne librement autour de la liaison C—C"
+              ? "la molécule tourne librement autour de la liaison C-C"
               : "impossible : la liaison multiple bloque la rotation"}
           </text>
         ) : (
@@ -211,21 +211,21 @@ export function StructureInsatures() {
       />
 
       <div className="grid grid-cols-3 gap-2">
-        <Stat label="Liaisons C—C" value={String(g.liaisons)} color={PALETTE.ink} />
+        <Stat label="Liaisons C-C" value={String(g.liaisons)} color={PALETTE.ink} />
         <Stat label="Longueur" value={`${g.longueur} pm`} color={PALETTE.blue} />
         <Stat label="H par carbone" value={String(g.hParC)} color={PALETTE.slate} />
       </div>
 
       <Verdict tone="ok">
         154, puis 134, puis 120 pm : plus il y a de liaisons entre deux carbones, plus ils sont
-        serrés l&apos;un contre l&apos;autre. La longueur C—H, elle, vaut toujours 110 pm.
+        serrés l&apos;un contre l&apos;autre. La longueur C-H, elle, vaut toujours 110 pm.
       </Verdict>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — Nommer un alcène ou un alcyne                          */
+/* Chapitre 6, Nommer un alcène ou un alcyne                          */
 /* ------------------------------------------------------------------ */
 
 export function NomenclatureAlcene() {
@@ -367,7 +367,7 @@ export function NomenclatureAlcene() {
 
       <Verdict tone="warn">
         {type === "ene"
-          ? "Attention : CnH2n est aussi la formule des CYCLANES. Un corps de formule C₅H₁₀ peut être un alcène ou un cyclopentane — c'est la chaîne, ouverte ou fermée, qui les sépare."
+          ? "Attention : CnH2n est aussi la formule des CYCLANES. Un corps de formule C₅H₁₀ peut être un alcène ou un cyclopentane, c'est la chaîne, ouverte ou fermée, qui les sépare."
           : "Attention : CnH2n−2 est aussi la formule des DIÈNES, qui ont deux doubles liaisons. Un corps de formule C₄H₆ peut être le but-1-yne, le but-2-yne ou le butadiène."}
       </Verdict>
     </div>
@@ -375,7 +375,7 @@ export function NomenclatureAlcene() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 6 — Reconnaître les isomères Z et E                        */
+/* Chapitre 6, Reconnaître les isomères Z et E                        */
 /* ------------------------------------------------------------------ */
 
 const GROUPES = [
@@ -416,10 +416,10 @@ export function IsomerieZE() {
   return (
     <div className="space-y-3">
       <div className="grid gap-2 sm:grid-cols-2">
-        <Choice label="Carbone gauche — haut" value={hg} options={[...GROUPES]} onChange={setHg} />
-        <Choice label="Carbone gauche — bas" value={bg} options={[...GROUPES]} onChange={setBg} />
-        <Choice label="Carbone droit — haut" value={hd} options={[...GROUPES]} onChange={setHd} />
-        <Choice label="Carbone droit — bas" value={bd} options={[...GROUPES]} onChange={setBd} />
+        <Choice label="Carbone gauche, haut" value={hg} options={[...GROUPES]} onChange={setHg} />
+        <Choice label="Carbone gauche, bas" value={bg} options={[...GROUPES]} onChange={setBg} />
+        <Choice label="Carbone droit, haut" value={hd} options={[...GROUPES]} onChange={setHd} />
+        <Choice label="Carbone droit, bas" value={bd} options={[...GROUPES]} onChange={setBd} />
       </div>
 
       <Board width={W} height={H}>
@@ -508,8 +508,8 @@ export function IsomerieZE() {
         >
           {existe
             ? z
-              ? "isomère (Z) — zusammen, ensemble"
-              : "isomère (E) — entgegen, opposé"
+              ? "isomère (Z), zusammen, ensemble"
+              : "isomère (E), entgegen, opposé"
             : "pas de stéréo-isomérie"}
         </text>
       </Board>
@@ -525,7 +525,7 @@ export function IsomerieZE() {
 
       <Verdict tone={existe ? "ok" : "bad"}>
         {existe
-          ? "Les deux carbones de la double liaison portent chacun deux groupes DIFFÉRENTS : l'isomérie Z/E existe. Retourne le carbone droit et tu passes à l'autre isomère — un corps distinct, avec ses propres propriétés."
+          ? "Les deux carbones de la double liaison portent chacun deux groupes DIFFÉRENTS : l'isomérie Z/E existe. Retourne le carbone droit et tu passes à l'autre isomère, un corps distinct, avec ses propres propriétés."
           : `Pas d'isomérie Z/E : le carbone ${!gaucheDifferent ? "gauche" : "droit"} porte deux groupes identiques. Le retourner redonne exactement la même molécule.`}
       </Verdict>
     </div>
@@ -533,7 +533,7 @@ export function IsomerieZE() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Équilibrer une combustion d'insaturé                   */
+/* Chapitre 7, Équilibrer une combustion d'insaturé                   */
 /* ------------------------------------------------------------------ */
 
 function demi(num: number): string {
@@ -644,7 +644,7 @@ export function CombustionInsature() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Hydrogéner avec Pd ou avec Ni                          */
+/* Chapitre 7, Hydrogéner avec Pd ou avec Ni                          */
 /* ------------------------------------------------------------------ */
 
 export function HydrogenationCatalyseur() {
@@ -656,7 +656,7 @@ export function HydrogenationCatalyseur() {
   const bloque = h2 > maxH2;
 
   const etat = ajoute === 0 ? "alcyne" : ajoute === 1 ? "alcène" : "alcane";
-  const formule = ajoute === 0 ? "CH ≡ CH" : ajoute === 1 ? "CH₂ = CH₂" : "CH₃ — CH₃";
+  const formule = ajoute === 0 ? "CH ≡ CH" : ajoute === 1 ? "CH₂ = CH₂" : "CH₃ - CH₃";
   const nom = ajoute === 0 ? "acétylène" : ajoute === 1 ? "éthylène" : "éthane";
 
   const W = 440;
@@ -760,13 +760,13 @@ export function HydrogenationCatalyseur() {
           {formule}
         </text>
         <text x={W / 2} y={182} textAnchor="middle" fontSize={11} fill={PALETTE.slate}>
-          {nom} — {etat}
+          {nom}, {etat}
         </text>
       </Board>
 
       <div className="grid grid-cols-3 gap-2">
         <Stat label="H₂ consommés" value={String(ajoute)} color={PALETTE.green} />
-        <Stat label="Liaisons C—C" value={String(traits)} color={PALETTE.ink} />
+        <Stat label="Liaisons C-C" value={String(traits)} color={PALETTE.ink} />
         <Stat label="Produit" value={nom} color={PALETTE.blue} />
       </div>
 
@@ -782,7 +782,7 @@ export function HydrogenationCatalyseur() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — La règle de Markovnikov                                */
+/* Chapitre 7, La règle de Markovnikov                                */
 /* ------------------------------------------------------------------ */
 
 type Alcene = {
@@ -800,7 +800,7 @@ type Alcene = {
 const ALC_DEFAUT: Alcene = {
   value: "propene",
   label: "Propène",
-  formule: "CH₃ — CH = CH₂",
+  formule: "CH₃ - CH = CH₂",
   hA: 1,
   hB: 2,
   nomA: "carbone n° 2",
@@ -814,7 +814,7 @@ const ALCENES: ReadonlyArray<Alcene> = [
   {
     value: "but1ene",
     label: "But-1-ène",
-    formule: "CH₃ — CH₂ — CH = CH₂",
+    formule: "CH₃ - CH₂ - CH = CH₂",
     hA: 1,
     hB: 2,
     nomA: "carbone n° 2",
@@ -825,7 +825,7 @@ const ALCENES: ReadonlyArray<Alcene> = [
   {
     value: "mbut2ene",
     label: "2-méthylbut-2-ène",
-    formule: "(CH₃)₂C = CH — CH₃",
+    formule: "(CH₃)₂C = CH - CH₃",
     hA: 0,
     hB: 1,
     nomA: "carbone n° 2",
@@ -856,7 +856,7 @@ export function Markovnikov() {
   // l'hydrogène va sur le carbone le plus hydrogéné : c'est B si hB > hA
   const accueilH = a.hB > a.hA ? a.nomB : a.nomA;
   const accueilReste = a.hB > a.hA ? a.nomA : a.nomB;
-  const reste = reactif === "eau" ? "le groupe —OH" : "l'atome de chlore";
+  const reste = reactif === "eau" ? "le groupe -OH" : "l'atome de chlore";
 
   const W = 440;
   const H = 210;
@@ -873,8 +873,8 @@ export function Markovnikov() {
         label="Composé hydrogéné à additionner"
         value={reactif}
         options={[
-          { value: "eau" as const, label: "Eau H—OH" },
-          { value: "hcl" as const, label: "Chlorure d'hydrogène H—Cl" },
+          { value: "eau" as const, label: "Eau H-OH" },
+          { value: "hcl" as const, label: "Chlorure d'hydrogène H-Cl" },
         ]}
         onChange={setReactif}
       />
@@ -965,7 +965,7 @@ export function Markovnikov() {
 
       <Verdict tone={symetrique ? "warn" : "ok"}>
         {symetrique
-          ? "Alcène symétrique : les deux carbones sont identiques, un seul produit est possible. La règle de Markovnikov n'a rien à départager — elle ne sert que sur les alcènes dissymétriques."
+          ? "Alcène symétrique : les deux carbones sont identiques, un seul produit est possible. La règle de Markovnikov n'a rien à départager, elle ne sert que sur les alcènes dissymétriques."
           : `Règle de Markovnikov : l'atome d'hydrogène se fixe de préférence sur le carbone LE PLUS HYDROGÉNÉ. Ici le ${accueilH} en porte ${Math.max(a.hA, a.hB)}, contre ${Math.min(a.hA, a.hB)} pour l'autre : c'est lui qui reçoit encore. « Les riches deviennent plus riches. »`}
       </Verdict>
     </div>
@@ -973,7 +973,7 @@ export function Markovnikov() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Le test au dibrome                                     */
+/* Chapitre 7, Le test au dibrome                                     */
 /* ------------------------------------------------------------------ */
 
 type Hydro = { value: string; label: string; formule: string; insature: boolean; m: number };
@@ -1076,14 +1076,14 @@ export function TestDibrome() {
           <Verdict tone="ok">
             Une molécule d&apos;alcène fixe exactement une molécule de dibrome, de masse molaire 2 ×
             80 = 160 g/mol. En pesant le dibrome fixé, on remonte donc directement à la quantité
-            d&apos;alcène — et de là à sa masse molaire, donc à sa formule brute.
+            d&apos;alcène, et de là à sa masse molaire, donc à sa formule brute.
           </Verdict>
         </>
       ) : (
         <Verdict tone={h.insature ? "ok" : "bad"}>
           {h.insature
-            ? "Le dibrome s'additionne sur la liaison multiple et disparaît : la décoloration prouve que l'hydrocarbure est INSATURÉ. C₂H₄ + Br₂ → CH₂Br — CH₂Br."
-            : "Rien ne se passe : l'hydrocarbure est SATURÉ. Un alcane ne fait pas d'addition, il ne peut faire que des substitutions — et encore, seulement à la lumière."}
+            ? "Le dibrome s'additionne sur la liaison multiple et disparaît : la décoloration prouve que l'hydrocarbure est INSATURÉ. C₂H₄ + Br₂ → CH₂Br - CH₂Br."
+            : "Rien ne se passe : l'hydrocarbure est SATURÉ. Un alcane ne fait pas d'addition, il ne peut faire que des substitutions, et encore, seulement à la lumière."}
         </Verdict>
       )}
     </div>
@@ -1091,7 +1091,7 @@ export function TestDibrome() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 8 — Fabriquer un polymère                                  */
+/* Chapitre 8, Fabriquer un polymère                                  */
 /* ------------------------------------------------------------------ */
 
 type Monomere = {
@@ -1108,7 +1108,7 @@ const MONO_DEFAUT: Monomere = {
   value: "ethylene",
   label: "Éthylène",
   formule: "CH₂ = CH₂",
-  motif: "— CH₂ — CH₂ —",
+  motif: "- CH₂ - CH₂ -",
   masse: 28,
   polymere: "polyéthylène",
   sigle: "PE",
@@ -1120,7 +1120,7 @@ const MONOMERES: ReadonlyArray<Monomere> = [
     value: "vinyle",
     label: "Chlorure de vinyle",
     formule: "CH₂ = CHCl",
-    motif: "— CH₂ — CHCl —",
+    motif: "- CH₂ - CHCl -",
     masse: 62.5,
     polymere: "polychlorure de vinyle",
     sigle: "PVC",
@@ -1128,8 +1128,8 @@ const MONOMERES: ReadonlyArray<Monomere> = [
   {
     value: "styrene",
     label: "Styrène",
-    formule: "CH₂ = CH — C₆H₅",
-    motif: "— CH₂ — CH(C₆H₅) —",
+    formule: "CH₂ = CH - C₆H₅",
+    motif: "- CH₂ - CH(C₆H₅) -",
     masse: 104,
     polymere: "polystyrène",
     sigle: "PS",
@@ -1138,7 +1138,7 @@ const MONOMERES: ReadonlyArray<Monomere> = [
     value: "difluoro",
     label: "1,1-difluoroéthylène",
     formule: "CH₂ = CF₂",
-    motif: "— CH₂ — CF₂ —",
+    motif: "- CH₂ - CF₂ -",
     masse: 64,
     polymere: "polyfluorure de vinylidène",
     sigle: "PVDF",
@@ -1179,7 +1179,7 @@ export function Polymerisation() {
       <Board width={W} height={H}>
         <rect width={W} height={H} fill="#ffffff" />
         <text x={W / 2} y={26} textAnchor="middle" fontSize={13} fill={PALETTE.slate}>
-          {n} × {m.formule} → {m.motif.replace(/^— | —$/g, "")} répété n fois
+          {n} × {m.formule} → {m.motif.replace(/^- | -$/g, "")} répété n fois
         </text>
 
         {Array.from({ length: visibles }).map((_, i) => {
@@ -1257,7 +1257,7 @@ export function Polymerisation() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 8 — Du monomère à l'objet                                  */
+/* Chapitre 8, Du monomère à l'objet                                  */
 /* ------------------------------------------------------------------ */
 
 type Objet = {
@@ -1275,7 +1275,7 @@ const OBJ_DEFAUT: Objet = {
   label: "Sachet",
   polymere: "polyéthylène basse densité",
   sigle: "PEBD",
-  motif: "— (CH₂ — CH₂) —",
+  motif: "- (CH₂ - CH₂) -",
   monomere: "CH₂ = CH₂ (éthylène)",
   note: "Obtenu SOUS HAUTE PRESSION. C'est l'inversion qui surprend : haute pression donne basse densité.",
 };
@@ -1287,7 +1287,7 @@ const OBJETS: ReadonlyArray<Objet> = [
     label: "Casier, règle, jouet",
     polymere: "polyéthylène haute densité",
     sigle: "PEHD",
-    motif: "— (CH₂ — CH₂) —",
+    motif: "- (CH₂ - CH₂) -",
     monomere: "CH₂ = CH₂ (éthylène)",
     note: "Obtenu À BASSE PRESSION. Même motif que le sachet, mais rigide.",
   },
@@ -1296,7 +1296,7 @@ const OBJETS: ReadonlyArray<Objet> = [
     label: "Tuyau, prise électrique",
     polymere: "polychlorure de vinyle",
     sigle: "PVC",
-    motif: "— (CH₂ — CHCl) —",
+    motif: "- (CH₂ - CHCl) -",
     monomere: "CH₂ = CHCl (chlorure de vinyle)",
     note: "Le chlorure de vinyle vient de l'acétylène : CH ≡ CH + HCl → CH₂ = CHCl, catalysé par HgCl₂ à 200 °C.",
   },
@@ -1305,8 +1305,8 @@ const OBJETS: ReadonlyArray<Objet> = [
     label: "Barquette d'emballage",
     polymere: "polystyrène",
     sigle: "PS",
-    motif: "— (CH₂ — CHC₆H₅) —",
-    monomere: "CH₂ = CH — C₆H₅ (styrène)",
+    motif: "- (CH₂ - CHC₆H₅) -",
+    monomere: "CH₂ = CH - C₆H₅ (styrène)",
     note: "Solide thermoplastique très dur. Il sert à emballer les objets fragiles et comme isolant thermique et phonique.",
   },
 ];
@@ -1354,7 +1354,7 @@ export function PolymeresUsages() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 8 — La lampe à carbure                                     */
+/* Chapitre 8, La lampe à carbure                                     */
 /* ------------------------------------------------------------------ */
 
 export function CarbureAcetylene() {
@@ -1500,7 +1500,7 @@ export function CarbureAcetylene() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 8 — Hydrater, déshydrater                                  */
+/* Chapitre 8, Hydrater, déshydrater                                  */
 /* ------------------------------------------------------------------ */
 
 export function DeshydratationAlcool() {
@@ -1552,7 +1552,7 @@ export function DeshydratationAlcool() {
           alcool
         </text>
         <text x={106} y={96} textAnchor="middle" fontSize={13} fontWeight={700} fill={PALETTE.blue}>
-          CH₃ — CH₂ — OH
+          CH₃ - CH₂ - OH
         </text>
 
         <rect
@@ -1663,7 +1663,7 @@ export function DeshydratationAlcool() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Chapitre 7 — Gaz, liquide ou solide ?                               */
+/* Chapitre 7, Gaz, liquide ou solide ?                               */
 /* ------------------------------------------------------------------ */
 
 const EBU_ALCENES = [-104, -47, -6, 30, 63, 94, 121, 147, 171];
@@ -1703,7 +1703,7 @@ export function ProprietesInsatures() {
         max={10}
         step={1}
         onChange={setN}
-        display={`${nom} — C${indiceSub(n)}H${indiceSub(type === "ene" ? 2 * n : 2 * n - 2)}`}
+        display={`${nom}, C${indiceSub(n)}H${indiceSub(type === "ene" ? 2 * n : 2 * n - 2)}`}
       />
       <Choice
         label="On le verse dans"
@@ -1809,7 +1809,7 @@ export function ProprietesInsatures() {
       <Verdict tone={soluble ? "ok" : "warn"}>
         {soluble
           ? "Soluble dans les solvants organiques : c'est la règle pour tous les composés organiques, et l'essence en est un."
-          : "Peu soluble dans l'eau — et c'est une bonne nouvelle pratique : on peut recueillir ces gaz par DÉPLACEMENT D'EAU sans qu'ils se dissolvent au passage."}
+          : "Peu soluble dans l'eau, et c'est une bonne nouvelle pratique : on peut recueillir ces gaz par DÉPLACEMENT D'EAU sans qu'ils se dissolvent au passage."}
       </Verdict>
 
       <Verdict tone="ok">
