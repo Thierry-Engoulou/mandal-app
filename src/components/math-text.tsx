@@ -5,12 +5,16 @@ import { cn } from "@/lib/utils";
 
 /*
  * Mise en forme légère des textes de leçon :
- *   ## Titre              -> sous-titre avec barre bleue
- *   - élément             -> liste à puces (lignes consécutives)
+ *   # à ###### Titre      -> sous-titre (## et plus : avec barre bleue)
+ *   - élément, * élément  -> liste à puces (lignes consécutives)
+ *   1. élément            -> liste numérotée
+ *   > texte               -> citation encadrée
+ *   ---                   -> ligne de séparation
+ *   ``` ... ```           -> bloc de code (sur plusieurs lignes)
  *   | a | b |             -> tableau (1re ligne = en-têtes, |---| ignorée)
  *   $$ formule $$         -> seule sur sa ligne : formule centrée encadrée
  *   $x$, \(x\), $$x$$     -> formules dans le texte ; \$ = dollar littéral
- *   **gras**
+ *   **gras**, *italique*, `code`
  * Toute autre ligne reste un paragraphe qui garde ses espaces et retours
  * à la ligne : un texte sans ces symboles s'affiche exactement comme avant.
  */
@@ -19,8 +23,12 @@ type Segment = { kind: "text"; value: string } | { kind: "math"; value: string; 
 
 type Block =
   | { kind: "paragraph"; text: string }
-  | { kind: "heading"; text: string }
+  | { kind: "heading"; text: string; level: number }
   | { kind: "list"; items: string[] }
+  | { kind: "ordered"; start: number; items: string[] }
+  | { kind: "quote"; text: string }
+  | { kind: "rule" }
+  | { kind: "code"; text: string }
   | { kind: "table"; header: string[]; rows: string[][] }
   | { kind: "formula"; tex: string };
 
@@ -29,8 +37,12 @@ type Block =
 const MATH_PATTERN =
   /\\\$|\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$/g;
 
-const HEADING_LINE = /^\s*##\s+(.+?)\s*$/;
-const LIST_LINE = /^\s*-\s+(.*)$/;
+const HEADING_LINE = /^\s*(#{1,6})\s+(.+?)\s*#*\s*$/;
+const LIST_LINE = /^\s*[-*+•]\s+(.*)$/;
+const ORDERED_LINE = /^\s*(\d{1,3})[.)]\s+(.*)$/;
+const QUOTE_LINE = /^\s*>\s?(.*)$/;
+const FENCE_LINE = /^\s*```/;
+const RULE_LINE = /^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/;
 const TABLE_LINE = /^\s*\|/;
 const TABLE_SEPARATOR = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
 const FORMULA_LINE = /^\s*\$\$([\s\S]+?)\$\$\s*$/;
@@ -85,16 +97,40 @@ function renderMath(source: string): ReactNode[] {
   );
 }
 
-/** Texte d'une ligne : formules + **gras** (le gras peut contenir des formules). */
+// `code`, **gras** et *italique* (hors formules). L'italique exige un caractère
+// collé à chaque astérisque et pas de lettre autour : « 2 * 3 » reste intact.
+const INLINE_PATTERN =
+  /`([^`\n]+)`|\*\*(?=\S)([\s\S]*?\S)\*\*|(?<![*\w])\*(?=[^\s*])([^*\n]*?[^\s*])\*(?![*\w])/g;
+
+/** Texte d'une ligne : formules, `code`, **gras**, *italique* (imbriqués). */
 function renderInline(source: string): ReactNode[] {
   const masked = maskMath(source);
   const nodes: ReactNode[] = [];
   let last = 0;
-  for (const match of masked.matchAll(/\*\*(?=\S)([\s\S]*?\S)\*\*/g)) {
+  for (const match of masked.matchAll(INLINE_PATTERN)) {
     if (match.index > last) nodes.push(...renderMath(source.slice(last, match.index)));
-    const inner = source.slice(match.index + 2, match.index + match[0].length - 2);
-    nodes.push(<strong key={`b${match.index}`}>{renderMath(inner)}</strong>);
-    last = match.index + match[0].length;
+    const end = match.index + match[0].length;
+    if (match[1] !== undefined) {
+      nodes.push(
+        <code
+          key={`c${match.index}`}
+          className="rounded bg-secondary px-1 py-0.5 font-mono text-[0.9em]"
+        >
+          {source.slice(match.index + 1, end - 1)}
+        </code>,
+      );
+    } else if (match[2] !== undefined) {
+      nodes.push(
+        <strong key={`b${match.index}`}>
+          {renderInline(source.slice(match.index + 2, end - 2))}
+        </strong>,
+      );
+    } else {
+      nodes.push(
+        <em key={`i${match.index}`}>{renderInline(source.slice(match.index + 1, end - 1))}</em>,
+      );
+    }
+    last = end;
   }
   if (last < source.length) nodes.push(...renderMath(source.slice(last)));
   return nodes.map((n, i) => <span key={i}>{n}</span>);
@@ -141,10 +177,28 @@ function parseBlocks(text: string): Block[] {
   while (i < lines.length) {
     const line = lines[i]!;
 
+    // Bloc de code : rien n'est interprété jusqu'à la clôture ```.
+    if (FENCE_LINE.test(line)) {
+      const end = lines.findIndex((l, j) => j > i && FENCE_LINE.test(l));
+      if (end !== -1) {
+        flushParagraph(true);
+        blocks.push({ kind: "code", text: lines.slice(i + 1, end).join("\n") });
+        i = end + 1;
+        continue;
+      }
+    }
+
     const heading = HEADING_LINE.exec(line);
     if (heading) {
       flushParagraph(true);
-      blocks.push({ kind: "heading", text: heading[1]! });
+      blocks.push({ kind: "heading", text: heading[2]!, level: heading[1]!.length });
+      i++;
+      continue;
+    }
+
+    if (RULE_LINE.test(line)) {
+      flushParagraph(true);
+      blocks.push({ kind: "rule" });
       i++;
       continue;
     }
@@ -186,6 +240,29 @@ function parseBlocks(text: string): Block[] {
       continue;
     }
 
+    const ordered = ORDERED_LINE.exec(line);
+    if (ordered) {
+      flushParagraph(true);
+      const items: string[] = [];
+      while (i < lines.length && ORDERED_LINE.test(lines[i]!)) {
+        items.push(ORDERED_LINE.exec(lines[i]!)![2]!);
+        i++;
+      }
+      blocks.push({ kind: "ordered", start: Number(ordered[1]), items });
+      continue;
+    }
+
+    if (QUOTE_LINE.test(line)) {
+      flushParagraph(true);
+      const quoted: string[] = [];
+      while (i < lines.length && QUOTE_LINE.test(lines[i]!)) {
+        quoted.push(QUOTE_LINE.exec(lines[i]!)![1]!);
+        i++;
+      }
+      blocks.push({ kind: "quote", text: quoted.join("\n") });
+      continue;
+    }
+
     if (TABLE_LINE.test(line)) {
       flushParagraph(true);
       const rows: string[][] = [];
@@ -210,10 +287,36 @@ function BlockView({ block }: { block: Block }) {
     case "paragraph":
       return <div className="whitespace-pre-wrap">{renderInline(block.text)}</div>;
     case "heading":
-      return (
+      return block.level <= 2 ? (
         <h3 className="border-l-4 border-primary pl-3 font-display text-base font-bold text-foreground">
           {renderInline(block.text)}
         </h3>
+      ) : (
+        <h4 className="font-display text-[0.95em] font-bold text-foreground">
+          {renderInline(block.text)}
+        </h4>
+      );
+    case "rule":
+      return <hr className="border-border" />;
+    case "code":
+      return (
+        <pre className="overflow-x-auto rounded-xl border border-border bg-secondary px-4 py-3 font-mono text-[0.85em] leading-relaxed">
+          {block.text}
+        </pre>
+      );
+    case "ordered":
+      return (
+        <ol start={block.start} className="list-decimal space-y-1 pl-6">
+          {block.items.map((item, i) => (
+            <li key={i}>{renderInline(item)}</li>
+          ))}
+        </ol>
+      );
+    case "quote":
+      return (
+        <blockquote className="whitespace-pre-wrap border-l-4 border-amber-400 bg-amber-500/5 py-2 pl-4 pr-3 italic">
+          {renderInline(block.text)}
+        </blockquote>
       );
     case "list":
       return (
@@ -265,7 +368,8 @@ function BlockView({ block }: { block: Block }) {
   }
 }
 
-/** Affiche un texte de leçon : formules LaTeX (KaTeX), titres, listes, tableaux, gras. */
+/** Affiche un texte de leçon : formules LaTeX (KaTeX), titres, listes, citations,
+ *  tableaux, séparateurs, gras, italique et code. */
 export function MathText({ text, className }: { text: string; className?: string }) {
   const blocks = useMemo(() => parseBlocks(text), [text]);
   return (
