@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "M'ANDAL, L'Éducation d'Excellence Accessible à Tous" },
+      { title: "M'ANDAL : éducation, citoyenneté et culture" },
       {
         name: "description",
         content:
