@@ -70,15 +70,29 @@ export async function preparerFichier(fichiers: File[]): Promise<File> {
   return new File([new Uint8Array(bytes)], nom, { type: "application/pdf" });
 }
 
+/** Empreinte SHA-256 d'un fichier : deux fichiers identiques ont la même. */
+export async function empreinte(fichier: Blob): Promise<string> {
+  const hash = await crypto.subtle.digest("SHA-256", await fichier.arrayBuffer());
+  return Array.from(new Uint8Array(hash), (o) => o.toString(16).padStart(2, "0")).join("");
+}
+
+/** Erreur levée quand le même fichier est déjà dans la banque. */
+export class DoublonError extends Error {}
+
 async function envoyer(userId: string, fichier: File) {
   if (fichier.size > TAILLE_MAX)
     throw new Error(`« ${fichier.name} » dépasse 25 Mo : compresse le PDF ou réduis les photos.`);
   const ext = fichier.type === "application/pdf" ? "pdf" : (fichier.name.split(".").pop() ?? "bin");
-  const path = `${userId}/${crypto.randomUUID()}.${ext}`;
+  // Le fichier est rangé sous son empreinte : un second envoi du même fichier est refusé.
+  const path = `${userId}/${await empreinte(fichier)}.${ext}`;
   const { error } = await supabase.storage
     .from(BANQUE_BUCKET)
     .upload(path, fichier, { contentType: fichier.type || "application/pdf", upsert: false });
-  if (error) throw new Error(`Envoi de « ${fichier.name} » impossible : ${error.message}`);
+  if (error) {
+    if (/already exists|duplicate|409/i.test(error.message))
+      throw new DoublonError(`« ${fichier.name} » est déjà dans la banque d'épreuves.`);
+    throw new Error(`Envoi de « ${fichier.name} » impossible : ${error.message}`);
+  }
   return path;
 }
 
