@@ -16,3 +16,6 @@ export function homeForRole(role: string | null | undefined) {
 /** Rôle choisi sur la page d'inscription avant de partir chez Google : on le
  *  garde le temps de l'aller-retour OAuth (Google ne transmet pas de rôle). */
 export const GOOGLE_SIGNUP_ROLE_KEY = "mandal.inscription.role";
+
+/** Classe ou concours choisi sur la page d'inscription avant de partir chez Google. */
+export const GOOGLE_SIGNUP_CLASSE_KEY = "mandal.inscription.classe";

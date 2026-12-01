@@ -9,30 +9,29 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AProposRouteImport } from './routes/a-propos'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as BanqueEpreuvesRouteImport } from './routes/banque-epreuves'
-import { Route as CitoyenneteRouteImport } from './routes/citoyennete'
-import { Route as ConditionsUtilisationRouteImport } from './routes/conditions-utilisation'
-import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
-import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as SiteRouteImport } from './routes/_site'
 import { Route as CoursesRouteImport } from './routes/courses'
-import { Route as CultureRouteImport } from './routes/culture'
-import { Route as DemandeInscriptionRouteImport } from './routes/demande-inscription'
-import { Route as EducationRouteImport } from './routes/education'
-import { Route as InscriptionRouteImport } from './routes/inscription'
-import { Route as MandalSupRouteImport } from './routes/mandal-sup'
-import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
 import { Route as AuthenticatedDashboardEnseignantRouteImport } from './routes/_authenticated.dashboard-enseignant'
 import { Route as AuthenticatedDashboardEtudiantRouteImport } from './routes/_authenticated.dashboard-etudiant'
 import { Route as AuthenticatedEnseignantRouteImport } from './routes/_authenticated.enseignant'
 import { Route as AuthenticatedEtablissementRouteImport } from './routes/_authenticated.etablissement'
 import { Route as AuthenticatedEtudiantRouteImport } from './routes/_authenticated.etudiant'
-import { Route as AuthIndexRouteImport } from './routes/auth.index'
-import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as SiteIndexRouteImport } from './routes/_site.index'
+import { Route as SiteAProposRouteImport } from './routes/_site.a-propos'
+import { Route as SiteAuthRouteImport } from './routes/_site.auth'
+import { Route as SiteBanqueEpreuvesRouteImport } from './routes/_site.banque-epreuves'
+import { Route as SiteCitoyenneteRouteImport } from './routes/_site.citoyennete'
+import { Route as SiteConditionsUtilisationRouteImport } from './routes/_site.conditions-utilisation'
+import { Route as SiteConfidentialiteRouteImport } from './routes/_site.confidentialite'
+import { Route as SiteCookiesRouteImport } from './routes/_site.cookies'
+import { Route as SiteCultureRouteImport } from './routes/_site.culture'
+import { Route as SiteDemandeInscriptionRouteImport } from './routes/_site.demande-inscription'
+import { Route as SiteEducationRouteImport } from './routes/_site.education'
+import { Route as SiteInscriptionRouteImport } from './routes/_site.inscription'
+import { Route as SiteMandalSupRouteImport } from './routes/_site.mandal-sup'
+import { Route as SiteMentionsLegalesRouteImport } from './routes/_site.mentions-legales'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated.admin.index'
@@ -75,6 +74,8 @@ import { Route as AuthenticatedEtudiantParametresRouteImport } from './routes/_a
 import { Route as AuthenticatedEtudiantRepresentationsRouteImport } from './routes/_authenticated.etudiant.representations'
 import { Route as AuthenticatedEtudiantSimulationsRouteImport } from './routes/_authenticated.etudiant.simulations'
 import { Route as AuthenticatedEtudiantSujetsRouteImport } from './routes/_authenticated.etudiant.sujets'
+import { Route as SiteAuthIndexRouteImport } from './routes/_site.auth.index'
+import { Route as SiteAuthCallbackRouteImport } from './routes/_site.auth.callback'
 import { Route as AuthenticatedEnseignantClassesIndexRouteImport } from './routes/_authenticated.enseignant.classes.index'
 import { Route as AuthenticatedEnseignantClassesClassIdRouteImport } from './routes/_authenticated.enseignant.classes.$classId'
 import { Route as AuthenticatedEnseignantEpreuvesIndexRouteImport } from './routes/_authenticated.enseignant.epreuves.index'
@@ -89,83 +90,17 @@ import { Route as AuthenticatedEtudiantOrientationConseillerRouteImport } from '
 import { Route as AuthenticatedEtudiantOrientationFilieresRouteImport } from './routes/_authenticated.etudiant.orientation.filieres'
 import { Route as AuthenticatedEtudiantOrientationMetiersRouteImport } from './routes/_authenticated.etudiant.orientation.metiers'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AProposRoute = AProposRouteImport.update({
-  id: '/a-propos',
-  path: '/a-propos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BanqueEpreuvesRoute = BanqueEpreuvesRouteImport.update({
-  id: '/banque-epreuves',
-  path: '/banque-epreuves',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CitoyenneteRoute = CitoyenneteRouteImport.update({
-  id: '/citoyennete',
-  path: '/citoyennete',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConditionsUtilisationRoute = ConditionsUtilisationRouteImport.update({
-  id: '/conditions-utilisation',
-  path: '/conditions-utilisation',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
-  id: '/confidentialite',
-  path: '/confidentialite',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CookiesRoute = CookiesRouteImport.update({
-  id: '/cookies',
-  path: '/cookies',
+const SiteRoute = SiteRouteImport.update({
+  id: '/_site',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoursesRoute = CoursesRouteImport.update({
   id: '/courses',
   path: '/courses',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CultureRoute = CultureRouteImport.update({
-  id: '/culture',
-  path: '/culture',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemandeInscriptionRoute = DemandeInscriptionRouteImport.update({
-  id: '/demande-inscription',
-  path: '/demande-inscription',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EducationRoute = EducationRouteImport.update({
-  id: '/education',
-  path: '/education',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InscriptionRoute = InscriptionRouteImport.update({
-  id: '/inscription',
-  path: '/inscription',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MandalSupRoute = MandalSupRouteImport.update({
-  id: '/mandal-sup',
-  path: '/mandal-sup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
-  id: '/mentions-legales',
-  path: '/mentions-legales',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -201,15 +136,76 @@ const AuthenticatedEtudiantRoute = AuthenticatedEtudiantRouteImport.update({
   path: '/etudiant',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthIndexRoute = AuthIndexRouteImport.update({
+const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AuthRoute,
+  getParentRoute: () => SiteRoute,
 } as any)
-const AuthCallbackRoute = AuthCallbackRouteImport.update({
-  id: '/callback',
-  path: '/callback',
-  getParentRoute: () => AuthRoute,
+const SiteAProposRoute = SiteAProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteAuthRoute = SiteAuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteBanqueEpreuvesRoute = SiteBanqueEpreuvesRouteImport.update({
+  id: '/banque-epreuves',
+  path: '/banque-epreuves',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteCitoyenneteRoute = SiteCitoyenneteRouteImport.update({
+  id: '/citoyennete',
+  path: '/citoyennete',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteConditionsUtilisationRoute =
+  SiteConditionsUtilisationRouteImport.update({
+    id: '/conditions-utilisation',
+    path: '/conditions-utilisation',
+    getParentRoute: () => SiteRoute,
+  } as any)
+const SiteConfidentialiteRoute = SiteConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteCookiesRoute = SiteCookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteCultureRoute = SiteCultureRouteImport.update({
+  id: '/culture',
+  path: '/culture',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteDemandeInscriptionRoute = SiteDemandeInscriptionRouteImport.update({
+  id: '/demande-inscription',
+  path: '/demande-inscription',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteEducationRoute = SiteEducationRouteImport.update({
+  id: '/education',
+  path: '/education',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteInscriptionRoute = SiteInscriptionRouteImport.update({
+  id: '/inscription',
+  path: '/inscription',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteMandalSupRoute = SiteMandalSupRouteImport.update({
+  id: '/mandal-sup',
+  path: '/mandal-sup',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteMentionsLegalesRoute = SiteMentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
+  getParentRoute: () => SiteRoute,
 } as any)
 const CoursesIndexRoute = CoursesIndexRouteImport.update({
   id: '/',
@@ -459,6 +455,16 @@ const AuthenticatedEtudiantSujetsRoute =
     path: '/sujets',
     getParentRoute: () => AuthenticatedEtudiantRoute,
   } as any)
+const SiteAuthIndexRoute = SiteAuthIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SiteAuthRoute,
+} as any)
+const SiteAuthCallbackRoute = SiteAuthCallbackRouteImport.update({
+  id: '/callback',
+  path: '/callback',
+  getParentRoute: () => SiteAuthRoute,
+} as any)
 const AuthenticatedEnseignantClassesIndexRoute =
   AuthenticatedEnseignantClassesIndexRouteImport.update({
     id: '/classes/',
@@ -539,30 +545,28 @@ const AuthenticatedEtudiantOrientationMetiersRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/a-propos': typeof AProposRoute
-  '/auth': typeof AuthRouteWithChildren
-  '/banque-epreuves': typeof BanqueEpreuvesRoute
-  '/citoyennete': typeof CitoyenneteRoute
-  '/conditions-utilisation': typeof ConditionsUtilisationRoute
-  '/confidentialite': typeof ConfidentialiteRoute
-  '/cookies': typeof CookiesRoute
+  '/': typeof SiteIndexRoute
   '/courses': typeof CoursesRouteWithChildren
-  '/culture': typeof CultureRoute
-  '/demande-inscription': typeof DemandeInscriptionRoute
-  '/education': typeof EducationRoute
-  '/inscription': typeof InscriptionRoute
-  '/mandal-sup': typeof MandalSupRoute
-  '/mentions-legales': typeof MentionsLegalesRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/dashboard-enseignant': typeof AuthenticatedDashboardEnseignantRoute
   '/dashboard-etudiant': typeof AuthenticatedDashboardEtudiantRoute
   '/enseignant': typeof AuthenticatedEnseignantRouteWithChildren
   '/etablissement': typeof AuthenticatedEtablissementRouteWithChildren
   '/etudiant': typeof AuthenticatedEtudiantRouteWithChildren
-  '/auth/callback': typeof AuthCallbackRoute
+  '/a-propos': typeof SiteAProposRoute
+  '/auth': typeof SiteAuthRouteWithChildren
+  '/banque-epreuves': typeof SiteBanqueEpreuvesRoute
+  '/citoyennete': typeof SiteCitoyenneteRoute
+  '/conditions-utilisation': typeof SiteConditionsUtilisationRoute
+  '/confidentialite': typeof SiteConfidentialiteRoute
+  '/cookies': typeof SiteCookiesRoute
+  '/culture': typeof SiteCultureRoute
+  '/demande-inscription': typeof SiteDemandeInscriptionRoute
+  '/education': typeof SiteEducationRoute
+  '/inscription': typeof SiteInscriptionRoute
+  '/mandal-sup': typeof SiteMandalSupRoute
+  '/mentions-legales': typeof SiteMentionsLegalesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
-  '/auth/': typeof AuthIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/admin/banque': typeof AuthenticatedAdminBanqueRoute
   '/admin/demandes': typeof AuthenticatedAdminDemandesRoute
@@ -600,10 +604,12 @@ export interface FileRoutesByFullPath {
   '/etudiant/representations': typeof AuthenticatedEtudiantRepresentationsRoute
   '/etudiant/simulations': typeof AuthenticatedEtudiantSimulationsRoute
   '/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
+  '/auth/callback': typeof SiteAuthCallbackRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/enseignant/': typeof AuthenticatedEnseignantIndexRoute
   '/etablissement/': typeof AuthenticatedEtablissementIndexRoute
   '/etudiant/': typeof AuthenticatedEtudiantIndexRoute
+  '/auth/': typeof SiteAuthIndexRoute
   '/enseignant/classes/$classId': typeof AuthenticatedEnseignantClassesClassIdRoute
   '/enseignant/epreuves/$epreuveId': typeof AuthenticatedEnseignantEpreuvesEpreuveIdRoute
   '/etudiant/cours/$programmeId': typeof AuthenticatedEtudiantCoursProgrammeIdRoute
@@ -619,24 +625,22 @@ export interface FileRoutesByFullPath {
   '/etudiant/examens/': typeof AuthenticatedEtudiantExamensIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/a-propos': typeof AProposRoute
-  '/banque-epreuves': typeof BanqueEpreuvesRoute
-  '/citoyennete': typeof CitoyenneteRoute
-  '/conditions-utilisation': typeof ConditionsUtilisationRoute
-  '/confidentialite': typeof ConfidentialiteRoute
-  '/cookies': typeof CookiesRoute
-  '/culture': typeof CultureRoute
-  '/demande-inscription': typeof DemandeInscriptionRoute
-  '/education': typeof EducationRoute
-  '/inscription': typeof InscriptionRoute
-  '/mandal-sup': typeof MandalSupRoute
-  '/mentions-legales': typeof MentionsLegalesRoute
+  '/': typeof SiteIndexRoute
   '/dashboard-enseignant': typeof AuthenticatedDashboardEnseignantRoute
   '/dashboard-etudiant': typeof AuthenticatedDashboardEtudiantRoute
-  '/auth/callback': typeof AuthCallbackRoute
+  '/a-propos': typeof SiteAProposRoute
+  '/banque-epreuves': typeof SiteBanqueEpreuvesRoute
+  '/citoyennete': typeof SiteCitoyenneteRoute
+  '/conditions-utilisation': typeof SiteConditionsUtilisationRoute
+  '/confidentialite': typeof SiteConfidentialiteRoute
+  '/cookies': typeof SiteCookiesRoute
+  '/culture': typeof SiteCultureRoute
+  '/demande-inscription': typeof SiteDemandeInscriptionRoute
+  '/education': typeof SiteEducationRoute
+  '/inscription': typeof SiteInscriptionRoute
+  '/mandal-sup': typeof SiteMandalSupRoute
+  '/mentions-legales': typeof SiteMentionsLegalesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
-  '/auth': typeof AuthIndexRoute
   '/courses': typeof CoursesIndexRoute
   '/admin/banque': typeof AuthenticatedAdminBanqueRoute
   '/admin/demandes': typeof AuthenticatedAdminDemandesRoute
@@ -673,10 +677,12 @@ export interface FileRoutesByTo {
   '/etudiant/representations': typeof AuthenticatedEtudiantRepresentationsRoute
   '/etudiant/simulations': typeof AuthenticatedEtudiantSimulationsRoute
   '/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
+  '/auth/callback': typeof SiteAuthCallbackRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/enseignant': typeof AuthenticatedEnseignantIndexRoute
   '/etablissement': typeof AuthenticatedEtablissementIndexRoute
   '/etudiant': typeof AuthenticatedEtudiantIndexRoute
+  '/auth': typeof SiteAuthIndexRoute
   '/enseignant/classes/$classId': typeof AuthenticatedEnseignantClassesClassIdRoute
   '/enseignant/epreuves/$epreuveId': typeof AuthenticatedEnseignantEpreuvesEpreuveIdRoute
   '/etudiant/cours/$programmeId': typeof AuthenticatedEtudiantCoursProgrammeIdRoute
@@ -693,31 +699,30 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/a-propos': typeof AProposRoute
-  '/auth': typeof AuthRouteWithChildren
-  '/banque-epreuves': typeof BanqueEpreuvesRoute
-  '/citoyennete': typeof CitoyenneteRoute
-  '/conditions-utilisation': typeof ConditionsUtilisationRoute
-  '/confidentialite': typeof ConfidentialiteRoute
-  '/cookies': typeof CookiesRoute
+  '/_site': typeof SiteRouteWithChildren
   '/courses': typeof CoursesRouteWithChildren
-  '/culture': typeof CultureRoute
-  '/demande-inscription': typeof DemandeInscriptionRoute
-  '/education': typeof EducationRoute
-  '/inscription': typeof InscriptionRoute
-  '/mandal-sup': typeof MandalSupRoute
-  '/mentions-legales': typeof MentionsLegalesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/dashboard-enseignant': typeof AuthenticatedDashboardEnseignantRoute
   '/_authenticated/dashboard-etudiant': typeof AuthenticatedDashboardEtudiantRoute
   '/_authenticated/enseignant': typeof AuthenticatedEnseignantRouteWithChildren
   '/_authenticated/etablissement': typeof AuthenticatedEtablissementRouteWithChildren
   '/_authenticated/etudiant': typeof AuthenticatedEtudiantRouteWithChildren
-  '/auth/callback': typeof AuthCallbackRoute
+  '/_site/a-propos': typeof SiteAProposRoute
+  '/_site/auth': typeof SiteAuthRouteWithChildren
+  '/_site/banque-epreuves': typeof SiteBanqueEpreuvesRoute
+  '/_site/citoyennete': typeof SiteCitoyenneteRoute
+  '/_site/conditions-utilisation': typeof SiteConditionsUtilisationRoute
+  '/_site/confidentialite': typeof SiteConfidentialiteRoute
+  '/_site/cookies': typeof SiteCookiesRoute
+  '/_site/culture': typeof SiteCultureRoute
+  '/_site/demande-inscription': typeof SiteDemandeInscriptionRoute
+  '/_site/education': typeof SiteEducationRoute
+  '/_site/inscription': typeof SiteInscriptionRoute
+  '/_site/mandal-sup': typeof SiteMandalSupRoute
+  '/_site/mentions-legales': typeof SiteMentionsLegalesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
-  '/auth/': typeof AuthIndexRoute
+  '/_site/': typeof SiteIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/_authenticated/admin/banque': typeof AuthenticatedAdminBanqueRoute
   '/_authenticated/admin/demandes': typeof AuthenticatedAdminDemandesRoute
@@ -755,10 +760,12 @@ export interface FileRoutesById {
   '/_authenticated/etudiant/representations': typeof AuthenticatedEtudiantRepresentationsRoute
   '/_authenticated/etudiant/simulations': typeof AuthenticatedEtudiantSimulationsRoute
   '/_authenticated/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
+  '/_site/auth/callback': typeof SiteAuthCallbackRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/enseignant/': typeof AuthenticatedEnseignantIndexRoute
   '/_authenticated/etablissement/': typeof AuthenticatedEtablissementIndexRoute
   '/_authenticated/etudiant/': typeof AuthenticatedEtudiantIndexRoute
+  '/_site/auth/': typeof SiteAuthIndexRoute
   '/_authenticated/enseignant/classes/$classId': typeof AuthenticatedEnseignantClassesClassIdRoute
   '/_authenticated/enseignant/epreuves/$epreuveId': typeof AuthenticatedEnseignantEpreuvesEpreuveIdRoute
   '/_authenticated/etudiant/cours/$programmeId': typeof AuthenticatedEtudiantCoursProgrammeIdRoute
@@ -777,6 +784,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/courses'
+    | '/admin'
+    | '/dashboard-enseignant'
+    | '/dashboard-etudiant'
+    | '/enseignant'
+    | '/etablissement'
+    | '/etudiant'
     | '/a-propos'
     | '/auth'
     | '/banque-epreuves'
@@ -784,22 +798,13 @@ export interface FileRouteTypes {
     | '/conditions-utilisation'
     | '/confidentialite'
     | '/cookies'
-    | '/courses'
     | '/culture'
     | '/demande-inscription'
     | '/education'
     | '/inscription'
     | '/mandal-sup'
     | '/mentions-legales'
-    | '/admin'
-    | '/dashboard-enseignant'
-    | '/dashboard-etudiant'
-    | '/enseignant'
-    | '/etablissement'
-    | '/etudiant'
-    | '/auth/callback'
     | '/courses/$courseId'
-    | '/auth/'
     | '/courses/'
     | '/admin/banque'
     | '/admin/demandes'
@@ -837,10 +842,12 @@ export interface FileRouteTypes {
     | '/etudiant/representations'
     | '/etudiant/simulations'
     | '/etudiant/sujets'
+    | '/auth/callback'
     | '/admin/'
     | '/enseignant/'
     | '/etablissement/'
     | '/etudiant/'
+    | '/auth/'
     | '/enseignant/classes/$classId'
     | '/enseignant/epreuves/$epreuveId'
     | '/etudiant/cours/$programmeId'
@@ -857,6 +864,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/dashboard-enseignant'
+    | '/dashboard-etudiant'
     | '/a-propos'
     | '/banque-epreuves'
     | '/citoyennete'
@@ -869,11 +878,7 @@ export interface FileRouteTypes {
     | '/inscription'
     | '/mandal-sup'
     | '/mentions-legales'
-    | '/dashboard-enseignant'
-    | '/dashboard-etudiant'
-    | '/auth/callback'
     | '/courses/$courseId'
-    | '/auth'
     | '/courses'
     | '/admin/banque'
     | '/admin/demandes'
@@ -910,10 +915,12 @@ export interface FileRouteTypes {
     | '/etudiant/representations'
     | '/etudiant/simulations'
     | '/etudiant/sujets'
+    | '/auth/callback'
     | '/admin'
     | '/enseignant'
     | '/etablissement'
     | '/etudiant'
+    | '/auth'
     | '/enseignant/classes/$classId'
     | '/enseignant/epreuves/$epreuveId'
     | '/etudiant/cours/$programmeId'
@@ -929,31 +936,30 @@ export interface FileRouteTypes {
     | '/etudiant/examens'
   id:
     | '__root__'
-    | '/'
     | '/_authenticated'
-    | '/a-propos'
-    | '/auth'
-    | '/banque-epreuves'
-    | '/citoyennete'
-    | '/conditions-utilisation'
-    | '/confidentialite'
-    | '/cookies'
+    | '/_site'
     | '/courses'
-    | '/culture'
-    | '/demande-inscription'
-    | '/education'
-    | '/inscription'
-    | '/mandal-sup'
-    | '/mentions-legales'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard-enseignant'
     | '/_authenticated/dashboard-etudiant'
     | '/_authenticated/enseignant'
     | '/_authenticated/etablissement'
     | '/_authenticated/etudiant'
-    | '/auth/callback'
+    | '/_site/a-propos'
+    | '/_site/auth'
+    | '/_site/banque-epreuves'
+    | '/_site/citoyennete'
+    | '/_site/conditions-utilisation'
+    | '/_site/confidentialite'
+    | '/_site/cookies'
+    | '/_site/culture'
+    | '/_site/demande-inscription'
+    | '/_site/education'
+    | '/_site/inscription'
+    | '/_site/mandal-sup'
+    | '/_site/mentions-legales'
     | '/courses/$courseId'
-    | '/auth/'
+    | '/_site/'
     | '/courses/'
     | '/_authenticated/admin/banque'
     | '/_authenticated/admin/demandes'
@@ -991,10 +997,12 @@ export interface FileRouteTypes {
     | '/_authenticated/etudiant/representations'
     | '/_authenticated/etudiant/simulations'
     | '/_authenticated/etudiant/sujets'
+    | '/_site/auth/callback'
     | '/_authenticated/admin/'
     | '/_authenticated/enseignant/'
     | '/_authenticated/etablissement/'
     | '/_authenticated/etudiant/'
+    | '/_site/auth/'
     | '/_authenticated/enseignant/classes/$classId'
     | '/_authenticated/enseignant/epreuves/$epreuveId'
     | '/_authenticated/etudiant/cours/$programmeId'
@@ -1011,33 +1019,13 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  AProposRoute: typeof AProposRoute
-  AuthRoute: typeof AuthRouteWithChildren
-  BanqueEpreuvesRoute: typeof BanqueEpreuvesRoute
-  CitoyenneteRoute: typeof CitoyenneteRoute
-  ConditionsUtilisationRoute: typeof ConditionsUtilisationRoute
-  ConfidentialiteRoute: typeof ConfidentialiteRoute
-  CookiesRoute: typeof CookiesRoute
+  SiteRoute: typeof SiteRouteWithChildren
   CoursesRoute: typeof CoursesRouteWithChildren
-  CultureRoute: typeof CultureRoute
-  DemandeInscriptionRoute: typeof DemandeInscriptionRoute
-  EducationRoute: typeof EducationRoute
-  InscriptionRoute: typeof InscriptionRoute
-  MandalSupRoute: typeof MandalSupRoute
-  MentionsLegalesRoute: typeof MentionsLegalesRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -1045,53 +1033,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/a-propos': {
-      id: '/a-propos'
-      path: '/a-propos'
-      fullPath: '/a-propos'
-      preLoaderRoute: typeof AProposRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/banque-epreuves': {
-      id: '/banque-epreuves'
-      path: '/banque-epreuves'
-      fullPath: '/banque-epreuves'
-      preLoaderRoute: typeof BanqueEpreuvesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/citoyennete': {
-      id: '/citoyennete'
-      path: '/citoyennete'
-      fullPath: '/citoyennete'
-      preLoaderRoute: typeof CitoyenneteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/conditions-utilisation': {
-      id: '/conditions-utilisation'
-      path: '/conditions-utilisation'
-      fullPath: '/conditions-utilisation'
-      preLoaderRoute: typeof ConditionsUtilisationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/confidentialite': {
-      id: '/confidentialite'
-      path: '/confidentialite'
-      fullPath: '/confidentialite'
-      preLoaderRoute: typeof ConfidentialiteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cookies': {
-      id: '/cookies'
-      path: '/cookies'
-      fullPath: '/cookies'
-      preLoaderRoute: typeof CookiesRouteImport
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/courses': {
@@ -1099,48 +1045,6 @@ declare module '@tanstack/react-router' {
       path: '/courses'
       fullPath: '/courses'
       preLoaderRoute: typeof CoursesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/culture': {
-      id: '/culture'
-      path: '/culture'
-      fullPath: '/culture'
-      preLoaderRoute: typeof CultureRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demande-inscription': {
-      id: '/demande-inscription'
-      path: '/demande-inscription'
-      fullPath: '/demande-inscription'
-      preLoaderRoute: typeof DemandeInscriptionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/education': {
-      id: '/education'
-      path: '/education'
-      fullPath: '/education'
-      preLoaderRoute: typeof EducationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inscription': {
-      id: '/inscription'
-      path: '/inscription'
-      fullPath: '/inscription'
-      preLoaderRoute: typeof InscriptionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mandal-sup': {
-      id: '/mandal-sup'
-      path: '/mandal-sup'
-      fullPath: '/mandal-sup'
-      preLoaderRoute: typeof MandalSupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mentions-legales': {
-      id: '/mentions-legales'
-      path: '/mentions-legales'
-      fullPath: '/mentions-legales'
-      preLoaderRoute: typeof MentionsLegalesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -1185,19 +1089,103 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEtudiantRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/auth/': {
-      id: '/auth/'
+    '/_site/': {
+      id: '/_site/'
       path: '/'
-      fullPath: '/auth/'
-      preLoaderRoute: typeof AuthIndexRouteImport
-      parentRoute: typeof AuthRoute
+      fullPath: '/'
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
     }
-    '/auth/callback': {
-      id: '/auth/callback'
-      path: '/callback'
-      fullPath: '/auth/callback'
-      preLoaderRoute: typeof AuthCallbackRouteImport
-      parentRoute: typeof AuthRoute
+    '/_site/a-propos': {
+      id: '/_site/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof SiteAProposRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/auth': {
+      id: '/_site/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof SiteAuthRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/banque-epreuves': {
+      id: '/_site/banque-epreuves'
+      path: '/banque-epreuves'
+      fullPath: '/banque-epreuves'
+      preLoaderRoute: typeof SiteBanqueEpreuvesRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/citoyennete': {
+      id: '/_site/citoyennete'
+      path: '/citoyennete'
+      fullPath: '/citoyennete'
+      preLoaderRoute: typeof SiteCitoyenneteRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/conditions-utilisation': {
+      id: '/_site/conditions-utilisation'
+      path: '/conditions-utilisation'
+      fullPath: '/conditions-utilisation'
+      preLoaderRoute: typeof SiteConditionsUtilisationRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/confidentialite': {
+      id: '/_site/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof SiteConfidentialiteRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/cookies': {
+      id: '/_site/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof SiteCookiesRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/culture': {
+      id: '/_site/culture'
+      path: '/culture'
+      fullPath: '/culture'
+      preLoaderRoute: typeof SiteCultureRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/demande-inscription': {
+      id: '/_site/demande-inscription'
+      path: '/demande-inscription'
+      fullPath: '/demande-inscription'
+      preLoaderRoute: typeof SiteDemandeInscriptionRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/education': {
+      id: '/_site/education'
+      path: '/education'
+      fullPath: '/education'
+      preLoaderRoute: typeof SiteEducationRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/inscription': {
+      id: '/_site/inscription'
+      path: '/inscription'
+      fullPath: '/inscription'
+      preLoaderRoute: typeof SiteInscriptionRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/mandal-sup': {
+      id: '/_site/mandal-sup'
+      path: '/mandal-sup'
+      fullPath: '/mandal-sup'
+      preLoaderRoute: typeof SiteMandalSupRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/mentions-legales': {
+      id: '/_site/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof SiteMentionsLegalesRouteImport
+      parentRoute: typeof SiteRoute
     }
     '/courses/': {
       id: '/courses/'
@@ -1492,6 +1480,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/etudiant/sujets'
       preLoaderRoute: typeof AuthenticatedEtudiantSujetsRouteImport
       parentRoute: typeof AuthenticatedEtudiantRoute
+    }
+    '/_site/auth/': {
+      id: '/_site/auth/'
+      path: '/'
+      fullPath: '/auth/'
+      preLoaderRoute: typeof SiteAuthIndexRouteImport
+      parentRoute: typeof SiteAuthRoute
+    }
+    '/_site/auth/callback': {
+      id: '/_site/auth/callback'
+      path: '/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof SiteAuthCallbackRouteImport
+      parentRoute: typeof SiteAuthRoute
     }
     '/_authenticated/enseignant/classes/': {
       id: '/_authenticated/enseignant/classes/'
@@ -1794,17 +1796,55 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface AuthRouteChildren {
-  AuthCallbackRoute: typeof AuthCallbackRoute
-  AuthIndexRoute: typeof AuthIndexRoute
+interface SiteAuthRouteChildren {
+  SiteAuthCallbackRoute: typeof SiteAuthCallbackRoute
+  SiteAuthIndexRoute: typeof SiteAuthIndexRoute
 }
 
-const AuthRouteChildren: AuthRouteChildren = {
-  AuthCallbackRoute: AuthCallbackRoute,
-  AuthIndexRoute: AuthIndexRoute,
+const SiteAuthRouteChildren: SiteAuthRouteChildren = {
+  SiteAuthCallbackRoute: SiteAuthCallbackRoute,
+  SiteAuthIndexRoute: SiteAuthIndexRoute,
 }
 
-const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+const SiteAuthRouteWithChildren = SiteAuthRoute._addFileChildren(
+  SiteAuthRouteChildren,
+)
+
+interface SiteRouteChildren {
+  SiteAProposRoute: typeof SiteAProposRoute
+  SiteAuthRoute: typeof SiteAuthRouteWithChildren
+  SiteBanqueEpreuvesRoute: typeof SiteBanqueEpreuvesRoute
+  SiteCitoyenneteRoute: typeof SiteCitoyenneteRoute
+  SiteConditionsUtilisationRoute: typeof SiteConditionsUtilisationRoute
+  SiteConfidentialiteRoute: typeof SiteConfidentialiteRoute
+  SiteCookiesRoute: typeof SiteCookiesRoute
+  SiteCultureRoute: typeof SiteCultureRoute
+  SiteDemandeInscriptionRoute: typeof SiteDemandeInscriptionRoute
+  SiteEducationRoute: typeof SiteEducationRoute
+  SiteInscriptionRoute: typeof SiteInscriptionRoute
+  SiteMandalSupRoute: typeof SiteMandalSupRoute
+  SiteMentionsLegalesRoute: typeof SiteMentionsLegalesRoute
+  SiteIndexRoute: typeof SiteIndexRoute
+}
+
+const SiteRouteChildren: SiteRouteChildren = {
+  SiteAProposRoute: SiteAProposRoute,
+  SiteAuthRoute: SiteAuthRouteWithChildren,
+  SiteBanqueEpreuvesRoute: SiteBanqueEpreuvesRoute,
+  SiteCitoyenneteRoute: SiteCitoyenneteRoute,
+  SiteConditionsUtilisationRoute: SiteConditionsUtilisationRoute,
+  SiteConfidentialiteRoute: SiteConfidentialiteRoute,
+  SiteCookiesRoute: SiteCookiesRoute,
+  SiteCultureRoute: SiteCultureRoute,
+  SiteDemandeInscriptionRoute: SiteDemandeInscriptionRoute,
+  SiteEducationRoute: SiteEducationRoute,
+  SiteInscriptionRoute: SiteInscriptionRoute,
+  SiteMandalSupRoute: SiteMandalSupRoute,
+  SiteMentionsLegalesRoute: SiteMentionsLegalesRoute,
+  SiteIndexRoute: SiteIndexRoute,
+}
+
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 
 interface CoursesRouteChildren {
   CoursesCourseIdRoute: typeof CoursesCourseIdRoute
@@ -1820,22 +1860,9 @@ const CoursesRouteWithChildren =
   CoursesRoute._addFileChildren(CoursesRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  AProposRoute: AProposRoute,
-  AuthRoute: AuthRouteWithChildren,
-  BanqueEpreuvesRoute: BanqueEpreuvesRoute,
-  CitoyenneteRoute: CitoyenneteRoute,
-  ConditionsUtilisationRoute: ConditionsUtilisationRoute,
-  ConfidentialiteRoute: ConfidentialiteRoute,
-  CookiesRoute: CookiesRoute,
+  SiteRoute: SiteRouteWithChildren,
   CoursesRoute: CoursesRouteWithChildren,
-  CultureRoute: CultureRoute,
-  DemandeInscriptionRoute: DemandeInscriptionRoute,
-  EducationRoute: EducationRoute,
-  InscriptionRoute: InscriptionRoute,
-  MandalSupRoute: MandalSupRoute,
-  MentionsLegalesRoute: MentionsLegalesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

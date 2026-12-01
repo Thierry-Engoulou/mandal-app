@@ -1,28 +1,12 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
-import {
-  ChevronRight,
-  GraduationCap,
-  Search,
-  BookOpen,
-  Atom,
-  Calculator,
-  Compass,
-  CheckCircle2,
-  Sparkles,
-  Layers,
-  Filter,
-} from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { ChevronRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import {
-  useStudentProgrammes,
-  useAllClasses,
-  useJoinClass,
-  type ProgrammeSummary,
-} from "@/lib/use-student-programmes";
+import { supabase } from "@/integrations/supabase/client";
+import { useStudentProgrammes, type ProgrammeSummary } from "@/lib/use-student-programmes";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/etudiant/cours")({
   component: () => <Outlet />,
@@ -161,15 +145,27 @@ const DEFAULT_COURSES_BY_LEVEL: Record<string, ProgrammeSummary[]> = {
   ],
 };
 
+/** Classe ou concours choisi à l'inscription (gardé dans le compte). */
+function useClasseInscription() {
+  return useQuery({
+    queryKey: ["classe-inscription"],
+    queryFn: async () => {
+      const { data } = await supabase.auth.getUser();
+      const meta = data.user?.user_metadata as { classe_id?: string } | undefined;
+      return meta?.classe_id ?? "all";
+    },
+    staleTime: Infinity,
+  });
+}
+
 export function StudentCoursesIndexPage() {
-  const [selectedClassId, setSelectedClassId] = useState<string>("all");
-  const { data: dbClasses = [] } = useAllClasses();
+  // Plus de choix de classe ici : la classe est celle renseignée à l'inscription.
+  const { data: selectedClassId = "all" } = useClasseInscription();
   const {
     data: rawProgrammes = [],
     isLoading,
     isError,
   } = useStudentProgrammes(selectedClassId === "all" ? null : selectedClassId);
-  const joinClassMutation = useJoinClass();
   const [search, setSearch] = useState("");
 
   // Combiner les cours de Supabase et le catalogue correspondant à la classe sélectionnée
@@ -205,63 +201,19 @@ export function StudentCoursesIndexPage() {
     );
   }, [programmes, search]);
 
-  const handleJoinClass = async (classId: string) => {
-    try {
-      await joinClassMutation.mutateAsync(classId);
-      toast.success("Vous êtes désormais inscrit à cette classe ! Vos cours sont synchronisés.");
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Erreur lors de l'inscription à la classe";
-      toast.error(msg);
-    }
-  };
-
   return (
     <div className="space-y-6">
       {/* Header avec sélecteur de classe */}
-      <header className="gradient-welcome rounded-2xl p-6 text-primary-foreground shadow-sm md:p-8">
+      <header className="rounded-2xl bg-primary p-6 text-primary-foreground shadow-sm md:p-8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-wide opacity-80">
-              Espace Pédagogique M'Andal
+              Espace pédagogique M'ANDAL
             </p>
-            <h1 className="mt-1 font-display text-2xl font-bold md:text-3xl">
-              Vos cours &amp; Programmes de classe
-            </h1>
+            <h1 className="mt-1 font-display text-2xl font-bold md:text-3xl">Mes cours</h1>
             <p className="mt-2 max-w-2xl text-sm opacity-90">
-              Tous les cours, fiches de synthèse, exercices et simulations enregistrés dans la base
-              de données pour votre classe.
+              Les cours, fiches de synthèse, exercices et simulations de ta classe.
             </p>
-          </div>
-
-          <div className="shrink-0 bg-background/10 backdrop-blur-md p-3 rounded-xl border border-white/20">
-            <label className="block text-xs font-bold uppercase tracking-wider text-primary-foreground/90 mb-1.5">
-              Classe / Niveau actif
-            </label>
-            <select
-              value={selectedClassId}
-              onChange={(e) => setSelectedClassId(e.target.value)}
-              className="rounded-lg bg-card px-3 py-2 text-sm font-bold text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-primary"
-            >
-              <option value="all">Tous les cours disponibles</option>
-              <optgroup label="Niveaux Scolaires">
-                <option value="bac">Baccalauréat (Séries A · C · D)</option>
-                <option value="probatoire">Probatoire (Séries A · C · D · TI)</option>
-                <option value="bepc">BEPC (3ème · Premier cycle)</option>
-              </optgroup>
-              <optgroup label="Grands Concours">
-                <option value="enspd">Concours ENSPD (Polytechnique Douala)</option>
-                <option value="iut">Concours IUT (Filières Technologiques)</option>
-              </optgroup>
-              {dbClasses.length > 0 && (
-                <optgroup label="Classes enregistrées dans Supabase">
-                  {dbClasses.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.nom} {c.niveau ? `(${c.niveau})` : ""}
-                    </option>
-                  ))}
-                </optgroup>
-              )}
-            </select>
           </div>
         </div>
       </header>
@@ -278,19 +230,6 @@ export function StudentCoursesIndexPage() {
             aria-label="Rechercher un programme"
           />
         </div>
-
-        {selectedClassId.length > 10 && (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => handleJoinClass(selectedClassId)}
-            disabled={joinClassMutation.isPending}
-            className="rounded-xl border-primary text-primary hover:bg-primary/10 font-bold"
-          >
-            <CheckCircle2 className="mr-1.5 size-4" />
-            {joinClassMutation.isPending ? "Synchronisation…" : "Définir comme ma classe"}
-          </Button>
-        )}
       </div>
 
       {/* Raccourcis pédagogiques : filtrent la liste ou ouvrent la page dédiée */}
@@ -298,11 +237,8 @@ export function StudentCoursesIndexPage() {
         <button
           type="button"
           onClick={() => setSearch("Mathématiques")}
-          className="flex items-center gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3 text-left transition hover:border-emerald-500/60"
+          className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 text-left transition hover:border-primary"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-            <Calculator className="size-5" />
-          </span>
           <div>
             <p className="text-xs font-bold text-foreground">Mathématiques</p>
             <p className="text-[11px] text-muted-foreground">Analyse &amp; Algèbre</p>
@@ -312,11 +248,8 @@ export function StudentCoursesIndexPage() {
         <button
           type="button"
           onClick={() => setSearch("Physique")}
-          className="flex items-center gap-3 rounded-xl border border-teal-500/20 bg-teal-500/5 p-3 text-left transition hover:border-teal-500/60"
+          className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 text-left transition hover:border-primary"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400">
-            <Atom className="size-5" />
-          </span>
           <div>
             <p className="text-xs font-bold text-foreground">Physique-Chimie</p>
             <p className="text-[11px] text-muted-foreground">Mécanique &amp; RLC</p>
@@ -325,11 +258,8 @@ export function StudentCoursesIndexPage() {
 
         <Link
           to="/etudiant/simulations"
-          className="flex items-center gap-3 rounded-xl border border-blue-500/20 bg-blue-500/5 p-3 transition hover:border-blue-500/60"
+          className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 text-left transition hover:border-primary"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
-            <Compass className="size-5" />
-          </span>
           <div>
             <p className="text-xs font-bold text-foreground">Simulations</p>
             <p className="text-[11px] text-muted-foreground">Toutes les simulations</p>
@@ -338,11 +268,8 @@ export function StudentCoursesIndexPage() {
 
         <Link
           to="/etudiant/banque"
-          className="flex items-center gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 transition hover:border-amber-500/60"
+          className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 text-left transition hover:border-primary"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
-            <BookOpen className="size-5" />
-          </span>
           <div>
             <p className="text-xs font-bold text-foreground">Épreuves &amp; Quiz</p>
             <p className="text-[11px] text-muted-foreground">Banque d&apos;épreuves</p>
@@ -360,24 +287,21 @@ export function StudentCoursesIndexPage() {
       ) : isError ? (
         <div className="rounded-2xl border border-destructive/30 bg-card p-8 text-center">
           <p className="text-sm text-muted-foreground">
-            Impossible de charger les programmes de la base de données. Réessayez dans un instant.
+            Impossible de charger les programmes. Réessaie dans un instant.
           </p>
         </div>
       ) : filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border p-10 text-center">
           <p className="font-display text-lg font-bold">Aucun cours trouvé</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Aucun programme ne correspond à votre filtre de classe ou à votre recherche.
+            Aucun programme ne correspond à ta recherche.
           </p>
         </div>
       ) : (
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
             <span>
-              <strong>{filtered.length} cours</strong> disponibles pour cette sélection
-            </span>
-            <span className="flex items-center gap-1">
-              <Sparkles className="size-3.5 text-primary" /> Synchronisé avec Supabase
+              <strong>{filtered.length} cours</strong> disponibles
             </span>
           </div>
 
@@ -395,9 +319,6 @@ export function StudentCoursesIndexPage() {
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-card p-5 sm:p-6 shadow-sm border border-border/80 transition-all hover:border-primary/50 hover:shadow-md hover:bg-secondary/40 cursor-pointer"
                   >
                     <div className="flex items-start gap-4 min-w-0 flex-1">
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary mt-0.5">
-                        <GraduationCap className="size-6" />
-                      </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="font-display text-base sm:text-lg font-bold text-foreground">

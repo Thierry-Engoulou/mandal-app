@@ -3,9 +3,9 @@ import { useEffect, useState, useRef } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { TriangleAlert } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { GOOGLE_SIGNUP_ROLE_KEY, homeForRole } from "@/lib/role-home";
+import { GOOGLE_SIGNUP_CLASSE_KEY, GOOGLE_SIGNUP_ROLE_KEY, homeForRole } from "@/lib/role-home";
 
-export const Route = createFileRoute("/auth/callback")({
+export const Route = createFileRoute("/_site/auth/callback")({
   ssr: false,
   component: AuthCallback,
 });
@@ -164,9 +164,12 @@ function AuthCallback() {
 
         // Inscription « enseignant » via Google : convertit le profil élève tout neuf.
         let wantedRole: string | null = null;
+        let wantedClasse: string | null = null;
         try {
           wantedRole = localStorage.getItem(GOOGLE_SIGNUP_ROLE_KEY);
+          wantedClasse = localStorage.getItem(GOOGLE_SIGNUP_CLASSE_KEY);
           localStorage.removeItem(GOOGLE_SIGNUP_ROLE_KEY);
+          localStorage.removeItem(GOOGLE_SIGNUP_CLASSE_KEY);
         } catch {
           // stockage indisponible (navigation privée) : on garde le rôle actuel
         }
@@ -177,6 +180,10 @@ function AuthCallback() {
             return;
           }
           role = "teacher";
+        }
+        // Classe ou concours choisi à l'inscription (élève) : gardé dans le compte.
+        if (wantedClasse && role === "student") {
+          await supabase.auth.updateUser({ data: { classe_id: wantedClasse } });
         }
 
         navigate({ to: homeForRole(role), replace: true });
@@ -195,31 +202,27 @@ function AuthCallback() {
   }, [navigate]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 text-white px-4">
-      <div className="w-full max-w-sm rounded-3xl border border-slate-800 bg-slate-900/90 p-8 text-center shadow-2xl backdrop-blur-xl">
+    <div className="flex min-h-[60vh] items-center justify-center bg-white px-4">
+      <div className="w-full max-w-sm rounded-2xl border border-border bg-white p-8 text-center shadow-sm">
         {errorMsg ? (
           <div>
-            <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-red-500/10 text-red-400">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
               <TriangleAlert className="size-6" aria-hidden="true" />
             </div>
-            <h2 className="mt-4 font-display text-lg font-bold text-white">
-              Connexion interrompue
-            </h2>
-            <p className="mt-2 text-xs text-red-400/90 leading-relaxed">{errorMsg}</p>
+            <h2 className="mt-4 font-display text-lg font-bold text-navy">Connexion interrompue</h2>
+            <p className="mt-2 text-xs text-destructive leading-relaxed">{errorMsg}</p>
             <button
               onClick={() => navigate({ to: "/auth", replace: true })}
-              className="mt-6 w-full rounded-xl bg-slate-800 py-3 text-xs font-bold text-white transition hover:bg-slate-700"
+              className="mt-6 w-full rounded-xl bg-primary py-3 text-xs font-bold text-white transition hover:bg-primary/90"
             >
               Retour à la page de connexion
             </button>
           </div>
         ) : (
           <div>
-            <div className="mx-auto size-12 animate-spin rounded-full border-3 border-emerald-400 border-t-transparent shadow-lg shadow-emerald-500/20" />
-            <h2 className="mt-5 font-display text-lg font-bold text-white">
-              Connexion avec Google
-            </h2>
-            <p className="mt-2 text-xs text-slate-400">{statusText}</p>
+            <div className="mx-auto size-12 animate-spin rounded-full border-3 border-primary border-t-transparent" />
+            <h2 className="mt-5 font-display text-lg font-bold text-navy">Connexion avec Google</h2>
+            <p className="mt-2 text-xs text-muted-foreground">{statusText}</p>
           </div>
         )}
       </div>

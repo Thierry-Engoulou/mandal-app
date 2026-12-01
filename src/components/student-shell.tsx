@@ -90,7 +90,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
     cn(
       "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
       active
-        ? "bg-success/10 text-success"
+        ? "bg-primary/10 text-primary"
         : "text-muted-foreground hover:bg-secondary hover:text-foreground",
     );
 
