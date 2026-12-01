@@ -380,7 +380,7 @@ function Footer() {
 
       <div className="mx-auto flex max-w-7xl flex-col gap-4 border-t border-border py-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted-foreground">
-          © 2026 M'ANDAL (Mahol Andal) · Tous droits réservés.
+          © 2026 Programme M'ANDAL, porté par JVEPI avec le soutien d'OKWELIANS.
         </p>
         <LiensLegaux />
         <div className="flex flex-wrap items-center gap-5 text-sm font-semibold text-muted-foreground">

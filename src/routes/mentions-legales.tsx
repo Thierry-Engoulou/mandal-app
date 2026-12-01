@@ -20,19 +20,23 @@ function MentionsLegalesPage() {
     <LegalLayout titre="Mentions légales">
       <h2>Éditeur du site</h2>
       <p>
-        Le site <a href={SITE_INFO.url}>{SITE_INFO.url}</a> ({SITE_INFO.nom}) est édité{" "}
-        {SITE_INFO.statutEditeur} par {SITE_INFO.editeur}, {SITE_INFO.adresse}.
+        <strong>Programme M&apos;ANDAL, porté par JVEPI avec le soutien d&apos;OKWELIANS.</strong>
+      </p>
+      <p>
+        Le site <a href={SITE_INFO.url}>{SITE_INFO.url}</a> ({SITE_INFO.nom}) est édité par{" "}
+        {SITE_INFO.editeur}, dans le cadre du programme M&apos;ANDAL porté par {SITE_INFO.porteur},
+        avec le soutien de {SITE_INFO.soutiens}. {SITE_INFO.adresse}.
       </p>
       <ul>
         <li>
-          Contact de l'éditeur :{" "}
-          <a href={`mailto:${SITE_INFO.emailEditeur}`}>{SITE_INFO.emailEditeur}</a>
-        </li>
-        <li>
-          Contact général : <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a>,{" "}
+          Contact : <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a>,{" "}
           {SITE_INFO.telephone}
         </li>
         <li>Responsable de la publication : {SITE_INFO.responsablePublication}</li>
+        <li>
+          Conception et développement de l&apos;application : {SITE_INFO.developpeur}, titulaire du
+          marché de développement de l&apos;application M&apos;ANDAL
+        </li>
       </ul>
 
       <h2>Hébergement</h2>
@@ -52,16 +56,17 @@ function MentionsLegalesPage() {
 
       <h2>Propriété intellectuelle</h2>
       <p>
-        Les contenus originaux du site (cours, exercices, textes, logo) appartiennent à l'éditeur.
-        Toute reproduction en dehors d'un usage personnel et pédagogique demande son accord.
+        Les cours, exercices, simulations, textes et le logo créés pour M&apos;ANDAL appartiennent
+        au programme M&apos;ANDAL. Chacun peut les utiliser librement pour apprendre ou pour
+        enseigner. Toute autre reproduction ou diffusion, en particulier commerciale, demande
+        l&apos;accord écrit de l&apos;équipe M&apos;ANDAL.
       </p>
       <p>
         Les épreuves d'examens officiels de la banque d'épreuves restent la propriété de leurs
         auteurs (Office du Baccalauréat du Cameroun, Cameroon GCE Board, ministères, établissements)
         et sont diffusées à des fins pédagogiques, avec l'indication de leur source. Pour demander
-        le retrait d'un document :{" "}
-        <a href={`mailto:${SITE_INFO.emailEditeur}`}>{SITE_INFO.emailEditeur}</a>. Nous le retirons
-        dans les meilleurs délais.
+        le retrait d'un document : <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a>.
+        L&apos;équipe M&apos;ANDAL le retire dans les meilleurs délais.
       </p>
 
       <h2>Crédits</h2>

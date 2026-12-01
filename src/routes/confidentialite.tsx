@@ -28,9 +28,8 @@ function ConfidentialitePage() {
 
       <h2>1. Qui est responsable ?</h2>
       <p>
-        {SITE_INFO.editeur}, éditeur du site {SITE_INFO.statutEditeur}, {SITE_INFO.adresse}. Pour
-        toute question sur tes données :{" "}
-        <a href={`mailto:${SITE_INFO.emailEditeur}`}>{SITE_INFO.emailEditeur}</a> (ou {mail}).
+        Le programme M&apos;ANDAL, porté par {SITE_INFO.porteur}, {SITE_INFO.adresse}. Pour toute
+        question sur tes données, écris à {mail}.
       </p>
 
       <h2>2. Quelles données ?</h2>
