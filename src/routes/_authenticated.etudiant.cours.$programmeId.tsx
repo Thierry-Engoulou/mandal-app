@@ -8,7 +8,7 @@ import {
   FileText,
   PlayCircle,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   useProgrammeDetail,
   useProgression,
@@ -33,6 +33,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/etudiant/cours/$programmeId")({
+  // ?chapitre=…&concept=… ouvre directement une leçon (lien depuis la page Simulations).
+  validateSearch: (search: Record<string, unknown>): { chapitre?: string; concept?: string } => ({
+    ...(typeof search["chapitre"] === "string" ? { chapitre: search["chapitre"] } : {}),
+    ...(typeof search["concept"] === "string" ? { concept: search["concept"] } : {}),
+  }),
   component: StudentProgrammePage,
   head: () => ({
     meta: [
@@ -148,8 +153,17 @@ function StudentProgrammePage() {
   const { data: doneSet = new Set<string>() } = useProgression(allConceptIds);
   const setDone = useSetConceptDone();
 
-  const [openChapitre, setOpenChapitre] = useState<string | null>(null);
-  const [openConcept, setOpenConcept] = useState<string | null>(null);
+  const cible = Route.useSearch();
+  const [openChapitre, setOpenChapitre] = useState<string | null>(cible.chapitre ?? null);
+  const [openConcept, setOpenConcept] = useState<string | null>(cible.concept ?? null);
+
+  // Leçon demandée par le lien : on la fait défiler à l'écran une fois chargée.
+  useEffect(() => {
+    if (!cible.concept || chapitres.length === 0) return;
+    document
+      .getElementById(`lecon-${cible.concept}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [cible.concept, chapitres.length]);
 
   const totalConcepts = allConceptIds.length;
   const totalDone = allConceptIds.filter((id) => doneSet.has(id)).length;
@@ -241,7 +255,11 @@ function StudentProgrammePage() {
                         const done = doneSet.has(k.id);
                         const isConceptOpen = openConcept === k.id;
                         return (
-                          <li key={k.id} className="rounded-xl border border-border/70 p-3">
+                          <li
+                            key={k.id}
+                            id={`lecon-${k.id}`}
+                            className="scroll-mt-24 rounded-xl border border-border/70 p-3"
+                          >
                             <div className="flex items-center gap-3">
                               <Checkbox
                                 checked={done}

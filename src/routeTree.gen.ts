@@ -73,6 +73,7 @@ import { Route as AuthenticatedEtudiantMessagesRouteImport } from './routes/_aut
 import { Route as AuthenticatedEtudiantNotificationsRouteImport } from './routes/_authenticated.etudiant.notifications'
 import { Route as AuthenticatedEtudiantParametresRouteImport } from './routes/_authenticated.etudiant.parametres'
 import { Route as AuthenticatedEtudiantRepresentationsRouteImport } from './routes/_authenticated.etudiant.representations'
+import { Route as AuthenticatedEtudiantSimulationsRouteImport } from './routes/_authenticated.etudiant.simulations'
 import { Route as AuthenticatedEtudiantSujetsRouteImport } from './routes/_authenticated.etudiant.sujets'
 import { Route as AuthenticatedEnseignantClassesIndexRouteImport } from './routes/_authenticated.enseignant.classes.index'
 import { Route as AuthenticatedEnseignantClassesClassIdRouteImport } from './routes/_authenticated.enseignant.classes.$classId'
@@ -446,6 +447,12 @@ const AuthenticatedEtudiantRepresentationsRoute =
     path: '/representations',
     getParentRoute: () => AuthenticatedEtudiantRoute,
   } as any)
+const AuthenticatedEtudiantSimulationsRoute =
+  AuthenticatedEtudiantSimulationsRouteImport.update({
+    id: '/simulations',
+    path: '/simulations',
+    getParentRoute: () => AuthenticatedEtudiantRoute,
+  } as any)
 const AuthenticatedEtudiantSujetsRoute =
   AuthenticatedEtudiantSujetsRouteImport.update({
     id: '/sujets',
@@ -591,6 +598,7 @@ export interface FileRoutesByFullPath {
   '/etudiant/notifications': typeof AuthenticatedEtudiantNotificationsRoute
   '/etudiant/parametres': typeof AuthenticatedEtudiantParametresRoute
   '/etudiant/representations': typeof AuthenticatedEtudiantRepresentationsRoute
+  '/etudiant/simulations': typeof AuthenticatedEtudiantSimulationsRoute
   '/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/enseignant/': typeof AuthenticatedEnseignantIndexRoute
@@ -663,6 +671,7 @@ export interface FileRoutesByTo {
   '/etudiant/notifications': typeof AuthenticatedEtudiantNotificationsRoute
   '/etudiant/parametres': typeof AuthenticatedEtudiantParametresRoute
   '/etudiant/representations': typeof AuthenticatedEtudiantRepresentationsRoute
+  '/etudiant/simulations': typeof AuthenticatedEtudiantSimulationsRoute
   '/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/enseignant': typeof AuthenticatedEnseignantIndexRoute
@@ -744,6 +753,7 @@ export interface FileRoutesById {
   '/_authenticated/etudiant/notifications': typeof AuthenticatedEtudiantNotificationsRoute
   '/_authenticated/etudiant/parametres': typeof AuthenticatedEtudiantParametresRoute
   '/_authenticated/etudiant/representations': typeof AuthenticatedEtudiantRepresentationsRoute
+  '/_authenticated/etudiant/simulations': typeof AuthenticatedEtudiantSimulationsRoute
   '/_authenticated/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/enseignant/': typeof AuthenticatedEnseignantIndexRoute
@@ -825,6 +835,7 @@ export interface FileRouteTypes {
     | '/etudiant/notifications'
     | '/etudiant/parametres'
     | '/etudiant/representations'
+    | '/etudiant/simulations'
     | '/etudiant/sujets'
     | '/admin/'
     | '/enseignant/'
@@ -897,6 +908,7 @@ export interface FileRouteTypes {
     | '/etudiant/notifications'
     | '/etudiant/parametres'
     | '/etudiant/representations'
+    | '/etudiant/simulations'
     | '/etudiant/sujets'
     | '/admin'
     | '/enseignant'
@@ -977,6 +989,7 @@ export interface FileRouteTypes {
     | '/_authenticated/etudiant/notifications'
     | '/_authenticated/etudiant/parametres'
     | '/_authenticated/etudiant/representations'
+    | '/_authenticated/etudiant/simulations'
     | '/_authenticated/etudiant/sujets'
     | '/_authenticated/admin/'
     | '/_authenticated/enseignant/'
@@ -1466,6 +1479,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEtudiantRepresentationsRouteImport
       parentRoute: typeof AuthenticatedEtudiantRoute
     }
+    '/_authenticated/etudiant/simulations': {
+      id: '/_authenticated/etudiant/simulations'
+      path: '/simulations'
+      fullPath: '/etudiant/simulations'
+      preLoaderRoute: typeof AuthenticatedEtudiantSimulationsRouteImport
+      parentRoute: typeof AuthenticatedEtudiantRoute
+    }
     '/_authenticated/etudiant/sujets': {
       id: '/_authenticated/etudiant/sujets'
       path: '/sujets'
@@ -1699,6 +1719,7 @@ interface AuthenticatedEtudiantRouteChildren {
   AuthenticatedEtudiantNotificationsRoute: typeof AuthenticatedEtudiantNotificationsRoute
   AuthenticatedEtudiantParametresRoute: typeof AuthenticatedEtudiantParametresRoute
   AuthenticatedEtudiantRepresentationsRoute: typeof AuthenticatedEtudiantRepresentationsRoute
+  AuthenticatedEtudiantSimulationsRoute: typeof AuthenticatedEtudiantSimulationsRoute
   AuthenticatedEtudiantSujetsRoute: typeof AuthenticatedEtudiantSujetsRoute
   AuthenticatedEtudiantIndexRoute: typeof AuthenticatedEtudiantIndexRoute
   AuthenticatedEtudiantEpreuvesEpreuveIdRoute: typeof AuthenticatedEtudiantEpreuvesEpreuveIdRoute
@@ -1726,6 +1747,7 @@ const AuthenticatedEtudiantRouteChildren: AuthenticatedEtudiantRouteChildren = {
   AuthenticatedEtudiantParametresRoute: AuthenticatedEtudiantParametresRoute,
   AuthenticatedEtudiantRepresentationsRoute:
     AuthenticatedEtudiantRepresentationsRoute,
+  AuthenticatedEtudiantSimulationsRoute: AuthenticatedEtudiantSimulationsRoute,
   AuthenticatedEtudiantSujetsRoute: AuthenticatedEtudiantSujetsRoute,
   AuthenticatedEtudiantIndexRoute: AuthenticatedEtudiantIndexRoute,
   AuthenticatedEtudiantEpreuvesEpreuveIdRoute:

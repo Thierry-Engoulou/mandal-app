@@ -36,6 +36,7 @@ const navItems = [
   { to: "/etudiant/banque", label: "Banque d'épreuves", exact: false, icon: Library },
   { to: "/etudiant/sujets", label: "Épreuves blanches IA", exact: false, icon: FileText },
   { to: "/etudiant/cours", label: "Mes cours", exact: false, icon: BookOpen },
+  { to: "/etudiant/simulations", label: "Simulations", exact: false, icon: Compass },
   { to: "/etudiant/mandal-ia", label: "Mandal IA", exact: false, icon: Bot },
   { to: "/etudiant/correction", label: "Corriger ma copie", exact: false, icon: ScanLine },
   { to: "/etudiant/mediatheque", label: "Médiathèque", exact: false, icon: Presentation },
