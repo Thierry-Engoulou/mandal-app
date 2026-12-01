@@ -33,6 +33,10 @@ function MentionsLegalesPage() {
           {SITE_INFO.telephone}
         </li>
         <li>Responsable de la publication : {SITE_INFO.responsablePublication}</li>
+        <li>
+          Conception et développement de l&apos;application : {SITE_INFO.developpeur}, titulaire du
+          marché de développement de l&apos;application M&apos;ANDAL
+        </li>
       </ul>
 
       <h2>Hébergement</h2>
