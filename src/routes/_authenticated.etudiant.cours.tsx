@@ -293,9 +293,13 @@ export function StudentCoursesIndexPage() {
         )}
       </div>
 
-      {/* Raccourcis pédagogiques rapides */}
+      {/* Raccourcis pédagogiques : filtrent la liste ou ouvrent la page dédiée */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="flex items-center gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3">
+        <button
+          type="button"
+          onClick={() => setSearch("Mathématiques")}
+          className="flex items-center gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3 text-left transition hover:border-emerald-500/60"
+        >
           <span className="flex size-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
             <Calculator className="size-5" />
           </span>
@@ -303,9 +307,13 @@ export function StudentCoursesIndexPage() {
             <p className="text-xs font-bold text-foreground">Mathématiques</p>
             <p className="text-[11px] text-muted-foreground">Analyse &amp; Algèbre</p>
           </div>
-        </div>
+        </button>
 
-        <div className="flex items-center gap-3 rounded-xl border border-teal-500/20 bg-teal-500/5 p-3">
+        <button
+          type="button"
+          onClick={() => setSearch("Physique")}
+          className="flex items-center gap-3 rounded-xl border border-teal-500/20 bg-teal-500/5 p-3 text-left transition hover:border-teal-500/60"
+        >
           <span className="flex size-9 items-center justify-center rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400">
             <Atom className="size-5" />
           </span>
@@ -313,27 +321,33 @@ export function StudentCoursesIndexPage() {
             <p className="text-xs font-bold text-foreground">Physique-Chimie</p>
             <p className="text-[11px] text-muted-foreground">Mécanique &amp; RLC</p>
           </div>
-        </div>
+        </button>
 
-        <div className="flex items-center gap-3 rounded-xl border border-blue-500/20 bg-blue-500/5 p-3">
+        <Link
+          to="/etudiant/simulations"
+          className="flex items-center gap-3 rounded-xl border border-blue-500/20 bg-blue-500/5 p-3 transition hover:border-blue-500/60"
+        >
           <span className="flex size-9 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
             <Compass className="size-5" />
           </span>
           <div>
             <p className="text-xs font-bold text-foreground">Simulations</p>
-            <p className="text-[11px] text-muted-foreground">GeoGebra interactif</p>
+            <p className="text-[11px] text-muted-foreground">Toutes les simulations</p>
           </div>
-        </div>
+        </Link>
 
-        <div className="flex items-center gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3">
+        <Link
+          to="/etudiant/banque"
+          className="flex items-center gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 transition hover:border-amber-500/60"
+        >
           <span className="flex size-9 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
             <BookOpen className="size-5" />
           </span>
           <div>
             <p className="text-xs font-bold text-foreground">Épreuves &amp; Quiz</p>
-            <p className="text-[11px] text-muted-foreground">Annales corrigées</p>
+            <p className="text-[11px] text-muted-foreground">Banque d&apos;épreuves</p>
           </div>
-        </div>
+        </Link>
       </div>
 
       {/* Liste des cours & programmes */}
