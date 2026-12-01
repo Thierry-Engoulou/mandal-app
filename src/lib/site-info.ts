@@ -7,10 +7,9 @@ export const SITE_INFO = {
   porteur: "l'association JVEPI (Jeunesse Volontaire et Engagée pour la Promotion de l'Intellect)",
   soutiens: "The Okwelians",
   adresse: "Douala, Cameroun",
-  responsablePublication:
-    "ENGOULOU SIKANDI Thierry, chef de projet du développement de l'application M'ANDAL",
+  responsablePublication: "l'équipe M'ANDAL (programme porté par JVEPI)",
   // Titulaire du marché de développement de l'application.
-  developpeur: "ENGOULOU SIKANDI Thierry",
+  developpeur: "Ing. ENGOULOU SIKANDI Thierry",
   telephone: "+237 6 90 50 41 28",
   email: "contact@jvepi-mandal.org",
   // Numéro WhatsApp des parrains et partenaires (format international, sans espaces ni « + »).
