@@ -80,8 +80,8 @@ function ConditionsPage() {
         </li>
         <li>
           En déposant une épreuve, un corrigé ou tout autre contenu, l'enseignant garantit qu'il a
-          le droit de le partager, et il accorde à {SITE_INFO.editeur} une autorisation gratuite et
-          non exclusive de le diffuser sur M'ANDAL, pour la durée de son exploitation.
+          le droit de le partager, et il accorde au programme M&apos;ANDAL une autorisation gratuite
+          et non exclusive de le diffuser sur M'ANDAL, pour la durée de son exploitation.
         </li>
         <li>
           Tout titulaire de droits peut demander le retrait d'un document : {mail}. Nous le retirons

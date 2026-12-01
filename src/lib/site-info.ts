@@ -2,12 +2,12 @@
 export const SITE_INFO = {
   nom: "M'ANDAL (Mahol Andal)",
   url: "https://mandal-education.vercel.app",
-  editeur: "ENGOULOU SIKANDI Thierry",
-  statutEditeur:
-    "à titre personnel (le projet n'est pas, à ce jour, constitué en association ni en société)",
+  // Le site appartient au programme M'ANDAL, porté par JVEPI.
+  editeur: "l'équipe M'ANDAL",
+  porteur: "l'association JVEPI (Jeunesse Volontaire et Engagée pour la Promotion de l'Intellect)",
+  soutiens: "The Okwelians",
   adresse: "Douala, Cameroun",
-  responsablePublication: "ENGOULOU SIKANDI Thierry",
-  emailEditeur: "engoulouthierry62@gmail.com",
+  responsablePublication: "ENGOULOU SIKANDI Thierry, chef de projet de l'équipe M'ANDAL",
   telephone: "+237 6 90 50 41 28",
   email: "contact@jvepi-mandal.org",
   // Numéro WhatsApp des parrains et partenaires (format international, sans espaces ni « + »).
