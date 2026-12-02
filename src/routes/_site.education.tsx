@@ -1,11 +1,15 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
-import { ArrowLeft, ArrowRight, ExternalLink, Search } from "lucide-react";
+import { ArrowRight, ExternalLink, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AuthRequiredModal } from "@/components/auth-required-modal";
-import { RubriquesDepliantes, VoletEntete } from "@/components/site/volet";
+import { RubriquesDepliantes } from "@/components/site/volet";
+import { PageBanniere } from "@/components/site/page-banniere";
+import { FilAriane } from "@/components/site/fil-ariane";
+import { Partager } from "@/components/site/partager";
+import { BANNIERES } from "@/lib/bannieres";
 import { supabase } from "@/integrations/supabase/client";
 import {
   ANNEES_SUJETS,
@@ -216,15 +220,17 @@ function Sommaire({ ouverte }: { ouverte?: string | undefined }) {
   ];
 
   return (
-    <main className="mx-auto max-w-5xl px-5 py-10 lg:px-8 lg:py-14">
-      <VoletEntete
+    <>
+      <PageBanniere
+        banniere={BANNIERES.education}
         titre="Éducation"
         sousTitre="Le parcours de l'élève, du premier cycle aux grands concours et aux études supérieures."
+        fil={[{ label: "Éducation" }]}
       />
-      <div className="mt-8">
+      <main className="mx-auto max-w-5xl px-5 py-10 lg:px-8 lg:py-14">
         <RubriquesDepliantes rubriques={rubriques} ouverte={ouverte} />
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
 
@@ -424,6 +430,8 @@ function PageParcours({ parcours: p }: { parcours: Parcours }) {
       : p.type === "technique"
         ? "Enseignement technique"
         : "Enseignement général";
+  const rubriqueParcours =
+    p.type === "concours" ? "concours" : p.type === "technique" ? "technique" : "general";
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-10 lg:px-8 lg:py-14">
@@ -435,12 +443,13 @@ function PageParcours({ parcours: p }: { parcours: Parcours }) {
         category="education"
       />
 
-      <Link
-        to="/education"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition hover:text-primary"
-      >
-        <ArrowLeft className="size-4" /> Toutes les classes et filières
-      </Link>
+      <FilAriane
+        etapes={[
+          { label: "Éducation", to: "/education" },
+          { label: categorie, to: "/education", search: { rubrique: rubriqueParcours } },
+          { label: p.nom },
+        ]}
+      />
 
       <div className="mt-5 border-b border-border pb-6">
         <p className="text-xs font-bold uppercase tracking-wider text-primary">
@@ -457,6 +466,11 @@ function PageParcours({ parcours: p }: { parcours: Parcours }) {
             {p.specialites.join(", ")}
           </p>
         ) : null}
+        <Partager
+          titre={`${p.nom}, M'ANDAL`}
+          chemin={`/education?niveau=${p.id}`}
+          className="mt-4"
+        />
         <div className="mt-5 flex flex-wrap gap-3">
           {connecte ? (
             <Button className="rounded-xl font-semibold" onClick={() => ouvrir(p.nom)}>

@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { queryOptions } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import classroomImage from "@/assets/mandal-classroom.jpg";
 import { AnnouncementsCarousel } from "@/components/announcements-carousel";
 import { MandalSponsorshipSection } from "@/components/mandal-sponsorship-section";
 import { GalerieDefilante } from "@/components/galerie-defilante";
 import { listOlympiads } from "@/lib/site-content.functions";
+import { chargerArticles } from "@/lib/contenus-site";
+import { CarteArticle } from "./_site.actualites.index";
 
 const olympiadsQuery = queryOptions({ queryKey: ["olympiads"], queryFn: () => listOlympiads() });
 
@@ -128,13 +130,41 @@ function VoletsSection() {
   );
 }
 
+/** Dernières actualités ; tant qu'aucun article n'est publié, les annonces restent. */
+function ActualitesAccueil() {
+  const { data = [], isLoading } = useQuery({
+    queryKey: ["articles", "accueil"],
+    queryFn: () => chargerArticles({ limite: 3 }),
+    retry: false,
+  });
+  if (isLoading) return null;
+  if (data.length === 0) return <AnnouncementsCarousel />;
+  return (
+    <section className="border-t border-border bg-white py-14">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl">Actualités</h2>
+          <Link to="/actualites" className="text-sm font-semibold text-primary hover:underline">
+            Toutes les actualités
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {data.map((a) => (
+            <CarteArticle key={a.id} article={a} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function HomePage() {
   return (
     <>
       <Hero />
       <VoletsSection />
       <MandalSponsorshipSection />
-      <AnnouncementsCarousel />
+      <ActualitesAccueil />
       <GalerieDefilante />
     </>
   );

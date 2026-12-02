@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -38,10 +38,23 @@ export function RubriquesDepliantes({
   /** Sous-rubriques affichées à l'intérieur d'une rubrique. */
   imbriquee?: boolean;
 }) {
+  const [ouvertes, setOuvertes] = useState<string[]>(ouverte ? [ouverte] : []);
+
+  // Choix d'une rubrique dans le menu de l'en-tête : elle s'ouvre et la page y défile.
+  useEffect(() => {
+    if (!ouverte || !rubriques.some((r) => r.id === ouverte)) return;
+    setOuvertes((o) => (o.includes(ouverte) ? o : [...o, ouverte]));
+    requestAnimationFrame(() =>
+      document.getElementById(ouverte)?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ouverte]);
+
   return (
     <Accordion
       type="multiple"
-      defaultValue={ouverte ? [ouverte] : []}
+      value={ouvertes}
+      onValueChange={setOuvertes}
       className={cn(imbriquee ? "space-y-2" : "space-y-3")}
     >
       {rubriques.map((r) => (
@@ -50,7 +63,7 @@ export function RubriquesDepliantes({
           value={r.id}
           id={r.id}
           className={cn(
-            "scroll-mt-24 rounded-2xl border border-border bg-white px-5 transition-colors data-[state=open]:border-primary",
+            "scroll-mt-32 rounded-2xl border border-border bg-white px-5 transition-colors data-[state=open]:border-primary",
             imbriquee && "rounded-xl px-4",
           )}
         >

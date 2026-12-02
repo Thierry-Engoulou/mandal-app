@@ -702,6 +702,144 @@ export type Database = {
         }
         Relationships: []
       }
+      articles: {
+        Row: {
+          auteur: string | null
+          categorie: string
+          contenu: string
+          created_at: string
+          id: string
+          image_chemin: string | null
+          publie: boolean
+          publie_le: string | null
+          resume: string | null
+          slug: string
+          titre: string
+          updated_at: string
+        }
+        Insert: {
+          auteur?: string | null
+          categorie?: string
+          contenu?: string
+          created_at?: string
+          id?: string
+          image_chemin?: string | null
+          publie?: boolean
+          publie_le?: string | null
+          resume?: string | null
+          slug: string
+          titre: string
+          updated_at?: string
+        }
+        Update: {
+          auteur?: string | null
+          categorie?: string
+          contenu?: string
+          created_at?: string
+          id?: string
+          image_chemin?: string | null
+          publie?: boolean
+          publie_le?: string | null
+          resume?: string | null
+          slug?: string
+          titre?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ressources: {
+        Row: {
+          ajoute_par: string | null
+          created_at: string
+          description: string | null
+          fichier_chemin: string | null
+          id: string
+          lien_externe: string | null
+          publie: boolean
+          theme: string
+          titre: string
+          type_ressource: string
+        }
+        Insert: {
+          ajoute_par?: string | null
+          created_at?: string
+          description?: string | null
+          fichier_chemin?: string | null
+          id?: string
+          lien_externe?: string | null
+          publie?: boolean
+          theme: string
+          titre: string
+          type_ressource: string
+        }
+        Update: {
+          ajoute_par?: string | null
+          created_at?: string
+          description?: string | null
+          fichier_chemin?: string | null
+          id?: string
+          lien_externe?: string | null
+          publie?: boolean
+          theme?: string
+          titre?: string
+          type_ressource?: string
+        }
+        Relationships: []
+      }
+      abonnes_lettre: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          whatsapp: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          whatsapp?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
+      messages_contact: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          message: string
+          nom: string
+          sujet: string
+          telephone: string | null
+          traite: boolean
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          message: string
+          nom: string
+          sujet: string
+          telephone?: string | null
+          traite?: boolean
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          message?: string
+          nom?: string
+          sujet?: string
+          telephone?: string | null
+          traite?: boolean
+        }
+        Relationships: []
+      }
       galerie_photos: {
         Row: {
           ajoute_par: string | null

@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
+import { PageBanniere } from "@/components/site/page-banniere";
+import { BANNIERES } from "@/lib/bannieres";
 import { BanqueExplorer } from "@/components/banque/banque-explorer";
 import { Button } from "@/components/ui/button";
 
@@ -32,23 +34,14 @@ function BanqueEpreuvesPage() {
 
   return (
     <div className="bg-white text-foreground">
-      <section className="py-10 sm:py-14">
-        <div className="mx-auto max-w-4xl px-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-primary">
-            Banque d'épreuves
-          </p>
-          <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-            Les épreuves des examens, à télécharger gratuitement
-          </h1>
-          <p className="mt-3 text-muted-foreground">
-            BEPC, CAP, Probatoire, Baccalauréat, GCE O Level et A Level, concours et devoirs de
-            classe : cherche ton épreuve, consulte-la et télécharge-la en PDF, avec son corrigé
-            quand il existe.
-          </p>
-        </div>
-      </section>
+      <PageBanniere
+        banniere={BANNIERES.banque}
+        titre="Banque d'épreuves"
+        sousTitre="BEPC, CAP, Probatoire, Baccalauréat, GCE et concours : cherche ton épreuve, consulte-la et télécharge-la en PDF, avec son corrigé quand il existe."
+        fil={[{ label: "Éducation", to: "/education" }, { label: "Banque d'épreuves" }]}
+      />
 
-      <main className="mx-auto max-w-6xl space-y-8 px-4 pb-16">
+      <main className="mx-auto max-w-6xl space-y-8 px-4 py-10">
         <BanqueExplorer
           initial={search}
           onFiltresChange={(f) => void navigate({ search: f, replace: true })}
