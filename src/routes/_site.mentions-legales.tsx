@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LegalLayout } from "@/components/legal/legal-layout";
 import { SITE_INFO } from "@/lib/site-info";
 
-export const Route = createFileRoute("/mentions-legales")({
+export const Route = createFileRoute("/_site/mentions-legales")({
   head: () => ({
     meta: [
       { title: "Mentions légales, M'ANDAL" },

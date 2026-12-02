@@ -4,14 +4,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { homeForRole } from "@/lib/role-home";
 import { GoogleIcon } from "@/components/google-icon";
 import { useAppMobile } from "@/lib/app-mobile";
-import { MandalLogo } from "@/components/mandal-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { Lock, Eye, EyeOff, LoaderCircle } from "lucide-react";
+import { Eye, EyeOff, LoaderCircle } from "lucide-react";
 
-export const Route = createFileRoute("/auth/")({
+export const Route = createFileRoute("/_site/auth/")({
   component: AuthPage,
   head: () => ({
     meta: [
@@ -76,6 +75,14 @@ function AuthPage() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    // L'espace personnel s'ouvre dans un nouvel onglet et le site public reste ouvert
+    // ici. L'onglet est ouvert tout de suite, pendant le clic : sinon le navigateur le
+    // bloquerait. Dans l'application mobile, tout reste dans la même fenêtre.
+    const onglet = appMobile ? null : window.open("", "_blank");
+    if (onglet) {
+      onglet.document.title = "M'ANDAL";
+      onglet.document.body.textContent = "Ouverture de ton espace M'ANDAL…";
+    }
     setLoading(true);
     const identifier = email.trim();
     const credentials = identifier.includes("@")
@@ -83,6 +90,7 @@ function AuthPage() {
       : { phone: identifier.startsWith("+") ? identifier : `+237${identifier}`, password };
     const { data, error } = await supabase.auth.signInWithPassword(credentials);
     if (error) {
+      onglet?.close();
       setLoading(false);
       toast.error(error.message);
       return;
@@ -93,22 +101,22 @@ function AuthPage() {
       .eq("id", data.user.id)
       .maybeSingle();
     setLoading(false);
-    toast.success("Bon retour ! Content de vous revoir");
-    navigate({ to: homeForRole(profile?.role) });
+    toast.success("Bon retour ! Ton espace s'ouvre dans un nouvel onglet.");
+    const espace = homeForRole(profile?.role);
+    if (onglet && !onglet.closed) {
+      onglet.location.href = espace;
+      navigate({ to: "/" });
+    } else {
+      navigate({ to: espace });
+    }
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10">
+    <div className="flex flex-col items-center justify-center bg-white px-4 py-12">
       <div className="w-full max-w-[420px]">
-        <Link to="/" className="mb-7 flex justify-center">
-          <MandalLogo />
-        </Link>
-        <div className="rounded-2xl border border-border bg-card p-8 shadow-lg">
+        <div className="rounded-2xl border border-border bg-white p-8 shadow-sm">
           <div className="mb-6 flex flex-col items-center text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-              <Lock className="h-6 w-6 text-primary" />
-            </div>
-            <h1 className="font-display mt-5 text-2xl font-bold text-foreground">Bon retour !</h1>
+            <h1 className="font-display text-2xl font-bold text-navy">Connexion</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               Connectez-vous pour accéder à votre espace
             </p>

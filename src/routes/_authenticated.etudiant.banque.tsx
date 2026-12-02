@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Library, ScanLine } from "lucide-react";
+import { ScanLine } from "lucide-react";
 import { BanqueExplorer } from "@/components/banque/banque-explorer";
 import { Button } from "@/components/ui/button";
 
@@ -18,7 +18,6 @@ function StudentBanquePage() {
   return (
     <div className="space-y-6">
       <header className="gradient-welcome rounded-2xl p-6 text-primary-foreground shadow-sm">
-        <Library className="mb-2 size-6" />
         <h1 className="font-display text-2xl font-bold tracking-tight">Banque d'épreuves</h1>
         <p className="mt-1 max-w-2xl text-sm opacity-90">
           Télécharge les épreuves du BEPC, du Probatoire, du Bac, du GCE et des concours. Fais-les

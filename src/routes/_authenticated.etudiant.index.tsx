@@ -1,17 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import {
-  BookOpen,
-  Flame,
-  Trophy,
-  Sparkles,
-  ArrowRight,
-  Bell,
-  GraduationCap,
-  Scale,
-  HeartHandshake,
-  Library,
-} from "lucide-react";
+import { BookOpen, Flame, Trophy, ArrowRight, Bell } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile, displayName } from "@/lib/use-profile";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -28,6 +17,27 @@ export const Route = createFileRoute("/_authenticated/etudiant/")({
 });
 
 const PALIER = 1000;
+
+const VOLETS = [
+  {
+    titre: "Éducation et concours",
+    texte: "BEPC, Probatoire, Baccalauréat, ENSPD, IUT : cours et annales corrigées.",
+    lien: "/etudiant/cours",
+    externe: false,
+  },
+  {
+    titre: "Citoyenneté",
+    texte: "Institutions, droits et devoirs, lutte contre la corruption et vivre-ensemble.",
+    lien: "/citoyennete",
+    externe: true,
+  },
+  {
+    titre: "Culture",
+    texte: "Histoire de l'Afrique, patrimoine camerounais et grandes figures.",
+    lien: "/culture",
+    externe: true,
+  },
+];
 
 function StudentDashboardPage() {
   const { data: profile, isLoading: loadingProfile } = useProfile();
@@ -104,12 +114,12 @@ function StudentDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="gradient-welcome rounded-2xl p-6 text-primary-foreground shadow-sm">
+      <div className="rounded-2xl bg-primary p-6 text-primary-foreground shadow-sm">
         <h1 className="font-display text-2xl font-bold tracking-tight">
           {loadingProfile ? "Bienvenue" : `Bonjour ${displayName(profile)}`}
         </h1>
         <p className="mt-1 text-sm opacity-90">
-          Reprenez votre parcours d'excellence M'Andal : Éducation, Citoyenneté &amp; Culture.
+          Reprenez votre parcours M'ANDAL : éducation, citoyenneté et culture.
         </p>
       </div>
 
@@ -133,9 +143,6 @@ function StudentDashboardPage() {
         className="group flex flex-col gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-5 shadow-sm transition hover:border-primary hover:bg-primary/10 sm:flex-row sm:items-center sm:justify-between"
       >
         <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <Library className="h-6 w-6" />
-          </div>
           <div>
             <h2 className="font-display text-lg font-bold text-foreground">Banque d'épreuves</h2>
             <p className="text-sm text-muted-foreground">
@@ -151,100 +158,38 @@ function StudentDashboardPage() {
         </span>
       </Link>
 
-      {/* 3 Pillars Quick Explorer for Students */}
+      {/* Les trois volets de M'ANDAL */}
       <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 className="font-display text-lg font-bold text-foreground">
-              Les 3 Volets Pédagogiques M'Andal
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              Accédez aux modules académiques, civiques et culturels
-            </p>
-          </div>
-          <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full w-fit">
-            Programme Complet
-          </span>
-        </div>
-
+        <h2 className="font-display text-lg font-bold text-foreground">
+          Les trois volets de M'ANDAL
+        </h2>
+        <p className="text-sm text-muted-foreground">Modules académiques, civiques et culturels.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
-          {/* 01 Éducation */}
-          <Link
-            to="/etudiant/cours"
-            className="group flex flex-col justify-between rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 transition-all hover:border-emerald-500 hover:bg-emerald-500/10"
-          >
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-black text-emerald-600 dark:text-emerald-400">
-                  01
-                </span>
-                <GraduationCap className="size-5 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <h3 className="mt-2 font-display text-sm font-bold text-foreground group-hover:text-emerald-600">
-                Éducation &amp; Concours
+          {VOLETS.map((v) => (
+            <a
+              key={v.titre}
+              href={v.lien}
+              {...(v.externe ? { target: "_blank", rel: "noopener" } : {})}
+              className="group rounded-xl border border-border p-4 transition hover:border-primary"
+            >
+              <h3 className="font-display text-sm font-bold text-foreground group-hover:text-primary">
+                {v.titre}
               </h3>
-              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                BEPC, Probatoire, Baccalauréat, ENSPD, IUT... Cours et annales corrigées.
-              </p>
-            </div>
-            <div className="mt-3 flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              <span>Mes cours</span> <ArrowRight className="size-3" />
-            </div>
-          </Link>
-
-          {/* 02 Citoyenneté */}
-          <div className="flex flex-col justify-between rounded-xl border border-orange-500/20 bg-orange-500/5 p-4 transition-all">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-black text-orange-600 dark:text-orange-400">02</span>
-                <Scale className="size-5 text-orange-600 dark:text-orange-400" />
-              </div>
-              <h3 className="mt-2 font-display text-sm font-bold text-foreground">
-                Citoyenneté &amp; Devoirs
-              </h3>
-              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                Institutions, droits de l'élève, lutte contre la corruption et vivre-ensemble.
-              </p>
-            </div>
-            <span className="mt-3 text-xs font-semibold text-orange-600 dark:text-orange-400">
-              Intégré au parcours
-            </span>
-          </div>
-
-          {/* 03 Culture */}
-          <div className="flex flex-col justify-between rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 transition-all">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-black text-amber-600 dark:text-amber-400">03</span>
-                <Sparkles className="size-5 text-amber-600 dark:text-amber-400" />
-              </div>
-              <h3 className="mt-2 font-display text-sm font-bold text-foreground">
-                Culture &amp; Fierté
-              </h3>
-              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                Histoire du continent africain, patrimoine camerounais et grandes figures.
-              </p>
-            </div>
-            <span className="mt-3 text-xs font-semibold text-amber-600 dark:text-amber-400">
-              Médiathèque culturelle
-            </span>
-          </div>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{v.texte}</p>
+            </a>
+          ))}
         </div>
 
-        {/* Notice Parrainage */}
-        <div className="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5">
-          <div className="flex items-center gap-2.5">
-            <HeartHandshake className="size-5 text-amber-600 dark:text-amber-400 shrink-0" />
-            <p className="text-xs text-foreground font-medium">
-              <strong>Programme Parrainage M'Andal :</strong> « Un élève brillant ne devrait jamais
-              renoncer à un concours faute de moyens. »
-            </p>
-          </div>
+        <div className="mt-4 flex flex-col items-start justify-between gap-3 rounded-xl border border-border p-4 sm:flex-row sm:items-center">
+          <p className="text-sm text-foreground">
+            <strong>Programme parrainage M'ANDAL :</strong> « Un élève brillant ne devrait jamais
+            renoncer à un concours faute de moyens. »
+          </p>
           <Link
             to="/etudiant/aide"
-            className="shrink-0 text-xs font-bold text-amber-700 dark:text-amber-300 hover:underline"
+            className="shrink-0 text-sm font-semibold text-primary hover:underline"
           >
-            En savoir plus &rarr;
+            En savoir plus
           </Link>
         </div>
       </div>
@@ -317,8 +262,7 @@ function StudentDashboardPage() {
         </div>
 
         <div className="space-y-4">
-          <div className="gradient-progress rounded-2xl p-6 text-primary-foreground shadow-sm">
-            <Sparkles className="mb-3 h-6 w-6" />
+          <div className="rounded-2xl bg-navy p-6 text-primary-foreground shadow-sm">
             <h2 className="font-display text-lg font-bold">Votre progression</h2>
             <p className="mt-1 text-sm opacity-90">{profile?.niveau ?? "Niveau 1"}</p>
             <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-white/25">

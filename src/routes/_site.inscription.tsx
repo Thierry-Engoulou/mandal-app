@@ -2,21 +2,22 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
-import { GOOGLE_SIGNUP_ROLE_KEY } from "@/lib/role-home";
+import { GOOGLE_SIGNUP_CLASSE_KEY, GOOGLE_SIGNUP_ROLE_KEY } from "@/lib/role-home";
 import { GoogleIcon } from "@/components/google-icon";
 import { useAppMobile } from "@/lib/app-mobile";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { UserPlus, Eye, EyeOff, GraduationCap, BookOpen, LoaderCircle } from "lucide-react";
+import { Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { GROUPES_CLASSES } from "@/lib/classes-inscription";
 
 const signupSearchSchema = z.object({
   level: z.string().optional(),
 });
 
-export const Route = createFileRoute("/inscription")({
+export const Route = createFileRoute("/_site/inscription")({
   validateSearch: (search) => signupSearchSchema.parse(search),
   component: SignupPage,
   head: () => ({
@@ -36,15 +37,13 @@ export const Route = createFileRoute("/inscription")({
 
 function SignupPage() {
   const navigate = useNavigate();
-  const searchParams = Route.useSearch();
   const [fullName, setFullName] = useState("");
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [role, setRole] = useState<"student" | "teacher">("student");
-  const [selectedClassId, setSelectedClassId] = useState<string>(
-    searchParams.level || "probatoire",
-  );
+  // Aucun choix par défaut : l'élève choisit lui-même son profil et sa classe.
+  const [role, setRole] = useState<"student" | "teacher" | null>(null);
+  const [selectedClassId, setSelectedClassId] = useState("");
   const [dbClasses, setDbClasses] = useState<
     Array<{ id: string; nom: string; niveau?: string | null }>
   >([]);
@@ -70,14 +69,27 @@ function SignupPage() {
 
   // Inscription avec Google : le rôle choisi est mémorisé le temps de l'aller-retour
   // chez Google, puis appliqué par /auth/callback.
+  /** Profil et classe (pour un élève) sont obligatoires. */
+  const choixIncomplet = () => {
+    if (!role) return "Choisis ton profil : élève ou étudiant, ou enseignant.";
+    if (role === "student" && !selectedClassId) return "Choisis ta classe ou ton concours.";
+    return null;
+  };
+
   const handleGoogleSignup = async () => {
+    const manque = choixIncomplet();
+    if (manque) {
+      toast.error(manque);
+      return;
+    }
     if (!accepte) {
       toast.error("Coche la case pour accepter les conditions d'utilisation.");
       return;
     }
     setGoogleLoading(true);
     try {
-      localStorage.setItem(GOOGLE_SIGNUP_ROLE_KEY, role);
+      localStorage.setItem(GOOGLE_SIGNUP_ROLE_KEY, role ?? "student");
+      if (role === "student") localStorage.setItem(GOOGLE_SIGNUP_CLASSE_KEY, selectedClassId);
     } catch {
       // stockage indisponible : le compte sera créé en élève
     }
@@ -93,6 +105,11 @@ function SignupPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const manque = choixIncomplet();
+    if (manque) {
+      toast.error(manque);
+      return;
+    }
     if (!accepte) {
       toast.error("Coche la case pour accepter les conditions d'utilisation.");
       return;
@@ -120,7 +137,7 @@ function SignupPage() {
       options: {
         data: {
           full_name: fullName,
-          role,
+          role: role ?? "student",
           classe_id: role === "student" ? selectedClassId : undefined,
         },
         emailRedirectTo: `${window.location.origin}/auth/callback`,
@@ -147,18 +164,13 @@ function SignupPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+    <div className="flex items-center justify-center bg-white px-4 py-12">
       <div className="w-full max-w-[500px]">
-        <div className="rounded-2xl bg-card p-6 sm:p-8 shadow-sm border border-border">
+        <div className="rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
           <div className="mb-6 flex flex-col items-center text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-              <UserPlus className="h-6 w-6 text-primary" />
-            </div>
-            <h1 className="font-display mt-5 text-2xl font-bold text-foreground">
-              Créer un compte M'Andal
-            </h1>
+            <h1 className="font-display text-2xl font-bold text-navy">Créer un compte M'ANDAL</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Accédez directement aux cours de votre classe enregistrés dans la base de données
+              Accède directement aux cours de ta classe.
             </p>
           </div>
 
@@ -253,7 +265,9 @@ function SignupPage() {
               </div>
 
               <div className="space-y-2">
-                <Label>Je suis</Label>
+                <Label>
+                  Je suis <span className="text-destructive">*</span>
+                </Label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
@@ -266,8 +280,7 @@ function SignupPage() {
                         : "border-border bg-card text-muted-foreground hover:bg-secondary",
                     )}
                   >
-                    <GraduationCap className="h-4 w-4" />
-                    Étudiant / Élève
+                    Élève ou étudiant
                   </button>
                   <button
                     type="button"
@@ -280,7 +293,6 @@ function SignupPage() {
                         : "border-border bg-card text-muted-foreground hover:bg-secondary",
                     )}
                   >
-                    <BookOpen className="h-4 w-4" />
                     Enseignant
                   </button>
                 </div>
@@ -288,31 +300,29 @@ function SignupPage() {
 
               {/* Sélecteur de Classe / Niveau pour l'élève */}
               {role === "student" && (
-                <div className="space-y-2 rounded-xl border border-primary/20 bg-primary/5 p-4">
-                  <Label
-                    htmlFor="classeSelect"
-                    className="text-xs font-bold uppercase tracking-wider text-primary"
-                  >
-                    Choisissez votre Classe ou Concours
+                <div className="space-y-2">
+                  <Label htmlFor="classeSelect">
+                    Classe ou concours <span className="text-destructive">*</span>
                   </Label>
                   <select
                     id="classeSelect"
                     value={selectedClassId}
                     onChange={(e) => setSelectedClassId(e.target.value)}
-                    className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                    required
+                    className="w-full rounded-xl border border-border bg-white px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                   >
-                    <optgroup label="Niveaux Scolaires">
-                      <option value="probatoire">Probatoire (1ère · Séries A, C, D, TI)</option>
-                      <option value="bac">Baccalauréat (Terminale · Séries A, C, D)</option>
-                      <option value="bepc">BEPC (3ème · Premier cycle)</option>
-                      <option value="alevel">Advanced Level (Section anglophone)</option>
-                      <option value="ens">ENS Technique</option>
-                      <option value="universite">Université (Licence · Master)</option>
-                    </optgroup>
-                    <optgroup label="Grands Concours">
-                      <option value="enspd">Concours ENSPD (Polytechnique Douala)</option>
-                      <option value="iut">Concours IUT (Filières Technologiques)</option>
-                    </optgroup>
+                    <option value="" disabled>
+                      Choisis ta classe ou ton concours
+                    </option>
+                    {GROUPES_CLASSES.map((g) => (
+                      <optgroup key={g.groupe} label={g.groupe}>
+                        {g.options.map((o) => (
+                          <option key={o.valeur} value={o.valeur}>
+                            {o.libelle}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
                     {dbClasses.length > 0 && (
                       <optgroup label="Classes de l'établissement">
                         {dbClasses.map((c) => (
@@ -380,7 +390,9 @@ function SignupPage() {
                     )}
                     {role === "teacher"
                       ? "S'inscrire avec Google comme enseignant"
-                      : "S'inscrire avec Google comme élève"}
+                      : role === "student"
+                        ? "S'inscrire avec Google comme élève"
+                        : "S'inscrire avec Google"}
                   </Button>
                 </>
               )}

@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Camera } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { chargerGalerie, PHOTOS_DE_DEPART, urlPhoto } from "@/lib/galerie";
 
@@ -31,13 +30,10 @@ export function GalerieDefilante() {
   return (
     <section
       aria-labelledby="galerie-titre"
-      className="overflow-hidden border-t border-border bg-card py-10"
+      className="overflow-hidden border-t border-border bg-white py-10"
     >
       <div className="mx-auto mb-6 max-w-7xl px-5 lg:px-8">
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
-          <Camera className="size-4" aria-hidden="true" /> En images
-        </p>
-        <h2 id="galerie-titre" className="font-display text-xl font-bold text-foreground">
+        <h2 id="galerie-titre" className="font-display text-2xl font-bold text-navy">
           Nos événements M'ANDAL
         </h2>
       </div>

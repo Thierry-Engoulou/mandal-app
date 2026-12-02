@@ -28,7 +28,7 @@ const PILLARS = [
 
 const LEVELS = ["Collège", "Lycée", "Université", "Formation professionnelle", "Autre"];
 
-export const Route = createFileRoute("/demande-inscription")({
+export const Route = createFileRoute("/_site/demande-inscription")({
   component: StudentApplicationPage,
   head: () => ({
     meta: [
@@ -84,18 +84,7 @@ function StudentApplicationPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-          <Link to="/" className="font-display text-xl font-extrabold tracking-tighter">
-            M'ANDAL
-          </Link>
-          <Link to="/courses" className="text-sm font-medium hover:text-primary transition-colors">
-            Modules
-          </Link>
-        </div>
-      </header>
-
+    <div className="bg-white text-foreground">
       <main className="mx-auto max-w-3xl px-6 py-16">
         <span className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
           Rejoindre M'Andal

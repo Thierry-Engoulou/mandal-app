@@ -1,0 +1,74 @@
+import { Link } from "@tanstack/react-router";
+import { MandalLogo } from "@/components/mandal-logo";
+import { LiensLegaux } from "@/components/legal/liens-legaux";
+import { SITE_INFO } from "@/lib/site-info";
+
+const PARTENAIRES = [
+  { src: "/images/partenaires/fondation-mackenzie.jpeg", alt: "Fondation Mackenzie" },
+  { src: "/images/partenaires/jvepi.jpeg", alt: "JVEPI" },
+  { src: "/images/partenaires/jvepi-centre.jpeg", alt: "JVEPI Centre" },
+  { src: "/images/partenaires/the-okwelians.png", alt: "The Okwelians" },
+];
+
+/** Pied de page commun du site public. */
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-border bg-white px-5 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 py-12 md:grid-cols-3">
+        <div className="space-y-3">
+          <MandalLogo />
+          <p className="text-sm font-semibold text-primary">
+            « Apprendre avec sourire et rigueur »
+          </p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Démocratiser le soutien scolaire et l'excellence académique pour tous les élèves du
+            Cameroun.
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="font-display text-base font-bold text-foreground">Contact</h3>
+          <ul className="space-y-2 text-sm text-muted-foreground">
+            <li>Infoline : {SITE_INFO.telephone}</li>
+            <li>
+              <a href={`mailto:${SITE_INFO.email}`} className="hover:text-primary hover:underline">
+                {SITE_INFO.email}
+              </a>
+            </li>
+            <li>
+              <Link to="/a-propos" className="hover:text-primary hover:underline">
+                À propos de M'ANDAL
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="font-display text-base font-bold text-foreground">Partenaires</h3>
+          <div className="grid grid-cols-3 gap-3">
+            {PARTENAIRES.map((p) => (
+              <div
+                key={p.src}
+                className="flex h-16 items-center justify-center rounded-lg border border-border bg-white p-2"
+              >
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  className="h-12 max-w-full object-contain"
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 border-t border-border py-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-muted-foreground">
+          © 2026 Programme M'ANDAL, porté par JVEPI avec le soutien d'OKWELIANS.
+        </p>
+        <LiensLegaux />
+      </div>
+    </footer>
+  );
+}

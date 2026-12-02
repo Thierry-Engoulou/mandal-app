@@ -1,10 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { Bot, Download, FileText, ScanLine } from "lucide-react";
-import { MandalLogo } from "@/components/mandal-logo";
 import { BanqueExplorer } from "@/components/banque/banque-explorer";
 import { Button } from "@/components/ui/button";
-import { LiensLegaux } from "@/components/legal/liens-legaux";
 
 const searchSchema = z.object({
   q: z.string().max(200).optional(),
@@ -14,7 +11,7 @@ const searchSchema = z.object({
   annee: z.coerce.number().int().min(1960).max(2100).optional(),
 });
 
-export const Route = createFileRoute("/banque-epreuves")({
+export const Route = createFileRoute("/_site/banque-epreuves")({
   validateSearch: (search) => searchSchema.parse(search),
   head: () => ({
     meta: [
@@ -34,32 +31,13 @@ function BanqueEpreuvesPage() {
   const navigate = Route.useNavigate();
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 lg:px-8">
-          <Link to="/" className="flex items-center gap-3">
-            <MandalLogo />
-          </Link>
-          <div className="flex items-center gap-2">
-            <Button asChild variant="ghost" className="hidden sm:inline-flex">
-              <Link to="/education">Éducation</Link>
-            </Button>
-            <Button
-              asChild
-              className="rounded-full bg-emerald-600 px-5 font-semibold text-white hover:bg-emerald-500"
-            >
-              <Link to="/auth">Mon espace</Link>
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <section className="bg-gradient-to-b from-emerald-500/10 via-background to-background py-10 sm:py-14">
+    <div className="bg-white text-foreground">
+      <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-            <FileText className="size-3.5" /> Banque d'épreuves
-          </div>
-          <h1 className="mt-4 font-display text-3xl font-black tracking-tight sm:text-4xl">
+          <p className="text-xs font-bold uppercase tracking-wider text-primary">
+            Banque d'épreuves
+          </p>
+          <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
             Les épreuves des examens, à télécharger gratuitement
           </h1>
           <p className="mt-3 text-muted-foreground">
@@ -76,14 +54,14 @@ function BanqueEpreuvesPage() {
           onFiltresChange={(f) => void navigate({ search: f, replace: true })}
         />
 
-        <section className="grid gap-4 rounded-3xl bg-card p-6 shadow-sm md:grid-cols-3">
-          <Atout icon={<Download className="size-5" />} titre="Téléchargement libre">
+        <section className="grid gap-4 rounded-2xl border border-border bg-white p-6 md:grid-cols-3">
+          <Atout titre="Téléchargement libre">
             Toutes les épreuves publiées sont téléchargeables sans compte.
           </Atout>
-          <Atout icon={<ScanLine className="size-5" />} titre="Fais corriger ta copie">
+          <Atout titre="Fais corriger ta copie">
             Avec un compte, photographie ta copie : Mandal IA la corrige et t'explique tes erreurs.
           </Atout>
-          <Atout icon={<Bot className="size-5" />} titre="Épreuves blanches">
+          <Atout titre="Épreuves blanches">
             Mandal IA rédige de nouvelles épreuves sur le modèle de celles de la banque.
           </Atout>
           <div className="md:col-span-3">
@@ -102,26 +80,15 @@ function BanqueEpreuvesPage() {
           </Link>
           .
         </p>
-        <LiensLegaux className="justify-center" />
       </main>
     </div>
   );
 }
 
-function Atout({
-  icon,
-  titre,
-  children,
-}: {
-  icon: React.ReactNode;
-  titre: string;
-  children: React.ReactNode;
-}) {
+function Atout({ titre, children }: { titre: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <div className="flex items-center gap-2 font-semibold text-foreground">
-        <span className="text-primary">{icon}</span> {titre}
-      </div>
+      <p className="font-semibold text-foreground">{titre}</p>
       <p className="text-sm text-muted-foreground">{children}</p>
     </div>
   );

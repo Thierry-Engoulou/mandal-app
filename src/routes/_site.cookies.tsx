@@ -4,7 +4,7 @@ import { LegalLayout } from "@/components/legal/legal-layout";
 import { Button } from "@/components/ui/button";
 import { compterVisites, desactiverComptage } from "@/lib/site-analytics";
 
-export const Route = createFileRoute("/cookies")({
+export const Route = createFileRoute("/_site/cookies")({
   head: () => ({
     meta: [
       { title: "Cookies et traceurs, M'ANDAL" },

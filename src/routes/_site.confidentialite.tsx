@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalLayout } from "@/components/legal/legal-layout";
 import { SITE_INFO } from "@/lib/site-info";
 
-export const Route = createFileRoute("/confidentialite")({
+export const Route = createFileRoute("/_site/confidentialite")({
   head: () => ({
     meta: [
       { title: "Politique de confidentialité, M'ANDAL" },
