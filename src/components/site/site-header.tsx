@@ -124,6 +124,13 @@ function RechercheSite({ className, onChoix }: { className?: string; onChoix?: (
   );
 }
 
+const LIENS_HAUT = [
+  { to: "/a-propos", label: "Qui sommes-nous" },
+  { to: "/actualites", label: "Actualités" },
+  { to: "/ressources", label: "Ressources" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
 /** Lien vers une rubrique (sous-menu) d'un onglet. */
 function LienRubrique({
   onglet,
@@ -199,6 +206,18 @@ export function SiteHeader() {
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Ligne du haut : réseaux sociaux, parrainage, recherche */}
           <div className="hidden items-center justify-end gap-4 border-b border-border/60 py-2 lg:flex">
+            <nav aria-label="Liens utiles" className="flex items-center gap-4">
+              {LIENS_HAUT.map((l) => (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  className="text-xs font-semibold uppercase tracking-wide text-foreground/70 transition-colors hover:text-primary"
+                  activeProps={{ className: "text-primary" }}
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
             <ReseauxSociaux />
             {lienParrainage}
             <RechercheSite className="w-56 xl:w-64" />
@@ -292,6 +311,18 @@ export function SiteHeader() {
                           </ul>
                         ) : null}
                       </div>
+                    ))}
+                  </nav>
+                  <nav aria-label="Liens utiles" className="mt-2 grid grid-cols-2 gap-1 px-2">
+                    {LIENS_HAUT.map((l) => (
+                      <SheetClose asChild key={l.to}>
+                        <Link
+                          to={l.to}
+                          className="rounded-lg px-2 py-1.5 text-sm font-semibold text-foreground/80 hover:bg-secondary hover:text-primary"
+                        >
+                          {l.label}
+                        </Link>
+                      </SheetClose>
                     ))}
                   </nav>
                   <div className="mt-4 flex flex-wrap items-center gap-4 px-4">

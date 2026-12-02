@@ -25,6 +25,7 @@ import { Route as SiteBanqueEpreuvesRouteImport } from './routes/_site.banque-ep
 import { Route as SiteCitoyenneteRouteImport } from './routes/_site.citoyennete'
 import { Route as SiteConditionsUtilisationRouteImport } from './routes/_site.conditions-utilisation'
 import { Route as SiteConfidentialiteRouteImport } from './routes/_site.confidentialite'
+import { Route as SiteContactRouteImport } from './routes/_site.contact'
 import { Route as SiteCookiesRouteImport } from './routes/_site.cookies'
 import { Route as SiteCultureRouteImport } from './routes/_site.culture'
 import { Route as SiteDemandeInscriptionRouteImport } from './routes/_site.demande-inscription'
@@ -32,12 +33,16 @@ import { Route as SiteEducationRouteImport } from './routes/_site.education'
 import { Route as SiteInscriptionRouteImport } from './routes/_site.inscription'
 import { Route as SiteMandalSupRouteImport } from './routes/_site.mandal-sup'
 import { Route as SiteMentionsLegalesRouteImport } from './routes/_site.mentions-legales'
+import { Route as SiteRessourcesRouteImport } from './routes/_site.ressources'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated.admin.index'
+import { Route as AuthenticatedAdminActualitesRouteImport } from './routes/_authenticated.admin.actualites'
 import { Route as AuthenticatedAdminBanqueRouteImport } from './routes/_authenticated.admin.banque'
 import { Route as AuthenticatedAdminDemandesRouteImport } from './routes/_authenticated.admin.demandes'
 import { Route as AuthenticatedAdminGalerieRouteImport } from './routes/_authenticated.admin.galerie'
+import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated.admin.messages'
+import { Route as AuthenticatedAdminRessourcesRouteImport } from './routes/_authenticated.admin.ressources'
 import { Route as AuthenticatedAdminUtilisateursRouteImport } from './routes/_authenticated.admin.utilisateurs'
 import { Route as AuthenticatedCoursesNewRouteImport } from './routes/_authenticated.courses.new'
 import { Route as AuthenticatedEnseignantIndexRouteImport } from './routes/_authenticated.enseignant.index'
@@ -74,6 +79,8 @@ import { Route as AuthenticatedEtudiantParametresRouteImport } from './routes/_a
 import { Route as AuthenticatedEtudiantRepresentationsRouteImport } from './routes/_authenticated.etudiant.representations'
 import { Route as AuthenticatedEtudiantSimulationsRouteImport } from './routes/_authenticated.etudiant.simulations'
 import { Route as AuthenticatedEtudiantSujetsRouteImport } from './routes/_authenticated.etudiant.sujets'
+import { Route as SiteActualitesIndexRouteImport } from './routes/_site.actualites.index'
+import { Route as SiteActualitesSlugRouteImport } from './routes/_site.actualites.$slug'
 import { Route as SiteAuthIndexRouteImport } from './routes/_site.auth.index'
 import { Route as SiteAuthCallbackRouteImport } from './routes/_site.auth.callback'
 import { Route as AuthenticatedEnseignantClassesIndexRouteImport } from './routes/_authenticated.enseignant.classes.index'
@@ -172,6 +179,11 @@ const SiteConfidentialiteRoute = SiteConfidentialiteRouteImport.update({
   path: '/confidentialite',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteContactRoute = SiteContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteCookiesRoute = SiteCookiesRouteImport.update({
   id: '/cookies',
   path: '/cookies',
@@ -207,6 +219,11 @@ const SiteMentionsLegalesRoute = SiteMentionsLegalesRouteImport.update({
   path: '/mentions-legales',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteRessourcesRoute = SiteRessourcesRouteImport.update({
+  id: '/ressources',
+  path: '/ressources',
+  getParentRoute: () => SiteRoute,
+} as any)
 const CoursesIndexRoute = CoursesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -222,6 +239,12 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminActualitesRoute =
+  AuthenticatedAdminActualitesRouteImport.update({
+    id: '/actualites',
+    path: '/actualites',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminBanqueRoute =
   AuthenticatedAdminBanqueRouteImport.update({
     id: '/banque',
@@ -238,6 +261,18 @@ const AuthenticatedAdminGalerieRoute =
   AuthenticatedAdminGalerieRouteImport.update({
     id: '/galerie',
     path: '/galerie',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMessagesRoute =
+  AuthenticatedAdminMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminRessourcesRoute =
+  AuthenticatedAdminRessourcesRouteImport.update({
+    id: '/ressources',
+    path: '/ressources',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminUtilisateursRoute =
@@ -455,6 +490,16 @@ const AuthenticatedEtudiantSujetsRoute =
     path: '/sujets',
     getParentRoute: () => AuthenticatedEtudiantRoute,
   } as any)
+const SiteActualitesIndexRoute = SiteActualitesIndexRouteImport.update({
+  id: '/actualites/',
+  path: '/actualites/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteActualitesSlugRoute = SiteActualitesSlugRouteImport.update({
+  id: '/actualites/$slug',
+  path: '/actualites/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteAuthIndexRoute = SiteAuthIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -559,6 +604,7 @@ export interface FileRoutesByFullPath {
   '/citoyennete': typeof SiteCitoyenneteRoute
   '/conditions-utilisation': typeof SiteConditionsUtilisationRoute
   '/confidentialite': typeof SiteConfidentialiteRoute
+  '/contact': typeof SiteContactRoute
   '/cookies': typeof SiteCookiesRoute
   '/culture': typeof SiteCultureRoute
   '/demande-inscription': typeof SiteDemandeInscriptionRoute
@@ -566,11 +612,15 @@ export interface FileRoutesByFullPath {
   '/inscription': typeof SiteInscriptionRoute
   '/mandal-sup': typeof SiteMandalSupRoute
   '/mentions-legales': typeof SiteMentionsLegalesRoute
+  '/ressources': typeof SiteRessourcesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/courses/': typeof CoursesIndexRoute
+  '/admin/actualites': typeof AuthenticatedAdminActualitesRoute
   '/admin/banque': typeof AuthenticatedAdminBanqueRoute
   '/admin/demandes': typeof AuthenticatedAdminDemandesRoute
   '/admin/galerie': typeof AuthenticatedAdminGalerieRoute
+  '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/ressources': typeof AuthenticatedAdminRessourcesRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/courses/new': typeof AuthenticatedCoursesNewRoute
   '/enseignant/banque': typeof AuthenticatedEnseignantBanqueRoute
@@ -604,11 +654,13 @@ export interface FileRoutesByFullPath {
   '/etudiant/representations': typeof AuthenticatedEtudiantRepresentationsRoute
   '/etudiant/simulations': typeof AuthenticatedEtudiantSimulationsRoute
   '/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
+  '/actualites/$slug': typeof SiteActualitesSlugRoute
   '/auth/callback': typeof SiteAuthCallbackRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/enseignant/': typeof AuthenticatedEnseignantIndexRoute
   '/etablissement/': typeof AuthenticatedEtablissementIndexRoute
   '/etudiant/': typeof AuthenticatedEtudiantIndexRoute
+  '/actualites/': typeof SiteActualitesIndexRoute
   '/auth/': typeof SiteAuthIndexRoute
   '/enseignant/classes/$classId': typeof AuthenticatedEnseignantClassesClassIdRoute
   '/enseignant/epreuves/$epreuveId': typeof AuthenticatedEnseignantEpreuvesEpreuveIdRoute
@@ -633,6 +685,7 @@ export interface FileRoutesByTo {
   '/citoyennete': typeof SiteCitoyenneteRoute
   '/conditions-utilisation': typeof SiteConditionsUtilisationRoute
   '/confidentialite': typeof SiteConfidentialiteRoute
+  '/contact': typeof SiteContactRoute
   '/cookies': typeof SiteCookiesRoute
   '/culture': typeof SiteCultureRoute
   '/demande-inscription': typeof SiteDemandeInscriptionRoute
@@ -640,11 +693,15 @@ export interface FileRoutesByTo {
   '/inscription': typeof SiteInscriptionRoute
   '/mandal-sup': typeof SiteMandalSupRoute
   '/mentions-legales': typeof SiteMentionsLegalesRoute
+  '/ressources': typeof SiteRessourcesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/courses': typeof CoursesIndexRoute
+  '/admin/actualites': typeof AuthenticatedAdminActualitesRoute
   '/admin/banque': typeof AuthenticatedAdminBanqueRoute
   '/admin/demandes': typeof AuthenticatedAdminDemandesRoute
   '/admin/galerie': typeof AuthenticatedAdminGalerieRoute
+  '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/ressources': typeof AuthenticatedAdminRessourcesRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/courses/new': typeof AuthenticatedCoursesNewRoute
   '/enseignant/banque': typeof AuthenticatedEnseignantBanqueRoute
@@ -677,11 +734,13 @@ export interface FileRoutesByTo {
   '/etudiant/representations': typeof AuthenticatedEtudiantRepresentationsRoute
   '/etudiant/simulations': typeof AuthenticatedEtudiantSimulationsRoute
   '/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
+  '/actualites/$slug': typeof SiteActualitesSlugRoute
   '/auth/callback': typeof SiteAuthCallbackRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/enseignant': typeof AuthenticatedEnseignantIndexRoute
   '/etablissement': typeof AuthenticatedEtablissementIndexRoute
   '/etudiant': typeof AuthenticatedEtudiantIndexRoute
+  '/actualites': typeof SiteActualitesIndexRoute
   '/auth': typeof SiteAuthIndexRoute
   '/enseignant/classes/$classId': typeof AuthenticatedEnseignantClassesClassIdRoute
   '/enseignant/epreuves/$epreuveId': typeof AuthenticatedEnseignantEpreuvesEpreuveIdRoute
@@ -714,6 +773,7 @@ export interface FileRoutesById {
   '/_site/citoyennete': typeof SiteCitoyenneteRoute
   '/_site/conditions-utilisation': typeof SiteConditionsUtilisationRoute
   '/_site/confidentialite': typeof SiteConfidentialiteRoute
+  '/_site/contact': typeof SiteContactRoute
   '/_site/cookies': typeof SiteCookiesRoute
   '/_site/culture': typeof SiteCultureRoute
   '/_site/demande-inscription': typeof SiteDemandeInscriptionRoute
@@ -721,12 +781,16 @@ export interface FileRoutesById {
   '/_site/inscription': typeof SiteInscriptionRoute
   '/_site/mandal-sup': typeof SiteMandalSupRoute
   '/_site/mentions-legales': typeof SiteMentionsLegalesRoute
+  '/_site/ressources': typeof SiteRessourcesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/_site/': typeof SiteIndexRoute
   '/courses/': typeof CoursesIndexRoute
+  '/_authenticated/admin/actualites': typeof AuthenticatedAdminActualitesRoute
   '/_authenticated/admin/banque': typeof AuthenticatedAdminBanqueRoute
   '/_authenticated/admin/demandes': typeof AuthenticatedAdminDemandesRoute
   '/_authenticated/admin/galerie': typeof AuthenticatedAdminGalerieRoute
+  '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/_authenticated/admin/ressources': typeof AuthenticatedAdminRessourcesRoute
   '/_authenticated/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/_authenticated/courses/new': typeof AuthenticatedCoursesNewRoute
   '/_authenticated/enseignant/banque': typeof AuthenticatedEnseignantBanqueRoute
@@ -760,11 +824,13 @@ export interface FileRoutesById {
   '/_authenticated/etudiant/representations': typeof AuthenticatedEtudiantRepresentationsRoute
   '/_authenticated/etudiant/simulations': typeof AuthenticatedEtudiantSimulationsRoute
   '/_authenticated/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
+  '/_site/actualites/$slug': typeof SiteActualitesSlugRoute
   '/_site/auth/callback': typeof SiteAuthCallbackRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/enseignant/': typeof AuthenticatedEnseignantIndexRoute
   '/_authenticated/etablissement/': typeof AuthenticatedEtablissementIndexRoute
   '/_authenticated/etudiant/': typeof AuthenticatedEtudiantIndexRoute
+  '/_site/actualites/': typeof SiteActualitesIndexRoute
   '/_site/auth/': typeof SiteAuthIndexRoute
   '/_authenticated/enseignant/classes/$classId': typeof AuthenticatedEnseignantClassesClassIdRoute
   '/_authenticated/enseignant/epreuves/$epreuveId': typeof AuthenticatedEnseignantEpreuvesEpreuveIdRoute
@@ -797,6 +863,7 @@ export interface FileRouteTypes {
     | '/citoyennete'
     | '/conditions-utilisation'
     | '/confidentialite'
+    | '/contact'
     | '/cookies'
     | '/culture'
     | '/demande-inscription'
@@ -804,11 +871,15 @@ export interface FileRouteTypes {
     | '/inscription'
     | '/mandal-sup'
     | '/mentions-legales'
+    | '/ressources'
     | '/courses/$courseId'
     | '/courses/'
+    | '/admin/actualites'
     | '/admin/banque'
     | '/admin/demandes'
     | '/admin/galerie'
+    | '/admin/messages'
+    | '/admin/ressources'
     | '/admin/utilisateurs'
     | '/courses/new'
     | '/enseignant/banque'
@@ -842,11 +913,13 @@ export interface FileRouteTypes {
     | '/etudiant/representations'
     | '/etudiant/simulations'
     | '/etudiant/sujets'
+    | '/actualites/$slug'
     | '/auth/callback'
     | '/admin/'
     | '/enseignant/'
     | '/etablissement/'
     | '/etudiant/'
+    | '/actualites/'
     | '/auth/'
     | '/enseignant/classes/$classId'
     | '/enseignant/epreuves/$epreuveId'
@@ -871,6 +944,7 @@ export interface FileRouteTypes {
     | '/citoyennete'
     | '/conditions-utilisation'
     | '/confidentialite'
+    | '/contact'
     | '/cookies'
     | '/culture'
     | '/demande-inscription'
@@ -878,11 +952,15 @@ export interface FileRouteTypes {
     | '/inscription'
     | '/mandal-sup'
     | '/mentions-legales'
+    | '/ressources'
     | '/courses/$courseId'
     | '/courses'
+    | '/admin/actualites'
     | '/admin/banque'
     | '/admin/demandes'
     | '/admin/galerie'
+    | '/admin/messages'
+    | '/admin/ressources'
     | '/admin/utilisateurs'
     | '/courses/new'
     | '/enseignant/banque'
@@ -915,11 +993,13 @@ export interface FileRouteTypes {
     | '/etudiant/representations'
     | '/etudiant/simulations'
     | '/etudiant/sujets'
+    | '/actualites/$slug'
     | '/auth/callback'
     | '/admin'
     | '/enseignant'
     | '/etablissement'
     | '/etudiant'
+    | '/actualites'
     | '/auth'
     | '/enseignant/classes/$classId'
     | '/enseignant/epreuves/$epreuveId'
@@ -951,6 +1031,7 @@ export interface FileRouteTypes {
     | '/_site/citoyennete'
     | '/_site/conditions-utilisation'
     | '/_site/confidentialite'
+    | '/_site/contact'
     | '/_site/cookies'
     | '/_site/culture'
     | '/_site/demande-inscription'
@@ -958,12 +1039,16 @@ export interface FileRouteTypes {
     | '/_site/inscription'
     | '/_site/mandal-sup'
     | '/_site/mentions-legales'
+    | '/_site/ressources'
     | '/courses/$courseId'
     | '/_site/'
     | '/courses/'
+    | '/_authenticated/admin/actualites'
     | '/_authenticated/admin/banque'
     | '/_authenticated/admin/demandes'
     | '/_authenticated/admin/galerie'
+    | '/_authenticated/admin/messages'
+    | '/_authenticated/admin/ressources'
     | '/_authenticated/admin/utilisateurs'
     | '/_authenticated/courses/new'
     | '/_authenticated/enseignant/banque'
@@ -997,11 +1082,13 @@ export interface FileRouteTypes {
     | '/_authenticated/etudiant/representations'
     | '/_authenticated/etudiant/simulations'
     | '/_authenticated/etudiant/sujets'
+    | '/_site/actualites/$slug'
     | '/_site/auth/callback'
     | '/_authenticated/admin/'
     | '/_authenticated/enseignant/'
     | '/_authenticated/etablissement/'
     | '/_authenticated/etudiant/'
+    | '/_site/actualites/'
     | '/_site/auth/'
     | '/_authenticated/enseignant/classes/$classId'
     | '/_authenticated/enseignant/epreuves/$epreuveId'
@@ -1138,6 +1225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteConfidentialiteRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/contact': {
+      id: '/_site/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof SiteContactRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/cookies': {
       id: '/_site/cookies'
       path: '/cookies'
@@ -1187,6 +1281,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteMentionsLegalesRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/ressources': {
+      id: '/_site/ressources'
+      path: '/ressources'
+      fullPath: '/ressources'
+      preLoaderRoute: typeof SiteRessourcesRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/courses/': {
       id: '/courses/'
       path: '/'
@@ -1208,6 +1309,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/actualites': {
+      id: '/_authenticated/admin/actualites'
+      path: '/actualites'
+      fullPath: '/admin/actualites'
+      preLoaderRoute: typeof AuthenticatedAdminActualitesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/banque': {
       id: '/_authenticated/admin/banque'
       path: '/banque'
@@ -1227,6 +1335,20 @@ declare module '@tanstack/react-router' {
       path: '/galerie'
       fullPath: '/admin/galerie'
       preLoaderRoute: typeof AuthenticatedAdminGalerieRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/messages': {
+      id: '/_authenticated/admin/messages'
+      path: '/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AuthenticatedAdminMessagesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/ressources': {
+      id: '/_authenticated/admin/ressources'
+      path: '/ressources'
+      fullPath: '/admin/ressources'
+      preLoaderRoute: typeof AuthenticatedAdminRessourcesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/utilisateurs': {
@@ -1481,6 +1603,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEtudiantSujetsRouteImport
       parentRoute: typeof AuthenticatedEtudiantRoute
     }
+    '/_site/actualites/': {
+      id: '/_site/actualites/'
+      path: '/actualites'
+      fullPath: '/actualites/'
+      preLoaderRoute: typeof SiteActualitesIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/actualites/$slug': {
+      id: '/_site/actualites/$slug'
+      path: '/actualites/$slug'
+      fullPath: '/actualites/$slug'
+      preLoaderRoute: typeof SiteActualitesSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/auth/': {
       id: '/_site/auth/'
       path: '/'
@@ -1590,17 +1726,23 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminActualitesRoute: typeof AuthenticatedAdminActualitesRoute
   AuthenticatedAdminBanqueRoute: typeof AuthenticatedAdminBanqueRoute
   AuthenticatedAdminDemandesRoute: typeof AuthenticatedAdminDemandesRoute
   AuthenticatedAdminGalerieRoute: typeof AuthenticatedAdminGalerieRoute
+  AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
+  AuthenticatedAdminRessourcesRoute: typeof AuthenticatedAdminRessourcesRoute
   AuthenticatedAdminUtilisateursRoute: typeof AuthenticatedAdminUtilisateursRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminActualitesRoute: AuthenticatedAdminActualitesRoute,
   AuthenticatedAdminBanqueRoute: AuthenticatedAdminBanqueRoute,
   AuthenticatedAdminDemandesRoute: AuthenticatedAdminDemandesRoute,
   AuthenticatedAdminGalerieRoute: AuthenticatedAdminGalerieRoute,
+  AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
+  AuthenticatedAdminRessourcesRoute: AuthenticatedAdminRessourcesRoute,
   AuthenticatedAdminUtilisateursRoute: AuthenticatedAdminUtilisateursRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
@@ -1817,6 +1959,7 @@ interface SiteRouteChildren {
   SiteCitoyenneteRoute: typeof SiteCitoyenneteRoute
   SiteConditionsUtilisationRoute: typeof SiteConditionsUtilisationRoute
   SiteConfidentialiteRoute: typeof SiteConfidentialiteRoute
+  SiteContactRoute: typeof SiteContactRoute
   SiteCookiesRoute: typeof SiteCookiesRoute
   SiteCultureRoute: typeof SiteCultureRoute
   SiteDemandeInscriptionRoute: typeof SiteDemandeInscriptionRoute
@@ -1824,7 +1967,10 @@ interface SiteRouteChildren {
   SiteInscriptionRoute: typeof SiteInscriptionRoute
   SiteMandalSupRoute: typeof SiteMandalSupRoute
   SiteMentionsLegalesRoute: typeof SiteMentionsLegalesRoute
+  SiteRessourcesRoute: typeof SiteRessourcesRoute
   SiteIndexRoute: typeof SiteIndexRoute
+  SiteActualitesSlugRoute: typeof SiteActualitesSlugRoute
+  SiteActualitesIndexRoute: typeof SiteActualitesIndexRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
@@ -1834,6 +1980,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteCitoyenneteRoute: SiteCitoyenneteRoute,
   SiteConditionsUtilisationRoute: SiteConditionsUtilisationRoute,
   SiteConfidentialiteRoute: SiteConfidentialiteRoute,
+  SiteContactRoute: SiteContactRoute,
   SiteCookiesRoute: SiteCookiesRoute,
   SiteCultureRoute: SiteCultureRoute,
   SiteDemandeInscriptionRoute: SiteDemandeInscriptionRoute,
@@ -1841,7 +1988,10 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteInscriptionRoute: SiteInscriptionRoute,
   SiteMandalSupRoute: SiteMandalSupRoute,
   SiteMentionsLegalesRoute: SiteMentionsLegalesRoute,
+  SiteRessourcesRoute: SiteRessourcesRoute,
   SiteIndexRoute: SiteIndexRoute,
+  SiteActualitesSlugRoute: SiteActualitesSlugRoute,
+  SiteActualitesIndexRoute: SiteActualitesIndexRoute,
 }
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)

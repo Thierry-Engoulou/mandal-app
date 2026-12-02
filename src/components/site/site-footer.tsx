@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { MandalLogo } from "@/components/mandal-logo";
 import { LiensLegaux } from "@/components/legal/liens-legaux";
 import { SITE_INFO } from "@/lib/site-info";
+import { LettreInfo } from "@/components/site/lettre-info";
+import { ReseauxSociaux } from "@/components/site/reseaux-sociaux";
 
 const PARTENAIRES = [
   { src: "/images/partenaires/fondation-mackenzie.jpeg", alt: "Fondation Mackenzie" },
@@ -14,7 +16,7 @@ const PARTENAIRES = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-white px-5 lg:px-8">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 py-12 md:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <MandalLogo />
           <p className="text-sm font-semibold text-primary">
@@ -37,11 +39,19 @@ export function SiteFooter() {
             </li>
             <li>
               <Link to="/a-propos" className="hover:text-primary hover:underline">
-                À propos de M'ANDAL
+                Qui sommes-nous
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="hover:text-primary hover:underline">
+                Nous écrire
               </Link>
             </li>
           </ul>
+          <ReseauxSociaux />
         </div>
+
+        <LettreInfo />
 
         <div className="space-y-3">
           <h3 className="font-display text-base font-bold text-foreground">Partenaires</h3>

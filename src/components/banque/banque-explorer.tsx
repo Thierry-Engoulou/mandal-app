@@ -18,6 +18,7 @@ import {
   ouvrirFichier,
   type EpreuveBanque,
 } from "@/lib/banque";
+import { Partager } from "@/components/site/partager";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -326,6 +327,11 @@ export function CarteEpreuve({
           </Button>
         ) : null}
         {actions}
+        <Partager
+          compact
+          titre={`Épreuve : ${e.titre}, à télécharger gratuitement sur M'ANDAL`}
+          chemin={`/banque-epreuves?q=${encodeURIComponent(e.titre)}`}
+        />
         {e.telechargements > 0 ? (
           <span className="ml-auto text-xs text-muted-foreground">
             {e.telechargements} téléchargement{e.telechargements > 1 ? "s" : ""}

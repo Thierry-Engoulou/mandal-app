@@ -15,13 +15,15 @@ import {
   Globe2,
 } from "lucide-react";
 import { MandalLogo } from "@/components/mandal-logo";
+import { PageBanniere } from "@/components/site/page-banniere";
+import { BANNIERES } from "@/lib/bannieres";
 import { Button } from "@/components/ui/button";
 import { LiensLegaux } from "@/components/legal/liens-legaux";
 
 export const Route = createFileRoute("/_site/a-propos")({
   head: () => ({
     meta: [
-      { title: "À propos de M'ANDAL, L'Éducation & l'Excellence pour Tous" },
+      { title: "Qui sommes-nous, M'ANDAL" },
       {
         name: "description",
         content:
@@ -35,22 +37,12 @@ export const Route = createFileRoute("/_site/a-propos")({
 function AboutPage() {
   return (
     <div className="bg-white text-foreground">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 text-center">
-          <div className="text-xs font-bold uppercase tracking-wider text-primary">
-            L'Esprit & La Vision M'ANDAL
-          </div>
-          <h1 className="mt-6 font-display text-3xl sm:text-5xl font-black tracking-tight text-foreground leading-tight">
-            « Mahol Andal » : Bâtir l'Avenir par le Savoir et la Sagesse
-          </h1>
-          <p className="mt-6 text-base sm:text-xl text-muted-foreground leading-relaxed">
-            M'ANDAL est une plateforme éducative d'excellence conçue pour accompagner chaque élève
-            et étudiant africain, du collège aux plus grands concours d'ingénieurs et d'enseignement
-            supérieur.
-          </p>
-        </div>
-      </section>
+      <PageBanniere
+        banniere={BANNIERES.apropos}
+        titre="Qui sommes-nous"
+        sousTitre="M'ANDAL accompagne chaque élève et étudiant, du collège aux grands concours et à l'enseignement supérieur."
+        fil={[{ label: "Qui sommes-nous" }]}
+      />
 
       {/* Origine & Signification */}
       <section className="py-12 border-y border-border/60 bg-secondary/40">
