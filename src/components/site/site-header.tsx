@@ -1,20 +1,15 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Menu, Search } from "lucide-react";
+import { ChevronDown, Menu, Search } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { homeForRole } from "@/lib/role-home";
 import { rechercherSite, type ResultatRecherche } from "@/lib/recherche-site";
 import { MandalLogo } from "@/components/mandal-logo";
+import { ReseauxSociaux } from "@/components/site/reseaux-sociaux";
+import { ONGLETS_SITE, type Onglet, type SousMenu } from "@/lib/menus-site";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-
-export const NAV_SITE = [
-  { to: "/", label: "Accueil" },
-  { to: "/education", label: "Éducation" },
-  { to: "/citoyennete", label: "Citoyenneté" },
-  { to: "/culture", label: "Culture" },
-] as const;
 
 /** Espace personnel de l'utilisateur connecté (null s'il n'est pas connecté). */
 function useEspacePersonnel() {
@@ -129,12 +124,41 @@ function RechercheSite({ className, onChoix }: { className?: string; onChoix?: (
   );
 }
 
-/** En-tête unique du site public : identique sur toutes les pages. */
+/** Lien vers une rubrique (sous-menu) d'un onglet. */
+function LienRubrique({
+  onglet,
+  sous,
+  className,
+  onClick,
+}: {
+  onglet: Onglet;
+  sous: SousMenu;
+  className: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  if (sous.rubrique === "banque")
+    return (
+      <Link to="/banque-epreuves" className={className} onClick={onClick}>
+        {sous.libelle}
+      </Link>
+    );
+  return (
+    <Link
+      to={onglet.to}
+      search={{ rubrique: sous.rubrique } as never}
+      className={className}
+      onClick={onClick}
+    >
+      {sous.libelle}
+    </Link>
+  );
+}
+
+/** En-tête unique du site public : identique sur toutes les pages. Les onglets
+ *  ouvrent une liste déroulante de leurs rubriques au survol. */
 export function SiteHeader() {
   const espace = useEspacePersonnel();
   const [menuOuvert, setMenuOuvert] = useState(false);
-  const lienActif = "text-primary";
-  const lien = "text-[15px] font-semibold text-foreground/80 transition-colors hover:text-primary";
 
   const boutonsCompte = (mobile: boolean) =>
     espace ? (
@@ -155,59 +179,130 @@ export function SiteHeader() {
       </>
     );
 
+  const lienParrainage = (
+    <Link
+      to="/"
+      hash="parrainage"
+      className="text-sm font-bold text-primary transition-colors hover:text-navy"
+    >
+      Parrainer un élève
+    </Link>
+  );
+
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 lg:px-8">
-        <Link to="/" aria-label="Accueil M'ANDAL" className="shrink-0">
-          <MandalLogo />
+      <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 lg:px-8">
+        <Link to="/" aria-label="Accueil M'ANDAL" className="shrink-0 py-3">
+          <MandalLogo className="lg:[&_img]:h-14" />
         </Link>
 
-        <nav className="ml-4 hidden items-center gap-7 lg:flex" aria-label="Navigation principale">
-          {NAV_SITE.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className={lien}
-              activeProps={{ className: lienActif }}
-              activeOptions={{ exact: item.to === "/", includeSearch: false }}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="flex min-w-0 flex-1 flex-col">
+          {/* Ligne du haut : réseaux sociaux, parrainage, recherche */}
+          <div className="hidden items-center justify-end gap-4 border-b border-border/60 py-2 lg:flex">
+            <ReseauxSociaux />
+            {lienParrainage}
+            <RechercheSite className="w-56 xl:w-64" />
+          </div>
 
-        <div className="ml-auto flex items-center gap-2">
-          <RechercheSite className="hidden w-44 md:block xl:w-60" />
-          <div className="hidden items-center gap-2 sm:flex">{boutonsCompte(false)}</div>
+          {/* Ligne principale : onglets et compte */}
+          <div className="flex h-16 items-center gap-2 lg:h-14">
+            <nav className="hidden items-stretch lg:flex" aria-label="Navigation principale">
+              {ONGLETS_SITE.map((onglet) => (
+                <div key={onglet.to} className="group relative flex">
+                  <Link
+                    to={onglet.to}
+                    className="flex items-center gap-1 px-4 text-[15px] font-semibold text-foreground/80 transition-colors hover:text-primary group-hover:text-primary"
+                    activeProps={{ className: "text-primary" }}
+                    activeOptions={{ exact: onglet.to === "/", includeSearch: false }}
+                  >
+                    {onglet.label}
+                    {onglet.sousMenus.length ? (
+                      <ChevronDown
+                        className="size-4 transition-transform group-hover:rotate-180"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                  </Link>
+                  {onglet.sousMenus.length ? (
+                    <div className="invisible absolute left-0 top-full z-50 pt-1 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                      <ul className="min-w-64 overflow-hidden rounded-xl border border-border bg-white py-2 shadow-lg">
+                        {onglet.sousMenus.map((sous) => (
+                          <li key={sous.rubrique}>
+                            <LienRubrique
+                              onglet={onglet}
+                              sous={sous}
+                              onClick={(e) => e.currentTarget.blur()}
+                              className="block px-4 py-2 text-sm text-foreground transition-colors hover:bg-secondary hover:text-primary"
+                            />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </div>
+              ))}
+            </nav>
 
-          <Sheet open={menuOuvert} onOpenChange={setMenuOuvert}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Ouvrir le menu">
-                <Menu />
-              </Button>
-            </SheetTrigger>
-            <SheetContent className="flex flex-col bg-white" side="right">
-              <SheetTitle>
-                <MandalLogo />
-              </SheetTitle>
-              <RechercheSite className="mt-6 md:hidden" onChoix={() => setMenuOuvert(false)} />
-              <nav className="mt-4 flex flex-col gap-1">
-                {NAV_SITE.map((item) => (
-                  <SheetClose asChild key={item.to}>
-                    <Link
-                      to={item.to}
-                      className="rounded-xl px-4 py-3 text-lg font-semibold text-foreground hover:bg-secondary hover:text-primary"
-                      activeProps={{ className: "text-primary" }}
-                      activeOptions={{ exact: item.to === "/", includeSearch: false }}
-                    >
-                      {item.label}
-                    </Link>
-                  </SheetClose>
-                ))}
-              </nav>
-              <div className="mt-auto grid gap-3">{boutonsCompte(true)}</div>
-            </SheetContent>
-          </Sheet>
+            <div className="ml-auto flex items-center gap-2">
+              <RechercheSite className="hidden w-48 md:block lg:hidden" />
+              <div className="hidden items-center gap-2 sm:flex">{boutonsCompte(false)}</div>
+
+              <Sheet open={menuOuvert} onOpenChange={setMenuOuvert}>
+                <SheetTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="lg:hidden"
+                    aria-label="Ouvrir le menu"
+                  >
+                    <Menu />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent className="flex flex-col overflow-y-auto bg-white" side="right">
+                  <SheetTitle>
+                    <MandalLogo />
+                  </SheetTitle>
+                  <RechercheSite className="mt-6 md:hidden" onChoix={() => setMenuOuvert(false)} />
+                  <nav className="mt-4 flex flex-col gap-1">
+                    {ONGLETS_SITE.map((onglet) => (
+                      <div key={onglet.to}>
+                        <SheetClose asChild>
+                          <Link
+                            to={onglet.to}
+                            className="block rounded-xl px-4 py-2.5 text-lg font-semibold text-foreground hover:bg-secondary hover:text-primary"
+                            activeProps={{ className: "text-primary" }}
+                            activeOptions={{ exact: onglet.to === "/", includeSearch: false }}
+                          >
+                            {onglet.label}
+                          </Link>
+                        </SheetClose>
+                        {onglet.sousMenus.length ? (
+                          <ul className="mb-2 ml-4 border-l border-border pl-3">
+                            {onglet.sousMenus.map((sous) => (
+                              <li key={sous.rubrique}>
+                                <SheetClose asChild>
+                                  <LienRubrique
+                                    onglet={onglet}
+                                    sous={sous}
+                                    className="block rounded-lg px-3 py-1.5 text-sm text-muted-foreground hover:bg-secondary hover:text-primary"
+                                  />
+                                </SheetClose>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </div>
+                    ))}
+                  </nav>
+                  <div className="mt-4 flex flex-wrap items-center gap-4 px-4">
+                    <SheetClose asChild>{lienParrainage}</SheetClose>
+                    <ReseauxSociaux />
+                  </div>
+                  <div className="mt-auto grid gap-3 pt-6">{boutonsCompte(true)}</div>
+                </SheetContent>
+              </Sheet>
+            </div>
+          </div>
         </div>
       </div>
     </header>

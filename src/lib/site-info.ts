@@ -15,6 +15,15 @@ export const SITE_INFO = {
   // Numéro WhatsApp des parrains et partenaires (format international, sans espaces ni « + »).
   whatsappParrainage: "237690504128",
   whatsappParrainageAffiche: "+237 6 90 50 41 28",
+  // Réseaux sociaux affichés en haut du site : un lien vide n'est pas affiché.
+  reseaux: {
+    whatsapp: "https://wa.me/237690504128",
+    facebook: "",
+    youtube: "",
+    tiktok: "",
+    instagram: "",
+    x: "",
+  },
   regionSupabase: "région Europe de l'Ouest, Irlande",
   miseAJour: "22 octobre 2026",
 } as const;
