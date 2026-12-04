@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { enTetePage } from "@/lib/seo";
+import { useAntiRobot } from "@/lib/anti-robot";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitStudentApplication } from "@/lib/site-content.functions";
@@ -44,6 +45,7 @@ function StudentApplicationPage() {
   const submit = useServerFn(submitStudentApplication);
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const { champPiege, estRobot } = useAntiRobot();
   const [form, setForm] = useState({
     full_name: "",
     email: "",
@@ -61,6 +63,10 @@ function StudentApplicationPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (estRobot()) {
+      setSent(true);
+      return;
+    }
     setLoading(true);
     try {
       await submit({ data: form });
@@ -105,7 +111,8 @@ function StudentApplicationPage() {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-10 space-y-6">
+          <form onSubmit={handleSubmit} className="relative mt-10 space-y-6">
+            {champPiege}
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="full_name">Nom complet</Label>

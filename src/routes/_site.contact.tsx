@@ -10,6 +10,7 @@ import { PageBanniere } from "@/components/site/page-banniere";
 import { BANNIERES } from "@/lib/bannieres";
 import { envoyerMessageContact } from "@/lib/contenus-site";
 import { SITE_INFO } from "@/lib/site-info";
+import { useAntiRobot } from "@/lib/anti-robot";
 
 export const Route = createFileRoute("/_site/contact")({
   head: () =>
@@ -23,6 +24,7 @@ function ContactPage() {
   const [f, setF] = useState(VIDE);
   const [envoi, setEnvoi] = useState(false);
   const [envoye, setEnvoye] = useState(false);
+  const { champPiege, estRobot } = useAntiRobot();
   const champ = (cle: keyof typeof VIDE) => ({
     value: f[cle],
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -31,6 +33,11 @@ function ContactPage() {
 
   const envoyer = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (estRobot()) {
+      // Réponse identique pour ne pas renseigner le robot.
+      setEnvoye(true);
+      return;
+    }
     setEnvoi(true);
     try {
       await envoyerMessageContact(f);
@@ -92,8 +99,9 @@ function ContactPage() {
           ) : (
             <form
               onSubmit={(e) => void envoyer(e)}
-              className="space-y-4 rounded-2xl border border-border bg-white p-6"
+              className="relative space-y-4 rounded-2xl border border-border bg-white p-6"
             >
+              {champPiege}
               <h2 className="font-display text-xl font-bold text-navy">Écrire à l'équipe</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">

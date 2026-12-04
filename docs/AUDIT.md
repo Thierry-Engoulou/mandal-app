@@ -76,16 +76,16 @@ Comptages issus de la base de production le 4 décembre 2026.
 
 ## 3. Sécurité et confidentialité
 
-| Point                                           | État                                                                                                                                             |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| RLS sur toutes les tables                       | Oui                                                                                                                                              |
-| Clés secrètes hors du dépôt                     | Oui (`.env` ne contient que des clés publiques « anon »)                                                                                         |
-| En-têtes HTTP (HSTS, nosniff, frame-ancestors…) | Oui                                                                                                                                              |
-| Espaces privés non indexés                      | Corrigé le 4 décembre (balise noindex + robots.txt)                                                                                              |
-| Dépendances                                     | 2 alertes corrigées le 4 décembre (seroval, source-map-js) ; reste zod 3 (alerte « élevée », correctif = passage à zod 4, à planifier et tester) |
-| Formulaires publics (contact, lettre)           | Pas de limitation de débit ni de protection anti-robot                                                                                           |
-| Classement                                      | Affiche nom et établissement des élèves aux autres élèves, sans consentement explicite : à revoir (mineurs)                                      |
-| Âge pour Mandal IA                              | Déclaratif côté navigateur                                                                                                                       |
+| Point                                             | État                                                                                                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| RLS sur toutes les tables                         | Oui                                                                                                                                              |
+| Clés secrètes hors du dépôt                       | Oui (`.env` ne contient que des clés publiques « anon »)                                                                                         |
+| En-têtes HTTP (HSTS, nosniff, frame-ancestors…)   | Oui                                                                                                                                              |
+| Espaces privés non indexés                        | Corrigé le 4 décembre (balise noindex + robots.txt)                                                                                              |
+| Dépendances                                       | 2 alertes corrigées le 4 décembre (seroval, source-map-js) ; reste zod 3 (alerte « élevée », correctif = passage à zod 4, à planifier et tester) |
+| Formulaires publics (contact, lettre, parrainage) | Champ piège anti-robot et délai minimal (4 décembre) ; limites d'envoi en base avec la migration `20261204090000`                                |
+| Classement                                        | Nom affiché seulement avec l'accord de l'élève (Paramètres), sinon « Élève anonyme » : migration `20261204090000`                                |
+| Âge pour Mandal IA                                | Déclaratif côté navigateur                                                                                                                       |
 
 ## 4. Corrections déjà faites pendant l'audit
 
