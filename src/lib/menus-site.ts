@@ -23,6 +23,7 @@ export const RUBRIQUES_EDUCATION: SousMenu[] = [
 export const RUBRIQUES_EXAMENS: SousMenu[] = [
   { libelle: "Banque d'épreuves et anciens sujets", rubrique: "examens" },
   { libelle: "Concours des grandes écoles", rubrique: "concours" },
+  { libelle: "Calendrier des concours", rubrique: "calendrier" },
   { libelle: "Préparation aux concours", rubrique: "preparation" },
   { libelle: "S'entraîner en conditions d'examen", rubrique: "entrainement" },
 ];

@@ -840,6 +840,69 @@ export type Database = {
         }
         Relationships: []
       }
+      opportunites: {
+        Row: {
+          ajoute_par: string | null
+          created_at: string
+          criteres: string | null
+          date_epreuves: string | null
+          date_limite: string | null
+          description: string | null
+          domaine: string | null
+          id: string
+          lien_officiel: string
+          niveau: string | null
+          organisme: string | null
+          pays: string | null
+          pieces: string | null
+          publie: boolean
+          titre: string
+          type: string
+          updated_at: string
+          verifie_le: string | null
+        }
+        Insert: {
+          ajoute_par?: string | null
+          created_at?: string
+          criteres?: string | null
+          date_epreuves?: string | null
+          date_limite?: string | null
+          description?: string | null
+          domaine?: string | null
+          id?: string
+          lien_officiel: string
+          niveau?: string | null
+          organisme?: string | null
+          pays?: string | null
+          pieces?: string | null
+          publie?: boolean
+          titre: string
+          type: string
+          updated_at?: string
+          verifie_le?: string | null
+        }
+        Update: {
+          ajoute_par?: string | null
+          created_at?: string
+          criteres?: string | null
+          date_epreuves?: string | null
+          date_limite?: string | null
+          description?: string | null
+          domaine?: string | null
+          id?: string
+          lien_officiel?: string
+          niveau?: string | null
+          organisme?: string | null
+          pays?: string | null
+          pieces?: string | null
+          publie?: boolean
+          titre?: string
+          type?: string
+          updated_at?: string
+          verifie_le?: string | null
+        }
+        Relationships: []
+      }
       galerie_photos: {
         Row: {
           ajoute_par: string | null
