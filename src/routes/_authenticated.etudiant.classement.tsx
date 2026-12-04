@@ -33,22 +33,35 @@ function StudentRankingPage() {
     enabled: !!profile,
     queryKey: ["classement", profile?.etablissement_id],
     queryFn: async () => {
+      // Noms affichés seulement pour les élèves qui l'ont accepté (Paramètres) :
+      // les autres apparaissent « Élève anonyme ».
       const [rows, badges] = await Promise.all([
-        supabase
-          .from("profiles")
-          .select("id, full_name, nom, prenom, xp_total, etablissements(nom)")
-          .eq("role", "student")
-          .order("xp_total", { ascending: false })
-          .limit(50),
+        supabase.rpc("classement_eleves", { p_limite: 50 }),
         supabase.from("eleve_badges").select("id").eq("eleve_id", profile!.id),
       ]);
+      // Tant que la migration 20261204090000 n'est pas exécutée, la fonction
+      // n'existe pas : on n'affiche que la ligne de l'élève, sans exposer les autres.
+      if (rows.error) {
+        return {
+          rows: [
+            {
+              rank: 1,
+              id: profile!.id,
+              name: [profile!.prenom, profile!.nom].filter(Boolean).join(" ") || "Moi",
+              school: "-",
+              xp: profile!.xp_total,
+            },
+          ],
+          badges: badges.data?.length ?? 0,
+        };
+      }
       return {
-        rows: (rows.data ?? []).map((p, index) => ({
-          rank: index + 1,
-          id: p.id,
-          name: [p.prenom, p.nom].filter(Boolean).join(" ") || p.full_name || "Élève",
-          school: (p as { etablissements?: { nom?: string } }).etablissements?.nom ?? "-",
-          xp: p.xp_total,
+        rows: (rows.data ?? []).map((r) => ({
+          rank: Number(r.rang),
+          id: r.est_moi ? profile!.id : `rang-${r.rang}`,
+          name: r.nom,
+          school: r.etablissement ?? "-",
+          xp: r.xp,
         })),
         badges: badges.data?.length ?? 0,
       };

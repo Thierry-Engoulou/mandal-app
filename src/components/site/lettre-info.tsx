@@ -2,6 +2,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { sAbonner } from "@/lib/contenus-site";
+import { useAntiRobot } from "@/lib/anti-robot";
 
 /** Inscription à la lettre d'information, par e-mail ou par WhatsApp. */
 export function LettreInfo() {
@@ -9,9 +10,14 @@ export function LettreInfo() {
   const [valeur, setValeur] = useState("");
   const [envoi, setEnvoi] = useState(false);
   const [ok, setOk] = useState(false);
+  const { champPiege, estRobot } = useAntiRobot(2000);
 
   const envoyer = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (estRobot()) {
+      setOk(true);
+      return;
+    }
     setEnvoi(true);
     try {
       await sAbonner(canal === "email" ? { email: valeur } : { whatsapp: valeur });
@@ -32,7 +38,8 @@ export function LettreInfo() {
           Merci, tu recevras nos prochaines nouvelles.
         </p>
       ) : (
-        <form onSubmit={(e) => void envoyer(e)} className="space-y-2">
+        <form onSubmit={(e) => void envoyer(e)} className="relative space-y-2">
+          {champPiege}
           <p className="text-sm text-muted-foreground">
             Concours, résultats et nouveautés, directement chez toi.
           </p>

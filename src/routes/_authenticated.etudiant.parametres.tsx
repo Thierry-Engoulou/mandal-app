@@ -611,18 +611,42 @@ function SectionApprentissage({ meta }: { meta: Reglages }) {
 }
 
 // -------------------------------------------------------- Confidentialité
-function SectionConfidentialite({ meta }: { meta: Reglages }) {
+function SectionConfidentialite({ meta: _meta }: { meta: Reglages }) {
+  const queryClient = useQueryClient();
   const { data: profil } = useProfile();
-  const [visible, setVisible] = useState(meta.confidentialite?.profilVisible ?? true);
+  const { data: visibleBase } = useQuery({
+    enabled: !!profil,
+    queryKey: ["classement-visible", profil?.id],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("profiles")
+        .select("classement_visible")
+        .eq("id", profil!.id)
+        .maybeSingle();
+      return data?.classement_visible ?? false;
+    },
+  });
+  const [visible, setVisible] = useState(false);
+  useEffect(() => setVisible(visibleBase ?? false), [visibleBase]);
 
   const maj = async (v: boolean) => {
+    if (!profil) return;
     setVisible(v);
-    try {
-      await enregistrer({ confidentialite: { profilVisible: v } });
-    } catch (e) {
+    const { error } = await supabase
+      .from("profiles")
+      .update({ classement_visible: v })
+      .eq("id", profil.id);
+    if (error) {
       setVisible(!v);
-      toast.error(e instanceof Error ? e.message : "Enregistrement impossible.");
+      toast.error(
+        /classement_visible/.test(error.message)
+          ? "Ce réglage sera disponible après la prochaine mise à jour de la base."
+          : error.message,
+      );
+      return;
     }
+    void queryClient.invalidateQueries({ queryKey: ["classement"] });
+    void queryClient.invalidateQueries({ queryKey: ["classement-visible"] });
   };
 
   const telecharger = async () => {
@@ -642,8 +666,8 @@ function SectionConfidentialite({ meta }: { meta: Reglages }) {
   return (
     <Carte id="confidentialite" titre="Confidentialité">
       <Ligne
-        libelle="Profil visible par les autres élèves"
-        aide="Ton nom apparaît dans les classements et les classes."
+        libelle="Apparaître sous mon nom dans le classement"
+        aide="Désactivé par défaut : les autres élèves voient « Élève anonyme » à ta place."
       >
         <Switch checked={visible} onCheckedChange={(v) => void maj(v)} />
       </Ligne>

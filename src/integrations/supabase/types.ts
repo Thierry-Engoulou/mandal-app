@@ -1409,6 +1409,7 @@ export type Database = {
           statut_validation: Database["public"]["Enums"]["validation_statut"]
           updated_at: string
           xp_total: number
+          classement_visible: boolean
         }
         Insert: {
           avatar_url?: string | null
@@ -1423,6 +1424,7 @@ export type Database = {
           statut_validation?: Database["public"]["Enums"]["validation_statut"]
           updated_at?: string
           xp_total?: number
+          classement_visible?: boolean
         }
         Update: {
           avatar_url?: string | null
@@ -1437,6 +1439,7 @@ export type Database = {
           statut_validation?: Database["public"]["Enums"]["validation_statut"]
           updated_at?: string
           xp_total?: number
+          classement_visible?: boolean
         }
         Relationships: [
           {
@@ -1899,6 +1902,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      classement_eleves: {
+        Args: { p_limite?: number }
+        Returns: {
+          rang: number
+          est_moi: boolean
+          nom: string
+          etablissement: string | null
+          xp: number
+        }[]
+      }
       ajouter_page_composition: {
         Args: { p_composition_id: string; p_path: string }
         Returns: string[]
