@@ -27,6 +27,7 @@ import { Route as SiteConditionsUtilisationRouteImport } from './routes/_site.co
 import { Route as SiteConfidentialiteRouteImport } from './routes/_site.confidentialite'
 import { Route as SiteContactRouteImport } from './routes/_site.contact'
 import { Route as SiteCookiesRouteImport } from './routes/_site.cookies'
+import { Route as SiteCreditsPhotosRouteImport } from './routes/_site.credits-photos'
 import { Route as SiteCultureRouteImport } from './routes/_site.culture'
 import { Route as SiteDemandeInscriptionRouteImport } from './routes/_site.demande-inscription'
 import { Route as SiteDemandeParrainageRouteImport } from './routes/_site.demande-parrainage'
@@ -202,6 +203,11 @@ const SiteContactRoute = SiteContactRouteImport.update({
 const SiteCookiesRoute = SiteCookiesRouteImport.update({
   id: '/cookies',
   path: '/cookies',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteCreditsPhotosRoute = SiteCreditsPhotosRouteImport.update({
+  id: '/credits-photos',
+  path: '/credits-photos',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteCultureRoute = SiteCultureRouteImport.update({
@@ -700,6 +706,7 @@ export interface FileRoutesByFullPath {
   '/confidentialite': typeof SiteConfidentialiteRoute
   '/contact': typeof SiteContactRoute
   '/cookies': typeof SiteCookiesRoute
+  '/credits-photos': typeof SiteCreditsPhotosRoute
   '/culture': typeof SiteCultureRoute
   '/demande-inscription': typeof SiteDemandeInscriptionRoute
   '/demande-parrainage': typeof SiteDemandeParrainageRoute
@@ -796,6 +803,7 @@ export interface FileRoutesByTo {
   '/confidentialite': typeof SiteConfidentialiteRoute
   '/contact': typeof SiteContactRoute
   '/cookies': typeof SiteCookiesRoute
+  '/credits-photos': typeof SiteCreditsPhotosRoute
   '/culture': typeof SiteCultureRoute
   '/demande-inscription': typeof SiteDemandeInscriptionRoute
   '/demande-parrainage': typeof SiteDemandeParrainageRoute
@@ -899,6 +907,7 @@ export interface FileRoutesById {
   '/_site/confidentialite': typeof SiteConfidentialiteRoute
   '/_site/contact': typeof SiteContactRoute
   '/_site/cookies': typeof SiteCookiesRoute
+  '/_site/credits-photos': typeof SiteCreditsPhotosRoute
   '/_site/culture': typeof SiteCultureRoute
   '/_site/demande-inscription': typeof SiteDemandeInscriptionRoute
   '/_site/demande-parrainage': typeof SiteDemandeParrainageRoute
@@ -1004,6 +1013,7 @@ export interface FileRouteTypes {
     | '/confidentialite'
     | '/contact'
     | '/cookies'
+    | '/credits-photos'
     | '/culture'
     | '/demande-inscription'
     | '/demande-parrainage'
@@ -1100,6 +1110,7 @@ export interface FileRouteTypes {
     | '/confidentialite'
     | '/contact'
     | '/cookies'
+    | '/credits-photos'
     | '/culture'
     | '/demande-inscription'
     | '/demande-parrainage'
@@ -1202,6 +1213,7 @@ export interface FileRouteTypes {
     | '/_site/confidentialite'
     | '/_site/contact'
     | '/_site/cookies'
+    | '/_site/credits-photos'
     | '/_site/culture'
     | '/_site/demande-inscription'
     | '/_site/demande-parrainage'
@@ -1421,6 +1433,13 @@ declare module '@tanstack/react-router' {
       path: '/cookies'
       fullPath: '/cookies'
       preLoaderRoute: typeof SiteCookiesRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/credits-photos': {
+      id: '/_site/credits-photos'
+      path: '/credits-photos'
+      fullPath: '/credits-photos'
+      preLoaderRoute: typeof SiteCreditsPhotosRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/culture': {
@@ -2252,6 +2271,7 @@ interface SiteRouteChildren {
   SiteConfidentialiteRoute: typeof SiteConfidentialiteRoute
   SiteContactRoute: typeof SiteContactRoute
   SiteCookiesRoute: typeof SiteCookiesRoute
+  SiteCreditsPhotosRoute: typeof SiteCreditsPhotosRoute
   SiteCultureRoute: typeof SiteCultureRoute
   SiteDemandeInscriptionRoute: typeof SiteDemandeInscriptionRoute
   SiteDemandeParrainageRoute: typeof SiteDemandeParrainageRoute
@@ -2287,6 +2307,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteConfidentialiteRoute: SiteConfidentialiteRoute,
   SiteContactRoute: SiteContactRoute,
   SiteCookiesRoute: SiteCookiesRoute,
+  SiteCreditsPhotosRoute: SiteCreditsPhotosRoute,
   SiteCultureRoute: SiteCultureRoute,
   SiteDemandeInscriptionRoute: SiteDemandeInscriptionRoute,
   SiteDemandeParrainageRoute: SiteDemandeParrainageRoute,

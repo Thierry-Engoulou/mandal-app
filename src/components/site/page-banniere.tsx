@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import type { Banniere } from "@/lib/bannieres";
 import { FilAriane, type Etape } from "@/components/site/fil-ariane";
 
-/** Bannière d'un onglet : photo en arrière-plan, titre, fil d'Ariane et crédit photo. */
+/** Bannière d'un onglet : photo en arrière-plan, titre et fil d'Ariane. Le crédit
+ *  de la photo (obligatoire) figure sur la page « Crédits photos ». */
 export function PageBanniere({
   banniere,
   titre,
@@ -41,16 +42,6 @@ export function PageBanniere({
         ) : null}
         {children}
       </div>
-      {banniere ? (
-        <a
-          href={banniere.credit.source}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute bottom-1 right-2 rounded bg-white/80 px-1.5 py-0.5 text-[10px] text-muted-foreground hover:text-primary"
-        >
-          Photo : {banniere.credit.auteur}, {banniere.credit.licence}
-        </a>
-      ) : null}
     </section>
   );
 }

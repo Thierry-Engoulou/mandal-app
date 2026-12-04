@@ -255,7 +255,7 @@ function ComposerPage() {
         setComposition({ ...composition, fichiers });
       } catch (err) {
         toast.error(
-          `Page « ${file.name} » non envoyée : ${err instanceof Error ? err.message : "erreur"}`,
+          `La photo n° ${i + 1} n'a pas été envoyée : ${err instanceof Error ? err.message : "erreur"}`,
         );
       } finally {
         setUploading((n) => n - 1);

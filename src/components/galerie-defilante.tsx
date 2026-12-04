@@ -64,8 +64,8 @@ export function GalerieDefilante() {
 
       <Dialog open={ouverte !== null} onOpenChange={(o) => !o && setOuverte(null)}>
         <DialogContent className="max-w-4xl p-2 sm:p-4">
-          <DialogTitle className="px-2 text-base">
-            {ouverte?.legende || "Événement M'ANDAL"}
+          <DialogTitle className={ouverte?.legende ? "px-2 text-base" : "sr-only"}>
+            {ouverte?.legende || "Photo d'un événement M'ANDAL"}
           </DialogTitle>
           {ouverte ? (
             <img
