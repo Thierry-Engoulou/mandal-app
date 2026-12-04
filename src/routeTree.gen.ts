@@ -34,6 +34,8 @@ import { Route as SiteEducationRouteImport } from './routes/_site.education'
 import { Route as SiteInscriptionRouteImport } from './routes/_site.inscription'
 import { Route as SiteMandalSupRouteImport } from './routes/_site.mandal-sup'
 import { Route as SiteMentionsLegalesRouteImport } from './routes/_site.mentions-legales'
+import { Route as SiteMotDePasseOublieRouteImport } from './routes/_site.mot-de-passe-oublie'
+import { Route as SiteNouveauMotDePasseRouteImport } from './routes/_site.nouveau-mot-de-passe'
 import { Route as SiteRessourcesRouteImport } from './routes/_site.ressources'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
@@ -227,6 +229,16 @@ const SiteMandalSupRoute = SiteMandalSupRouteImport.update({
 const SiteMentionsLegalesRoute = SiteMentionsLegalesRouteImport.update({
   id: '/mentions-legales',
   path: '/mentions-legales',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteMotDePasseOublieRoute = SiteMotDePasseOublieRouteImport.update({
+  id: '/mot-de-passe-oublie',
+  path: '/mot-de-passe-oublie',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteNouveauMotDePasseRoute = SiteNouveauMotDePasseRouteImport.update({
+  id: '/nouveau-mot-de-passe',
+  path: '/nouveau-mot-de-passe',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteRessourcesRoute = SiteRessourcesRouteImport.update({
@@ -644,6 +656,8 @@ export interface FileRoutesByFullPath {
   '/inscription': typeof SiteInscriptionRoute
   '/mandal-sup': typeof SiteMandalSupRoute
   '/mentions-legales': typeof SiteMentionsLegalesRoute
+  '/mot-de-passe-oublie': typeof SiteMotDePasseOublieRoute
+  '/nouveau-mot-de-passe': typeof SiteNouveauMotDePasseRoute
   '/ressources': typeof SiteRessourcesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/courses/': typeof CoursesIndexRoute
@@ -730,6 +744,8 @@ export interface FileRoutesByTo {
   '/inscription': typeof SiteInscriptionRoute
   '/mandal-sup': typeof SiteMandalSupRoute
   '/mentions-legales': typeof SiteMentionsLegalesRoute
+  '/mot-de-passe-oublie': typeof SiteMotDePasseOublieRoute
+  '/nouveau-mot-de-passe': typeof SiteNouveauMotDePasseRoute
   '/ressources': typeof SiteRessourcesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/courses': typeof CoursesIndexRoute
@@ -823,6 +839,8 @@ export interface FileRoutesById {
   '/_site/inscription': typeof SiteInscriptionRoute
   '/_site/mandal-sup': typeof SiteMandalSupRoute
   '/_site/mentions-legales': typeof SiteMentionsLegalesRoute
+  '/_site/mot-de-passe-oublie': typeof SiteMotDePasseOublieRoute
+  '/_site/nouveau-mot-de-passe': typeof SiteNouveauMotDePasseRoute
   '/_site/ressources': typeof SiteRessourcesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/_site/': typeof SiteIndexRoute
@@ -918,6 +936,8 @@ export interface FileRouteTypes {
     | '/inscription'
     | '/mandal-sup'
     | '/mentions-legales'
+    | '/mot-de-passe-oublie'
+    | '/nouveau-mot-de-passe'
     | '/ressources'
     | '/courses/$courseId'
     | '/courses/'
@@ -1004,6 +1024,8 @@ export interface FileRouteTypes {
     | '/inscription'
     | '/mandal-sup'
     | '/mentions-legales'
+    | '/mot-de-passe-oublie'
+    | '/nouveau-mot-de-passe'
     | '/ressources'
     | '/courses/$courseId'
     | '/courses'
@@ -1096,6 +1118,8 @@ export interface FileRouteTypes {
     | '/_site/inscription'
     | '/_site/mandal-sup'
     | '/_site/mentions-legales'
+    | '/_site/mot-de-passe-oublie'
+    | '/_site/nouveau-mot-de-passe'
     | '/_site/ressources'
     | '/courses/$courseId'
     | '/_site/'
@@ -1347,6 +1371,20 @@ declare module '@tanstack/react-router' {
       path: '/mentions-legales'
       fullPath: '/mentions-legales'
       preLoaderRoute: typeof SiteMentionsLegalesRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/mot-de-passe-oublie': {
+      id: '/_site/mot-de-passe-oublie'
+      path: '/mot-de-passe-oublie'
+      fullPath: '/mot-de-passe-oublie'
+      preLoaderRoute: typeof SiteMotDePasseOublieRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/nouveau-mot-de-passe': {
+      id: '/_site/nouveau-mot-de-passe'
+      path: '/nouveau-mot-de-passe'
+      fullPath: '/nouveau-mot-de-passe'
+      preLoaderRoute: typeof SiteNouveauMotDePasseRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/ressources': {
@@ -2064,6 +2102,8 @@ interface SiteRouteChildren {
   SiteInscriptionRoute: typeof SiteInscriptionRoute
   SiteMandalSupRoute: typeof SiteMandalSupRoute
   SiteMentionsLegalesRoute: typeof SiteMentionsLegalesRoute
+  SiteMotDePasseOublieRoute: typeof SiteMotDePasseOublieRoute
+  SiteNouveauMotDePasseRoute: typeof SiteNouveauMotDePasseRoute
   SiteRessourcesRoute: typeof SiteRessourcesRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteActualitesSlugRoute: typeof SiteActualitesSlugRoute
@@ -2090,6 +2130,8 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteInscriptionRoute: SiteInscriptionRoute,
   SiteMandalSupRoute: SiteMandalSupRoute,
   SiteMentionsLegalesRoute: SiteMentionsLegalesRoute,
+  SiteMotDePasseOublieRoute: SiteMotDePasseOublieRoute,
+  SiteNouveauMotDePasseRoute: SiteNouveauMotDePasseRoute,
   SiteRessourcesRoute: SiteRessourcesRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteActualitesSlugRoute: SiteActualitesSlugRoute,

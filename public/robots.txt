@@ -1,14 +1,15 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Pages publiques ouvertes aux moteurs de recherche ; espaces personnels,
+# administration et pages techniques exclus.
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /etudiant
+Disallow: /enseignant
+Disallow: /etablissement
+Disallow: /dashboard-etudiant
+Disallow: /dashboard-enseignant
+Disallow: /courses/new
+Disallow: /auth/callback
+Disallow: /nouveau-mot-de-passe
+
+Sitemap: https://mandal-education.vercel.app/sitemap.xml

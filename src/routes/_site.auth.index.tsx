@@ -186,7 +186,10 @@ function AuthPage() {
             </div>
 
             <div className="flex justify-end">
-              <Link to="/" className="text-sm font-medium text-primary hover:underline">
+              <Link
+                to="/mot-de-passe-oublie"
+                className="text-sm font-medium text-primary hover:underline"
+              >
                 Mot de passe oublié ?
               </Link>
             </div>

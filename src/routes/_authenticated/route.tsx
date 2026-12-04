@@ -4,6 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
+  // Espaces personnels : jamais indexés par les moteurs de recherche.
+  head: () => ({ meta: [{ name: "robots", content: "noindex, nofollow" }] }),
   component: AuthenticatedLayout,
 });
 
