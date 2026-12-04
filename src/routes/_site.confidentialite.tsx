@@ -1,17 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { LegalLayout } from "@/components/legal/legal-layout";
 import { SITE_INFO } from "@/lib/site-info";
 
 export const Route = createFileRoute("/_site/confidentialite")({
-  head: () => ({
-    meta: [
-      { title: "Politique de confidentialité, M'ANDAL" },
-      {
-        name: "description",
-        content: "Quelles données M'ANDAL collecte, pourquoi, combien de temps, et tes droits.",
-      },
-    ],
-  }),
+  head: () =>
+    enTetePage({
+      titre: "Politique de confidentialité",
+      description: "Quelles données M'ANDAL collecte, pourquoi, combien de temps, et tes droits.",
+      chemin: "/confidentialite",
+    }),
   component: ConfidentialitePage,
 });
 

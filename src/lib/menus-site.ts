@@ -11,11 +11,10 @@ export type Onglet = {
 export const RUBRIQUES_EDUCATION: SousMenu[] = [
   { libelle: "Enseignement général", rubrique: "general" },
   { libelle: "Enseignement technique", rubrique: "technique" },
-  { libelle: "Anciens sujets d'examens", rubrique: "examens" },
+  { libelle: "Banque d'épreuves et anciens sujets", rubrique: "examens" },
   { libelle: "Concours des grandes écoles", rubrique: "concours" },
   { libelle: "Supérieur : M'Andal'Sup", rubrique: "superieur" },
   { libelle: "Bourses d'études", rubrique: "bourses" },
-  { libelle: "Banque d'épreuves", rubrique: "banque" },
 ];
 
 export const ONGLETS_SITE: Onglet[] = [
@@ -32,3 +31,9 @@ export const ONGLETS_SITE: Onglet[] = [
     sousMenus: RUBRIQUES_CULTURE.map((r) => ({ libelle: r.titre, rubrique: r.id })),
   },
 ];
+
+/** Titre d'une rubrique à partir de son identifiant (pour les titres de page). */
+export function titreRubrique(onglet: Onglet["to"], rubrique: string) {
+  return ONGLETS_SITE.find((o) => o.to === onglet)?.sousMenus.find((s) => s.rubrique === rubrique)
+    ?.libelle;
+}

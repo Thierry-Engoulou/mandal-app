@@ -10,6 +10,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { DESCRIPTION_SITE, TITRE_SITE } from "@/lib/seo";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -21,16 +22,22 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Page introuvable</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          Cette page n'existe pas ou a été déplacée. Vérifie l'adresse, ou repars de l'accueil.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Retour à l'accueil
+          </Link>
+          <Link
+            to="/education"
+            className="ml-2 inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+          >
+            Éducation
           </Link>
         </div>
       </div>
@@ -49,10 +56,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Cette page ne s'est pas chargée
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Un problème est survenu de notre côté. Réessaie, ou repars de l'accueil. Si le problème
+          continue, écris-nous depuis la page Contact.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -62,13 +70,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Réessayer
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Retour à l'accueil
           </a>
         </div>
       </div>
@@ -81,18 +89,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "M'Andal App" },
+      { title: TITRE_SITE },
       {
         name: "description",
-        content:
-          "Apprends, entraîne-toi, progresse et transforme ton niveau en opportunités avec M'Andal.",
+        content: DESCRIPTION_SITE,
       },
-      { name: "author", content: "M'Andal" },
-      { property: "og:title", content: "M'Andal App" },
+      { name: "author", content: "M'ANDAL" },
+      {
+        property: "og:image",
+        content: "https://mandal-education.vercel.app/images/partage/mandal.jpg",
+      },
+      { property: "og:title", content: TITRE_SITE },
       {
         property: "og:description",
-        content:
-          "Apprends, entraîne-toi, progresse et transforme ton niveau en opportunités avec M'Andal.",
+        content: DESCRIPTION_SITE,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

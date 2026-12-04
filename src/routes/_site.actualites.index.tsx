@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { PageBanniere } from "@/components/site/page-banniere";
@@ -13,15 +14,12 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_site/actualites/")({
   validateSearch: (s) => z.object({ categorie: z.string().optional() }).parse(s),
-  head: () => ({
-    meta: [
-      { title: "Actualités, M'ANDAL" },
-      {
-        name: "description",
-        content: "Concours, résultats, événements et vie du programme M'ANDAL.",
-      },
-    ],
-  }),
+  head: () =>
+    enTetePage({
+      titre: "Actualités",
+      description: "Concours, résultats, événements et vie du programme M'ANDAL.",
+      chemin: "/actualites",
+    }),
   component: ActualitesPage,
 });
 

@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { homeForRole } from "@/lib/role-home";
@@ -12,16 +13,13 @@ import { Eye, EyeOff, LoaderCircle } from "lucide-react";
 
 export const Route = createFileRoute("/_site/auth/")({
   component: AuthPage,
-  head: () => ({
-    meta: [
-      { title: "Connexion, MANDAL" },
-      { name: "description", content: "Connectez-vous à votre espace MANDAL." },
-      { property: "og:title", content: "Connexion, MANDAL" },
-      { property: "og:description", content: "Accédez à votre espace éducatif MANDAL." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () =>
+    enTetePage({
+      titre: "Connexion",
+      description: "Connectez-vous à votre espace MANDAL.",
+      chemin: "/auth",
+      indexer: false,
+    }),
 });
 
 function AuthPage() {
@@ -188,7 +186,10 @@ function AuthPage() {
             </div>
 
             <div className="flex justify-end">
-              <Link to="/" className="text-sm font-medium text-primary hover:underline">
+              <Link
+                to="/mot-de-passe-oublie"
+                className="text-sm font-medium text-primary hover:underline"
+              >
                 Mot de passe oublié ?
               </Link>
             </div>

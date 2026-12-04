@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import {
   GraduationCap,
   Sparkles,
@@ -21,16 +22,13 @@ import { Button } from "@/components/ui/button";
 import { LiensLegaux } from "@/components/legal/liens-legaux";
 
 export const Route = createFileRoute("/_site/a-propos")({
-  head: () => ({
-    meta: [
-      { title: "Qui sommes-nous, M'ANDAL" },
-      {
-        name: "description",
-        content:
-          "Découvrez l'histoire, la vision et les valeurs de M'ANDAL : démocratiser le savoir et l'accès aux grandes opportunités académiques en Afrique.",
-      },
-    ],
-  }),
+  head: () =>
+    enTetePage({
+      titre: "Qui sommes-nous",
+      description:
+        "Découvrez l'histoire, la vision et les valeurs de M'ANDAL : démocratiser le savoir et l'accès aux grandes opportunités académiques en Afrique.",
+      chemin: "/a-propos",
+    }),
   component: AboutPage,
 });
 

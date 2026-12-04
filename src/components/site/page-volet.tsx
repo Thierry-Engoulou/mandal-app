@@ -73,10 +73,7 @@ export function PageVolet({
                     >
                       Ouvrir ce module
                     </Button>
-                    <Partager
-                      titre={`${r.titre}, M'ANDAL`}
-                      chemin={`/${categorie}?rubrique=${r.id}`}
-                    />
+                    <Partager titre={`${r.titre}, M'ANDAL`} chemin={`/${categorie}/${r.id}`} />
                   </div>
                 </div>
               ),

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { MathText } from "@/components/math-text";
@@ -8,7 +9,7 @@ import { CATEGORIES_ARTICLES, chargerArticle, urlPublique } from "@/lib/contenus
 import { dateArticle } from "./_site.actualites.index";
 
 export const Route = createFileRoute("/_site/actualites/$slug")({
-  head: () => ({ meta: [{ title: "Actualités, M'ANDAL" }] }),
+  head: () => enTetePage({ titre: "Actualités", chemin: "/actualites" }),
   component: ArticlePage,
 });
 

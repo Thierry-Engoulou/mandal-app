@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -11,12 +12,8 @@ import { envoyerMessageContact } from "@/lib/contenus-site";
 import { SITE_INFO } from "@/lib/site-info";
 
 export const Route = createFileRoute("/_site/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact, M'ANDAL" },
-      { name: "description", content: "Écrire à l'équipe M'ANDAL." },
-    ],
-  }),
+  head: () =>
+    enTetePage({ titre: "Contact", description: "Écrire à l'équipe M'ANDAL.", chemin: "/contact" }),
   component: ContactPage,
 });
 

@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { z } from "zod";
@@ -18,15 +19,12 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_site/ressources")({
   validateSearch: (s) =>
     z.object({ theme: z.string().optional(), type: z.string().optional() }).parse(s),
-  head: () => ({
-    meta: [
-      { title: "Ressources, M'ANDAL" },
-      {
-        name: "description",
-        content: "Guides, fiches d'orientation et textes officiels à consulter et télécharger.",
-      },
-    ],
-  }),
+  head: () =>
+    enTetePage({
+      titre: "Ressources",
+      description: "Guides, fiches d'orientation et textes officiels à consulter et télécharger.",
+      chemin: "/ressources",
+    }),
   component: RessourcesPage,
 });
 
@@ -91,6 +89,13 @@ function RessourcesPage() {
         fil={[{ label: "Ressources" }]}
       />
       <main className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
+        <p className="mb-6 rounded-xl bg-secondary/60 px-4 py-3 text-sm text-foreground/80">
+          Tu cherches une épreuve d'examen ou de concours ? Elles sont toutes dans la{" "}
+          <Link to="/banque-epreuves" className="font-semibold text-primary hover:underline">
+            banque d'épreuves
+          </Link>
+          .
+        </p>
         <div className="relative max-w-md">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input

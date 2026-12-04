@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
-import classroomImage from "@/assets/mandal-classroom.jpg";
 import { AnnouncementsCarousel } from "@/components/announcements-carousel";
 import { MandalSponsorshipSection } from "@/components/mandal-sponsorship-section";
 import { GalerieDefilante } from "@/components/galerie-defilante";
@@ -15,24 +15,7 @@ export const Route = createFileRoute("/_site/")({
   loader: async ({ context }) => {
     await Promise.all([context.queryClient.ensureQueryData(olympiadsQuery)]);
   },
-  head: () => ({
-    meta: [
-      { title: "M'ANDAL : éducation, citoyenneté et culture" },
-      {
-        name: "description",
-        content:
-          "M'ANDAL : Démocratiser le soutien scolaire et l'excellence académique pour tous au Cameroun.",
-      },
-      { property: "og:title", content: "M'ANDAL, Apprendre avec sourire et rigueur" },
-      {
-        property: "og:description",
-        content:
-          "Plateforme pédagogique complète : Éducation, Citoyenneté, Culture et Parrainage d'élèves méritants.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => enTetePage({ chemin: "/" }),
   component: HomePage,
 });
 
@@ -40,7 +23,7 @@ function Hero() {
   return (
     <section className="relative overflow-hidden bg-white">
       <img
-        src={classroomImage}
+        src="/images/accueil/salle-de-classe.webp"
         alt="Une enseignante accompagne des élèves en classe"
         width={1600}
         height={1104}

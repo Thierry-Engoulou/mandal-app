@@ -29,10 +29,13 @@ import { Route as SiteContactRouteImport } from './routes/_site.contact'
 import { Route as SiteCookiesRouteImport } from './routes/_site.cookies'
 import { Route as SiteCultureRouteImport } from './routes/_site.culture'
 import { Route as SiteDemandeInscriptionRouteImport } from './routes/_site.demande-inscription'
+import { Route as SiteDemandeParrainageRouteImport } from './routes/_site.demande-parrainage'
 import { Route as SiteEducationRouteImport } from './routes/_site.education'
 import { Route as SiteInscriptionRouteImport } from './routes/_site.inscription'
 import { Route as SiteMandalSupRouteImport } from './routes/_site.mandal-sup'
 import { Route as SiteMentionsLegalesRouteImport } from './routes/_site.mentions-legales'
+import { Route as SiteMotDePasseOublieRouteImport } from './routes/_site.mot-de-passe-oublie'
+import { Route as SiteNouveauMotDePasseRouteImport } from './routes/_site.nouveau-mot-de-passe'
 import { Route as SiteRessourcesRouteImport } from './routes/_site.ressources'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
@@ -83,6 +86,9 @@ import { Route as SiteActualitesIndexRouteImport } from './routes/_site.actualit
 import { Route as SiteActualitesSlugRouteImport } from './routes/_site.actualites.$slug'
 import { Route as SiteAuthIndexRouteImport } from './routes/_site.auth.index'
 import { Route as SiteAuthCallbackRouteImport } from './routes/_site.auth.callback'
+import { Route as SiteCitoyenneteRubriqueRouteImport } from './routes/_site.citoyennete_.$rubrique'
+import { Route as SiteCultureRubriqueRouteImport } from './routes/_site.culture_.$rubrique'
+import { Route as SiteEducationRubriqueRouteImport } from './routes/_site.education_.$rubrique'
 import { Route as AuthenticatedEnseignantClassesIndexRouteImport } from './routes/_authenticated.enseignant.classes.index'
 import { Route as AuthenticatedEnseignantClassesClassIdRouteImport } from './routes/_authenticated.enseignant.classes.$classId'
 import { Route as AuthenticatedEnseignantEpreuvesIndexRouteImport } from './routes/_authenticated.enseignant.epreuves.index'
@@ -96,6 +102,7 @@ import { Route as AuthenticatedEtudiantExamensExamenIdRouteImport } from './rout
 import { Route as AuthenticatedEtudiantOrientationConseillerRouteImport } from './routes/_authenticated.etudiant.orientation.conseiller'
 import { Route as AuthenticatedEtudiantOrientationFilieresRouteImport } from './routes/_authenticated.etudiant.orientation.filieres'
 import { Route as AuthenticatedEtudiantOrientationMetiersRouteImport } from './routes/_authenticated.etudiant.orientation.metiers'
+import { Route as SiteEducationClasseClasseRouteImport } from './routes/_site.education_.classe.$classe'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
@@ -199,6 +206,11 @@ const SiteDemandeInscriptionRoute = SiteDemandeInscriptionRouteImport.update({
   path: '/demande-inscription',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteDemandeParrainageRoute = SiteDemandeParrainageRouteImport.update({
+  id: '/demande-parrainage',
+  path: '/demande-parrainage',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteEducationRoute = SiteEducationRouteImport.update({
   id: '/education',
   path: '/education',
@@ -217,6 +229,16 @@ const SiteMandalSupRoute = SiteMandalSupRouteImport.update({
 const SiteMentionsLegalesRoute = SiteMentionsLegalesRouteImport.update({
   id: '/mentions-legales',
   path: '/mentions-legales',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteMotDePasseOublieRoute = SiteMotDePasseOublieRouteImport.update({
+  id: '/mot-de-passe-oublie',
+  path: '/mot-de-passe-oublie',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteNouveauMotDePasseRoute = SiteNouveauMotDePasseRouteImport.update({
+  id: '/nouveau-mot-de-passe',
+  path: '/nouveau-mot-de-passe',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteRessourcesRoute = SiteRessourcesRouteImport.update({
@@ -510,6 +532,21 @@ const SiteAuthCallbackRoute = SiteAuthCallbackRouteImport.update({
   path: '/callback',
   getParentRoute: () => SiteAuthRoute,
 } as any)
+const SiteCitoyenneteRubriqueRoute = SiteCitoyenneteRubriqueRouteImport.update({
+  id: '/citoyennete_/$rubrique',
+  path: '/citoyennete/$rubrique',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteCultureRubriqueRoute = SiteCultureRubriqueRouteImport.update({
+  id: '/culture_/$rubrique',
+  path: '/culture/$rubrique',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteEducationRubriqueRoute = SiteEducationRubriqueRouteImport.update({
+  id: '/education_/$rubrique',
+  path: '/education/$rubrique',
+  getParentRoute: () => SiteRoute,
+} as any)
 const AuthenticatedEnseignantClassesIndexRoute =
   AuthenticatedEnseignantClassesIndexRouteImport.update({
     id: '/classes/',
@@ -588,6 +625,12 @@ const AuthenticatedEtudiantOrientationMetiersRoute =
     path: '/orientation/metiers',
     getParentRoute: () => AuthenticatedEtudiantRoute,
   } as any)
+const SiteEducationClasseClasseRoute =
+  SiteEducationClasseClasseRouteImport.update({
+    id: '/education_/classe/$classe',
+    path: '/education/classe/$classe',
+    getParentRoute: () => SiteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -608,10 +651,13 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof SiteCookiesRoute
   '/culture': typeof SiteCultureRoute
   '/demande-inscription': typeof SiteDemandeInscriptionRoute
+  '/demande-parrainage': typeof SiteDemandeParrainageRoute
   '/education': typeof SiteEducationRoute
   '/inscription': typeof SiteInscriptionRoute
   '/mandal-sup': typeof SiteMandalSupRoute
   '/mentions-legales': typeof SiteMentionsLegalesRoute
+  '/mot-de-passe-oublie': typeof SiteMotDePasseOublieRoute
+  '/nouveau-mot-de-passe': typeof SiteNouveauMotDePasseRoute
   '/ressources': typeof SiteRessourcesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/courses/': typeof CoursesIndexRoute
@@ -656,6 +702,9 @@ export interface FileRoutesByFullPath {
   '/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
   '/actualites/$slug': typeof SiteActualitesSlugRoute
   '/auth/callback': typeof SiteAuthCallbackRoute
+  '/citoyennete/$rubrique': typeof SiteCitoyenneteRubriqueRoute
+  '/culture/$rubrique': typeof SiteCultureRubriqueRoute
+  '/education/$rubrique': typeof SiteEducationRubriqueRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/enseignant/': typeof AuthenticatedEnseignantIndexRoute
   '/etablissement/': typeof AuthenticatedEtablissementIndexRoute
@@ -670,6 +719,7 @@ export interface FileRoutesByFullPath {
   '/etudiant/orientation/conseiller': typeof AuthenticatedEtudiantOrientationConseillerRoute
   '/etudiant/orientation/filieres': typeof AuthenticatedEtudiantOrientationFilieresRoute
   '/etudiant/orientation/metiers': typeof AuthenticatedEtudiantOrientationMetiersRoute
+  '/education/classe/$classe': typeof SiteEducationClasseClasseRoute
   '/enseignant/classes/': typeof AuthenticatedEnseignantClassesIndexRoute
   '/enseignant/epreuves/': typeof AuthenticatedEnseignantEpreuvesIndexRoute
   '/etudiant/cours/': typeof AuthenticatedEtudiantCoursIndexRoute
@@ -689,10 +739,13 @@ export interface FileRoutesByTo {
   '/cookies': typeof SiteCookiesRoute
   '/culture': typeof SiteCultureRoute
   '/demande-inscription': typeof SiteDemandeInscriptionRoute
+  '/demande-parrainage': typeof SiteDemandeParrainageRoute
   '/education': typeof SiteEducationRoute
   '/inscription': typeof SiteInscriptionRoute
   '/mandal-sup': typeof SiteMandalSupRoute
   '/mentions-legales': typeof SiteMentionsLegalesRoute
+  '/mot-de-passe-oublie': typeof SiteMotDePasseOublieRoute
+  '/nouveau-mot-de-passe': typeof SiteNouveauMotDePasseRoute
   '/ressources': typeof SiteRessourcesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/courses': typeof CoursesIndexRoute
@@ -736,6 +789,9 @@ export interface FileRoutesByTo {
   '/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
   '/actualites/$slug': typeof SiteActualitesSlugRoute
   '/auth/callback': typeof SiteAuthCallbackRoute
+  '/citoyennete/$rubrique': typeof SiteCitoyenneteRubriqueRoute
+  '/culture/$rubrique': typeof SiteCultureRubriqueRoute
+  '/education/$rubrique': typeof SiteEducationRubriqueRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/enseignant': typeof AuthenticatedEnseignantIndexRoute
   '/etablissement': typeof AuthenticatedEtablissementIndexRoute
@@ -750,6 +806,7 @@ export interface FileRoutesByTo {
   '/etudiant/orientation/conseiller': typeof AuthenticatedEtudiantOrientationConseillerRoute
   '/etudiant/orientation/filieres': typeof AuthenticatedEtudiantOrientationFilieresRoute
   '/etudiant/orientation/metiers': typeof AuthenticatedEtudiantOrientationMetiersRoute
+  '/education/classe/$classe': typeof SiteEducationClasseClasseRoute
   '/enseignant/classes': typeof AuthenticatedEnseignantClassesIndexRoute
   '/enseignant/epreuves': typeof AuthenticatedEnseignantEpreuvesIndexRoute
   '/etudiant/cours': typeof AuthenticatedEtudiantCoursIndexRoute
@@ -777,10 +834,13 @@ export interface FileRoutesById {
   '/_site/cookies': typeof SiteCookiesRoute
   '/_site/culture': typeof SiteCultureRoute
   '/_site/demande-inscription': typeof SiteDemandeInscriptionRoute
+  '/_site/demande-parrainage': typeof SiteDemandeParrainageRoute
   '/_site/education': typeof SiteEducationRoute
   '/_site/inscription': typeof SiteInscriptionRoute
   '/_site/mandal-sup': typeof SiteMandalSupRoute
   '/_site/mentions-legales': typeof SiteMentionsLegalesRoute
+  '/_site/mot-de-passe-oublie': typeof SiteMotDePasseOublieRoute
+  '/_site/nouveau-mot-de-passe': typeof SiteNouveauMotDePasseRoute
   '/_site/ressources': typeof SiteRessourcesRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/_site/': typeof SiteIndexRoute
@@ -826,6 +886,9 @@ export interface FileRoutesById {
   '/_authenticated/etudiant/sujets': typeof AuthenticatedEtudiantSujetsRoute
   '/_site/actualites/$slug': typeof SiteActualitesSlugRoute
   '/_site/auth/callback': typeof SiteAuthCallbackRoute
+  '/_site/citoyennete_/$rubrique': typeof SiteCitoyenneteRubriqueRoute
+  '/_site/culture_/$rubrique': typeof SiteCultureRubriqueRoute
+  '/_site/education_/$rubrique': typeof SiteEducationRubriqueRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/enseignant/': typeof AuthenticatedEnseignantIndexRoute
   '/_authenticated/etablissement/': typeof AuthenticatedEtablissementIndexRoute
@@ -840,6 +903,7 @@ export interface FileRoutesById {
   '/_authenticated/etudiant/orientation/conseiller': typeof AuthenticatedEtudiantOrientationConseillerRoute
   '/_authenticated/etudiant/orientation/filieres': typeof AuthenticatedEtudiantOrientationFilieresRoute
   '/_authenticated/etudiant/orientation/metiers': typeof AuthenticatedEtudiantOrientationMetiersRoute
+  '/_site/education_/classe/$classe': typeof SiteEducationClasseClasseRoute
   '/_authenticated/enseignant/classes/': typeof AuthenticatedEnseignantClassesIndexRoute
   '/_authenticated/enseignant/epreuves/': typeof AuthenticatedEnseignantEpreuvesIndexRoute
   '/_authenticated/etudiant/cours/': typeof AuthenticatedEtudiantCoursIndexRoute
@@ -867,10 +931,13 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/culture'
     | '/demande-inscription'
+    | '/demande-parrainage'
     | '/education'
     | '/inscription'
     | '/mandal-sup'
     | '/mentions-legales'
+    | '/mot-de-passe-oublie'
+    | '/nouveau-mot-de-passe'
     | '/ressources'
     | '/courses/$courseId'
     | '/courses/'
@@ -915,6 +982,9 @@ export interface FileRouteTypes {
     | '/etudiant/sujets'
     | '/actualites/$slug'
     | '/auth/callback'
+    | '/citoyennete/$rubrique'
+    | '/culture/$rubrique'
+    | '/education/$rubrique'
     | '/admin/'
     | '/enseignant/'
     | '/etablissement/'
@@ -929,6 +999,7 @@ export interface FileRouteTypes {
     | '/etudiant/orientation/conseiller'
     | '/etudiant/orientation/filieres'
     | '/etudiant/orientation/metiers'
+    | '/education/classe/$classe'
     | '/enseignant/classes/'
     | '/enseignant/epreuves/'
     | '/etudiant/cours/'
@@ -948,10 +1019,13 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/culture'
     | '/demande-inscription'
+    | '/demande-parrainage'
     | '/education'
     | '/inscription'
     | '/mandal-sup'
     | '/mentions-legales'
+    | '/mot-de-passe-oublie'
+    | '/nouveau-mot-de-passe'
     | '/ressources'
     | '/courses/$courseId'
     | '/courses'
@@ -995,6 +1069,9 @@ export interface FileRouteTypes {
     | '/etudiant/sujets'
     | '/actualites/$slug'
     | '/auth/callback'
+    | '/citoyennete/$rubrique'
+    | '/culture/$rubrique'
+    | '/education/$rubrique'
     | '/admin'
     | '/enseignant'
     | '/etablissement'
@@ -1009,6 +1086,7 @@ export interface FileRouteTypes {
     | '/etudiant/orientation/conseiller'
     | '/etudiant/orientation/filieres'
     | '/etudiant/orientation/metiers'
+    | '/education/classe/$classe'
     | '/enseignant/classes'
     | '/enseignant/epreuves'
     | '/etudiant/cours'
@@ -1035,10 +1113,13 @@ export interface FileRouteTypes {
     | '/_site/cookies'
     | '/_site/culture'
     | '/_site/demande-inscription'
+    | '/_site/demande-parrainage'
     | '/_site/education'
     | '/_site/inscription'
     | '/_site/mandal-sup'
     | '/_site/mentions-legales'
+    | '/_site/mot-de-passe-oublie'
+    | '/_site/nouveau-mot-de-passe'
     | '/_site/ressources'
     | '/courses/$courseId'
     | '/_site/'
@@ -1084,6 +1165,9 @@ export interface FileRouteTypes {
     | '/_authenticated/etudiant/sujets'
     | '/_site/actualites/$slug'
     | '/_site/auth/callback'
+    | '/_site/citoyennete_/$rubrique'
+    | '/_site/culture_/$rubrique'
+    | '/_site/education_/$rubrique'
     | '/_authenticated/admin/'
     | '/_authenticated/enseignant/'
     | '/_authenticated/etablissement/'
@@ -1098,6 +1182,7 @@ export interface FileRouteTypes {
     | '/_authenticated/etudiant/orientation/conseiller'
     | '/_authenticated/etudiant/orientation/filieres'
     | '/_authenticated/etudiant/orientation/metiers'
+    | '/_site/education_/classe/$classe'
     | '/_authenticated/enseignant/classes/'
     | '/_authenticated/enseignant/epreuves/'
     | '/_authenticated/etudiant/cours/'
@@ -1253,6 +1338,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteDemandeInscriptionRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/demande-parrainage': {
+      id: '/_site/demande-parrainage'
+      path: '/demande-parrainage'
+      fullPath: '/demande-parrainage'
+      preLoaderRoute: typeof SiteDemandeParrainageRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/education': {
       id: '/_site/education'
       path: '/education'
@@ -1279,6 +1371,20 @@ declare module '@tanstack/react-router' {
       path: '/mentions-legales'
       fullPath: '/mentions-legales'
       preLoaderRoute: typeof SiteMentionsLegalesRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/mot-de-passe-oublie': {
+      id: '/_site/mot-de-passe-oublie'
+      path: '/mot-de-passe-oublie'
+      fullPath: '/mot-de-passe-oublie'
+      preLoaderRoute: typeof SiteMotDePasseOublieRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/nouveau-mot-de-passe': {
+      id: '/_site/nouveau-mot-de-passe'
+      path: '/nouveau-mot-de-passe'
+      fullPath: '/nouveau-mot-de-passe'
+      preLoaderRoute: typeof SiteNouveauMotDePasseRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/ressources': {
@@ -1631,6 +1737,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteAuthCallbackRouteImport
       parentRoute: typeof SiteAuthRoute
     }
+    '/_site/citoyennete_/$rubrique': {
+      id: '/_site/citoyennete_/$rubrique'
+      path: '/citoyennete/$rubrique'
+      fullPath: '/citoyennete/$rubrique'
+      preLoaderRoute: typeof SiteCitoyenneteRubriqueRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/culture_/$rubrique': {
+      id: '/_site/culture_/$rubrique'
+      path: '/culture/$rubrique'
+      fullPath: '/culture/$rubrique'
+      preLoaderRoute: typeof SiteCultureRubriqueRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/education_/$rubrique': {
+      id: '/_site/education_/$rubrique'
+      path: '/education/$rubrique'
+      fullPath: '/education/$rubrique'
+      preLoaderRoute: typeof SiteEducationRubriqueRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_authenticated/enseignant/classes/': {
       id: '/_authenticated/enseignant/classes/'
       path: '/classes'
@@ -1721,6 +1848,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/etudiant/orientation/metiers'
       preLoaderRoute: typeof AuthenticatedEtudiantOrientationMetiersRouteImport
       parentRoute: typeof AuthenticatedEtudiantRoute
+    }
+    '/_site/education_/classe/$classe': {
+      id: '/_site/education_/classe/$classe'
+      path: '/education/classe/$classe'
+      fullPath: '/education/classe/$classe'
+      preLoaderRoute: typeof SiteEducationClasseClasseRouteImport
+      parentRoute: typeof SiteRoute
     }
   }
 }
@@ -1963,14 +2097,21 @@ interface SiteRouteChildren {
   SiteCookiesRoute: typeof SiteCookiesRoute
   SiteCultureRoute: typeof SiteCultureRoute
   SiteDemandeInscriptionRoute: typeof SiteDemandeInscriptionRoute
+  SiteDemandeParrainageRoute: typeof SiteDemandeParrainageRoute
   SiteEducationRoute: typeof SiteEducationRoute
   SiteInscriptionRoute: typeof SiteInscriptionRoute
   SiteMandalSupRoute: typeof SiteMandalSupRoute
   SiteMentionsLegalesRoute: typeof SiteMentionsLegalesRoute
+  SiteMotDePasseOublieRoute: typeof SiteMotDePasseOublieRoute
+  SiteNouveauMotDePasseRoute: typeof SiteNouveauMotDePasseRoute
   SiteRessourcesRoute: typeof SiteRessourcesRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteActualitesSlugRoute: typeof SiteActualitesSlugRoute
+  SiteCitoyenneteRubriqueRoute: typeof SiteCitoyenneteRubriqueRoute
+  SiteCultureRubriqueRoute: typeof SiteCultureRubriqueRoute
+  SiteEducationRubriqueRoute: typeof SiteEducationRubriqueRoute
   SiteActualitesIndexRoute: typeof SiteActualitesIndexRoute
+  SiteEducationClasseClasseRoute: typeof SiteEducationClasseClasseRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
@@ -1984,14 +2125,21 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteCookiesRoute: SiteCookiesRoute,
   SiteCultureRoute: SiteCultureRoute,
   SiteDemandeInscriptionRoute: SiteDemandeInscriptionRoute,
+  SiteDemandeParrainageRoute: SiteDemandeParrainageRoute,
   SiteEducationRoute: SiteEducationRoute,
   SiteInscriptionRoute: SiteInscriptionRoute,
   SiteMandalSupRoute: SiteMandalSupRoute,
   SiteMentionsLegalesRoute: SiteMentionsLegalesRoute,
+  SiteMotDePasseOublieRoute: SiteMotDePasseOublieRoute,
+  SiteNouveauMotDePasseRoute: SiteNouveauMotDePasseRoute,
   SiteRessourcesRoute: SiteRessourcesRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteActualitesSlugRoute: SiteActualitesSlugRoute,
+  SiteCitoyenneteRubriqueRoute: SiteCitoyenneteRubriqueRoute,
+  SiteCultureRubriqueRoute: SiteCultureRubriqueRoute,
+  SiteEducationRubriqueRoute: SiteEducationRubriqueRoute,
   SiteActualitesIndexRoute: SiteActualitesIndexRoute,
+  SiteEducationClasseClasseRoute: SiteEducationClasseClasseRoute,
 }
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)

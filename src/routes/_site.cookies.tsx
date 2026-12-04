@@ -1,16 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { useState } from "react";
 import { LegalLayout } from "@/components/legal/legal-layout";
 import { Button } from "@/components/ui/button";
 import { compterVisites, desactiverComptage } from "@/lib/site-analytics";
 
 export const Route = createFileRoute("/_site/cookies")({
-  head: () => ({
-    meta: [
-      { title: "Cookies et traceurs, M'ANDAL" },
-      { name: "description", content: "Les traceurs utilisés par M'ANDAL et comment t'y opposer." },
-    ],
-  }),
+  head: () =>
+    enTetePage({
+      titre: "Cookies et traceurs",
+      description: "Les traceurs utilisés par M'ANDAL et comment t'y opposer.",
+      chemin: "/cookies",
+    }),
   component: CookiesPage,
 });
 

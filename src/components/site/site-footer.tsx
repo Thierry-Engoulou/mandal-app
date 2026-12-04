@@ -5,11 +5,17 @@ import { SITE_INFO } from "@/lib/site-info";
 import { LettreInfo } from "@/components/site/lettre-info";
 import { ReseauxSociaux } from "@/components/site/reseaux-sociaux";
 
-const PARTENAIRES = [
-  { src: "/images/partenaires/fondation-mackenzie.jpeg", alt: "Fondation Mackenzie" },
-  { src: "/images/partenaires/jvepi.jpeg", alt: "JVEPI" },
-  { src: "/images/partenaires/jvepi-centre.jpeg", alt: "JVEPI Centre" },
-  { src: "/images/partenaires/the-okwelians.png", alt: "The Okwelians" },
+// Partenaires : nom affiché sous le logo et lien vers leur site quand il est connu
+// (laisser « site » vide tant qu'il n'est pas confirmé).
+const PARTENAIRES: { src: string; nom: string; site: string }[] = [
+  { src: "/images/partenaires/jvepi.webp", nom: "JVEPI", site: "https://jvepi.org" },
+  { src: "/images/partenaires/jvepi-centre.webp", nom: "JVEPI Centre", site: "" },
+  { src: "/images/partenaires/fondation-mackenzie.webp", nom: "Fondation Mackenzie", site: "" },
+  {
+    src: "/images/partenaires/the-okwelians.webp",
+    nom: "The Okwelians",
+    site: "https://www.theokwelians.com",
+  },
 ];
 
 /** Pied de page commun du site public. */
@@ -56,19 +62,39 @@ export function SiteFooter() {
         <div className="space-y-3">
           <h3 className="font-display text-base font-bold text-foreground">Partenaires</h3>
           <div className="grid grid-cols-3 gap-3">
-            {PARTENAIRES.map((p) => (
-              <div
-                key={p.src}
-                className="flex h-16 items-center justify-center rounded-lg border border-border bg-white p-2"
-              >
-                <img
-                  src={p.src}
-                  alt={p.alt}
-                  className="h-12 max-w-full object-contain"
-                  loading="lazy"
-                />
-              </div>
-            ))}
+            {PARTENAIRES.map((p) => {
+              const contenu = (
+                <>
+                  <span className="flex h-14 w-full items-center justify-center rounded-lg border border-border bg-white p-2 transition-colors group-hover:border-primary">
+                    <img
+                      src={p.src}
+                      alt=""
+                      className="h-10 max-w-full object-contain"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span className="mt-1 block text-center text-[11px] leading-tight text-muted-foreground group-hover:text-primary">
+                    {p.nom}
+                  </span>
+                </>
+              );
+              return p.site ? (
+                <a
+                  key={p.src}
+                  href={p.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block"
+                  title={`Site de ${p.nom}`}
+                >
+                  {contenu}
+                </a>
+              ) : (
+                <div key={p.src} className="group block">
+                  {contenu}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

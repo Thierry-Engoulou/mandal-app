@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { z } from "zod";
 import { PageBanniere } from "@/components/site/page-banniere";
 import { BANNIERES } from "@/lib/bannieres";
@@ -15,16 +16,13 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/_site/banque-epreuves")({
   validateSearch: (search) => searchSchema.parse(search),
-  head: () => ({
-    meta: [
-      { title: "Banque d'épreuves : BEPC, Probatoire, Bac, GCE, M'ANDAL" },
-      {
-        name: "description",
-        content:
-          "Télécharge gratuitement des épreuves d'examens camerounais (BEPC, Probatoire, Baccalauréat, GCE O/A Level, concours) et des devoirs, avec leurs corrigés.",
-      },
-    ],
-  }),
+  head: () =>
+    enTetePage({
+      titre: "Banque d'épreuves : BEPC, Probatoire, Bac, GCE",
+      description:
+        "Télécharge gratuitement des épreuves d'examens camerounais (BEPC, Probatoire, Baccalauréat, GCE O/A Level, concours) et des devoirs, avec leurs corrigés.",
+      chemin: "/banque-epreuves",
+    }),
   component: BanqueEpreuvesPage,
 });
 

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SITE_INFO } from "@/lib/site-info";
+import { lienWhatsApp } from "@/lib/whatsapp";
 
 const ETAPES = [
   {
@@ -89,9 +90,10 @@ export function MandalSponsorshipSection() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg" className="rounded-full font-bold">
               <a
-                href={`https://wa.me/${SITE_INFO.whatsappParrainage}?text=${encodeURIComponent(
+                href={lienWhatsApp(
                   "Bonjour M'ANDAL, je souhaite devenir parrain ou partenaire.",
-                )}`}
+                  SITE_INFO.whatsappParrainage,
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -104,7 +106,7 @@ export function MandalSponsorshipSection() {
               size="lg"
               className="rounded-full border-primary text-primary"
             >
-              <Link to="/demande-inscription">Recommander un élève</Link>
+              <Link to="/demande-parrainage">Recommander un élève</Link>
             </Button>
           </div>
         </div>
