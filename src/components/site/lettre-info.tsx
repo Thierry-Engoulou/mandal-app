@@ -69,7 +69,7 @@ export function LettreInfo() {
               onChange={(e) => setValeur(e.target.value)}
               placeholder={canal === "email" ? "ton@email.com" : "+237 6XX XX XX XX"}
               aria-label={canal === "email" ? "Adresse e-mail" : "Numéro WhatsApp"}
-              className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-white px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+              className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-card px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
             <Button type="submit" className="rounded-xl" disabled={envoi}>
               {envoi ? "…" : "S'inscrire"}

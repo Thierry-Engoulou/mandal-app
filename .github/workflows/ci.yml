@@ -23,3 +23,18 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+
+  parcours:
+    # Tests de parcours du site public dans un vrai navigateur (lecture seule).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - name: Navigateur de test
+        run: npx playwright install --with-deps chromium
+      - name: Tests de parcours
+        run: npm run test:parcours

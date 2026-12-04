@@ -380,13 +380,13 @@ function FileChip({
         </div>
       )}
       <span className="w-full truncate text-center text-[11px] text-muted-foreground">
-        {index + 1}. {file.name}
+        Page {index + 1}
       </span>
       <button
         type="button"
         onClick={onRemove}
         disabled={disabled}
-        aria-label={`Retirer ${file.name}`}
+        aria-label={`Retirer la page ${index + 1}`}
         className="absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-destructive text-white shadow disabled:opacity-50"
       >
         <X className="size-3.5" />

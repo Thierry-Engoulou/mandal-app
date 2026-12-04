@@ -79,7 +79,7 @@ function ConsoleSql({
 
       {aConfirmer ? (
         <div className="space-y-1.5 rounded-lg border-2 border-rose-500/50 bg-rose-500/5 p-2.5">
-          <p className="text-[11px] font-semibold text-rose-700">{avert}</p>
+          <p className="text-[11px] font-semibold text-rose-300">{avert}</p>
           <div className="flex gap-2">
             <button
               type="button"
@@ -562,7 +562,7 @@ export function AlterDrop() {
           <VueTable key={t.nom} table={t} />
         ))}
         {base.length < BASE_LYCEE.length ? (
-          <p className="text-[11px] text-rose-600">
+          <p className="text-[11px] text-rose-400">
             Il manque {BASE_LYCEE.length - base.length} table(s) :{" "}
             {BASE_LYCEE.filter((x) => !base.some((y) => y.nom === x.nom))
               .map((x) => x.nom)

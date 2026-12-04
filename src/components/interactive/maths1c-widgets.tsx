@@ -410,7 +410,7 @@ export function GrapheAdjacence() {
                   <td
                     key={j}
                     className={
-                      i !== j && liee(i, j) ? "px-2 py-1 font-bold text-primary" : "px-2 py-1"
+                      i !== j && liee(i, j) ? "px-2 py-1 font-bold text-lien" : "px-2 py-1"
                     }
                   >
                     {i !== j && liee(i, j) ? 1 : 0}

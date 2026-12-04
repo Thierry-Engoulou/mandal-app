@@ -110,11 +110,11 @@ function AuthPage() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center bg-white px-4 py-12">
+    <div className="flex flex-col items-center justify-center bg-card px-4 py-12">
       <div className="w-full max-w-[420px]">
-        <div className="rounded-2xl border border-border bg-white p-8 shadow-sm">
+        <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
           <div className="mb-6 flex flex-col items-center text-center">
-            <h1 className="font-display text-2xl font-bold text-navy">Connexion</h1>
+            <h1 className="font-display text-2xl font-bold text-titre">Connexion</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               Connectez-vous pour accéder à votre espace
             </p>
@@ -131,7 +131,7 @@ function AuthPage() {
                 disabled={googleLoading || loading}
               >
                 {googleLoading ? (
-                  <LoaderCircle className="animate-spin size-5 text-primary" />
+                  <LoaderCircle className="animate-spin size-5 text-lien" />
                 ) : (
                   <GoogleIcon />
                 )}
@@ -188,7 +188,7 @@ function AuthPage() {
             <div className="flex justify-end">
               <Link
                 to="/mot-de-passe-oublie"
-                className="text-sm font-medium text-primary hover:underline"
+                className="text-sm font-medium text-lien hover:underline"
               >
                 Mot de passe oublié ?
               </Link>
@@ -211,7 +211,7 @@ function AuthPage() {
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
             Pas encore de compte ?{" "}
-            <Link to="/inscription" className="font-medium text-primary hover:underline">
+            <Link to="/inscription" className="font-medium text-lien hover:underline">
               Créer un compte
             </Link>
           </p>

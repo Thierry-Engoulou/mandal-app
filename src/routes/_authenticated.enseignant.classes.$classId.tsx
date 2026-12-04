@@ -61,7 +61,7 @@ function ClassDetailPage() {
             className={cn(
               "whitespace-nowrap px-4 py-2 text-sm font-medium transition-colors",
               activeTab === tab
-                ? "border-b-2 border-primary text-primary"
+                ? "border-b-2 border-primary text-lien"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >

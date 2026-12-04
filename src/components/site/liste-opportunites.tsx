@@ -27,7 +27,7 @@ function Fiche({ o }: { o: Opportunite }) {
   const verifie = formaterDate(o.verifie_le);
   const passee = estPassee(o.date_limite);
   return (
-    <li className="rounded-xl border border-border bg-white p-4">
+    <li className="rounded-xl border border-border bg-card p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="font-semibold text-foreground">{o.titre}</p>
@@ -40,7 +40,7 @@ function Fiche({ o }: { o: Opportunite }) {
             className={
               passee
                 ? "rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold text-muted-foreground"
-                : "rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary"
+                : "rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-lien"
             }
           >
             {limite
@@ -63,7 +63,7 @@ function Fiche({ o }: { o: Opportunite }) {
           href={o.lien_officiel}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-lien hover:underline"
         >
           <ExternalLink className="size-3.5" /> Source officielle
         </a>

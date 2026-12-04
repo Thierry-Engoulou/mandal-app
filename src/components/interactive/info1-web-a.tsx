@@ -269,7 +269,7 @@ export function StructurePage() {
               />
               {r !== undefined ? (
                 <p
-                  className={ok ? "text-[11px] text-muted-foreground" : "text-[11px] text-rose-700"}
+                  className={ok ? "text-[11px] text-muted-foreground" : "text-[11px] text-rose-300"}
                 >
                   {a.note}
                 </p>
@@ -379,7 +379,7 @@ export function BalisesTexte() {
                 onChange={(v) => setRep({ ...rep, [k]: v })}
               />
               {r !== undefined && !ok ? (
-                <p className="text-[11px] text-rose-700">
+                <p className="text-[11px] text-rose-300">
                   C&apos;est &lt;{m.bon}&gt; : {m.note}
                 </p>
               ) : null}

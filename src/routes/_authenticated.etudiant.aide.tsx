@@ -87,7 +87,7 @@ function StudentHelpPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl bg-card p-6 shadow-sm">
           <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-foreground">
-            <LifeBuoy className="size-5 text-primary" />
+            <LifeBuoy className="size-5 text-lien" />
             Questions fréquentes
           </h2>
           <Accordion type="single" collapsible className="mt-3">

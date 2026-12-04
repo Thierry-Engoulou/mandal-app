@@ -63,7 +63,7 @@ function CourseDetailPage() {
 
       <main className="mx-auto max-w-5xl space-y-6 px-5 py-8 lg:px-8">
         <section className="gradient-welcome relative overflow-hidden rounded-2xl p-6 text-primary-foreground shadow-sm md:p-8">
-          <div className="absolute -right-6 -top-6 flex size-32 items-center justify-center rounded-full bg-white/10">
+          <div className="absolute -right-6 -top-6 flex size-32 items-center justify-center rounded-full bg-card/10">
             <GraduationCap className="size-14" aria-hidden="true" />
           </div>
           <p className="text-xs font-bold uppercase tracking-wide opacity-80">Module de cours</p>
@@ -71,13 +71,13 @@ function CourseDetailPage() {
             {course.title}
           </h1>
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">
+            <span className="rounded-full bg-card/20 px-3 py-1 text-xs font-semibold">
               {course.pillarLabel}
             </span>
-            <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">
+            <span className="rounded-full bg-card/20 px-3 py-1 text-xs font-semibold">
               {course.levelLabel}
             </span>
-            <span className="flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">
+            <span className="flex items-center gap-1.5 rounded-full bg-card/20 px-3 py-1 text-xs font-semibold">
               <CalendarDays className="size-3.5" aria-hidden="true" />
               Publié le {new Date(course.created_at).toLocaleDateString("fr-FR")}
             </span>
@@ -85,7 +85,7 @@ function CourseDetailPage() {
         </section>
 
         <article className="rounded-2xl bg-card p-6 shadow-sm md:p-8">
-          <div className="mb-4 flex items-center gap-2 text-primary">
+          <div className="mb-4 flex items-center gap-2 text-lien">
             <BookOpen className="size-5" aria-hidden="true" />
             <h2 className="font-display text-lg font-bold">Contenu du module</h2>
           </div>

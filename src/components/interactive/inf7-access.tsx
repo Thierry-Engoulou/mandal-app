@@ -108,7 +108,7 @@ export function InterfaceAccess() {
                 key={o.id}
                 className={
                   o.id === objet
-                    ? "text-[10px] font-semibold text-primary"
+                    ? "text-[10px] font-semibold text-lien"
                     : "text-[10px] text-muted-foreground"
                 }
               >
@@ -476,7 +476,7 @@ export function CreerTableAccess() {
               onClick={() => setValidation((v) => !v)}
               className={
                 validation
-                  ? "mt-1 rounded border border-emerald-500/50 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-700"
+                  ? "mt-1 rounded border border-emerald-500/50 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300"
                   : "mt-1 rounded border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
               }
             >
@@ -503,7 +503,7 @@ export function CreerTableAccess() {
               {mauvais.map((c) => {
                 const a = CHAMPS_ATTENDUS.find((x) => x.nom.toLowerCase() === c.nom.toLowerCase());
                 return (
-                  <p key={c.nom} className="text-[11px] text-rose-700">
+                  <p key={c.nom} className="text-[11px] text-rose-300">
                     <span className="font-semibold">
                       {c.nom} devrait être « {a?.type} »,{" "}
                     </span>

@@ -8,7 +8,7 @@ const MAP: Record<string, { label: string; className: string }> = {
   publie: { label: "Publié", className: "bg-success/10 text-success" },
   clos: { label: "Clos", className: "bg-violet/10 text-violet" },
   accepte: { label: "Accepté", className: "bg-success/10 text-success" },
-  ouverte: { label: "Ouverte", className: "bg-primary/10 text-primary" },
+  ouverte: { label: "Ouverte", className: "bg-primary/10 text-lien" },
 };
 
 export function TeacherStatusBadge({ status }: { status: string }) {

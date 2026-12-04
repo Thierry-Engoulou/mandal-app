@@ -192,7 +192,7 @@ function AdminActualitesPage() {
                 className="h-20 rounded-lg object-cover"
               />
             ) : null}
-            <label className="cursor-pointer text-sm font-semibold text-primary hover:underline">
+            <label className="cursor-pointer text-sm font-semibold text-lien hover:underline">
               {b.image_chemin ? "Changer l'image" : "Ajouter une image"}
               <input
                 type="file"

@@ -32,13 +32,13 @@ const ETAPES = [
 
 export function MandalSponsorshipSection() {
   return (
-    <section id="parrainage" className="border-t border-border bg-white py-16 sm:py-20">
+    <section id="parrainage" className="border-t border-border bg-card py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold uppercase tracking-wider text-primary">
+          <p className="text-sm font-bold uppercase tracking-wider text-lien">
             Programme d'inclusion et de solidarité
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-titre sm:text-4xl">
             Le parrainage M'ANDAL
           </h2>
           <p className="mt-5 font-display text-xl font-semibold italic leading-relaxed text-foreground/85">
@@ -50,13 +50,13 @@ export function MandalSponsorshipSection() {
           {ETAPES.map((e) => (
             <div
               key={e.numero}
-              className="flex flex-col justify-between rounded-2xl border border-border bg-white p-7 shadow-sm transition hover:border-primary"
+              className="flex flex-col justify-between rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:border-primary"
             >
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                <p className="text-xs font-bold uppercase tracking-wider text-lien">
                   {e.numero}. {e.etiquette}
                 </p>
-                <h3 className="mt-1 font-display text-xl font-bold text-navy">{e.titre}</h3>
+                <h3 className="mt-1 font-display text-xl font-bold text-titre">{e.titre}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{e.texte}</p>
               </div>
               <p className="mt-6 border-t border-border pt-4 text-xs font-medium text-foreground/80">
@@ -68,7 +68,7 @@ export function MandalSponsorshipSection() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-6 rounded-2xl border border-border bg-secondary/60 p-7 sm:p-9 lg:flex-row">
           <div className="space-y-2 text-center lg:text-left">
-            <h3 className="font-display text-xl font-bold text-navy sm:text-2xl">
+            <h3 className="font-display text-xl font-bold text-titre sm:text-2xl">
               Vous souhaitez parrainer un futur bachelier ou ingénieur ?
             </h3>
             <p className="max-w-xl text-sm text-muted-foreground">
@@ -81,7 +81,7 @@ export function MandalSponsorshipSection() {
                 href={`https://wa.me/${SITE_INFO.whatsappParrainage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-primary underline-offset-2 hover:underline"
+                className="font-semibold text-lien underline-offset-2 hover:underline"
               >
                 {SITE_INFO.whatsappParrainageAffiche}
               </a>
@@ -104,11 +104,11 @@ export function MandalSponsorshipSection() {
               asChild
               variant="outline"
               size="lg"
-              className="rounded-full border-primary text-primary"
+              className="rounded-full border-primary text-lien"
             >
               <Link to="/demande-parrainage">Recommander un élève</Link>
             </Button>
-            <Link to="/parrainage" className="text-sm font-semibold text-primary hover:underline">
+            <Link to="/parrainage" className="text-sm font-semibold text-lien hover:underline">
               Comment ça marche
             </Link>
           </div>

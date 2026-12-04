@@ -66,6 +66,8 @@
   --color-violet-foreground: var(--violet-foreground);
   --color-navy: var(--navy);
   --color-mandal-bleu: var(--mandal-bleu);
+  --color-lien: var(--lien);
+  --color-titre: var(--titre);
   --color-mandal-vert: var(--mandal-vert);
   --color-mandal-orange: var(--mandal-orange);
   --color-navy-foreground: var(--navy-foreground);
@@ -81,42 +83,46 @@
   --mandal-bleu: #1a7bc1;
   --mandal-vert: #6cb944;
   --mandal-orange: #fab915;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.22 0.02 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.02 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.02 250);
+  /* Fond sombre : le bleu du logo reste pour les boutons ; les textes et liens bleus
+     utilisent une teinte plus claire, lisible sur fond sombre (contraste > 6). */
+  --lien: #4aa3e6;
+  --titre: #f3f6fa;
+  --background: #0b0f17;
+  --foreground: #e6ebf2;
+  --card: #131b28;
+  --card-foreground: #e6ebf2;
+  --popover: #131b28;
+  --popover-foreground: #e6ebf2;
   --primary: var(--mandal-bleu);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.965 0.008 250);
-  --secondary-foreground: oklch(0.22 0.02 250);
-  --muted: oklch(0.55 0.02 250);
-  --muted-foreground: oklch(0.55 0.02 250);
+  --secondary: #1b2536;
+  --secondary-foreground: #e6ebf2;
+  --muted: #1b2536;
+  --muted-foreground: #a3afbd;
   --accent: oklch(0.55 0.18 300);
   --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.58 0.22 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.22 0.02 250 / 0.12);
-  --input: oklch(0.22 0.02 250 / 0.08);
+  --border: oklch(1 0 0 / 0.12);
+  --input: oklch(1 0 0 / 0.18);
   --ring: var(--mandal-bleu);
   --chart-1: var(--mandal-bleu);
   --chart-2: oklch(0.55 0.18 155);
   --chart-3: oklch(0.55 0.18 300);
   --chart-4: oklch(0.35 0.12 250);
   --chart-5: oklch(0.78 0.12 85);
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.22 0.02 250);
+  --sidebar: #0f1520;
+  --sidebar-foreground: #e6ebf2;
   --sidebar-primary: var(--mandal-bleu);
   --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.95 0.01 250);
-  --sidebar-accent-foreground: oklch(0.22 0.02 250);
-  --sidebar-border: oklch(0.22 0.02 250 / 0.08);
+  --sidebar-accent: #1b2536;
+  --sidebar-accent-foreground: #e6ebf2;
+  --sidebar-border: oklch(1 0 0 / 0.1);
   --sidebar-ring: var(--mandal-bleu);
   --success: oklch(0.65 0.18 155);
   --success-foreground: oklch(0.99 0 0);
   --warning: oklch(0.75 0.15 65);
-  --warning-foreground: oklch(0.22 0.02 250);
+  --warning-foreground: #0b0f17;
   --info: oklch(0.65 0.15 250);
   --info-foreground: oklch(0.99 0 0);
   --violet: oklch(0.45 0.18 300);
@@ -130,6 +136,10 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+
   * {
     border-color: var(--color-border);
   }

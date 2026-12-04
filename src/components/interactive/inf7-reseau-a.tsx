@@ -52,7 +52,7 @@ export function PourquoiReseau() {
             key={k}
             className={
               k < relies
-                ? "flex h-9 w-9 items-center justify-center rounded border-2 border-emerald-500 bg-emerald-500/20 text-[10px] font-semibold text-emerald-700"
+                ? "flex h-9 w-9 items-center justify-center rounded border-2 border-emerald-500 bg-emerald-500/20 text-[10px] font-semibold text-emerald-300"
                 : "flex h-9 w-9 items-center justify-center rounded border border-slate-400 bg-secondary text-[10px] text-muted-foreground"
             }
           >
@@ -412,8 +412,8 @@ export function InternetIntranetExtranet() {
                   const cls = !actif
                     ? "border-border bg-background text-muted-foreground hover:bg-secondary/60"
                     : juste
-                      ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-700"
-                      : "border-rose-500/50 bg-rose-500/10 text-rose-700";
+                      ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
+                      : "border-rose-500/50 bg-rose-500/10 text-rose-300";
                   return (
                     <button
                       key={z.value}
@@ -427,7 +427,7 @@ export function InternetIntranetExtranet() {
                 })}
               </div>
               {p !== undefined && !juste ? (
-                <p className="text-[11px] text-rose-600">
+                <p className="text-[11px] text-rose-400">
                   Non : {ZONES.find((z) => z.value === r.bonne)?.label ?? ""}. {r.pourquoi}
                 </p>
               ) : null}
@@ -842,8 +842,8 @@ export function TopologiesLogiques() {
               className={
                 actif
                   ? collision && methode === "ethernet"
-                    ? "rounded-lg border-2 border-rose-500 bg-rose-500/20 px-3 py-2 text-xs font-semibold text-rose-700"
-                    : "rounded-lg border-2 border-emerald-500 bg-emerald-500/20 px-3 py-2 text-xs font-semibold text-emerald-700"
+                    ? "rounded-lg border-2 border-rose-500 bg-rose-500/20 px-3 py-2 text-xs font-semibold text-rose-300"
+                    : "rounded-lg border-2 border-emerald-500 bg-emerald-500/20 px-3 py-2 text-xs font-semibold text-emerald-300"
                   : "rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-secondary/60"
               }
             >
@@ -1050,7 +1050,7 @@ export function ArchitecturesReseau() {
               </span>
             </p>
           ) : serveurMort ? (
-            <p className="font-mono text-[11px] text-rose-600">
+            <p className="font-mono text-[11px] text-rose-400">
               Poste 1 → Serveur … aucune réponse
               <br />
               <span className="font-semibold">Les {postes} postes sont bloqués.</span>

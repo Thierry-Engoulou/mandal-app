@@ -137,7 +137,7 @@ function FicheCard({ fiche }: { fiche: Fiche }) {
         className="flex w-full items-start gap-3 p-4 text-left"
         aria-expanded={ouverte}
       >
-        <BookOpen className="mt-0.5 size-5 shrink-0 text-primary" />
+        <BookOpen className="mt-0.5 size-5 shrink-0 text-lien" />
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-foreground">{fiche.titre}</span>
           <span className="mt-0.5 block text-xs text-muted-foreground">
@@ -170,7 +170,7 @@ function FicheCard({ fiche }: { fiche: Fiche }) {
                         href={s.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-primary hover:underline"
+                        className="inline-flex items-center gap-1 text-lien hover:underline"
                       >
                         {s.titre} <ExternalLink className="size-3" />
                       </a>

@@ -175,11 +175,11 @@ export function FilView({
                       })}
                     </span>
                     {m.verification === "valide" ? (
-                      <span className="rounded-full bg-emerald-500/15 px-2 text-emerald-700 dark:text-emerald-400">
+                      <span className="rounded-full bg-emerald-500/15 px-2 text-emerald-300 dark:text-emerald-400">
                         Validé par l'enseignant
                       </span>
                     ) : m.verification === "corrige" ? (
-                      <span className="rounded-full bg-amber-500/15 px-2 text-amber-700 dark:text-amber-400">
+                      <span className="rounded-full bg-amber-500/15 px-2 text-amber-300 dark:text-amber-400">
                         Corrigé par l'enseignant (voir sa réponse)
                       </span>
                     ) : m.auteur_ia ? (

@@ -21,6 +21,9 @@ export function LiensLegaux({ className }: { className?: string }) {
       <Link to="/conditions-utilisation" className={lien}>
         Conditions d'utilisation
       </Link>
+      <Link to="/credits-photos" className={lien}>
+        Crédits photos
+      </Link>
     </nav>
   );
 }

@@ -138,7 +138,7 @@ function StudentSettingsPage() {
           <a
             key={id}
             href={`#${id}`}
-            className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition hover:border-primary hover:text-primary"
+            className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition hover:border-primary hover:text-lien"
           >
             {libelle}
           </a>
@@ -265,7 +265,7 @@ function SectionProfil({ meta }: { meta: Reglages }) {
             {(prenom || nom || "?").slice(0, 1).toUpperCase()}
           </div>
         )}
-        <label className="cursor-pointer text-sm font-semibold text-primary hover:underline">
+        <label className="cursor-pointer text-sm font-semibold text-lien hover:underline">
           {photoEnvoi ? "Envoi…" : "Changer la photo"}
           <input
             type="file"

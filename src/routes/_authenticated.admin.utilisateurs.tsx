@@ -128,7 +128,7 @@ function AdminUsersPage() {
                       <p className="font-medium text-foreground">{u.nom}</p>
                       <p className="text-xs text-muted-foreground">{u.email ?? "-"}</p>
                       {u.id === moi?.id ? (
-                        <p className="text-[11px] font-semibold text-primary">C'est vous</p>
+                        <p className="text-[11px] font-semibold text-lien">C'est vous</p>
                       ) : null}
                     </td>
                     <td className="px-5 py-3">

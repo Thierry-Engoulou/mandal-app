@@ -608,7 +608,7 @@ export function PilotePeripherique() {
               onClick={() => setFaites((f) => (f.includes(v.cle) ? f : [...f, v.cle]))}
               className={
                 faites.includes(v.cle)
-                  ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-700"
+                  ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-300"
                   : "rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-secondary/60"
               }
             >
@@ -631,7 +631,7 @@ export function PilotePeripherique() {
             );
           })}
           {faites.includes("gestionnaire") && p.verifs.gestionnaire.includes("exclamation") ? (
-            <p className="mt-1 rounded border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[11px] font-medium text-amber-700">
+            <p className="mt-1 rounded border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[11px] font-medium text-amber-300">
               ⚠ Gestionnaire de périphériques : un triangle jaune signale que le matériel est
               détecté mais qu&apos;aucun pilote valide ne lui répond.
             </p>

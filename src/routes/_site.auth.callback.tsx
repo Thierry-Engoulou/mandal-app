@@ -202,14 +202,16 @@ function AuthCallback() {
   }, [navigate]);
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-white px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-white p-8 text-center shadow-sm">
+    <div className="flex min-h-[60vh] items-center justify-center bg-card px-4">
+      <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
         {errorMsg ? (
           <div>
             <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
               <TriangleAlert className="size-6" aria-hidden="true" />
             </div>
-            <h2 className="mt-4 font-display text-lg font-bold text-navy">Connexion interrompue</h2>
+            <h2 className="mt-4 font-display text-lg font-bold text-titre">
+              Connexion interrompue
+            </h2>
             <p className="mt-2 text-xs text-destructive leading-relaxed">{errorMsg}</p>
             <button
               onClick={() => navigate({ to: "/auth", replace: true })}
@@ -221,7 +223,9 @@ function AuthCallback() {
         ) : (
           <div>
             <div className="mx-auto size-12 animate-spin rounded-full border-3 border-primary border-t-transparent" />
-            <h2 className="mt-5 font-display text-lg font-bold text-navy">Connexion avec Google</h2>
+            <h2 className="mt-5 font-display text-lg font-bold text-titre">
+              Connexion avec Google
+            </h2>
             <p className="mt-2 text-xs text-muted-foreground">{statusText}</p>
           </div>
         )}

@@ -25,6 +25,7 @@ const PAGES_FIXES = [
   "/confidentialite",
   "/cookies",
   "/conditions-utilisation",
+  "/credits-photos",
 ];
 
 export function construireSitemap(): string {

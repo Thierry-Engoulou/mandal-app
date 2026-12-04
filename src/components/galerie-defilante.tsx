@@ -30,10 +30,10 @@ export function GalerieDefilante() {
   return (
     <section
       aria-labelledby="galerie-titre"
-      className="overflow-hidden border-t border-border bg-white py-10"
+      className="overflow-hidden border-t border-border bg-card py-10"
     >
       <div className="mx-auto mb-6 max-w-7xl px-5 lg:px-8">
-        <h2 id="galerie-titre" className="font-display text-2xl font-bold text-navy">
+        <h2 id="galerie-titre" className="font-display text-2xl font-bold text-titre">
           Nos événements M'ANDAL
         </h2>
       </div>
@@ -64,8 +64,8 @@ export function GalerieDefilante() {
 
       <Dialog open={ouverte !== null} onOpenChange={(o) => !o && setOuverte(null)}>
         <DialogContent className="max-w-4xl p-2 sm:p-4">
-          <DialogTitle className="px-2 text-base">
-            {ouverte?.legende || "Événement M'ANDAL"}
+          <DialogTitle className={ouverte?.legende ? "px-2 text-base" : "sr-only"}>
+            {ouverte?.legende || "Photo d'un événement M'ANDAL"}
           </DialogTitle>
           {ouverte ? (
             <img

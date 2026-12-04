@@ -80,9 +80,9 @@ function StudentApplicationPage() {
   };
 
   return (
-    <div className="bg-white text-foreground">
+    <div className="bg-card text-foreground">
       <main className="mx-auto max-w-3xl px-6 py-16">
-        <span className="font-mono text-xs uppercase tracking-[0.3em] text-primary">
+        <span className="font-mono text-xs uppercase tracking-[0.3em] text-lien">
           Programme de parrainage
         </span>
         <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tighter">
