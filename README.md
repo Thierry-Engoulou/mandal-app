@@ -19,21 +19,25 @@ npm ci --legacy-peer-deps
 npm run dev
 ```
 
-Le fichier `.env` contient l'URL et la clé **publique** Supabase. Les server
-functions ont en plus besoin, côté serveur uniquement, de
-`SUPABASE_SERVICE_ROLE_KEY` (et `LOVABLE_API_KEY` pour le conseiller IA) :
-ne jamais commiter ces clés.
+Le fichier `.env` contient l'URL et la clé **publique** Supabase (modèle :
+`.env.example`). Les fonctions serveur ont en plus besoin, côté serveur
+uniquement, de `SUPABASE_SERVICE_ROLE_KEY` et `GEMINI_API_KEY` (Mandal IA) :
+ne jamais commiter ces clés. Sans `GEMINI_API_KEY`, le site fonctionne mais
+les outils d'IA renvoient une erreur explicite.
+
+Le site local s'ouvre sur http://localhost:3000 (ou le port indiqué par Vite).
 
 ## Vérifications
 
 ```bash
 npm run typecheck   # TypeScript
 npm run lint        # ESLint + Prettier
+npm test            # tests unitaires (Vitest)
 npm run build       # build de production
 npm run format      # formatage automatique
 ```
 
-Ces trois vérifications tournent aussi en CI (GitHub Actions) à chaque pull
+Ces vérifications tournent aussi en CI (GitHub Actions) à chaque pull
 request.
 
 ## Structure
@@ -57,3 +61,16 @@ request.
 - Le client `supabaseAdmin` (service role, contourne la RLS) ne doit être
   utilisé que dans des server functions qui vérifient d'abord les droits
   de l'appelant.
+
+## Documentation
+
+| Document                    | Contenu                                                         |
+| --------------------------- | --------------------------------------------------------------- |
+| `docs/AUDIT.md`             | État des lieux : fonctionnalités, sécurité, limites             |
+| `docs/ARCHITECTURE.md`      | Organisation, navigation, plan par étapes, décisions en attente |
+| `docs/ROLES.md`             | Rôles et ce que chacun peut faire                               |
+| `docs/MIGRATIONS.md`        | Modifier la base : sauvegarde, exécution, annulation            |
+| `docs/DEPLOIEMENT.md`       | Mise en ligne (Vercel), application Android                     |
+| `docs/SECURITE.md`          | Mesures en place, limites connues, que faire en cas d'incident  |
+| `docs/SERVICES-EXTERNES.md` | Services à configurer                                           |
+| `docs/TESTS.md`             | Tests et résultats                                              |
