@@ -30,3 +30,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Tests de parcours (Playwright)
+test-results/
+playwright-report/

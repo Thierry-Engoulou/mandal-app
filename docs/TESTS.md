@@ -29,16 +29,29 @@ production. Résultats pour `20261204090000_anti_spam_classement.sql` (4 décemb
 - Le script d'annulation (`supabase/rollbacks/20261204090000_down.sql`) défait la
   migration, qui peut ensuite être réappliquée.
 
+## Tests de parcours (navigateur)
+
+Ils parcourent le site public comme un visiteur, sur ordinateur (1280 px) et sur
+téléphone (Pixel 7), sans rien écrire dans la base. Ils vérifient :
+
+- l'accueil et le passage vers l'inscription ;
+- les menus déroulants (ordinateur) et le menu repliable (téléphone) ;
+- les redirections des anciennes adresses ;
+- le fil d'Ariane, la recherche de l'en-tête, la page 404 ;
+- l'absence de référence technique sur les images et la présence d'un texte
+  alternatif sur chaque image ;
+- le lien « Aller au contenu » au clavier ;
+- le plan du site et `robots.txt`.
+
+Résultat au 4 décembre 2026 : 16 tests réussis, 4 ignorés volontairement (propres à
+l'ordinateur ou au téléphone).
+
+Limite constatée : tant que la page n'a pas fini de se charger, le bouton du menu
+sur téléphone ne réagit pas (sur une connexion très lente, il faut attendre
+quelques secondes).
+
 ## À ajouter
 
-- Tests de parcours dans un navigateur (Playwright) : inscription, connexion, espace
-  élève, administration, sur un projet Supabase de test (pour ne pas toucher aux
-  données réelles).
-- Passage de zod 3 à zod 4 (alerte de sécurité), à faire avec ces tests en place.
-
-Résultats pour `20261205090000_concours_bourses.sql` (4 décembre 2026) :
-
-- Les 13 bourses déjà affichées sur le site sont reprises, sans date de vérification.
-- Un lien officiel qui ne commence pas par https:// est refusé.
-- Un visiteur lit les fiches publiées mais ne peut pas en ajouter.
-- Réappliquer la migration ne crée pas de doublon ; le script d'annulation fonctionne.
+- Tests des parcours connectés (élève, enseignant, administrateur) sur un projet
+  Supabase de test, pour ne pas toucher aux données réelles.
+- Passage de zod 3 à zod 4 (alerte de sécurité).
