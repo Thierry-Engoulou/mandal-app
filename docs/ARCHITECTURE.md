@@ -24,36 +24,39 @@ docs/                 audit, architecture, services externes, procédures
 
 ## Navigation cible et correspondance des adresses
 
-| Rubrique cible          | Adresse                                                                               | Existant                         |
-| ----------------------- | ------------------------------------------------------------------------------------- | -------------------------------- |
-| Accueil                 | `/`                                                                                   | oui                              |
-| Académie Éducation      | `/education`, `/education/<rubrique>`, `/education/classe/<classe>`                   | oui                              |
-| Académie Citoyenneté    | `/citoyennete`, `/citoyennete/<rubrique>`                                             | oui                              |
-| Académie Culture        | `/culture`, `/culture/<rubrique>`                                                     | oui                              |
-| Examens & Concours      | `/banque-epreuves`, `/education/examens`, `/education/concours`                       | oui (à regrouper sous un onglet) |
-| Orientation & Bourses   | `/education/superieur`, `/education/bourses` ; espace élève `/etudiant/orientation/*` | partiel                          |
-| Parrainage              | section de l'accueil + `/demande-parrainage`                                          | partiel (page dédiée à créer)    |
-| Partenaires             | pied de page                                                                          | page dédiée à créer              |
-| À propos                | `/a-propos` (« Qui sommes-nous »)                                                     | oui                              |
-| Actualités / Ressources | `/actualites`, `/ressources`                                                          | oui                              |
-| Connexion / Inscription | `/auth`, `/inscription`, `/mot-de-passe-oublie`                                       | oui                              |
-| Mon espace              | `/etudiant`, `/enseignant`, `/etablissement`, `/admin`                                | oui                              |
-| Mandal IA               | `/etudiant/mandal-ia`                                                                 | oui                              |
+| Rubrique cible          | Adresse                                                                                            | Existant                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Accueil                 | `/`                                                                                                | oui                                          |
+| Académie Éducation      | `/education`, `/education/general`, `/education/technique`, `/education/classe/<classe>`           | oui                                          |
+| Académie Citoyenneté    | `/citoyennete`, `/citoyennete/<rubrique>`                                                          | oui                                          |
+| Académie Culture        | `/culture`, `/culture/<rubrique>`                                                                  | oui                                          |
+| Examens & Concours      | `/examens-concours`, `/examens-concours/<rubrique>`, `/banque-epreuves`                            | oui (4 décembre)                             |
+| Orientation & Bourses   | `/orientation-bourses`, `/orientation-bourses/<rubrique>` ; espace élève `/etudiant/orientation/*` | oui (4 décembre)                             |
+| Parrainage              | `/parrainage`, `/demande-parrainage`                                                               | oui (parcours en ligne complet à construire) |
+| Partenaires             | `/partenaires`                                                                                     | oui (4 décembre)                             |
+| Questions fréquentes    | `/faq` (et extrait sur l'accueil)                                                                  | oui (4 décembre)                             |
+| À propos                | `/a-propos` (« Qui sommes-nous »)                                                                  | oui                                          |
+| Actualités / Ressources | `/actualites`, `/ressources`                                                                       | oui                                          |
+| Connexion / Inscription | `/auth`, `/inscription`, `/mot-de-passe-oublie`                                                    | oui                                          |
+| Mon espace              | `/etudiant`, `/enseignant`, `/etablissement`, `/admin`                                             | oui                                          |
+| Mandal IA               | `/etudiant/mandal-ia`                                                                              | oui                                          |
 
 Anciennes adresses déjà redirigées : `/mandal-sup`, `/demande-inscription`,
 `/education?rubrique=…`, `/education?niveau=…`, `/citoyennete?rubrique=…`,
-`/culture?rubrique=…`, `/education/banque`.
+`/culture?rubrique=…`, `/education/banque`, `/education/examens` et `/education/concours`
+(vers `/examens-concours/…`), `/education/superieur` et `/education/bourses` (vers
+`/orientation-bourses/…`).
 
 ## Plan par étapes
 
-| Étape                           | Contenu                                                                                                                                                                                                              | État                  |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| 1. Audit                        | `docs/AUDIT.md`                                                                                                                                                                                                      | fait                  |
-| 2. Architecture                 | ce document                                                                                                                                                                                                          | fait                  |
-| 3. Design et pages publiques    | Système de design (déjà : couleurs du logo, fond blanc, en-tête unique, bannières) ; à faire : onglets « Examens & Concours » et « Parrainage », page Partenaires, FAQ, accessibilité clavier/contraste, mode sombre | en cours              |
-| 4. Modules métier               | Parrainage complet (dossiers, statuts, pièces privées, parrains, rapports) ; concours et bourses en base avec source et date de vérification ; suppression des cours fictifs ; validation éditoriale                 | à faire, par priorité |
-| 5. Sécurité, tests, performance | Anti-spam des formulaires, classement avec consentement, passage à zod 4, tests unitaires (vitest) et de parcours (Playwright), mesures de performance                                                               | à faire               |
-| 6. Documentation et déploiement | Installation locale, déploiement, rôles, services externes, limites connues                                                                                                                                          | commencé (`docs/`)    |
+| Étape                           | Contenu                                                                                                                                                                                                                                                                                                                                                      | État                  |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
+| 1. Audit                        | `docs/AUDIT.md`                                                                                                                                                                                                                                                                                                                                              | fait                  |
+| 2. Architecture                 | ce document                                                                                                                                                                                                                                                                                                                                                  | fait                  |
+| 3. Design et pages publiques    | Fait : couleurs du logo, fond blanc, en-tête unique avec menus déroulants, bannières, onglets « Examens & Concours », « Orientation & Bourses » et « Parrainage », pages Partenaires et FAQ, accueil (recherche, publics, académies, FAQ), lien d'évitement clavier. Reste : audit d'accessibilité complet ; mode sombre écarté (fond blanc demandé partout) | en grande partie fait |
+| 4. Modules métier               | Parrainage complet (dossiers, statuts, pièces privées, parrains, rapports) ; concours et bourses en base avec source et date de vérification ; suppression des cours fictifs ; validation éditoriale                                                                                                                                                         | à faire, par priorité |
+| 5. Sécurité, tests, performance | Anti-spam des formulaires, classement avec consentement, passage à zod 4, tests unitaires (vitest) et de parcours (Playwright), mesures de performance                                                                                                                                                                                                       | à faire               |
+| 6. Documentation et déploiement | Installation locale, déploiement, rôles, services externes, limites connues                                                                                                                                                                                                                                                                                  | commencé (`docs/`)    |
 
 ## Décisions à prendre par l'équipe M'ANDAL
 

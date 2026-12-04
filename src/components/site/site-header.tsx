@@ -39,7 +39,13 @@ function useEspacePersonnel() {
 
 /** Barre de recherche du site : classes, concours, universités, rubriques des volets,
  *  et à défaut la banque d'épreuves. */
-function RechercheSite({ className, onChoix }: { className?: string; onChoix?: () => void }) {
+export function RechercheSite({
+  className,
+  onChoix,
+}: {
+  className?: string;
+  onChoix?: () => void;
+}) {
   const navigate = useNavigate();
   const [requete, setRequete] = useState("");
   const [ouvert, setOuvert] = useState(false);
@@ -126,6 +132,7 @@ function RechercheSite({ className, onChoix }: { className?: string; onChoix?: (
 
 const LIENS_HAUT = [
   { to: "/a-propos", label: "Qui sommes-nous" },
+  { to: "/partenaires", label: "Partenaires" },
   { to: "/actualites", label: "Actualités" },
   { to: "/ressources", label: "Ressources" },
   { to: "/contact", label: "Contact" },
@@ -145,7 +152,7 @@ function LienRubrique({
 }) {
   return (
     <Link
-      to={`${onglet.to as "/education" | "/citoyennete" | "/culture"}/$rubrique`}
+      to={`${onglet.to as "/education" | "/citoyennete" | "/culture" | "/examens-concours" | "/orientation-bourses"}/$rubrique`}
       params={{ rubrique: sous.rubrique }}
       className={className}
       onClick={onClick}
@@ -163,7 +170,7 @@ export function SiteHeader() {
 
   const boutonsCompte = (mobile: boolean) =>
     espace ? (
-      <Button asChild className="rounded-full px-5 font-semibold">
+      <Button asChild className="rounded-full px-4 font-semibold 2xl:px-5">
         {/* L'espace personnel s'ouvre dans un nouvel onglet : le site reste ouvert ici. */}
         <a href={espace} target="_blank" rel="noopener">
           Mon espace
@@ -174,7 +181,7 @@ export function SiteHeader() {
         <Button asChild variant={mobile ? "outline" : "ghost"} className="font-semibold">
           <Link to="/auth">Connexion</Link>
         </Button>
-        <Button asChild className="rounded-full px-5 font-semibold">
+        <Button asChild className="rounded-full px-4 font-semibold 2xl:px-5">
           <Link to="/inscription">Inscription</Link>
         </Button>
       </>
@@ -192,14 +199,14 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white">
-      <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 lg:px-8">
         <Link to="/" aria-label="Accueil M'ANDAL" className="shrink-0 py-3">
-          <MandalLogo className="lg:[&_img]:h-14" />
+          <MandalLogo className="2xl:[&_img]:h-14" />
         </Link>
 
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Ligne du haut : réseaux sociaux, parrainage, recherche */}
-          <div className="hidden items-center justify-end gap-4 border-b border-border/60 py-2 lg:flex">
+          <div className="hidden items-center justify-end gap-4 border-b border-border/60 py-2 xl:flex">
             <nav aria-label="Liens utiles" className="flex items-center gap-4">
               {LIENS_HAUT.map((l) => (
                 <Link
@@ -218,13 +225,13 @@ export function SiteHeader() {
           </div>
 
           {/* Ligne principale : onglets et compte */}
-          <div className="flex h-16 items-center gap-2 lg:h-14">
-            <nav className="hidden items-stretch lg:flex" aria-label="Navigation principale">
+          <div className="flex h-16 items-center gap-2 xl:h-14">
+            <nav className="hidden items-stretch xl:flex" aria-label="Navigation principale">
               {ONGLETS_SITE.map((onglet) => (
                 <div key={onglet.to} className="group relative flex">
                   <Link
                     to={onglet.to}
-                    className="flex items-center gap-1 px-4 text-[15px] font-semibold text-foreground/80 transition-colors hover:text-primary group-hover:text-primary"
+                    className="flex items-center gap-0.5 whitespace-nowrap px-2 text-sm font-semibold 2xl:px-3 2xl:text-[15px] text-foreground/80 transition-colors hover:text-primary group-hover:text-primary"
                     activeProps={{ className: "text-primary" }}
                     activeOptions={{ exact: onglet.to === "/", includeSearch: false }}
                   >
@@ -257,7 +264,7 @@ export function SiteHeader() {
             </nav>
 
             <div className="ml-auto flex items-center gap-2">
-              <RechercheSite className="hidden w-48 md:block lg:hidden" />
+              <RechercheSite className="hidden w-48 md:block xl:hidden" />
               <div className="hidden items-center gap-2 sm:flex">{boutonsCompte(false)}</div>
 
               <Sheet open={menuOuvert} onOpenChange={setMenuOuvert}>
@@ -265,7 +272,7 @@ export function SiteHeader() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="lg:hidden"
+                    className="xl:hidden"
                     aria-label="Ouvrir le menu"
                   >
                     <Menu />

@@ -11,8 +11,15 @@ export const Route = createFileRoute("/_site")({
 function SiteLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-foreground">
+      {/* Lien d'évitement : au clavier, aller directement au contenu de la page. */}
+      <a
+        href="#contenu"
+        className="sr-only z-[60] rounded-lg bg-primary px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Aller au contenu
+      </a>
       <SiteHeader />
-      <div className="flex-1">
+      <div id="contenu" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </div>
       <SiteFooter />

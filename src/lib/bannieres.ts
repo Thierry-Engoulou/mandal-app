@@ -16,7 +16,8 @@ export type CleBanniere =
   | "ressources"
   | "contact"
   | "apropos"
-  | "banque";
+  | "banque"
+  | "orientation";
 
 const commons = (fichier: string) => `https://commons.wikimedia.org/wiki/File:${fichier}`;
 
@@ -59,6 +60,16 @@ export const BANNIERES: Partial<Record<CleBanniere, Banniere>> = {
       auteur: "Geugeor",
       licence: "CC BY-SA 4.0",
       source: commons("Ecoles_Publiques_Joss_Fr_et_An_01.jpg"),
+    },
+  },
+  orientation: {
+    src: "/images/bannieres/qui-sommes-nous.webp",
+    alt: "Élève de l'école publique de Simbock, à Yaoundé, sur une tablette",
+    cadrage: "center 40%",
+    credit: {
+      auteur: "Georges Upar Ebongue",
+      licence: "CC BY-SA 4.0",
+      source: commons("WC_Cameroun_2019_Elève_de_l'école_publique_de_Simbock.jpg"),
     },
   },
   apropos: {

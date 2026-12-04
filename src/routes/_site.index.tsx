@@ -7,6 +7,9 @@ import { MandalSponsorshipSection } from "@/components/mandal-sponsorship-sectio
 import { GalerieDefilante } from "@/components/galerie-defilante";
 import { listOlympiads } from "@/lib/site-content.functions";
 import { chargerArticles } from "@/lib/contenus-site";
+import { RechercheSite } from "@/components/site/site-header";
+import { ListeFaq } from "@/components/site/faq";
+import { FAQ } from "@/lib/faq";
 import { CarteArticle } from "./_site.actualites.index";
 
 const olympiadsQuery = queryOptions({ queryKey: ["olympiads"], queryFn: () => listOlympiads() });
@@ -38,19 +41,23 @@ function Hero() {
           Apprendre avec sourire et rigueur.
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground/85 sm:text-xl">
-          Démocratiser le soutien scolaire et la réussite aux examens et grands concours nationaux
-          face aux défis socio-économiques actuels.
+          La plateforme éducative gratuite des élèves du Cameroun : cours, épreuves corrigées,
+          préparation aux examens et aux concours, orientation, citoyenneté et culture.
         </p>
-        <div className="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3 [animation-delay:120ms]">
-          {VOLETS.map((v) => (
-            <Link
-              key={v.to}
-              to={v.to}
-              className="rounded-full border-2 border-primary bg-white px-6 py-3 text-base font-bold text-primary transition-colors hover:bg-primary hover:text-white"
-            >
-              {v.titre}
-            </Link>
-          ))}
+        <RechercheSite className="mt-8 w-full max-w-xl text-left" />
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/inscription"
+            className="rounded-full bg-primary px-6 py-3 text-base font-bold text-white transition-colors hover:bg-navy"
+          >
+            Créer mon compte gratuit
+          </Link>
+          <Link
+            to="/banque-epreuves"
+            className="rounded-full border-2 border-primary bg-white px-6 py-3 text-base font-bold text-primary transition-colors hover:bg-primary hover:text-white"
+          >
+            Voir les épreuves
+          </Link>
         </div>
       </div>
     </section>
@@ -60,20 +67,96 @@ function Hero() {
 const VOLETS = [
   {
     to: "/education",
-    titre: "Éducation",
-    desc: "Enseignement général et technique, du BEPC au Baccalauréat, préparation aux concours, études supérieures et bourses.",
+    titre: "Académie Éducation",
+    desc: "Enseignement général et technique : classes, filières, matières et chapitres, du premier cycle à la Terminale.",
   },
   {
     to: "/citoyennete",
-    titre: "Citoyenneté",
+    titre: "Académie Citoyenneté",
     desc: "La Constitution, les droits et les devoirs, la lutte contre la corruption et le vivre-ensemble.",
   },
   {
     to: "/culture",
-    titre: "Culture",
+    titre: "Académie Culture",
     desc: "Histoire de l'Afrique, traditions orales, arts et grandes figures du Cameroun et du continent.",
   },
 ] as const;
+
+const AUTRES_ESPACES = [
+  {
+    to: "/examens-concours",
+    titre: "Examens & Concours",
+    desc: "Anciens sujets et corrigés, concours des grandes écoles, préparation et entraînement.",
+  },
+  {
+    to: "/orientation-bourses",
+    titre: "Orientation & Bourses",
+    desc: "Universités et grandes écoles, concours nationaux, bourses d'études et fiches métiers.",
+  },
+] as const;
+
+const PUBLICS = [
+  {
+    titre: "Élèves et étudiants",
+    texte:
+      "Réviser les cours de sa classe, s'entraîner sur les épreuves officielles, préparer un concours, choisir son orientation.",
+  },
+  {
+    titre: "Enseignants",
+    texte:
+      "Publier des cours et des épreuves, suivre ses classes et ses élèves, après validation du compte par l'équipe.",
+  },
+  {
+    titre: "Établissements",
+    texte:
+      "Suivre les classes, valider les enseignants et recommander des élèves méritants au parrainage.",
+  },
+  {
+    titre: "Parrains et partenaires",
+    texte:
+      "Financer l'accès d'élèves brillants en difficulté, soutenir le programme ou contribuer aux contenus.",
+  },
+] as const;
+
+function PublicsSection() {
+  return (
+    <section className="border-t border-border bg-white py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <h2 className="text-center font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+          Pour qui ?
+        </h2>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PUBLICS.map((p) => (
+            <div key={p.titre} className="rounded-2xl border border-border bg-white p-6">
+              <h3 className="font-display text-lg font-bold text-navy">{p.titre}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.texte}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FaqSection() {
+  return (
+    <section className="border-t border-border bg-white py-16 sm:py-20">
+      <div className="mx-auto max-w-3xl px-5">
+        <h2 className="text-center font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+          Questions fréquentes
+        </h2>
+        <div className="mt-8">
+          <ListeFaq questions={FAQ.slice(0, 5)} />
+        </div>
+        <p className="mt-6 text-center">
+          <Link to="/faq" className="font-semibold text-primary hover:underline">
+            Toutes les questions
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
 
 function VoletsSection() {
   return (
@@ -81,11 +164,11 @@ function VoletsSection() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-            Apprendre, comprendre ses droits, connaître son histoire
+            Trois académies pour apprendre, comprendre et grandir
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Trois volets complémentaires pour accompagner chaque apprenant, en classe comme en
-            dehors.
+            Éducation, citoyenneté et culture, plus deux espaces pour réussir ses examens et
+            préparer la suite.
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -136,6 +219,20 @@ function ActualitesAccueil() {
             <CarteArticle key={a.id} article={a} />
           ))}
         </div>
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {AUTRES_ESPACES.map((v) => (
+            <Link
+              key={v.to}
+              to={v.to}
+              className="group rounded-2xl border border-border bg-secondary/50 p-6 transition hover:border-primary"
+            >
+              <h3 className="font-display text-xl font-bold text-navy group-hover:text-primary">
+                {v.titre}
+              </h3>
+              <p className="mt-2 text-sm text-muted-foreground">{v.desc}</p>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -145,8 +242,10 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <PublicsSection />
       <VoletsSection />
       <MandalSponsorshipSection />
+      <FaqSection />
       <ActualitesAccueil />
       <GalerieDefilante />
     </>

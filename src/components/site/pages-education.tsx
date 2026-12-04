@@ -17,6 +17,7 @@ import {
   ANNEES_SUJETS,
   CONCOURS,
   ENSEIGNEMENT_GENERAL,
+  PREPARATIONS_CONCOURS,
   EXAMENS_GENERAL,
   EXAMENS_TECHNIQUE,
   TECHNIQUE_COMMERCIAL,
@@ -38,7 +39,42 @@ function useConnecte() {
 }
 
 // --------------------------------------------------------------- Sommaire
-export function SommaireEducation({ ouverte }: { ouverte?: string | undefined }) {
+export type GroupeAcademie = "education" | "examens" | "orientation";
+
+const GROUPES: Record<
+  GroupeAcademie,
+  { titre: string; sousTitre: string; rubriques: string[]; chemin: string }
+> = {
+  education: {
+    titre: "Académie Éducation",
+    sousTitre:
+      "Enseignement général et technique : choisis ta classe ou ta filière pour voir ses matières et ses chapitres.",
+    rubriques: ["general", "technique"],
+    chemin: "/education",
+  },
+  examens: {
+    titre: "Examens & Concours",
+    sousTitre:
+      "Anciens sujets et corrigés, concours des grandes écoles, préparation et entraînement en conditions d'examen.",
+    rubriques: ["examens", "concours", "preparation", "entrainement"],
+    chemin: "/examens-concours",
+  },
+  orientation: {
+    titre: "Orientation & Bourses",
+    sousTitre:
+      "Universités et grandes écoles du Cameroun, concours nationaux, bourses d'études et fiches métiers.",
+    rubriques: ["superieur", "concours-nationaux", "bourses", "orientation"],
+    chemin: "/orientation-bourses",
+  },
+};
+
+export function SommaireAcademie({
+  groupe,
+  ouverte,
+}: {
+  groupe: GroupeAcademie;
+  ouverte?: string | undefined;
+}) {
   const navigate = useNavigate();
   const ouvrirParcours = (id: string) => {
     void navigate({ to: "/education/classe/$classe", params: { classe: id } });
@@ -125,7 +161,7 @@ export function SommaireEducation({ ouverte }: { ouverte?: string | undefined })
     },
     {
       id: "superieur",
-      titre: "Supérieur : M'Andal'Sup",
+      titre: "Universités et grandes écoles (M'Andal'Sup)",
       resume: "Universités d'État par région, leurs grandes écoles et les concours nationaux.",
       contenu: (
         <RubriquesDepliantes
@@ -137,22 +173,65 @@ export function SommaireEducation({ ouverte }: { ouverte?: string | undefined })
               resume: u.region,
               contenu: <DetailUniversite universite={u} />,
             })),
-            {
-              id: "concours-nationaux",
-              titre: "Concours nationaux et interministériels",
-              contenu: (
-                <ul className="space-y-3">
-                  {CONCOURS_NATIONAUX.map((c) => (
-                    <li key={c.tutelle}>
-                      <p className="font-semibold text-foreground">{c.tutelle}</p>
-                      <p className="text-muted-foreground">{c.contenu}</p>
-                    </li>
-                  ))}
-                </ul>
-              ),
-            },
           ]}
         />
+      ),
+    },
+    {
+      id: "concours-nationaux",
+      titre: "Concours nationaux et interministériels",
+      resume:
+        "Concours d'entrée dans les écoles de la fonction publique, par ministère de tutelle.",
+      contenu: (
+        <ul className="space-y-3">
+          {CONCOURS_NATIONAUX.map((c) => (
+            <li key={c.tutelle}>
+              <p className="font-semibold text-foreground">{c.tutelle}</p>
+              <p className="text-muted-foreground">{c.contenu}</p>
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    {
+      id: "preparation",
+      titre: "Préparation aux concours",
+      resume: "Programmes détaillés pour préparer les concours de l'ENSPD et des IUT.",
+      contenu: <GrilleParcours parcours={PREPARATIONS_CONCOURS} onOuvrir={ouvrirParcours} />,
+    },
+    {
+      id: "entrainement",
+      titre: "S'entraîner en conditions d'examen",
+      resume: "Épreuves blanches et correction de copie avec Mandal IA, dans ton espace.",
+      contenu: (
+        <div className="space-y-3 text-muted-foreground">
+          <p>
+            Avec un compte gratuit, tu peux composer des épreuves blanches rédigées sur le modèle
+            des vraies épreuves, puis photographier ta copie pour la faire corriger. Ces outils
+            utilisent Mandal IA (service Gemini de Google), réservé aux 18 ans et plus ; les plus
+            jeunes peuvent s'entraîner avec la banque d'épreuves et leurs corrigés.
+          </p>
+          <Button asChild className="rounded-xl font-semibold">
+            <Link to="/inscription">Créer mon compte gratuit</Link>
+          </Button>
+        </div>
+      ),
+    },
+    {
+      id: "orientation",
+      titre: "Fiches métiers et filières",
+      resume: "Trouver sa voie après le BEPC, le Probatoire ou le Baccalauréat.",
+      contenu: (
+        <div className="space-y-3 text-muted-foreground">
+          <p>
+            Dans ton espace, les fiches d'orientation présentent les séries du secondaire, les
+            filières de l'université et des grandes écoles, les BTS et HND et les métiers auxquels
+            ils mènent. Un conseiller IA peut aussi t'aider à faire le point.
+          </p>
+          <Button asChild className="rounded-xl font-semibold">
+            <Link to="/inscription">Créer mon compte gratuit</Link>
+          </Button>
+        </div>
       ),
     },
     {
@@ -191,16 +270,23 @@ export function SommaireEducation({ ouverte }: { ouverte?: string | undefined })
     },
   ];
 
+  const g = GROUPES[groupe];
+  const visibles = g.rubriques.flatMap((id) => rubriques.filter((r) => r.id === id));
+
   return (
     <>
       <PageBanniere
-        banniere={BANNIERES.education}
-        titre="Éducation"
-        sousTitre="Le parcours de l'élève, du premier cycle aux grands concours et aux études supérieures."
-        fil={[{ label: "Éducation" }]}
+        banniere={
+          BANNIERES[
+            groupe === "orientation" ? "orientation" : groupe === "examens" ? "banque" : "education"
+          ]
+        }
+        titre={g.titre}
+        sousTitre={g.sousTitre}
+        fil={[{ label: g.titre }]}
       />
       <main className="mx-auto max-w-5xl px-5 py-10 lg:px-8 lg:py-14">
-        <RubriquesDepliantes rubriques={rubriques} ouverte={ouverte} />
+        <RubriquesDepliantes rubriques={visibles} ouverte={ouverte} />
       </main>
     </>
   );
@@ -403,7 +489,7 @@ export function PageParcours({ parcours: p }: { parcours: Parcours }) {
         ? "Enseignement technique"
         : "Enseignement général";
   const rubriqueParcours =
-    p.type === "concours" ? "concours" : p.type === "technique" ? "technique" : "general";
+    p.type === "concours" ? "preparation" : p.type === "technique" ? "technique" : "general";
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-10 lg:px-8 lg:py-14">
@@ -417,8 +503,12 @@ export function PageParcours({ parcours: p }: { parcours: Parcours }) {
 
       <FilAriane
         etapes={[
-          { label: "Éducation", to: "/education" },
-          { label: categorie, to: `/education/${rubriqueParcours}` },
+          rubriqueParcours === "preparation"
+            ? { label: "Examens & Concours", to: "/examens-concours" }
+            : { label: "Académie Éducation", to: "/education" },
+          rubriqueParcours === "preparation"
+            ? { label: "Préparation aux concours", to: "/examens-concours/preparation" }
+            : { label: categorie, to: `/education/${rubriqueParcours}` },
           { label: p.nom },
         ]}
       />
