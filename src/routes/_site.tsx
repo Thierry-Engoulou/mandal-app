@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_site")({
 
 function SiteLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-foreground">
+    <div className="flex min-h-screen flex-col bg-card text-foreground">
       {/* Lien d'évitement : au clavier, aller directement au contenu de la page. */}
       <a
         href="#contenu"

@@ -53,9 +53,9 @@ export function JeuCases({
               ? "border-primary bg-primary/10 text-foreground"
               : "border-border bg-background text-muted-foreground"
             : c.bonne
-              ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-700"
+              ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
               : actif
-                ? "border-rose-500/50 bg-rose-500/10 text-rose-700"
+                ? "border-rose-500/50 bg-rose-500/10 text-rose-300"
                 : "border-border bg-background text-muted-foreground";
           return (
             <button
@@ -566,8 +566,8 @@ export function JeuFiche({
                   const cls = !choisi
                     ? "border-border bg-background text-muted-foreground hover:bg-secondary/60"
                     : juste
-                      ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-700"
-                      : "border-rose-500/50 bg-rose-500/10 text-rose-700";
+                      ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
+                      : "border-rose-500/50 bg-rose-500/10 text-rose-300";
                   return (
                     <button
                       key={o}
@@ -581,7 +581,7 @@ export function JeuFiche({
                 })}
               </div>
               {v !== undefined && !juste ? (
-                <p className="text-[11px] text-rose-600">
+                <p className="text-[11px] text-rose-400">
                   Non : la bonne réponse est « {c.bonne} ». {c.pourquoi}
                 </p>
               ) : null}

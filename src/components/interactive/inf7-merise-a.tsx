@@ -127,8 +127,8 @@ export function DecomposerSysteme() {
                   const cls = !actif
                     ? "border-border bg-background text-muted-foreground hover:bg-secondary/60"
                     : juste
-                      ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-700"
-                      : "border-rose-500/50 bg-rose-500/10 text-rose-700";
+                      ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
+                      : "border-rose-500/50 bg-rose-500/10 text-rose-300";
                   return (
                     <button
                       key={c.value}
@@ -182,11 +182,11 @@ export function DecomposerSysteme() {
       {compare ? (
         <div className="grid gap-2 sm:grid-cols-2">
           <div className="rounded-lg border-2 border-emerald-500/50 bg-emerald-500/5 p-2.5">
-            <p className="text-xs font-semibold text-emerald-700">La décomposition qui tient</p>
+            <p className="text-xs font-semibold text-emerald-300">La décomposition qui tient</p>
             <p className="mt-1 text-[11px] text-muted-foreground">{o.bon}</p>
           </div>
           <div className="rounded-lg border-2 border-rose-500/50 bg-rose-500/5 p-2.5">
-            <p className="text-xs font-semibold text-rose-700">La décomposition bancale</p>
+            <p className="text-xs font-semibold text-rose-300">La décomposition bancale</p>
             <p className="mt-1 text-[11px] text-muted-foreground">{o.bancal}</p>
           </div>
         </div>
@@ -652,7 +652,7 @@ export function EntitePropriete() {
         onChange={setNom}
       />
       {nom !== null && !nomOk ? (
-        <p className="text-[11px] text-rose-600">
+        <p className="text-[11px] text-rose-400">
           Par convention, une entité se nomme au <strong>singulier</strong>, en{" "}
           <strong>majuscules</strong>, sans article et sans abréviation obscure : {s.nomBon}.
         </p>
@@ -668,9 +668,9 @@ export function EntitePropriete() {
                 ? "border-primary bg-primary/10 text-foreground"
                 : "border-border bg-background text-muted-foreground"
               : p.bonne
-                ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-700"
+                ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
                 : actif
-                  ? "border-rose-500/50 bg-rose-500/10 text-rose-700"
+                  ? "border-rose-500/50 bg-rose-500/10 text-rose-300"
                   : "border-border bg-background text-muted-foreground";
             return (
               <button
@@ -758,7 +758,7 @@ export function EntitePropriete() {
           {mauvaises.length > 0 ? (
             <div className="space-y-1 rounded-lg border border-rose-500/40 bg-rose-500/5 p-2.5">
               {mauvaises.map((mm) => (
-                <p key={mm} className="text-[11px] text-rose-700">
+                <p key={mm} className="text-[11px] text-rose-300">
                   <span className="font-semibold">{mm}, </span>
                   {s.props.find((p) => p.p === mm)?.note ?? ""}
                 </p>

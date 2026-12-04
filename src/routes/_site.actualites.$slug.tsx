@@ -31,7 +31,7 @@ function ArticlePage() {
         <p className="text-muted-foreground">Cet article n'existe pas ou n'est plus publié.</p>
         <Link
           to="/actualites"
-          className="mt-4 inline-block font-semibold text-primary hover:underline"
+          className="mt-4 inline-block font-semibold text-lien hover:underline"
         >
           Toutes les actualités
         </Link>
@@ -42,14 +42,14 @@ function ArticlePage() {
     <main className="mx-auto max-w-3xl px-5 py-10 lg:py-14">
       <title>{`${a.titre}, M'ANDAL`}</title>
       <FilAriane etapes={[{ label: "Actualités", to: "/actualites" }, { label: a.titre }]} />
-      <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-primary">
+      <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-lien">
         {CATEGORIES_ARTICLES[a.categorie as keyof typeof CATEGORIES_ARTICLES] ?? a.categorie}
         <span className="font-normal normal-case tracking-normal text-muted-foreground">
           {" "}
           · {dateArticle(a)}
         </span>
       </p>
-      <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+      <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-titre sm:text-4xl">
         {a.titre}
       </h1>
       {a.resume ? <p className="mt-3 text-lg text-foreground/80">{a.resume}</p> : null}
@@ -66,7 +66,7 @@ function ArticlePage() {
       </div>
       <Link
         to="/actualites"
-        className="mt-10 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+        className="mt-10 inline-flex items-center gap-1.5 text-sm font-semibold text-lien hover:underline"
       >
         <ArrowLeft className="size-4" /> Toutes les actualités
       </Link>

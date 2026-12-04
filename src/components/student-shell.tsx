@@ -90,7 +90,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
     cn(
       "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
       active
-        ? "bg-primary/10 text-primary"
+        ? "bg-primary/10 text-lien"
         : "text-muted-foreground hover:bg-secondary hover:text-foreground",
     );
 
@@ -147,7 +147,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
             </nav>
             <div className="border-t border-border p-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-lien">
                   {initialsOf(name)}
                 </div>
                 <div className="min-w-0">
@@ -212,7 +212,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
 
         <div className="border-t border-border p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-lien">
               {initialsOf(name)}
             </div>
             <div className="min-w-0">

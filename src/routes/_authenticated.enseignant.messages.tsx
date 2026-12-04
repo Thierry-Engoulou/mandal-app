@@ -140,8 +140,8 @@ function Disponibilite({ myId }: { myId: string }) {
       className={cn(
         "flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition",
         disponible
-          ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-          : "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+          ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 dark:text-emerald-400"
+          : "border-amber-500/40 bg-amber-500/10 text-amber-300 dark:text-amber-400",
       )}
     >
       <span

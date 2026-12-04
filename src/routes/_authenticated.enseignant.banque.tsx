@@ -23,7 +23,7 @@ function TeacherBanquePage() {
   return (
     <div className="space-y-6">
       <header className="rounded-2xl bg-card p-6 shadow-sm">
-        <Library className="mb-2 size-6 text-primary" />
+        <Library className="mb-2 size-6 text-lien" />
         <h1 className="font-display text-2xl font-bold tracking-tight">Banque d'épreuves</h1>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
           Partage tes épreuves (devoirs, séquences, examens blancs, sujets officiels) avec tous les

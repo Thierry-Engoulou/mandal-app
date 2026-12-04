@@ -18,7 +18,7 @@ export function PageBanniere({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-white">
+    <section className="relative overflow-hidden border-b border-border bg-card">
       {banniere ? (
         <>
           <img
@@ -29,12 +29,12 @@ export function PageBanniere({
             loading="eager"
           />
           {/* Voile clair à gauche : la photo reste visible, le texte lisible. */}
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/10" />
         </>
       ) : null}
       <div className="relative mx-auto flex min-h-56 max-w-7xl flex-col justify-center px-5 py-10 sm:min-h-72 lg:px-8">
         <FilAriane etapes={fil} />
-        <h1 className="mt-4 max-w-2xl font-display text-3xl font-bold tracking-tight text-navy sm:text-5xl">
+        <h1 className="mt-4 max-w-2xl font-display text-3xl font-bold tracking-tight text-titre sm:text-5xl">
           {titre}
         </h1>
         {sousTitre ? (

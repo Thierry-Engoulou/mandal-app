@@ -96,7 +96,7 @@ function StudentDashboardPage() {
       label: "Examens passés",
       value: String(stats?.resultats.length ?? 0),
       icon: BookOpen,
-      tone: "text-primary bg-primary/10",
+      tone: "text-lien bg-primary/10",
     },
     {
       label: "Badges obtenus",
@@ -152,7 +152,7 @@ function StudentDashboardPage() {
             </p>
           </div>
         </div>
-        <span className="flex items-center gap-1 text-sm font-semibold text-primary">
+        <span className="flex items-center gap-1 text-sm font-semibold text-lien">
           Voir les épreuves{" "}
           <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
         </span>
@@ -172,7 +172,7 @@ function StudentDashboardPage() {
               {...(v.externe ? { target: "_blank", rel: "noopener" } : {})}
               className="group rounded-xl border border-border p-4 transition hover:border-primary"
             >
-              <h3 className="font-display text-sm font-bold text-foreground group-hover:text-primary">
+              <h3 className="font-display text-sm font-bold text-foreground group-hover:text-lien">
                 {v.titre}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{v.texte}</p>
@@ -187,7 +187,7 @@ function StudentDashboardPage() {
           </p>
           <Link
             to="/etudiant/aide"
-            className="shrink-0 text-sm font-semibold text-primary hover:underline"
+            className="shrink-0 text-sm font-semibold text-lien hover:underline"
           >
             En savoir plus
           </Link>
@@ -198,7 +198,7 @@ function StudentDashboardPage() {
         <div className="rounded-2xl bg-card p-6 shadow-sm lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-lg font-bold text-foreground">Examens disponibles</h2>
-            <Link to="/etudiant/examens" className="text-sm font-medium text-primary">
+            <Link to="/etudiant/examens" className="text-sm font-medium text-lien">
               Tout voir
             </Link>
           </div>
@@ -249,9 +249,7 @@ function StudentDashboardPage() {
                     <span className="truncate text-sm text-foreground">
                       {(r as { examens?: { titre?: string } }).examens?.titre ?? "Examen"}
                     </span>
-                    <span className="text-sm font-semibold text-primary">
-                      {Number(r.score)} / 20
-                    </span>
+                    <span className="text-sm font-semibold text-lien">{Number(r.score)} / 20</span>
                   </li>
                 ))}
               </ul>
@@ -265,13 +263,13 @@ function StudentDashboardPage() {
           <div className="rounded-2xl bg-navy p-6 text-primary-foreground shadow-sm">
             <h2 className="font-display text-lg font-bold">Votre progression</h2>
             <p className="mt-1 text-sm opacity-90">{profile?.niveau ?? "Niveau 1"}</p>
-            <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-white/25">
-              <div className="h-full rounded-full bg-white" style={{ width: `${progression}%` }} />
+            <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-card/25">
+              <div className="h-full rounded-full bg-card" style={{ width: `${progression}%` }} />
             </div>
             <p className="mt-2 text-xs opacity-90">{progression} % vers le palier suivant</p>
             <Link
               to="/etudiant/orientation/conseiller"
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white/20 px-4 py-2 text-sm font-semibold"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-card/20 px-4 py-2 text-sm font-semibold"
             >
               Parler au conseiller IA
               <ArrowRight className="h-4 w-4" />
@@ -280,7 +278,7 @@ function StudentDashboardPage() {
 
           <div className="rounded-2xl bg-card p-5 shadow-sm">
             <div className="mb-3 flex items-center gap-2">
-              <Bell className="h-4 w-4 text-primary" />
+              <Bell className="h-4 w-4 text-lien" />
               <h2 className="font-display text-sm font-bold text-foreground">Notifications</h2>
             </div>
             {stats?.notifs.length ? (

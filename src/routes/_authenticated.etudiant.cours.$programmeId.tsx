@@ -61,7 +61,7 @@ function ConceptContent({ concept }: { concept: ProgrammeConcept }) {
   if (concept.type_contenu === "figure") {
     const src = svgDataUrl(concept.contenu_texte);
     return src ? (
-      <figure className="overflow-hidden rounded-xl border border-border bg-white p-2 shadow-sm">
+      <figure className="overflow-hidden rounded-xl border border-border bg-card p-2 shadow-sm">
         <img src={src} alt={concept.titre} className="mx-auto h-auto w-full max-w-3xl" />
       </figure>
     ) : (
@@ -97,7 +97,7 @@ function ConceptContent({ concept }: { concept: ProgrammeConcept }) {
           href={concept.media_url}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-2 rounded-xl border border-border px-4 py-3 text-sm font-medium text-primary hover:bg-secondary/60"
+          className="flex items-center gap-2 rounded-xl border border-border px-4 py-3 text-sm font-medium text-lien hover:bg-secondary/60"
         >
           Ouvrir la simulation dans un nouvel onglet
         </a>
@@ -128,7 +128,7 @@ function ConceptContent({ concept }: { concept: ProgrammeConcept }) {
         href={concept.media_url}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center gap-2 rounded-xl border border-border px-4 py-3 text-sm font-medium text-primary hover:bg-secondary/60"
+        className="flex items-center gap-2 rounded-xl border border-border px-4 py-3 text-sm font-medium text-lien hover:bg-secondary/60"
       >
         <FileText className="size-4" /> Ouvrir le document PDF
       </a>
@@ -182,7 +182,7 @@ function StudentProgrammePage() {
     return (
       <div className="rounded-2xl bg-card p-10 text-center shadow-sm">
         <p className="text-sm text-muted-foreground">Ce programme n'est pas accessible.</p>
-        <Link to="/etudiant/cours" className="mt-4 inline-block text-sm font-medium text-primary">
+        <Link to="/etudiant/cours" className="mt-4 inline-block text-sm font-medium text-lien">
           Retour à mes cours
         </Link>
       </div>
@@ -273,7 +273,7 @@ function StudentProgrammePage() {
                                 className="flex flex-1 items-center gap-2 text-left"
                               >
                                 {k.type_contenu === "video" ? (
-                                  <PlayCircle className="size-4 shrink-0 text-primary" />
+                                  <PlayCircle className="size-4 shrink-0 text-lien" />
                                 ) : done ? (
                                   <CheckCircle2 className="size-4 shrink-0 text-success" />
                                 ) : (

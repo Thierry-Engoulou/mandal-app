@@ -286,8 +286,8 @@ export function SwitchC() {
                   onClick={() => setBreaks({ ...breaks, [c.v]: !breaks[c.v] })}
                   className={
                     breaks[c.v]
-                      ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-700"
-                      : "rounded-lg border border-rose-500/50 bg-rose-500/10 px-2.5 py-1 font-mono text-[11px] text-rose-700"
+                      ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300"
+                      : "rounded-lg border border-rose-500/50 bg-rose-500/10 px-2.5 py-1 font-mono text-[11px] text-rose-300"
                   }
                 >
                   case {c.v} : break {breaks[c.v] ? "présent" : "retiré"}
@@ -327,7 +327,7 @@ export function SwitchC() {
         <div className="space-y-2">
           <div className="grid gap-2 sm:grid-cols-2">
             <div className="space-y-1 rounded-lg border-2 border-rose-500/40 bg-rose-500/5 p-2.5">
-              <p className="text-xs font-semibold text-rose-700">En switch, impossible</p>
+              <p className="text-xs font-semibold text-rose-300">En switch, impossible</p>
               <pre className="font-mono text-[10px] text-muted-foreground">
                 {`switch (moy)
 {
@@ -342,7 +342,7 @@ export function SwitchC() {
               </p>
             </div>
             <div className="space-y-1 rounded-lg border-2 border-emerald-500/40 bg-emerald-500/5 p-2.5">
-              <p className="text-xs font-semibold text-emerald-700">En else if, correct</p>
+              <p className="text-xs font-semibold text-emerald-300">En else if, correct</p>
               <pre className="font-mono text-[10px] text-muted-foreground">
                 {`if (moy >= 16)
     printf("Tres bien\\n");
@@ -502,7 +502,7 @@ export function BouclesC() {
           <pre className="overflow-x-auto rounded-lg bg-slate-900 p-2.5 font-mono text-[10px] leading-relaxed text-slate-300">
             {t.lda.join("\n")}
           </pre>
-          <p className="font-mono text-[10px] text-emerald-600">sortie : {t.sortieLda}</p>
+          <p className="font-mono text-[10px] text-emerald-400">sortie : {t.sortieLda}</p>
         </div>
         <div className="space-y-1">
           <p className="text-xs font-semibold">Ta traduction en C</p>
@@ -775,7 +775,7 @@ for (i = ${depart} ; i ${strict ? "<" : "<="} ${n} ; i++)
 
       {memoire ? (
         <div className="space-y-1 rounded-lg border border-rose-500/40 bg-rose-500/5 p-2.5">
-          <p className="text-xs font-semibold text-rose-700">La mémoire, octet par octet</p>
+          <p className="text-xs font-semibold text-rose-300">La mémoire, octet par octet</p>
           <div className="flex flex-wrap gap-0.5">
             {[...TAB_C, 4217, 0].map((v, i) => (
               <div
@@ -977,7 +977,7 @@ printf("position %d", i${plusUn ? " + 1" : ""});`}
             }}
             className={
               decalage
-                ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-700"
+                ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-300"
                 : "rounded-lg bg-rose-600 px-2 py-1 text-[11px] font-semibold text-white"
             }
           >
@@ -988,7 +988,7 @@ printf("position %d", i${plusUn ? " + 1" : ""});`}
             onClick={() => setPlusUn((v) => !v)}
             className={
               plusUn
-                ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-700"
+                ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-300"
                 : "rounded-lg bg-rose-600 px-2 py-1 text-[11px] font-semibold text-white"
             }
           >
@@ -1002,7 +1002,7 @@ printf("position %d", i${plusUn ? " + 1" : ""});`}
             }}
             className={
               !unEgal
-                ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-700"
+                ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-300"
                 : "rounded-lg bg-rose-600 px-2 py-1 text-[11px] font-semibold text-white"
             }
           >

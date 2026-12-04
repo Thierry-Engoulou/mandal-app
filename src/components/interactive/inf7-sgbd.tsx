@@ -87,7 +87,7 @@ export function ModelesBd() {
 
       <div className="grid gap-2 sm:grid-cols-2">
         <div className="space-y-1 rounded-lg border-2 border-rose-500/40 bg-rose-500/5 p-2.5">
-          <p className="text-xs font-semibold text-rose-700">À gauche : quatre fichiers séparés</p>
+          <p className="text-xs font-semibold text-rose-300">À gauche : quatre fichiers séparés</p>
           {fichiers.map((f) => (
             <p key={f.nom} className="text-[10px]">
               <span className="font-mono font-semibold">{f.nom}</span>{" "}
@@ -99,7 +99,7 @@ export function ModelesBd() {
           ))}
         </div>
         <div className="space-y-1 rounded-lg border-2 border-emerald-500/40 bg-emerald-500/5 p-2.5">
-          <p className="text-xs font-semibold text-emerald-700">À droite : une base de données</p>
+          <p className="text-xs font-semibold text-emerald-300">À droite : une base de données</p>
           <p className="text-[10px]">
             <span className="font-mono font-semibold">ELEVE.Adresse</span>,{" "}
             <span className="text-muted-foreground">une seule fois, pour tous les services : </span>
@@ -150,22 +150,22 @@ export function ModelesBd() {
         {essaiNote ? (
           <div className="grid gap-2 sm:grid-cols-2">
             <div className="rounded-lg border-2 border-rose-500/40 bg-rose-500/5 p-2.5">
-              <p className="text-xs font-semibold text-rose-700">Dans le fichier tableur</p>
+              <p className="text-xs font-semibold text-rose-300">Dans le fichier tableur</p>
               <p className="mt-1 font-mono text-[11px]">
                 notes.xlsx : {note}
-                <span className="ml-1 text-rose-600">✓ accepté</span>
+                <span className="ml-1 text-rose-400">✓ accepté</span>
               </p>
               <p className="mt-1 text-[10px] text-muted-foreground">
                 Le tableur accepte tout. Rien dans le fichier ne sait qu&apos;une note va de 0 à 20.
               </p>
             </div>
             <div className="rounded-lg border-2 border-emerald-500/40 bg-emerald-500/5 p-2.5">
-              <p className="text-xs font-semibold text-emerald-700">Dans la base de données</p>
+              <p className="text-xs font-semibold text-emerald-300">Dans la base de données</p>
               <p className="mt-1 font-mono text-[11px]">
                 {note >= 0 && note <= 20 ? (
-                  <span className="text-emerald-600">✓ 1 ligne insérée</span>
+                  <span className="text-emerald-400">✓ 1 ligne insérée</span>
                 ) : (
-                  <span className="text-rose-600">
+                  <span className="text-rose-400">
                     ✗ ERREUR 3819, contrainte CHECK (Note BETWEEN 0 AND 20)
                   </span>
                 )}

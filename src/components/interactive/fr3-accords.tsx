@@ -648,8 +648,8 @@ export function TempsIndicatif() {
             const cls = !pris
               ? "border-border bg-background text-muted-foreground hover:bg-secondary/60"
               : bonAux
-                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700"
-                : "border-rose-500/40 bg-rose-500/15 text-rose-700";
+                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                : "border-rose-500/40 bg-rose-500/15 text-rose-300";
             return (
               <button
                 key={a}
@@ -997,8 +997,8 @@ export function ImparfaitPasseSimple() {
                   const cls = !pris
                     ? "border-border bg-background text-muted-foreground hover:bg-secondary/60"
                     : bon
-                      ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700"
-                      : "border-rose-500/40 bg-rose-500/15 text-rose-700";
+                      ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                      : "border-rose-500/40 bg-rose-500/15 text-rose-300";
                   return (
                     <button
                       key={k}

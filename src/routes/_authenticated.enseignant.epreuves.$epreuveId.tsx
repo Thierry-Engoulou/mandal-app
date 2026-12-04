@@ -82,7 +82,7 @@ function TeacherEpreuveCopiesPage() {
         <ArrowLeft className="size-4" /> Mes épreuves
       </Link>
       <header className="rounded-2xl bg-card p-5 shadow-sm">
-        <p className="text-xs font-bold uppercase tracking-wide text-primary">
+        <p className="text-xs font-bold uppercase tracking-wide text-lien">
           {epreuve.matiere} · {epreuve.niveau} · {formatDuree(epreuve.duree_minutes)}
         </p>
         <h1 className="font-display text-2xl font-bold text-foreground">{epreuve.titre}</h1>

@@ -184,8 +184,8 @@ export function LangagesProgrammation() {
                 const cls = !actif
                   ? "border-border bg-background text-muted-foreground hover:bg-secondary/60"
                   : juste
-                    ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-700"
-                    : "border-rose-500/50 bg-rose-500/10 text-rose-700";
+                    ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
+                    : "border-rose-500/50 bg-rose-500/10 text-rose-300";
                 return (
                   <button
                     key={o.v}

@@ -36,7 +36,7 @@ export function CarteArticle({ article: a }: { article: Article }) {
     <Link
       to="/actualites/$slug"
       params={{ slug: a.slug }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition hover:border-primary hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition hover:border-primary hover:shadow-md"
     >
       {a.image_chemin ? (
         <img
@@ -47,14 +47,14 @@ export function CarteArticle({ article: a }: { article: Article }) {
         />
       ) : null}
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+        <p className="text-xs font-semibold uppercase tracking-wide text-lien">
           {CATEGORIES_ARTICLES[a.categorie as keyof typeof CATEGORIES_ARTICLES] ?? a.categorie}
           <span className="font-normal normal-case tracking-normal text-muted-foreground">
             {" "}
             · {dateArticle(a)}
           </span>
         </p>
-        <h3 className="mt-2 font-display text-lg font-bold text-navy group-hover:text-primary">
+        <h3 className="mt-2 font-display text-lg font-bold text-titre group-hover:text-lien">
           {a.titre}
         </h3>
         {a.resume ? (
@@ -97,7 +97,7 @@ function ActualitesPage() {
                   "rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors",
                   categorie === cle
                     ? "border-primary bg-primary text-white"
-                    : "border-border text-foreground hover:border-primary hover:text-primary",
+                    : "border-border text-foreground hover:border-primary hover:text-lien",
                 )}
               >
                 {libelle}

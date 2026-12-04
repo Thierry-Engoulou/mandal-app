@@ -96,11 +96,11 @@ export function RechercheSite({
           onKeyDown={(e) => e.key === "Escape" && setOuvert(false)}
           placeholder="Rechercher"
           aria-label="Rechercher sur M'ANDAL"
-          className="h-10 w-full rounded-full border border-border bg-white pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="h-10 w-full rounded-full border border-border bg-card pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </form>
       {ouvert && requete.trim() ? (
-        <div className="absolute right-0 z-50 mt-2 w-full min-w-72 overflow-hidden rounded-xl border border-border bg-white shadow-lg">
+        <div className="absolute right-0 z-50 mt-2 w-full min-w-72 overflow-hidden rounded-xl border border-border bg-card shadow-lg">
           <ul className="max-h-80 overflow-y-auto py-1">
             {resultats.map((r) => (
               <li key={`${r.categorie}-${r.libelle}`}>
@@ -118,7 +118,7 @@ export function RechercheSite({
               <button
                 type="button"
                 onClick={chercherEpreuves}
-                className="w-full border-t border-border px-4 py-2 text-left text-sm font-semibold text-primary hover:bg-secondary"
+                className="w-full border-t border-border px-4 py-2 text-left text-sm font-semibold text-lien hover:bg-secondary"
               >
                 Chercher « {requete.trim()} » dans la banque d'épreuves
               </button>
@@ -191,14 +191,14 @@ export function SiteHeader() {
     <Link
       to="/"
       hash="parrainage"
-      className="text-sm font-bold text-primary transition-colors hover:text-navy"
+      className="text-sm font-bold text-lien transition-colors hover:text-titre"
     >
       Parrainer un élève
     </Link>
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white">
+    <header className="sticky top-0 z-50 border-b border-border bg-card">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 lg:px-8">
         <Link to="/" aria-label="Accueil M'ANDAL" className="shrink-0 py-3">
           <MandalLogo className="2xl:[&_img]:h-14" />
@@ -212,8 +212,8 @@ export function SiteHeader() {
                 <Link
                   key={l.to}
                   to={l.to}
-                  className="text-xs font-semibold uppercase tracking-wide text-foreground/70 transition-colors hover:text-primary"
-                  activeProps={{ className: "text-primary" }}
+                  className="text-xs font-semibold uppercase tracking-wide text-foreground/70 transition-colors hover:text-lien"
+                  activeProps={{ className: "text-lien" }}
                 >
                   {l.label}
                 </Link>
@@ -231,8 +231,8 @@ export function SiteHeader() {
                 <div key={onglet.to} className="group relative flex">
                   <Link
                     to={onglet.to}
-                    className="flex items-center gap-0.5 whitespace-nowrap px-2 text-sm font-semibold 2xl:px-3 2xl:text-[15px] text-foreground/80 transition-colors hover:text-primary group-hover:text-primary"
-                    activeProps={{ className: "text-primary" }}
+                    className="flex items-center gap-0.5 whitespace-nowrap px-2 text-sm font-semibold 2xl:px-3 2xl:text-[15px] text-foreground/80 transition-colors hover:text-lien group-hover:text-lien"
+                    activeProps={{ className: "text-lien" }}
                     activeOptions={{ exact: onglet.to === "/", includeSearch: false }}
                   >
                     {onglet.label}
@@ -245,14 +245,14 @@ export function SiteHeader() {
                   </Link>
                   {onglet.sousMenus.length ? (
                     <div className="invisible absolute left-0 top-full z-50 pt-1 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                      <ul className="min-w-64 overflow-hidden rounded-xl border border-border bg-white py-2 shadow-lg">
+                      <ul className="min-w-64 overflow-hidden rounded-xl border border-border bg-card py-2 shadow-lg">
                         {onglet.sousMenus.map((sous) => (
                           <li key={sous.rubrique}>
                             <LienRubrique
                               onglet={onglet}
                               sous={sous}
                               onClick={(e) => e.currentTarget.blur()}
-                              className="block px-4 py-2 text-sm text-foreground transition-colors hover:bg-secondary hover:text-primary"
+                              className="block px-4 py-2 text-sm text-foreground transition-colors hover:bg-secondary hover:text-lien"
                             />
                           </li>
                         ))}
@@ -278,7 +278,7 @@ export function SiteHeader() {
                     <Menu />
                   </Button>
                 </SheetTrigger>
-                <SheetContent className="flex flex-col overflow-y-auto bg-white" side="right">
+                <SheetContent className="flex flex-col overflow-y-auto bg-card" side="right">
                   <SheetTitle>
                     <MandalLogo />
                   </SheetTitle>
@@ -289,8 +289,8 @@ export function SiteHeader() {
                         <SheetClose asChild>
                           <Link
                             to={onglet.to}
-                            className="block rounded-xl px-4 py-2.5 text-lg font-semibold text-foreground hover:bg-secondary hover:text-primary"
-                            activeProps={{ className: "text-primary" }}
+                            className="block rounded-xl px-4 py-2.5 text-lg font-semibold text-foreground hover:bg-secondary hover:text-lien"
+                            activeProps={{ className: "text-lien" }}
                             activeOptions={{ exact: onglet.to === "/", includeSearch: false }}
                           >
                             {onglet.label}
@@ -304,7 +304,7 @@ export function SiteHeader() {
                                   <LienRubrique
                                     onglet={onglet}
                                     sous={sous}
-                                    className="block rounded-lg px-3 py-1.5 text-sm text-muted-foreground hover:bg-secondary hover:text-primary"
+                                    className="block rounded-lg px-3 py-1.5 text-sm text-muted-foreground hover:bg-secondary hover:text-lien"
                                   />
                                 </SheetClose>
                               </li>
@@ -319,7 +319,7 @@ export function SiteHeader() {
                       <SheetClose asChild key={l.to}>
                         <Link
                           to={l.to}
-                          className="rounded-lg px-2 py-1.5 text-sm font-semibold text-foreground/80 hover:bg-secondary hover:text-primary"
+                          className="rounded-lg px-2 py-1.5 text-sm font-semibold text-foreground/80 hover:bg-secondary hover:text-lien"
                         >
                           {l.label}
                         </Link>

@@ -80,7 +80,7 @@ function FunctionGraphPlot({ data }: { data: GraphSpec }) {
   const errors = series.filter((s) => s.error);
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-white p-2">
+    <div className="overflow-x-auto rounded-xl border border-border bg-card p-2">
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         className="w-full"

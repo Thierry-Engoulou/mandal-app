@@ -28,11 +28,11 @@ export function Partager({
         : SITE_INFO.url;
   const ouvrir = (lien: string) => window.open(lien, "_blank", "noopener,noreferrer");
   const bouton =
-    "inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary";
+    "inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-lien";
 
   if (compact) {
     const icone =
-      "flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary";
+      "flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-lien";
     return (
       <div className={cn("flex items-center gap-1", className)}>
         <button
