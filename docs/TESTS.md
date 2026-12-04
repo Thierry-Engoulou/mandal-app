@@ -9,10 +9,10 @@
 | `npm test`          | Tests unitaires (Vitest, dossier `tests/unit/`) |
 | `npm run build`     | Construction du site                            |
 
-Tests unitaires actuels (21) : encodage des liens WhatsApp, titres et aperçus de liens,
+Tests unitaires actuels (24) : encodage des liens WhatsApp, titres et aperçus de liens,
 menus et recherche du site, plan du site (pas d'espace privé exposé), lecture des noms de
 fichiers de la banque d'épreuves, suppression des tirets longs dans les réponses de
-Mandal IA, absence de tirets longs dans les textes des volets.
+Mandal IA, absence de tirets longs dans les textes des volets, dates des concours et bourses.
 
 ## Tests des migrations de base de données
 
@@ -35,3 +35,10 @@ production. Résultats pour `20261204090000_anti_spam_classement.sql` (4 décemb
   élève, administration, sur un projet Supabase de test (pour ne pas toucher aux
   données réelles).
 - Passage de zod 3 à zod 4 (alerte de sécurité), à faire avec ces tests en place.
+
+Résultats pour `20261205090000_concours_bourses.sql` (4 décembre 2026) :
+
+- Les 13 bourses déjà affichées sur le site sont reprises, sans date de vérification.
+- Un lien officiel qui ne commence pas par https:// est refusé.
+- Un visiteur lit les fiches publiées mais ne peut pas en ajouter.
+- Réappliquer la migration ne crée pas de doublon ; le script d'annulation fonctionne.

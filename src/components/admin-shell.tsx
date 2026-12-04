@@ -12,6 +12,7 @@ import {
   Newspaper,
   FolderOpen,
   MessageSquare,
+  CalendarDays,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
@@ -26,6 +27,7 @@ const items = [
   { to: "/admin/galerie", label: "Galerie photos", icon: Images, exact: false },
   { to: "/admin/actualites", label: "Actualités", icon: Newspaper, exact: false },
   { to: "/admin/ressources", label: "Ressources", icon: FolderOpen, exact: false },
+  { to: "/admin/opportunites", label: "Concours et bourses", icon: CalendarDays, exact: false },
   { to: "/admin/messages", label: "Messages et abonnés", icon: MessageSquare, exact: false },
 ] as const;
 

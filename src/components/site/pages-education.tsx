@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AuthRequiredModal } from "@/components/auth-required-modal";
 import { RubriquesDepliantes } from "@/components/site/volet";
+import { ListeOpportunites } from "@/components/site/liste-opportunites";
 import { PageBanniere } from "@/components/site/page-banniere";
 import { FilAriane } from "@/components/site/fil-ariane";
 import { Partager } from "@/components/site/partager";
@@ -56,7 +57,7 @@ const GROUPES: Record<
     titre: "Examens & Concours",
     sousTitre:
       "Anciens sujets et corrigés, concours des grandes écoles, préparation et entraînement en conditions d'examen.",
-    rubriques: ["examens", "concours", "preparation", "entrainement"],
+    rubriques: ["examens", "concours", "calendrier", "preparation", "entrainement"],
     chemin: "/examens-concours",
   },
   orientation: {
@@ -194,6 +195,23 @@ export function SommaireAcademie({
       ),
     },
     {
+      id: "calendrier",
+      titre: "Calendrier des concours",
+      resume:
+        "Dates limites et dates des épreuves, avec la source officielle et la date de vérification.",
+      contenu: (
+        <ListeOpportunites
+          type="concours"
+          vide="Aucune date de concours confirmée pour le moment : elles sont ajoutées après vérification sur les sources officielles."
+          repli={
+            <p className="text-muted-foreground">
+              Le calendrier des concours sera publié prochainement.
+            </p>
+          }
+        />
+      ),
+    },
+    {
       id: "preparation",
       titre: "Préparation aux concours",
       resume: "Programmes détaillés pour préparer les concours de l'ENSPD et des IUT.",
@@ -239,33 +257,39 @@ export function SommaireAcademie({
       titre: "Bourses d'études",
       resume: "Programmes de bourses pour étudier à l'étranger.",
       contenu: (
-        <div className="space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {BOURSES.map((b) => (
-              <div key={b.pays} className="rounded-xl bg-secondary/60 p-4">
-                <p className="font-semibold text-foreground">{b.pays}</p>
-                <ul className="mt-2 space-y-1.5">
-                  {b.programmes.map((p) => (
-                    <li key={p.lien}>
-                      <a
-                        href={p.lien}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-start gap-1.5 text-primary hover:underline"
-                      >
-                        <ExternalLink className="mt-0.5 size-3.5 shrink-0" /> {p.nom}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+        <ListeOpportunites
+          type="bourse"
+          vide="Aucune bourse publiée pour le moment."
+          repli={
+            <div className="space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {BOURSES.map((b) => (
+                  <div key={b.pays} className="rounded-xl bg-secondary/60 p-4">
+                    <p className="font-semibold text-foreground">{b.pays}</p>
+                    <ul className="mt-2 space-y-1.5">
+                      {b.programmes.map((p) => (
+                        <li key={p.lien}>
+                          <a
+                            href={p.lien}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-start gap-1.5 text-primary hover:underline"
+                          >
+                            <ExternalLink className="mt-0.5 size-3.5 shrink-0" /> {p.nom}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Les conditions, montants et dates limites changent chaque année : vérifie toujours sur
-            le site officiel du programme avant de constituer ton dossier.
-          </p>
-        </div>
+              <p className="text-xs text-muted-foreground">
+                Les conditions, montants et dates limites changent chaque année : vérifie toujours
+                sur le site officiel du programme avant de constituer ton dossier.
+              </p>
+            </div>
+          }
+        />
       ),
     },
   ];
