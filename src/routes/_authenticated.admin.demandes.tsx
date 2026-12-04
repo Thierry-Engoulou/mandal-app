@@ -9,8 +9,8 @@ export const Route = createFileRoute("/_authenticated/admin/demandes")({
   component: ApplicationsPage,
   head: () => ({
     meta: [
-      { title: "Demandes d'inscription, M'Andal" },
-      { name: "description", content: "Suivi des demandes d'inscription étudiantes M'Andal." },
+      { title: "Demandes de parrainage, M'ANDAL" },
+      { name: "description", content: "Suivi des demandes de parrainage M'ANDAL." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -38,7 +38,7 @@ function ApplicationsPage() {
 
       <main className="mx-auto max-w-5xl px-6 py-12">
         <h1 className="font-display text-3xl font-extrabold tracking-tighter">
-          Demandes d'inscription
+          Demandes de parrainage
         </h1>
         <p className="mt-2 text-muted-foreground">
           Réservé à l'équipe M'Andal (comptes administrateurs).

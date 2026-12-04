@@ -10,6 +10,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { DESCRIPTION_SITE, TITRE_SITE } from "@/lib/seo";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -81,18 +82,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "M'Andal App" },
+      { title: TITRE_SITE },
       {
         name: "description",
-        content:
-          "Apprends, entraîne-toi, progresse et transforme ton niveau en opportunités avec M'Andal.",
+        content: DESCRIPTION_SITE,
       },
-      { name: "author", content: "M'Andal" },
-      { property: "og:title", content: "M'Andal App" },
+      { name: "author", content: "M'ANDAL" },
+      {
+        property: "og:image",
+        content: "https://mandal-education.vercel.app/images/partage/mandal.jpg",
+      },
+      { property: "og:title", content: TITRE_SITE },
       {
         property: "og:description",
-        content:
-          "Apprends, entraîne-toi, progresse et transforme ton niveau en opportunités avec M'Andal.",
+        content: DESCRIPTION_SITE,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

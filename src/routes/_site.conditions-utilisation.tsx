@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { LegalLayout } from "@/components/legal/legal-layout";
 import { SITE_INFO } from "@/lib/site-info";
 
 export const Route = createFileRoute("/_site/conditions-utilisation")({
-  head: () => ({
-    meta: [
-      { title: "Conditions d'utilisation, M'ANDAL" },
-      { name: "description", content: "Les règles d'utilisation de la plateforme M'ANDAL." },
-    ],
-  }),
+  head: () =>
+    enTetePage({
+      titre: "Conditions d'utilisation",
+      description: "Les règles d'utilisation de la plateforme M'ANDAL.",
+      chemin: "/conditions-utilisation",
+    }),
   component: ConditionsPage,
 });
 

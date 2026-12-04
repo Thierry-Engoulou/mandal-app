@@ -2,6 +2,7 @@ import { useState } from "react";
 import { siFacebook, siWhatsapp } from "simple-icons";
 import { Link2 } from "lucide-react";
 import { SITE_INFO } from "@/lib/site-info";
+import { encoderPourUrl, lienWhatsApp } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 /** Boutons de partage d'une page (WhatsApp, Facebook, copie du lien). */
@@ -39,7 +40,7 @@ export function Partager({
           aria-label="Partager sur WhatsApp"
           title="Partager sur WhatsApp"
           className={icone}
-          onClick={() => ouvrir(`https://wa.me/?text=${encodeURIComponent(`${titre} ${url()}`)}`)}
+          onClick={() => ouvrir(lienWhatsApp(`${titre} ${url()}`))}
         >
           <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor" aria-hidden="true">
             <path d={siWhatsapp.path} />
@@ -51,7 +52,7 @@ export function Partager({
           title="Partager sur Facebook"
           className={icone}
           onClick={() =>
-            ouvrir(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url())}`)
+            ouvrir(`https://www.facebook.com/sharer/sharer.php?u=${encoderPourUrl(url())}`)
           }
         >
           <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor" aria-hidden="true">
@@ -68,7 +69,7 @@ export function Partager({
       <button
         type="button"
         className={bouton}
-        onClick={() => ouvrir(`https://wa.me/?text=${encodeURIComponent(`${titre} ${url()}`)}`)}
+        onClick={() => ouvrir(lienWhatsApp(`${titre} ${url()}`))}
       >
         <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor" aria-hidden="true">
           <path d={siWhatsapp.path} />
@@ -79,7 +80,7 @@ export function Partager({
         type="button"
         className={bouton}
         onClick={() =>
-          ouvrir(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url())}`)
+          ouvrir(`https://www.facebook.com/sharer/sharer.php?u=${encoderPourUrl(url())}`)
         }
       >
         <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor" aria-hidden="true">

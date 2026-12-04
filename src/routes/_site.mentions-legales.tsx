@@ -1,17 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { LegalLayout } from "@/components/legal/legal-layout";
 import { SITE_INFO } from "@/lib/site-info";
 
 export const Route = createFileRoute("/_site/mentions-legales")({
-  head: () => ({
-    meta: [
-      { title: "Mentions légales, M'ANDAL" },
-      {
-        name: "description",
-        content: "Éditeur, hébergeurs et propriété intellectuelle de M'ANDAL.",
-      },
-    ],
-  }),
+  head: () =>
+    enTetePage({
+      titre: "Mentions légales",
+      description: "Éditeur, hébergeurs et propriété intellectuelle de M'ANDAL.",
+      chemin: "/mentions-legales",
+    }),
   component: MentionsLegalesPage,
 });
 

@@ -58,7 +58,7 @@ function RechercheSite({ className, onChoix }: { className?: string; onChoix?: (
     setOuvert(false);
     setRequete("");
     onChoix?.();
-    void navigate(r.lien);
+    void navigate({ to: r.lien });
   };
   const chercherEpreuves = () => {
     const q = requete.trim();
@@ -143,16 +143,10 @@ function LienRubrique({
   className: string;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  if (sous.rubrique === "banque")
-    return (
-      <Link to="/banque-epreuves" className={className} onClick={onClick}>
-        {sous.libelle}
-      </Link>
-    );
   return (
     <Link
-      to={onglet.to}
-      search={{ rubrique: sous.rubrique } as never}
+      to={`${onglet.to as "/education" | "/citoyennete" | "/culture"}/$rubrique`}
+      params={{ rubrique: sous.rubrique }}
       className={className}
       onClick={onClick}
     >

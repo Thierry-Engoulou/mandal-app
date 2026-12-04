@@ -21,7 +21,7 @@ import { MandalLogo } from "@/components/mandal-logo";
 const items = [
   { to: "/admin", label: "Vue d'ensemble", icon: LayoutDashboard, exact: true },
   { to: "/admin/utilisateurs", label: "Utilisateurs", icon: Users, exact: false },
-  { to: "/admin/demandes", label: "Demandes d'inscription", icon: Inbox, exact: false },
+  { to: "/admin/demandes", label: "Demandes de parrainage", icon: Inbox, exact: false },
   { to: "/admin/banque", label: "Banque d'épreuves", icon: Library, exact: false },
   { to: "/admin/galerie", label: "Galerie photos", icon: Images, exact: false },
   { to: "/admin/actualites", label: "Actualités", icon: Newspaper, exact: false },

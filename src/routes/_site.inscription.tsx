@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { enTetePage } from "@/lib/seo";
 import { useState, useEffect } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,19 +21,12 @@ const signupSearchSchema = z.object({
 export const Route = createFileRoute("/_site/inscription")({
   validateSearch: (search) => signupSearchSchema.parse(search),
   component: SignupPage,
-  head: () => ({
-    meta: [
-      { title: "Créer un compte, M'Andal" },
-      {
-        name: "description",
-        content: "Créez votre compte M'Andal et rejoignez la plateforme en quelques secondes.",
-      },
-      { property: "og:title", content: "Créer un compte, M'Andal" },
-      { property: "og:description", content: "Rejoignez la plateforme en quelques secondes." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () =>
+    enTetePage({
+      titre: "Créer un compte",
+      description: "Créez votre compte M'Andal et rejoignez la plateforme en quelques secondes.",
+      chemin: "/inscription",
+    }),
 });
 
 function SignupPage() {

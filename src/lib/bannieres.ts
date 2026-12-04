@@ -22,7 +22,7 @@ const commons = (fichier: string) => `https://commons.wikimedia.org/wiki/File:${
 
 export const BANNIERES: Partial<Record<CleBanniere, Banniere>> = {
   education: {
-    src: "/images/bannieres/education.jpg",
+    src: "/images/bannieres/education.webp",
     alt: "Élèves d'une école publique de Joss, à Douala, en classe sur des tablettes",
     cadrage: "center 40%",
     credit: {
@@ -32,7 +32,7 @@ export const BANNIERES: Partial<Record<CleBanniere, Banniere>> = {
     },
   },
   citoyennete: {
-    src: "/images/bannieres/citoyennete.jpg",
+    src: "/images/bannieres/citoyennete.webp",
     alt: "Le palais de l'Unité, siège de la présidence de la République, à Yaoundé",
     cadrage: "center 35%",
     credit: {
@@ -42,7 +42,7 @@ export const BANNIERES: Partial<Record<CleBanniere, Banniere>> = {
     },
   },
   culture: {
-    src: "/images/bannieres/culture.jpg",
+    src: "/images/bannieres/culture.webp",
     alt: "Prestation de danse traditionnelle du Nord-Ouest, avec masque de lion et tambours",
     cadrage: "center 45%",
     credit: {
@@ -52,7 +52,7 @@ export const BANNIERES: Partial<Record<CleBanniere, Banniere>> = {
     },
   },
   banque: {
-    src: "/images/bannieres/banque.jpg",
+    src: "/images/bannieres/banque.webp",
     alt: "Élèves d'une école publique de Joss, à Douala, travaillant sur des tablettes",
     cadrage: "center 45%",
     credit: {
@@ -62,7 +62,7 @@ export const BANNIERES: Partial<Record<CleBanniere, Banniere>> = {
     },
   },
   apropos: {
-    src: "/images/bannieres/qui-sommes-nous.jpg",
+    src: "/images/bannieres/qui-sommes-nous.webp",
     alt: "Élève de l'école publique de Simbock, à Yaoundé, sur une tablette",
     cadrage: "center 40%",
     credit: {
@@ -72,7 +72,7 @@ export const BANNIERES: Partial<Record<CleBanniere, Banniere>> = {
     },
   },
   ressources: {
-    src: "/images/bannieres/ressources.jpg",
+    src: "/images/bannieres/ressources.webp",
     alt: "Entrée du palais royal de Foumban",
     cadrage: "center 30%",
     credit: {
@@ -82,7 +82,7 @@ export const BANNIERES: Partial<Record<CleBanniere, Banniere>> = {
     },
   },
   actualites: {
-    src: "/images/bannieres/actualites.jpg",
+    src: "/images/bannieres/actualites.webp",
     alt: "Défilé et danse lors d'un événement culturel au Cameroun",
     cadrage: "center 55%",
     credit: {

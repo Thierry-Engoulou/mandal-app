@@ -9,9 +9,8 @@ export type ResultatRecherche = {
   categorie: string;
   /** Texte supplémentaire pris en compte par la recherche. */
   motsCles: string;
-  lien:
-    | { to: "/education"; search: { niveau?: string; rubrique?: string } }
-    | { to: "/citoyennete" | "/culture"; search: { rubrique: string } };
+  /** Adresse de la page, ex. « /education/concours ». */
+  lien: string;
 };
 
 export function sansAccents(t: string) {
@@ -23,43 +22,43 @@ const INDEX: ResultatRecherche[] = [
     libelle: p.nom,
     categorie: p.type === "concours" ? "Préparation aux concours" : "Éducation",
     motsCles: `${p.sousTitre} ${(p.specialites ?? []).join(" ")} ${p.matieres.map((m) => m.matiere).join(" ")}`,
-    lien: { to: "/education" as const, search: { niveau: p.id } },
+    lien: `/education/classe/${p.id}`,
   })),
   ...CONCOURS.map((c) => ({
     libelle: `Concours ${c.sigle}`,
     categorie: "Concours",
     motsCles: c.nom,
-    lien: { to: "/education" as const, search: { rubrique: "concours" } },
+    lien: "/education/concours",
   })),
   ...UNIVERSITES.map((u) => ({
     libelle: u.nom,
     categorie: "Supérieur",
     motsCles: `${u.region} ${u.ecoles.map((e) => `${e.sigle} ${e.nom}`).join(" ")}`,
-    lien: { to: "/education" as const, search: { rubrique: "superieur" } },
+    lien: "/education/superieur",
   })),
   {
     libelle: "Bourses d'études à l'étranger",
     categorie: "Éducation",
     motsCles: "bourse etranger campus france",
-    lien: { to: "/education", search: { rubrique: "bourses" } },
+    lien: "/education/bourses",
   },
   {
     libelle: "Anciens sujets d'examens",
     categorie: "Éducation",
     motsCles: "BEPC probatoire baccalaureat CAP annales epreuves",
-    lien: { to: "/education", search: { rubrique: "examens" } },
+    lien: "/education/examens",
   },
   ...RUBRIQUES_CITOYENNETE.map((r) => ({
     libelle: r.titre,
     categorie: "Citoyenneté",
     motsCles: `${r.resume} ${r.points.map((p) => p.titre).join(" ")}`,
-    lien: { to: "/citoyennete" as const, search: { rubrique: r.id } },
+    lien: `/citoyennete/${r.id}`,
   })),
   ...RUBRIQUES_CULTURE.map((r) => ({
     libelle: r.titre,
     categorie: "Culture",
     motsCles: `${r.resume} ${r.points.map((p) => p.titre).join(" ")}`,
-    lien: { to: "/culture" as const, search: { rubrique: r.id } },
+    lien: `/culture/${r.id}`,
   })),
 ];
 
