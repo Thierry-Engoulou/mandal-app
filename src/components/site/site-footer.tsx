@@ -8,7 +8,7 @@ import { ReseauxSociaux } from "@/components/site/reseaux-sociaux";
 // Partenaires : nom affiché sous le logo et lien vers leur site quand il est connu
 // (laisser « site » vide tant qu'il n'est pas confirmé).
 const PARTENAIRES: { src: string; nom: string; site: string }[] = [
-  { src: "/images/partenaires/jvepi.webp", nom: "JVEPI", site: "" },
+  { src: "/images/partenaires/jvepi.webp", nom: "JVEPI", site: "https://jvepi.org" },
   { src: "/images/partenaires/jvepi-centre.webp", nom: "JVEPI Centre", site: "" },
   { src: "/images/partenaires/fondation-mackenzie.webp", nom: "Fondation Mackenzie", site: "" },
   {
