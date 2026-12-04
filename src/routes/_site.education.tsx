@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { z } from "zod";
 import { enTetePage } from "@/lib/seo";
-import { SommaireEducation } from "@/components/site/pages-education";
+import { SommaireAcademie } from "@/components/site/pages-education";
 
 export const Route = createFileRoute("/_site/education")({
   // Anciennes adresses (?niveau=… et ?rubrique=…) : redirigées vers les nouvelles.
@@ -23,10 +23,10 @@ export const Route = createFileRoute("/_site/education")({
   },
   head: () =>
     enTetePage({
-      titre: "Éducation",
+      titre: "Académie Éducation",
       description:
-        "Enseignement général et technique, banque d'épreuves, concours des grandes écoles, études supérieures et bourses.",
+        "Enseignement général et technique au Cameroun : classes, filières, matières et chapitres, du premier cycle à la Terminale.",
       chemin: "/education",
     }),
-  component: () => <SommaireEducation />,
+  component: () => <SommaireAcademie groupe="education" />,
 });

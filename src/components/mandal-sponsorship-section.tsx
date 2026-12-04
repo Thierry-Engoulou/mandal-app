@@ -108,6 +108,9 @@ export function MandalSponsorshipSection() {
             >
               <Link to="/demande-parrainage">Recommander un élève</Link>
             </Button>
+            <Link to="/parrainage" className="text-sm font-semibold text-primary hover:underline">
+              Comment ça marche
+            </Link>
           </div>
         </div>
       </div>

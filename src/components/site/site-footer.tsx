@@ -2,21 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { MandalLogo } from "@/components/mandal-logo";
 import { LiensLegaux } from "@/components/legal/liens-legaux";
 import { SITE_INFO } from "@/lib/site-info";
+import { PARTENAIRES } from "@/lib/partenaires";
 import { LettreInfo } from "@/components/site/lettre-info";
 import { ReseauxSociaux } from "@/components/site/reseaux-sociaux";
-
-// Partenaires : nom affiché sous le logo et lien vers leur site quand il est connu
-// (laisser « site » vide tant qu'il n'est pas confirmé).
-const PARTENAIRES: { src: string; nom: string; site: string }[] = [
-  { src: "/images/partenaires/jvepi.webp", nom: "JVEPI", site: "https://jvepi.org" },
-  { src: "/images/partenaires/jvepi-centre.webp", nom: "JVEPI Centre", site: "" },
-  { src: "/images/partenaires/fondation-mackenzie.webp", nom: "Fondation Mackenzie", site: "" },
-  {
-    src: "/images/partenaires/the-okwelians.webp",
-    nom: "The Okwelians",
-    site: "https://www.theokwelians.com",
-  },
-];
 
 /** Pied de page commun du site public. */
 export function SiteFooter() {
@@ -51,6 +39,11 @@ export function SiteFooter() {
             <li>
               <Link to="/contact" className="hover:text-primary hover:underline">
                 Nous écrire
+              </Link>
+            </li>
+            <li>
+              <Link to="/faq" className="hover:text-primary hover:underline">
+                Questions fréquentes
               </Link>
             </li>
           </ul>

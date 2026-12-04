@@ -1,24 +1,33 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { enTetePage } from "@/lib/seo";
-import { RUBRIQUES_EDUCATION, titreRubrique } from "@/lib/menus-site";
-import { SommaireEducation } from "@/components/site/pages-education";
+import {
+  RUBRIQUES_EDUCATION,
+  RUBRIQUES_EXAMENS,
+  RUBRIQUES_ORIENTATION,
+  titreRubrique,
+} from "@/lib/menus-site";
+import { SommaireAcademie } from "@/components/site/pages-education";
 
-// Une rubrique du volet Éducation : /education/general, /education/concours…
+// Une rubrique de l'Académie Éducation : /education/general, /education/technique.
+// Les rubriques déplacées vers « Examens & Concours » et « Orientation & Bourses »
+// sont redirigées vers leur nouvelle adresse.
 export const Route = createFileRoute("/_site/education_/$rubrique")({
   beforeLoad: ({ params }) => {
-    // L'ancienne rubrique « banque » est fusionnée avec « examens ».
-    if (params.rubrique === "banque")
+    const r = params.rubrique === "banque" ? "examens" : params.rubrique;
+    if (RUBRIQUES_EXAMENS.some((x) => x.rubrique === r))
+      throw redirect({ to: "/examens-concours/$rubrique", params: { rubrique: r }, replace: true });
+    if (RUBRIQUES_ORIENTATION.some((x) => x.rubrique === r))
       throw redirect({
-        to: "/education/$rubrique",
-        params: { rubrique: "examens" },
+        to: "/orientation-bourses/$rubrique",
+        params: { rubrique: r },
         replace: true,
       });
-    if (!RUBRIQUES_EDUCATION.some((r) => r.rubrique === params.rubrique))
+    if (!RUBRIQUES_EDUCATION.some((x) => x.rubrique === r))
       throw redirect({ to: "/education", replace: true });
   },
   head: ({ params }) =>
     enTetePage({
-      titre: `${titreRubrique("/education", params.rubrique) ?? "Éducation"} : Éducation`,
+      titre: `${titreRubrique("/education", params.rubrique) ?? "Éducation"} : Académie Éducation`,
       chemin: `/education/${params.rubrique}`,
     }),
   component: RubriqueEducation,
@@ -26,5 +35,5 @@ export const Route = createFileRoute("/_site/education_/$rubrique")({
 
 function RubriqueEducation() {
   const { rubrique } = Route.useParams();
-  return <SommaireEducation ouverte={rubrique} />;
+  return <SommaireAcademie groupe="education" ouverte={rubrique} />;
 }
