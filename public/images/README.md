@@ -14,3 +14,7 @@ Toutes les images du site sont ici, au format WebP (plus léger), rangées par u
 
 Les icônes de l'application (`favicon.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`)
 restent à la racine de `public/`, au format PNG exigé par les navigateurs et les téléphones.
+
+## cartes/
+
+Photos des 6 cartes de l'accueil (académies et parrainage), Wikimedia Commons, licences CC BY / CC BY-SA. Auteurs et licences : `CARTES` dans `src/lib/bannieres.ts`, affichés sur la page Crédits photos.

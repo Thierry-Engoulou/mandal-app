@@ -1,3 +1,5 @@
+import { PhotoCarte } from "@/components/site/photo-carte";
+import { CARTES } from "@/lib/bannieres";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { enTetePage } from "@/lib/seo";
 import { queryOptions, useQuery } from "@tanstack/react-query";
@@ -67,16 +69,19 @@ function Hero() {
 const VOLETS = [
   {
     to: "/education",
+    photo: CARTES.education,
     titre: "Académie Éducation",
     desc: "Enseignement général et technique : classes, filières, matières et chapitres, du premier cycle à la Terminale.",
   },
   {
     to: "/citoyennete",
+    photo: CARTES.citoyennete,
     titre: "Académie Citoyenneté",
     desc: "La Constitution, les droits et les devoirs, la lutte contre la corruption et le vivre-ensemble.",
   },
   {
     to: "/culture",
+    photo: CARTES.culture,
     titre: "Académie Culture",
     desc: "Histoire de l'Afrique, traditions orales, arts et grandes figures du Cameroun et du continent.",
   },
@@ -176,15 +181,16 @@ function VoletsSection() {
             <Link
               key={v.to}
               to={v.to}
-              className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:border-primary hover:shadow-md"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:border-primary hover:shadow-md"
             >
-              <div>
+              <PhotoCarte photo={v.photo} />
+              <div className="px-7 pt-6">
                 <h3 className="font-display text-2xl font-bold text-titre transition-colors group-hover:text-lien">
                   {v.titre}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.desc}</p>
               </div>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-lien">
+              <span className="mt-auto inline-flex items-center gap-1.5 px-7 pb-7 pt-6 text-sm font-bold text-lien">
                 Découvrir{" "}
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </span>

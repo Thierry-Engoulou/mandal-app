@@ -103,3 +103,65 @@ export const BANNIERES: Partial<Record<CleBanniere, Banniere>> = {
     },
   },
 };
+
+export type CleCarte =
+  "education" | "citoyennete" | "culture" | "constat" | "mecanisme" | "etablissements";
+
+/** Photos des cartes de l'accueil (académies et parrainage), mêmes règles que les bannières. */
+export const CARTES: Record<CleCarte, Banniere> = {
+  education: {
+    src: "/images/cartes/education.webp",
+    alt: "Élèves en uniforme à leurs pupitres avec leur enseignant, dans une salle de classe de Yaoundé",
+    credit: { auteur: "Jamalabeng", licence: "CC BY-SA 4.0", source: commons("SalleClasse.jpg") },
+  },
+  citoyennete: {
+    src: "/images/cartes/citoyennete.webp",
+    alt: "Élèves du lycée technique de Nkoteng, la main sur le cœur, pendant la levée des couleurs",
+    cadrage: "center 30%",
+    credit: {
+      auteur: "Simbanematick",
+      licence: "CC BY 4.0",
+      source: commons("Levée_des_couleurs_par_jeunes_élèves_du_lycée_technique_de_Nkoteng.jpg"),
+    },
+  },
+  culture: {
+    src: "/images/cartes/culture.webp",
+    alt: "Façade du palais des sultans bamoun à Foumban, dans l'Ouest du Cameroun",
+    cadrage: "center 40%",
+    credit: {
+      auteur: "Njiderma",
+      licence: "CC BY-SA 3.0",
+      source: commons("Sultanat_de_Foumban.JPG"),
+    },
+  },
+  constat: {
+    src: "/images/cartes/constat.webp",
+    alt: "Élèves concentrés sur leurs cahiers dans une salle de classe modeste et bondée de Douala",
+    credit: {
+      auteur: "Minette Lontsie",
+      licence: "CC BY-SA 4.0",
+      source: commons("Primary_School_Teacher.jpg"),
+    },
+  },
+  mecanisme: {
+    src: "/images/cartes/mecanisme.webp",
+    alt: "Un adulte accompagne des élèves de l'école publique de Cifan Nord pendant une séance de travail sur tablettes",
+    credit: {
+      auteur: "Bile rene",
+      licence: "CC BY-SA 4.0",
+      source: commons(
+        "Séance_de_travail_avec_les_enseignants_et_élèves_de_l'école_publique_de_Cifan_Nord.jpg",
+      ),
+    },
+  },
+  etablissements: {
+    src: "/images/cartes/etablissements.webp",
+    alt: "Portail d'entrée du Lycée classique de Dschang",
+    cadrage: "center 45%",
+    credit: {
+      auteur: "Serieminou",
+      licence: "CC BY-SA 4.0",
+      source: commons("Lycée_Classique_de_Dschang.jpg"),
+    },
+  },
+};

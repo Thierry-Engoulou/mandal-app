@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { enTetePage } from "@/lib/seo";
 import { PageBanniere } from "@/components/site/page-banniere";
-import { BANNIERES, type Banniere } from "@/lib/bannieres";
+import { BANNIERES, CARTES, type Banniere } from "@/lib/bannieres";
 
 export const Route = createFileRoute("/_site/credits-photos")({
   head: () =>
@@ -17,7 +17,7 @@ function CreditsPhotosPage() {
   // Une photo peut servir sur plusieurs pages : chaque crédit n'apparaît qu'une fois.
   const photos = [
     ...new Map(
-      Object.values(BANNIERES)
+      [...Object.values(BANNIERES), ...Object.values(CARTES)]
         .filter((b): b is Banniere => Boolean(b))
         .map((b) => [b.src, b]),
     ).values(),
@@ -27,10 +27,10 @@ function CreditsPhotosPage() {
       <PageBanniere titre="Crédits photos" fil={[{ label: "Crédits photos" }]} />
       <main className="mx-auto max-w-5xl px-5 py-10 lg:px-8 lg:py-14">
         <p className="max-w-3xl text-muted-foreground">
-          Les photographies des bannières sont des photos réelles du Cameroun, publiées sous licence
-          libre sur Wikimedia Commons. Leurs auteurs sont cités ci-dessous, comme le demande la
-          licence. Le logo, les photos des événements M'ANDAL et les logos des partenaires
-          appartiennent à leurs titulaires respectifs.
+          Les photographies des bannières et des cartes de l'accueil sont des photos réelles du
+          Cameroun, publiées sous licence libre sur Wikimedia Commons. Leurs auteurs sont cités
+          ci-dessous, comme le demande la licence. Le logo, les photos des événements M'ANDAL et les
+          logos des partenaires appartiennent à leurs titulaires respectifs.
         </p>
         <ul className="mt-8 grid gap-6 sm:grid-cols-2">
           {photos.map((b) => (

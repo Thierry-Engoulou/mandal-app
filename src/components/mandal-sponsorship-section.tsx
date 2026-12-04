@@ -1,3 +1,5 @@
+import { PhotoCarte } from "@/components/site/photo-carte";
+import { CARTES } from "@/lib/bannieres";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SITE_INFO } from "@/lib/site-info";
@@ -7,6 +9,7 @@ const ETAPES = [
   {
     numero: "01",
     etiquette: "La réalité",
+    photo: CARTES.constat,
     titre: "Le constat",
     texte:
       "De nombreux élèves brillants ne peuvent pas financer une préparation de qualité aux grands concours d'entrée (ENSPD, IUT, ENS, médecine) ni acquérir les annales nécessaires, face au coût élevé de la vie.",
@@ -15,6 +18,7 @@ const ETAPES = [
   {
     numero: "02",
     etiquette: "La solution",
+    photo: CARTES.mecanisme,
     titre: "Le mécanisme",
     texte:
       "Un parrain (entreprise citoyenne, membre de la diaspora, ancien élève ou particulier) finance l'accès complet et le suivi pédagogique d'un élève brillant en situation de précarité financière.",
@@ -23,6 +27,7 @@ const ETAPES = [
   {
     numero: "03",
     etiquette: "Le relais local",
+    photo: CARTES.etablissements,
     titre: "Le rôle des établissements",
     texte:
       "Les lycées, collèges et enseignants partenaires identifient et recommandent ces élèves méritants sur la plateforme, en lien avec l'équipe M'ANDAL pour un suivi rigoureux et transparent.",
@@ -50,16 +55,17 @@ export function MandalSponsorshipSection() {
           {ETAPES.map((e) => (
             <div
               key={e.numero}
-              className="flex flex-col justify-between rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:border-primary"
+              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:border-primary"
             >
-              <div>
+              <PhotoCarte photo={e.photo} />
+              <div className="px-7 pb-6 pt-6">
                 <p className="text-xs font-bold uppercase tracking-wider text-lien">
                   {e.numero}. {e.etiquette}
                 </p>
                 <h3 className="mt-1 font-display text-xl font-bold text-titre">{e.titre}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{e.texte}</p>
               </div>
-              <p className="mt-6 border-t border-border pt-4 text-xs font-medium text-foreground/80">
+              <p className="mx-7 mb-7 mt-auto border-t border-border pt-4 text-xs font-medium text-foreground/80">
                 {e.note}
               </p>
             </div>
