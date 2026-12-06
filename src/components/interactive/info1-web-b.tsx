@@ -389,7 +389,7 @@ export function FormulaireComplet() {
                   e === "dedans"
                     ? "rounded-lg bg-primary px-2.5 py-1.5 text-[11px] font-semibold text-primary-foreground"
                     : e === "dehors"
-                      ? "rounded-lg border border-rose-500/50 bg-rose-500/10 px-2.5 py-1.5 text-[11px] font-medium text-rose-300"
+                      ? "rounded-lg border border-rose-500/50 bg-rose-500/10 px-2.5 py-1.5 text-[11px] font-medium text-rose-700"
                       : "rounded-lg border border-border bg-background px-2.5 py-1.5 text-[11px] font-medium hover:bg-secondary/60"
                 }
               >
@@ -1007,9 +1007,9 @@ p.encadre {
 
       {montreBoite ? (
         <p className="text-[11px] text-muted-foreground">
-          En <span className="font-semibold text-emerald-300">vert</span>, le padding : il est{" "}
+          En <span className="font-semibold text-emerald-700">vert</span>, le padding : il est{" "}
           <strong>à l&apos;intérieur</strong> de la bordure noire. En{" "}
-          <span className="font-semibold text-orange-300">orange</span>, la margin : elle est{" "}
+          <span className="font-semibold text-orange-700">orange</span>, la margin : elle est{" "}
           <strong>à l&apos;extérieur</strong>. C&apos;est la distinction qui tombe en examen, et la
           même idée que cellpadding et cellspacing dans les tableaux.
         </p>

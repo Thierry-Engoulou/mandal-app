@@ -5,7 +5,8 @@ export type Banniere = {
   alt: string;
   /** Position du cadrage (CSS object-position). */
   cadrage?: string;
-  credit: { auteur: string; licence: string; source: string };
+  /** Absent pour les photos de M'ANDAL (vidéos et événements), qui ne demandent pas de crédit. */
+  credit?: { auteur: string; licence: string; source: string };
 };
 
 export type CleBanniere =
@@ -103,3 +104,93 @@ export const BANNIERES: Partial<Record<CleBanniere, Banniere>> = {
     },
   },
 };
+
+export type CleCarte =
+  "education" | "citoyennete" | "culture" | "constat" | "mecanisme" | "etablissements";
+
+/** Photos des cartes de l'accueil (académies et parrainage), mêmes règles que les bannières. */
+export const CARTES: Record<CleCarte, Banniere> = {
+  education: {
+    src: "/images/cartes/education.webp",
+    alt: "Élèves en uniforme à leurs pupitres avec leur enseignant, dans une salle de classe de Yaoundé",
+    credit: { auteur: "Jamalabeng", licence: "CC BY-SA 4.0", source: commons("SalleClasse.jpg") },
+  },
+  citoyennete: {
+    src: "/images/cartes/citoyennete.webp",
+    alt: "Élèves du lycée technique de Nkoteng, la main sur le cœur, pendant la levée des couleurs",
+    cadrage: "center 30%",
+    credit: {
+      auteur: "Simbanematick",
+      licence: "CC BY 4.0",
+      source: commons("Levée_des_couleurs_par_jeunes_élèves_du_lycée_technique_de_Nkoteng.jpg"),
+    },
+  },
+  // Image tirée de la vidéo M'ANDAL « Cité des 300 personnes ».
+  culture: {
+    src: "/images/cartes/culture.webp",
+    alt: "Monument sculpté entouré de palmiers, filmé lors d'une visite M'ANDAL",
+  },
+  // Image tirée de la vidéo M'ANDAL des Olympiades FER : le plafond abîmé d'une salle d'examen.
+  constat: {
+    src: "/images/cartes/constat.webp",
+    alt: "Élèves en train de composer dans une salle de classe au plafond abîmé, pendant les Olympiades FER",
+  },
+  mecanisme: {
+    src: "/images/cartes/mecanisme.webp",
+    alt: "Un adulte accompagne des élèves de l'école publique de Cifan Nord pendant une séance de travail sur tablettes",
+    credit: {
+      auteur: "Bile rene",
+      licence: "CC BY-SA 4.0",
+      source: commons(
+        "Séance_de_travail_avec_les_enseignants_et_élèves_de_l'école_publique_de_Cifan_Nord.jpg",
+      ),
+    },
+  },
+  etablissements: {
+    src: "/images/cartes/etablissements.webp",
+    alt: "Portail d'entrée du Lycée classique de Dschang",
+    cadrage: "center 45%",
+    credit: {
+      auteur: "Serieminou",
+      licence: "CC BY-SA 4.0",
+      source: commons("Lycée_Classique_de_Dschang.jpg"),
+    },
+  },
+};
+
+/** Photos des blocs « Pour qui ? » et des espaces Examens / Orientation de l'accueil. */
+export const PHOTOS_ACCUEIL = {
+  eleves: {
+    src: "/images/cartes/eleves.webp",
+    alt: "Élèves d'une école camerounaise travaillant sur tablettes à leurs pupitres",
+    credit: {
+      auteur: "Minette Lontsie",
+      licence: "CC BY-SA 4.0",
+      source: commons("WikiChallenge_African_Schools_2021_Cameroon_05.jpg"),
+    },
+  },
+  // Image tirée de la vidéo M'ANDAL des Olympiades FER.
+  enseignants: {
+    src: "/images/cartes/enseignants.webp",
+    alt: "Un enseignant distribue les sujets aux élèves pendant les Olympiades FER",
+  },
+  etablissements: {
+    src: "/images/cartes/etablissements-lycee.webp",
+    alt: "Cour et bâtiment du Lycée bilingue de Mora, avec le mât du drapeau national",
+    credit: {
+      auteur: "Minette Lontsie",
+      licence: "CC BY-SA 4.0",
+      source: commons("Lycée_Bilingue_de_Mora,_Cameroun.jpg"),
+    },
+  },
+  partenaires: {
+    src: "/images/galerie/awards-2026-2.webp",
+    alt: "Remise des prix spéciaux aux lauréats des Awards M'ANDAL 2026",
+  },
+  // Image tirée de la vidéo M'ANDAL des Olympiades FER.
+  examens: {
+    src: "/images/cartes/examens.webp",
+    alt: "Élèves en train de composer pendant les Olympiades FER, devant la bannière M'ANDAL",
+  },
+  orientation: BANNIERES.orientation!,
+} satisfies Record<string, Banniere>;

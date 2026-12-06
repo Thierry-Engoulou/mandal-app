@@ -129,7 +129,7 @@ function ExamRunnerPage() {
           Complétez les {lock.totalConcepts} leçons du chapitre « {lock.chapitreTitre} » pour y
           accéder ({lock.conceptsTermines}/{lock.totalConcepts} faites).
         </p>
-        <Link to="/etudiant/examens" className="mt-6 inline-block text-sm font-medium text-lien">
+        <Link to="/etudiant/examens" className="mt-6 inline-block text-sm font-medium text-primary">
           Retour aux examens
         </Link>
       </div>
@@ -140,7 +140,7 @@ function ExamRunnerPage() {
     return (
       <div className="rounded-2xl bg-card p-10 text-center shadow-sm">
         <p className="text-sm text-muted-foreground">Cet examen n'est pas accessible.</p>
-        <Link to="/etudiant/examens" className="mt-4 inline-block text-sm font-medium text-lien">
+        <Link to="/etudiant/examens" className="mt-4 inline-block text-sm font-medium text-primary">
           Retour aux examens
         </Link>
       </div>
@@ -209,7 +209,7 @@ function ExamRunnerPage() {
           <div className="sticky top-16 z-10 flex flex-col gap-2 rounded-2xl bg-card p-4 shadow-md md:top-4 border border-border">
             <div className="flex items-center justify-between">
               <span
-                className={`inline-flex items-center gap-2 font-display text-xl font-black ${remaining !== null && remaining <= 1800 ? "text-amber-400 dark:text-amber-400 animate-pulse" : "text-lien"}`}
+                className={`inline-flex items-center gap-2 font-display text-xl font-black ${remaining !== null && remaining <= 1800 ? "text-amber-600 dark:text-amber-400 animate-pulse" : "text-primary"}`}
               >
                 <Clock className="size-6" />
                 {String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
@@ -223,7 +223,7 @@ function ExamRunnerPage() {
             {remaining !== null && remaining <= 1800 && (
               <div className="flex items-start gap-3 rounded-xl border border-amber-500/40 bg-amber-500/15 p-3 text-amber-900 dark:text-amber-200">
                 <div className="text-xs leading-relaxed">
-                  <strong className="font-bold uppercase tracking-wider block text-amber-200 dark:text-amber-300">
+                  <strong className="font-bold uppercase tracking-wider block text-amber-800 dark:text-amber-300">
                     Rappel obligatoire : Il reste moins de {minutes} minutes !
                   </strong>
                   Pour une bonne pratique d'examen, préparez dès maintenant vos formats rédigés à la
@@ -236,7 +236,7 @@ function ExamRunnerPage() {
 
           {/* Section Téléversement des feuilles de composition physiques */}
           <div className="rounded-2xl border-2 border-dashed border-primary/40 bg-primary/5 p-6 text-center space-y-3">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-lien">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
               <svg className="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   strokeLinecap="round"

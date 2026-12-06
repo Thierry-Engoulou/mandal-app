@@ -49,12 +49,12 @@ function ParrainagePage() {
 
       <main className="mx-auto max-w-5xl space-y-14 px-5 py-10 lg:px-8 lg:py-14">
         <section>
-          <h2 className="font-display text-2xl font-bold text-titre">Comment ça marche</h2>
+          <h2 className="font-display text-2xl font-bold text-navy">Comment ça marche</h2>
           <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {ETAPES.map((e, i) => (
-              <li key={e.titre} className="rounded-2xl border border-border bg-card p-5">
-                <p className="text-sm font-bold text-lien">Étape {i + 1}</p>
-                <h3 className="mt-1 font-display text-lg font-bold text-titre">{e.titre}</h3>
+              <li key={e.titre} className="rounded-2xl border border-border bg-white p-5">
+                <p className="text-sm font-bold text-primary">Étape {i + 1}</p>
+                <h3 className="mt-1 font-display text-lg font-bold text-navy">{e.titre}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{e.texte}</p>
               </li>
             ))}
@@ -66,8 +66,8 @@ function ParrainagePage() {
         </section>
 
         <section className="grid gap-5 md:grid-cols-3">
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <h3 className="font-display text-lg font-bold text-titre">Élève ou famille</h3>
+          <div className="rounded-2xl border border-border bg-white p-6">
+            <h3 className="font-display text-lg font-bold text-navy">Élève ou famille</h3>
             <p className="mt-2 text-sm text-muted-foreground">
               Tu es un élève motivé et tes moyens ne te permettent pas de préparer tes examens ou un
               concours ? Dépose une demande.
@@ -76,8 +76,8 @@ function ParrainagePage() {
               <Link to="/demande-parrainage">Demander un parrainage</Link>
             </Button>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <h3 className="font-display text-lg font-bold text-titre">Établissement</h3>
+          <div className="rounded-2xl border border-border bg-white p-6">
+            <h3 className="font-display text-lg font-bold text-navy">Établissement</h3>
             <p className="mt-2 text-sm text-muted-foreground">
               Lycées, collèges et enseignants : recommandez les élèves méritants que vous
               connaissez, et servez de relais pour leur suivi.
@@ -86,8 +86,8 @@ function ParrainagePage() {
               <Link to="/demande-parrainage">Recommander un élève</Link>
             </Button>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <h3 className="font-display text-lg font-bold text-titre">Parrain</h3>
+          <div className="rounded-2xl border border-border bg-white p-6">
+            <h3 className="font-display text-lg font-bold text-navy">Parrain</h3>
             <p className="mt-2 text-sm text-muted-foreground">
               Entreprise, fondation, diaspora ou particulier : financez l'accès d'un élève aux cours
               et à leur suivi.
@@ -108,7 +108,7 @@ function ParrainagePage() {
         </section>
 
         <section className="rounded-2xl bg-secondary/60 p-6">
-          <h2 className="font-display text-xl font-bold text-titre">Confidentialité des élèves</h2>
+          <h2 className="font-display text-xl font-bold text-navy">Confidentialité des élèves</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Les informations des élèves (résultats, situation familiale et financière, coordonnées)
             ne sont jamais publiées. Elles ne sont consultées que par l'équipe M'ANDAL chargée des

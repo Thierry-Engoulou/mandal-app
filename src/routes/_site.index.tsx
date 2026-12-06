@@ -1,3 +1,5 @@
+import { PhotoCarte } from "@/components/site/photo-carte";
+import { CARTES, PHOTOS_ACCUEIL } from "@/lib/bannieres";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { enTetePage } from "@/lib/seo";
 import { queryOptions, useQuery } from "@tanstack/react-query";
@@ -24,7 +26,7 @@ export const Route = createFileRoute("/_site/")({
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-card">
+    <section className="relative overflow-hidden bg-background">
       <img
         src="/images/accueil/salle-de-classe.webp"
         alt="Une enseignante accompagne des élèves en classe"
@@ -37,7 +39,7 @@ function Hero() {
       {/* Voile clair : l'image reste lumineuse et le texte lisible. */}
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/30" />
       <div className="relative mx-auto flex min-h-[70vh] w-full max-w-5xl flex-col items-center justify-end px-5 pb-16 pt-28 text-center sm:min-h-[75vh] lg:pb-20">
-        <h1 className="animate-fade-up font-display text-4xl font-extrabold leading-[1.1] text-titre sm:text-6xl lg:text-7xl">
+        <h1 className="animate-fade-up font-display text-4xl font-extrabold leading-[1.1] text-navy sm:text-6xl lg:text-7xl">
           Apprendre avec sourire et rigueur.
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground/85 sm:text-xl">
@@ -54,7 +56,7 @@ function Hero() {
           </Link>
           <Link
             to="/banque-epreuves"
-            className="rounded-full border-2 border-primary bg-card px-6 py-3 text-base font-bold text-lien transition-colors hover:bg-primary hover:text-white"
+            className="rounded-full border-2 border-primary bg-white px-6 py-3 text-base font-bold text-primary transition-colors hover:bg-primary hover:text-white"
           >
             Voir les épreuves
           </Link>
@@ -67,16 +69,19 @@ function Hero() {
 const VOLETS = [
   {
     to: "/education",
+    photo: CARTES.education,
     titre: "Académie Éducation",
     desc: "Enseignement général et technique : classes, filières, matières et chapitres, du premier cycle à la Terminale.",
   },
   {
     to: "/citoyennete",
+    photo: CARTES.citoyennete,
     titre: "Académie Citoyenneté",
     desc: "La Constitution, les droits et les devoirs, la lutte contre la corruption et le vivre-ensemble.",
   },
   {
     to: "/culture",
+    photo: CARTES.culture,
     titre: "Académie Culture",
     desc: "Histoire de l'Afrique, traditions orales, arts et grandes figures du Cameroun et du continent.",
   },
@@ -85,11 +90,13 @@ const VOLETS = [
 const AUTRES_ESPACES = [
   {
     to: "/examens-concours",
+    photo: PHOTOS_ACCUEIL.examens,
     titre: "Examens & Concours",
     desc: "Anciens sujets et corrigés, concours des grandes écoles, préparation et entraînement.",
   },
   {
     to: "/orientation-bourses",
+    photo: PHOTOS_ACCUEIL.orientation,
     titre: "Orientation & Bourses",
     desc: "Universités et grandes écoles, concours nationaux, bourses d'études et fiches métiers.",
   },
@@ -98,21 +105,25 @@ const AUTRES_ESPACES = [
 const PUBLICS = [
   {
     titre: "Élèves et étudiants",
+    photo: PHOTOS_ACCUEIL.eleves,
     texte:
       "Réviser les cours de sa classe, s'entraîner sur les épreuves officielles, préparer un concours, choisir son orientation.",
   },
   {
     titre: "Enseignants",
+    photo: PHOTOS_ACCUEIL.enseignants,
     texte:
       "Publier des cours et des épreuves, suivre ses classes et ses élèves, après validation du compte par l'équipe.",
   },
   {
     titre: "Établissements",
+    photo: PHOTOS_ACCUEIL.etablissements,
     texte:
       "Suivre les classes, valider les enseignants et recommander des élèves méritants au parrainage.",
   },
   {
     titre: "Parrains et partenaires",
+    photo: PHOTOS_ACCUEIL.partenaires,
     texte:
       "Financer l'accès d'élèves brillants en difficulté, soutenir le programme ou contribuer aux contenus.",
   },
@@ -120,16 +131,22 @@ const PUBLICS = [
 
 function PublicsSection() {
   return (
-    <section className="border-t border-border bg-card py-16 sm:py-20">
+    <section className="border-t border-border bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <h2 className="text-center font-display text-3xl font-bold tracking-tight text-titre sm:text-4xl">
+        <h2 className="text-center font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
           Pour qui ?
         </h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PUBLICS.map((p) => (
-            <div key={p.titre} className="rounded-2xl border border-border bg-card p-6">
-              <h3 className="font-display text-lg font-bold text-titre">{p.titre}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.texte}</p>
+            <div
+              key={p.titre}
+              className="overflow-hidden rounded-2xl border border-border bg-white"
+            >
+              <PhotoCarte photo={p.photo} />
+              <div className="p-6">
+                <h3 className="font-display text-lg font-bold text-navy">{p.titre}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.texte}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -140,16 +157,16 @@ function PublicsSection() {
 
 function FaqSection() {
   return (
-    <section className="border-t border-border bg-card py-16 sm:py-20">
+    <section className="border-t border-border bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-3xl px-5">
-        <h2 className="text-center font-display text-3xl font-bold tracking-tight text-titre sm:text-4xl">
+        <h2 className="text-center font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
           Questions fréquentes
         </h2>
         <div className="mt-8">
           <ListeFaq questions={FAQ.slice(0, 5)} />
         </div>
         <p className="mt-6 text-center">
-          <Link to="/faq" className="font-semibold text-lien hover:underline">
+          <Link to="/faq" className="font-semibold text-primary hover:underline">
             Toutes les questions
           </Link>
         </p>
@@ -160,10 +177,10 @@ function FaqSection() {
 
 function VoletsSection() {
   return (
-    <section className="border-t border-border bg-card py-16 sm:py-20">
+    <section className="border-t border-border bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-titre sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
             Trois académies pour apprendre, comprendre et grandir
           </h2>
           <p className="mt-3 text-muted-foreground">
@@ -176,15 +193,16 @@ function VoletsSection() {
             <Link
               key={v.to}
               to={v.to}
-              className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:border-primary hover:shadow-md"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:border-primary hover:shadow-md"
             >
-              <div>
-                <h3 className="font-display text-2xl font-bold text-titre transition-colors group-hover:text-lien">
+              <PhotoCarte photo={v.photo} />
+              <div className="px-7 pt-6">
+                <h3 className="font-display text-2xl font-bold text-navy transition-colors group-hover:text-primary">
                   {v.titre}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.desc}</p>
               </div>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-lien">
+              <span className="mt-auto inline-flex items-center gap-1.5 px-7 pb-7 pt-6 text-sm font-bold text-primary">
                 Découvrir{" "}
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </span>
@@ -206,11 +224,11 @@ function ActualitesAccueil() {
   if (isLoading) return null;
   if (data.length === 0) return <AnnouncementsCarousel />;
   return (
-    <section className="border-t border-border bg-card py-14">
+    <section className="border-t border-border bg-background py-14">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="font-display text-2xl font-bold text-titre sm:text-3xl">Actualités</h2>
-          <Link to="/actualites" className="text-sm font-semibold text-lien hover:underline">
+          <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl">Actualités</h2>
+          <Link to="/actualites" className="text-sm font-semibold text-primary hover:underline">
             Toutes les actualités
           </Link>
         </div>
@@ -224,12 +242,15 @@ function ActualitesAccueil() {
             <Link
               key={v.to}
               to={v.to}
-              className="group rounded-2xl border border-border bg-secondary/50 p-6 transition hover:border-primary"
+              className="group overflow-hidden rounded-2xl border border-border bg-white transition hover:border-primary"
             >
-              <h3 className="font-display text-xl font-bold text-titre group-hover:text-lien">
-                {v.titre}
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">{v.desc}</p>
+              <PhotoCarte photo={v.photo} />
+              <div className="p-6">
+                <h3 className="font-display text-xl font-bold text-navy group-hover:text-primary">
+                  {v.titre}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">{v.desc}</p>
+              </div>
             </Link>
           ))}
         </div>

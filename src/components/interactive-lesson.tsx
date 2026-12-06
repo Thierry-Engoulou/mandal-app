@@ -3299,7 +3299,7 @@ export function InteractiveLesson({ spec }: { spec: string }) {
     <div className="space-y-3">
       {parsed?.consigne ? (
         <div className="rounded-xl border border-primary/25 bg-primary/5 px-3 py-2">
-          <p className="mb-0.5 text-[11px] font-semibold uppercase tracking-wide text-lien">
+          <p className="mb-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
             À toi de jouer
           </p>
           <MathText text={parsed.consigne} className="text-sm leading-relaxed text-foreground" />

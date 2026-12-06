@@ -9,11 +9,13 @@ import { ReseauxSociaux } from "@/components/site/reseaux-sociaux";
 /** Pied de page commun du site public. */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-card px-5 lg:px-8">
+    <footer className="zone-barre border-t border-border px-5 lg:px-8">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <MandalLogo />
-          <p className="text-sm font-semibold text-lien">« Apprendre avec sourire et rigueur »</p>
+          <p className="text-sm font-semibold text-primary">
+            « Apprendre avec sourire et rigueur »
+          </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Démocratiser le soutien scolaire et l'excellence académique pour tous les élèves du
             Cameroun.
@@ -25,22 +27,22 @@ export function SiteFooter() {
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li>Infoline : {SITE_INFO.telephone}</li>
             <li>
-              <a href={`mailto:${SITE_INFO.email}`} className="hover:text-lien hover:underline">
+              <a href={`mailto:${SITE_INFO.email}`} className="hover:text-primary hover:underline">
                 {SITE_INFO.email}
               </a>
             </li>
             <li>
-              <Link to="/a-propos" className="hover:text-lien hover:underline">
+              <Link to="/a-propos" className="hover:text-primary hover:underline">
                 Qui sommes-nous
               </Link>
             </li>
             <li>
-              <Link to="/contact" className="hover:text-lien hover:underline">
+              <Link to="/contact" className="hover:text-primary hover:underline">
                 Nous écrire
               </Link>
             </li>
             <li>
-              <Link to="/faq" className="hover:text-lien hover:underline">
+              <Link to="/faq" className="hover:text-primary hover:underline">
                 Questions fréquentes
               </Link>
             </li>
@@ -64,7 +66,7 @@ export function SiteFooter() {
                       loading="lazy"
                     />
                   </span>
-                  <span className="mt-1 block text-center text-[11px] leading-tight text-muted-foreground group-hover:text-lien">
+                  <span className="mt-1 block text-center text-[11px] leading-tight text-muted-foreground group-hover:text-primary">
                     {p.nom}
                   </span>
                 </>

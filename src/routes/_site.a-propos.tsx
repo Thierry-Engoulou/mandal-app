@@ -34,7 +34,7 @@ export const Route = createFileRoute("/_site/a-propos")({
 
 function AboutPage() {
   return (
-    <div className="bg-card text-foreground">
+    <div className="bg-white text-foreground">
       <PageBanniere
         banniere={BANNIERES.apropos}
         titre="Qui sommes-nous"
@@ -46,7 +46,9 @@ function AboutPage() {
       <section className="py-12 border-y border-border/60 bg-secondary/40">
         <div className="mx-auto max-w-5xl px-4 grid gap-8 md:grid-cols-2 items-center">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-lien">Notre Nom</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-primary">
+              Notre Nom
+            </span>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-foreground">
               D'où vient le nom M'ANDAL ?
             </h2>
@@ -98,7 +100,7 @@ function AboutPage() {
       <section className="py-16">
         <div className="mx-auto max-w-6xl px-4">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-wider text-lien">
+            <span className="text-xs font-bold uppercase tracking-wider text-primary">
               Les 4 Piliers Fondateurs
             </span>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold">
@@ -108,28 +110,28 @@ function AboutPage() {
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm hover:border-primary transition">
-              <h3 className="font-display text-lg font-bold text-titre">1. Éducation</h3>
+              <h3 className="font-display text-lg font-bold text-navy">1. Éducation</h3>
               <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Cours interactifs, simulations physiques GeoGebra, annales corrigées et fiches
                 synthétiques.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm hover:border-primary transition">
-              <h3 className="font-display text-lg font-bold text-titre">2. Citoyenneté</h3>
+              <h3 className="font-display text-lg font-bold text-navy">2. Citoyenneté</h3>
               <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Formation civique, respect du bien public, intégrité et valeurs républicaines pour
                 les futurs cadres du pays.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm hover:border-primary transition">
-              <h3 className="font-display text-lg font-bold text-titre">3. Culture</h3>
+              <h3 className="font-display text-lg font-bold text-navy">3. Culture</h3>
               <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Valorisation du patrimoine, des langues nationales et de l'histoire africaine pour
                 forger des citoyens éclairés.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm hover:border-primary transition">
-              <h3 className="font-display text-lg font-bold text-titre">4. Parrainage</h3>
+              <h3 className="font-display text-lg font-bold text-navy">4. Parrainage</h3>
               <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 Mise en relation d'élèves méritants avec des mentors professionnels et bourses
                 d'études.
@@ -140,7 +142,7 @@ function AboutPage() {
       </section>
 
       {/* Appel à l'action */}
-      <section className="py-16 bg-card border-t border-border text-center">
+      <section className="py-16 bg-background border-t border-border text-center">
         <div className="mx-auto max-w-3xl px-4">
           <h2 className="font-display text-2xl sm:text-3xl font-bold">
             Prêt à transformer votre parcours scolaire ?

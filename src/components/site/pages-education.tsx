@@ -273,7 +273,7 @@ export function SommaireAcademie({
                             href={p.lien}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-start gap-1.5 text-lien hover:underline"
+                            className="inline-flex items-start gap-1.5 text-primary hover:underline"
                           >
                             <ExternalLink className="mt-0.5 size-3.5 shrink-0" /> {p.nom}
                           </a>
@@ -350,15 +350,15 @@ function GrilleParcours({
           key={p.id}
           type="button"
           onClick={() => onOuvrir(p.id)}
-          className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-left transition hover:border-primary"
+          className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-white p-4 text-left transition hover:border-primary"
         >
           <span className="min-w-0">
-            <span className="block font-semibold text-foreground group-hover:text-lien">
+            <span className="block font-semibold text-foreground group-hover:text-primary">
               {p.nom}
             </span>
             <span className="block text-xs text-muted-foreground">{p.sousTitre}</span>
           </span>
-          <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-lien" />
+          <ArrowRight className="size-4 shrink-0 text-muted-foreground group-hover:text-primary" />
         </button>
       ))}
     </div>
@@ -373,7 +373,7 @@ function AnneesSujets({ lien }: { lien: LienSujets }) {
           key={annee}
           to="/banque-epreuves"
           search={{ type: lien.type, ...(lien.q ? { q: lien.q } : {}), annee }}
-          className="rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground transition hover:border-primary hover:text-lien"
+          className="rounded-lg border border-border bg-white px-2.5 py-1 text-xs font-semibold text-foreground transition hover:border-primary hover:text-primary"
         >
           {annee}
         </Link>
@@ -456,7 +456,7 @@ function DetailUniversite({ universite: u }: { universite: Universite }) {
             href={u.site}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-1.5 font-semibold text-lien hover:underline"
+            className="mt-2 inline-flex items-center gap-1.5 font-semibold text-primary hover:underline"
           >
             <ExternalLink className="size-3.5" /> Site officiel
           </a>
@@ -475,7 +475,7 @@ function DetailUniversite({ universite: u }: { universite: Universite }) {
                   href={e.lien}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ml-1.5 inline-flex items-center gap-1 text-xs font-semibold text-lien hover:underline"
+                  className="ml-1.5 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                 >
                   <ExternalLink className="size-3" /> Présentation
                 </a>
@@ -538,11 +538,11 @@ export function PageParcours({ parcours: p }: { parcours: Parcours }) {
       />
 
       <div className="mt-5 border-b border-border pb-6">
-        <p className="text-xs font-bold uppercase tracking-wider text-lien">
+        <p className="text-xs font-bold uppercase tracking-wider text-primary">
           {categorie}
           {p.badge ? ` · ${p.badge}` : ""}
         </p>
-        <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-titre sm:text-4xl">
+        <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
           {p.nom}
         </h1>
         <p className="mt-2 text-muted-foreground">{p.sousTitre}</p>
@@ -578,7 +578,7 @@ export function PageParcours({ parcours: p }: { parcours: Parcours }) {
       </div>
 
       <div className="mt-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <h2 className="font-display text-xl font-bold text-titre">Matières</h2>
+        <h2 className="font-display text-xl font-bold text-navy">Matières</h2>
         <div className="relative w-full sm:w-72">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -611,7 +611,7 @@ export function PageParcours({ parcours: p }: { parcours: Parcours }) {
                           <button
                             type="button"
                             onClick={() => ouvrir(`${m.matiere} : ${c}`)}
-                            className="w-full rounded-lg px-3 py-2 text-left text-foreground transition hover:bg-secondary hover:text-lien"
+                            className="w-full rounded-lg px-3 py-2 text-left text-foreground transition hover:bg-secondary hover:text-primary"
                           >
                             {c}
                           </button>

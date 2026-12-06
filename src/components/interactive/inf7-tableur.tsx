@@ -682,7 +682,7 @@ export function MiseEnFormeCellule() {
             onClick={() => o.set(!o.on)}
             className={
               o.on
-                ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-300"
+                ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-700"
                 : "rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-secondary/60"
             }
           >
@@ -903,7 +903,7 @@ export function ZoneImpression() {
               }
               className={
                 deverrouillees.includes(r)
-                  ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1.5 font-mono text-xs text-emerald-300"
+                  ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1.5 font-mono text-xs text-emerald-700"
                   : "rounded-lg border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-muted-foreground hover:bg-secondary/60"
               }
             >
@@ -1041,7 +1041,7 @@ export function ReferencesCellules() {
             <p key={`d${3 + d}`} className="font-mono text-[11px]">
               <span className="font-semibold text-foreground">D{3 + d} </span>
               <span className="text-muted-foreground">{f}</span>
-              <span className="text-emerald-400">
+              <span className="text-emerald-600">
                 {" → "}
                 {typeof r.valeur === "number"
                   ? r.valeur.toLocaleString("fr-FR", { maximumFractionDigits: 0 })

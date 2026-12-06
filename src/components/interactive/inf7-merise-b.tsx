@@ -138,7 +138,7 @@ export function ClesTables() {
         onChange={setKpClasse}
       />
       {kpClasse !== null && !okClasse ? (
-        <p className="text-[11px] text-rose-400">
+        <p className="text-[11px] text-rose-600">
           Non.{" "}
           {kpClasse === "Libelle"
             ? "Le libellé pourrait se répéter d'une année sur l'autre, et c'est une chaîne longue : mauvais candidat."
@@ -161,7 +161,7 @@ export function ClesTables() {
         onChange={setKpEleve}
       />
       {kpEleve !== null && !okEleve ? (
-        <p className="text-[11px] text-rose-400">
+        <p className="text-[11px] text-rose-600">
           Non : regarde les lignes E101 et E103.{" "}
           <strong>Deux élèves portent le même nom et le même prénom.</strong> Seul le matricule les
           distingue.
@@ -175,7 +175,7 @@ export function ClesTables() {
         onChange={setLien}
       />
       {lien !== null && !okLien ? (
-        <p className="text-[11px] text-rose-400">
+        <p className="text-[11px] text-rose-600">
           Non. Le lien est la colonne de ELEVE qui reprend la <strong>clé primaire</strong> de
           CLASSE : <span className="font-mono">NumClasse</span>. C&apos;est une{" "}
           <strong>clé étrangère</strong>.
@@ -313,7 +313,7 @@ export function PassageMcdMld() {
         <div className="rounded-lg border-2 border-blue-500 bg-blue-500/10 px-3 py-2">
           <p className="text-xs font-bold">ELEVE</p>
         </div>
-        <span className="font-mono text-xs font-bold text-lien">{c1}</span>
+        <span className="font-mono text-xs font-bold text-primary">{c1}</span>
         <span className="text-muted-foreground">-</span>
         <div className="rounded-lg border-2 border-amber-500 bg-amber-500/10 px-3 py-2 text-center">
           <p className="text-[11px] font-bold">INSCRIRE</p>
@@ -322,7 +322,7 @@ export function PassageMcdMld() {
           ) : null}
         </div>
         <span className="text-muted-foreground">-</span>
-        <span className="font-mono text-xs font-bold text-lien">{c2}</span>
+        <span className="font-mono text-xs font-bold text-primary">{c2}</span>
         <div className="rounded-lg border-2 border-blue-500 bg-blue-500/10 px-3 py-2">
           <p className="text-xs font-bold">CLASSE</p>
         </div>
@@ -377,14 +377,14 @@ export function PassageMcdMld() {
       />
       {regle !== null ? (
         regleOk ? (
-          <p className="text-[11px] text-emerald-400">
+          <p className="text-[11px] text-emerald-600">
             Juste.{" "}
             {plusieursAPlusieurs
               ? "Les deux maximums valent n : aucune clé ne peut migrer, il faut une table à part."
               : `Le côté ${max1 === "1" ? "ELEVE" : "CLASSE"} a un maximum à 1 : la clé peut migrer.`}
           </p>
         ) : (
-          <p className="text-[11px] text-rose-400">
+          <p className="text-[11px] text-rose-600">
             Non. Regarde les <strong>maximums</strong> : {max1} et {max2}.{" "}
             {plusieursAPlusieurs ? "Deux n : règle 3." : "Au moins un 1 : règle 2."} Les minimums, 0
             ou 1, ne décident jamais de la règle, ils décident seulement si la clé étrangère pourra
@@ -444,7 +444,7 @@ export function PassageMcdMld() {
                 <tr>
                   <td className="border border-border px-2 py-1 font-mono">1</td>
                   <td className="border border-border px-2 py-1">Terminale C</td>
-                  <td className="border border-border px-2 py-1 font-mono text-rose-400">
+                  <td className="border border-border px-2 py-1 font-mono text-rose-600">
                     E101 … et E105 ? et E112 ?
                   </td>
                 </tr>
@@ -629,7 +629,7 @@ export function NormaliserMcd() {
           </button>
           {corrige ? (
             <div className="rounded-lg border-2 border-rose-500/40 bg-rose-500/5 p-3">
-              <p className="text-xs font-semibold text-rose-300">
+              <p className="text-xs font-semibold text-rose-700">
                 Ce que ce MCD aurait causé dans la base
               </p>
               <p className="mt-1 text-[11px] text-muted-foreground">{d.degat}</p>

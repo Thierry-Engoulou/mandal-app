@@ -129,7 +129,7 @@ function TeacherOverviewPage() {
               icon={Users}
               label="Élèves"
               value={studentCount}
-              tint="bg-primary/10 text-lien"
+              tint="bg-primary/10 text-primary"
             />
             <StatCard
               icon={ClipboardCheck}

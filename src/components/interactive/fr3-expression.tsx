@@ -213,7 +213,7 @@ export function SchemaNarratif() {
             key={x.cle}
             className={
               i < rang
-                ? "rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300"
+                ? "rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700"
                 : i === rang
                   ? "rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-primary-foreground"
                   : "rounded-full border border-border px-2.5 py-0.5 text-[11px] text-muted-foreground"

@@ -365,7 +365,7 @@ function TeacherExamsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
-            <FileQuestion className="h-7 w-7 text-lien" />
+            <FileQuestion className="h-7 w-7 text-primary" />
             Gestion des Quiz & Examens
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
@@ -384,7 +384,7 @@ function TeacherExamsPage() {
         <div className="py-12 text-center text-muted-foreground">Chargement de vos quiz...</div>
       ) : examens.length === 0 ? (
         <Card className="border-dashed p-8 text-center space-y-4">
-          <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-lien">
+          <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
             <Sparkles className="h-6 w-6" />
           </div>
           <div>
@@ -416,14 +416,14 @@ function TeacherExamsPage() {
                   {exam.deverrouille_si === "tous_concepts_termines" ? (
                     <Badge
                       variant="outline"
-                      className="border-amber-500/50 text-amber-400 bg-amber-500/10 text-xs flex items-center gap-1"
+                      className="border-amber-500/50 text-amber-600 bg-amber-50 text-xs flex items-center gap-1"
                     >
                       <Lock className="h-3 w-3" /> Verrouillé (cours requis)
                     </Badge>
                   ) : (
                     <Badge
                       variant="outline"
-                      className="border-emerald-500/50 text-emerald-400 bg-emerald-500/10 text-xs flex items-center gap-1"
+                      className="border-emerald-500/50 text-emerald-600 bg-emerald-50 text-xs flex items-center gap-1"
                     >
                       <Unlock className="h-3 w-3" /> Toujours ouvert
                     </Badge>
@@ -442,7 +442,7 @@ function TeacherExamsPage() {
               <CardContent className="space-y-2 text-xs text-muted-foreground pb-4">
                 {exam.chapitres?.titre && (
                   <div className="flex items-center gap-1.5 text-foreground font-medium">
-                    <BookOpen className="h-3.5 w-3.5 text-lien shrink-0" />
+                    <BookOpen className="h-3.5 w-3.5 text-primary shrink-0" />
                     <span className="truncate">Chapitre : {exam.chapitres.titre}</span>
                   </div>
                 )}
@@ -472,7 +472,7 @@ function TeacherExamsPage() {
                   className="w-full text-xs gap-1"
                   onClick={() => setQuestionsDialog(exam)}
                 >
-                  <FileQuestion className="h-3.5 w-3.5 text-lien" />
+                  <FileQuestion className="h-3.5 w-3.5 text-primary" />
                   Questions ({exam.nb_questions})
                 </Button>
                 <Button
@@ -618,7 +618,7 @@ function TeacherExamsPage() {
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5">
                     <Label className="text-sm font-semibold flex items-center gap-1.5">
-                      <Lock className="h-4 w-4 text-amber-400" />
+                      <Lock className="h-4 w-4 text-amber-600" />
                       Condition de Déverrouillage ÉLÈVE
                     </Label>
                     <p className="text-xs text-muted-foreground">
@@ -675,7 +675,7 @@ function TeacherExamsPage() {
 
               {/* Téléversement du sujet PDF */}
               <div className="rounded-xl border border-dashed border-border bg-muted/20 p-4 space-y-2">
-                <Label className="text-xs font-bold uppercase tracking-wider text-lien flex items-center gap-2">
+                <Label className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-2">
                   Joindre le Sujet / Épreuve en PDF
                 </Label>
                 <p className="text-xs text-muted-foreground">
@@ -713,7 +713,7 @@ function TeacherExamsPage() {
         <DialogContent className="sm:max-w-[700px] max-h-[85vh] flex flex-col">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <FileQuestion className="h-5 w-5 text-lien" />
+              <FileQuestion className="h-5 w-5 text-primary" />
               Questions : {questionsDialog?.titre}
             </DialogTitle>
             <DialogDescription>
@@ -761,7 +761,7 @@ function TeacherExamsPage() {
                             key={oIdx}
                             className={`flex items-center gap-1.5 p-1 rounded ${
                               opt === q.reponse_correcte
-                                ? "bg-emerald-500/10 text-emerald-300 font-medium border border-emerald-500/50"
+                                ? "bg-emerald-50 text-emerald-700 font-medium border border-emerald-300"
                                 : "text-muted-foreground"
                             }`}
                           >
@@ -782,7 +782,7 @@ function TeacherExamsPage() {
 
             {/* Add Question Form */}
             <form onSubmit={handleAddQuestion} className="border-t pt-4 space-y-3">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-lien flex items-center gap-1.5">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-primary flex items-center gap-1.5">
                 <Plus className="h-4 w-4" /> Ajouter une nouvelle question (QCM)
               </h4>
 

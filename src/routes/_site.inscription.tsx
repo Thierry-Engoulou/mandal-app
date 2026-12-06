@@ -158,11 +158,11 @@ function SignupPage() {
   };
 
   return (
-    <div className="flex items-center justify-center bg-card px-4 py-12">
+    <div className="flex items-center justify-center bg-white px-4 py-12">
       <div className="w-full max-w-[500px]">
-        <div className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+        <div className="rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
           <div className="mb-6 flex flex-col items-center text-center">
-            <h1 className="font-display text-2xl font-bold text-titre">Créer un compte M'ANDAL</h1>
+            <h1 className="font-display text-2xl font-bold text-navy">Créer un compte M'ANDAL</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               Accède directement aux cours de ta classe.
             </p>
@@ -270,7 +270,7 @@ function SignupPage() {
                     className={cn(
                       "flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-colors",
                       role === "student"
-                        ? "border-primary bg-primary/10 text-lien font-bold"
+                        ? "border-primary bg-primary/10 text-primary font-bold"
                         : "border-border bg-card text-muted-foreground hover:bg-secondary",
                     )}
                   >
@@ -283,7 +283,7 @@ function SignupPage() {
                     className={cn(
                       "flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-colors",
                       role === "teacher"
-                        ? "border-primary bg-primary/10 text-lien font-bold"
+                        ? "border-primary bg-primary/10 text-primary font-bold"
                         : "border-border bg-card text-muted-foreground hover:bg-secondary",
                     )}
                   >
@@ -303,7 +303,7 @@ function SignupPage() {
                     value={selectedClassId}
                     onChange={(e) => setSelectedClassId(e.target.value)}
                     required
-                    className="w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full rounded-xl border border-border bg-white px-3 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                   >
                     <option value="" disabled>
                       Choisis ta classe ou ton concours
@@ -343,12 +343,12 @@ function SignupPage() {
                   <Link
                     to="/conditions-utilisation"
                     target="_blank"
-                    className="text-lien underline"
+                    className="text-primary underline"
                   >
                     conditions d'utilisation
                   </Link>{" "}
                   et j'ai lu la{" "}
-                  <Link to="/confidentialite" target="_blank" className="text-lien underline">
+                  <Link to="/confidentialite" target="_blank" className="text-primary underline">
                     politique de confidentialité
                   </Link>
                   . Si j'ai moins de 15 ans, un parent est d'accord.
@@ -378,7 +378,7 @@ function SignupPage() {
                     className="flex h-12 w-full items-center justify-center gap-2 rounded-xl font-semibold"
                   >
                     {googleLoading ? (
-                      <LoaderCircle className="size-5 animate-spin text-lien" />
+                      <LoaderCircle className="size-5 animate-spin text-primary" />
                     ) : (
                       <GoogleIcon />
                     )}
@@ -393,7 +393,7 @@ function SignupPage() {
 
               <p className="text-center text-sm text-muted-foreground">
                 Déjà un compte ?{" "}
-                <Link to="/auth" className="font-medium text-lien hover:underline">
+                <Link to="/auth" className="font-medium text-primary hover:underline">
                   Se connecter
                 </Link>
               </p>

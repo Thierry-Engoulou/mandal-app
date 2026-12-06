@@ -187,8 +187,8 @@ function Critere({
           const cls = !actif
             ? "border-border bg-background text-muted-foreground hover:bg-secondary/60"
             : bon
-              ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-              : "border-rose-500/40 bg-rose-500/15 text-rose-300";
+              ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700"
+              : "border-rose-500/40 bg-rose-500/15 text-rose-700";
           return (
             <button
               key={v ? "oui" : "non"}

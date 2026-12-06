@@ -90,7 +90,7 @@ function MediathequePage() {
             const Icon = ICON[r.type] ?? FileText;
             return (
               <article key={r.id} className="flex flex-col rounded-2xl bg-card p-5 shadow-sm">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-lien">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <Icon className="size-5" />
                 </span>
                 <h2 className="mt-4 font-display text-base font-semibold text-foreground">

@@ -62,8 +62,8 @@ export function JeuTri({
                   const cls = !actif
                     ? "border border-border bg-background text-muted-foreground hover:bg-secondary/60"
                     : bon
-                      ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                      : "border border-rose-500/40 bg-rose-500/15 text-rose-300";
+                      ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-700"
+                      : "border border-rose-500/40 bg-rose-500/15 text-rose-700";
                   return (
                     <button
                       key={c.value}
@@ -142,7 +142,7 @@ export function Parcours({
             key={e.titre}
             className={
               i < rang
-                ? "rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300"
+                ? "rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700"
                 : i === rang
                   ? "rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-primary-foreground"
                   : "rounded-full border border-border px-2.5 py-0.5 text-[11px] text-muted-foreground"
