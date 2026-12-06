@@ -1,5 +1,5 @@
 import { PhotoCarte } from "@/components/site/photo-carte";
-import { CARTES } from "@/lib/bannieres";
+import { CARTES, PHOTOS_ACCUEIL } from "@/lib/bannieres";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { enTetePage } from "@/lib/seo";
 import { queryOptions, useQuery } from "@tanstack/react-query";
@@ -90,11 +90,13 @@ const VOLETS = [
 const AUTRES_ESPACES = [
   {
     to: "/examens-concours",
+    photo: PHOTOS_ACCUEIL.examens,
     titre: "Examens & Concours",
     desc: "Anciens sujets et corrigés, concours des grandes écoles, préparation et entraînement.",
   },
   {
     to: "/orientation-bourses",
+    photo: PHOTOS_ACCUEIL.orientation,
     titre: "Orientation & Bourses",
     desc: "Universités et grandes écoles, concours nationaux, bourses d'études et fiches métiers.",
   },
@@ -103,21 +105,25 @@ const AUTRES_ESPACES = [
 const PUBLICS = [
   {
     titre: "Élèves et étudiants",
+    photo: PHOTOS_ACCUEIL.eleves,
     texte:
       "Réviser les cours de sa classe, s'entraîner sur les épreuves officielles, préparer un concours, choisir son orientation.",
   },
   {
     titre: "Enseignants",
+    photo: PHOTOS_ACCUEIL.enseignants,
     texte:
       "Publier des cours et des épreuves, suivre ses classes et ses élèves, après validation du compte par l'équipe.",
   },
   {
     titre: "Établissements",
+    photo: PHOTOS_ACCUEIL.etablissements,
     texte:
       "Suivre les classes, valider les enseignants et recommander des élèves méritants au parrainage.",
   },
   {
     titre: "Parrains et partenaires",
+    photo: PHOTOS_ACCUEIL.partenaires,
     texte:
       "Financer l'accès d'élèves brillants en difficulté, soutenir le programme ou contribuer aux contenus.",
   },
@@ -132,9 +138,15 @@ function PublicsSection() {
         </h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PUBLICS.map((p) => (
-            <div key={p.titre} className="rounded-2xl border border-border bg-white p-6">
-              <h3 className="font-display text-lg font-bold text-navy">{p.titre}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.texte}</p>
+            <div
+              key={p.titre}
+              className="overflow-hidden rounded-2xl border border-border bg-white"
+            >
+              <PhotoCarte photo={p.photo} />
+              <div className="p-6">
+                <h3 className="font-display text-lg font-bold text-navy">{p.titre}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.texte}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -230,12 +242,15 @@ function ActualitesAccueil() {
             <Link
               key={v.to}
               to={v.to}
-              className="group rounded-2xl border border-border bg-secondary/50 p-6 transition hover:border-primary"
+              className="group overflow-hidden rounded-2xl border border-border bg-white transition hover:border-primary"
             >
-              <h3 className="font-display text-xl font-bold text-navy group-hover:text-primary">
-                {v.titre}
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">{v.desc}</p>
+              <PhotoCarte photo={v.photo} />
+              <div className="p-6">
+                <h3 className="font-display text-xl font-bold text-navy group-hover:text-primary">
+                  {v.titre}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">{v.desc}</p>
+              </div>
             </Link>
           ))}
         </div>

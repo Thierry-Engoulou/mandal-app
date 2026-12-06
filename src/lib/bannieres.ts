@@ -5,7 +5,8 @@ export type Banniere = {
   alt: string;
   /** Position du cadrage (CSS object-position). */
   cadrage?: string;
-  credit: { auteur: string; licence: string; source: string };
+  /** Absent pour les photos de M'ANDAL (vidéos et événements), qui ne demandent pas de crédit. */
+  credit?: { auteur: string; licence: string; source: string };
 };
 
 export type CleBanniere =
@@ -124,24 +125,15 @@ export const CARTES: Record<CleCarte, Banniere> = {
       source: commons("Levée_des_couleurs_par_jeunes_élèves_du_lycée_technique_de_Nkoteng.jpg"),
     },
   },
+  // Image tirée de la vidéo M'ANDAL « Cité des 300 personnes ».
   culture: {
     src: "/images/cartes/culture.webp",
-    alt: "Façade du palais des sultans bamoun à Foumban, dans l'Ouest du Cameroun",
-    cadrage: "center 40%",
-    credit: {
-      auteur: "Njiderma",
-      licence: "CC BY-SA 3.0",
-      source: commons("Sultanat_de_Foumban.JPG"),
-    },
+    alt: "Monument sculpté entouré de palmiers, filmé lors d'une visite M'ANDAL",
   },
+  // Image tirée de la vidéo M'ANDAL des Olympiades FER : le plafond abîmé d'une salle d'examen.
   constat: {
     src: "/images/cartes/constat.webp",
-    alt: "Élèves concentrés sur leurs cahiers dans une salle de classe modeste et bondée de Douala",
-    credit: {
-      auteur: "Minette Lontsie",
-      licence: "CC BY-SA 4.0",
-      source: commons("Primary_School_Teacher.jpg"),
-    },
+    alt: "Élèves en train de composer dans une salle de classe au plafond abîmé, pendant les Olympiades FER",
   },
   mecanisme: {
     src: "/images/cartes/mecanisme.webp",
@@ -165,3 +157,40 @@ export const CARTES: Record<CleCarte, Banniere> = {
     },
   },
 };
+
+/** Photos des blocs « Pour qui ? » et des espaces Examens / Orientation de l'accueil. */
+export const PHOTOS_ACCUEIL = {
+  eleves: {
+    src: "/images/cartes/eleves.webp",
+    alt: "Élèves d'une école camerounaise travaillant sur tablettes à leurs pupitres",
+    credit: {
+      auteur: "Minette Lontsie",
+      licence: "CC BY-SA 4.0",
+      source: commons("WikiChallenge_African_Schools_2021_Cameroon_05.jpg"),
+    },
+  },
+  // Image tirée de la vidéo M'ANDAL des Olympiades FER.
+  enseignants: {
+    src: "/images/cartes/enseignants.webp",
+    alt: "Un enseignant distribue les sujets aux élèves pendant les Olympiades FER",
+  },
+  etablissements: {
+    src: "/images/cartes/etablissements-lycee.webp",
+    alt: "Cour et bâtiment du Lycée bilingue de Mora, avec le mât du drapeau national",
+    credit: {
+      auteur: "Minette Lontsie",
+      licence: "CC BY-SA 4.0",
+      source: commons("Lycée_Bilingue_de_Mora,_Cameroun.jpg"),
+    },
+  },
+  partenaires: {
+    src: "/images/galerie/awards-2026-2.webp",
+    alt: "Remise des prix spéciaux aux lauréats des Awards M'ANDAL 2026",
+  },
+  // Image tirée de la vidéo M'ANDAL des Olympiades FER.
+  examens: {
+    src: "/images/cartes/examens.webp",
+    alt: "Élèves en train de composer pendant les Olympiades FER, devant la bannière M'ANDAL",
+  },
+  orientation: BANNIERES.orientation!,
+} satisfies Record<string, Banniere>;
