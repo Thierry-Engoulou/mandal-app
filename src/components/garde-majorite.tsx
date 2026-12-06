@@ -34,7 +34,7 @@ export function GardeMajorite({ children }: { children: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-xl rounded-3xl bg-card p-6 shadow-sm sm:p-8">
       <div className="flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-lien">
+        <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary">
           <Bot className="size-6" aria-hidden="true" />
         </span>
         <h1 className="font-display text-xl font-bold text-foreground">

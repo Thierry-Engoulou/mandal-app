@@ -62,12 +62,12 @@ export function AnnouncementsCarousel() {
     <section
       id="evenements"
       aria-labelledby="announcements-title"
-      className="border-t border-border bg-card px-5 py-10 lg:px-8 lg:py-14"
+      className="border-t border-border bg-white px-5 py-10 lg:px-8 lg:py-14"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <h2 id="announcements-title" className="font-display text-2xl font-bold text-titre">
+            <h2 id="announcements-title" className="font-display text-2xl font-bold text-navy">
               Actualités et événements
             </h2>
           </div>

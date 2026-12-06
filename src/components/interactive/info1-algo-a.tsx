@@ -322,7 +322,7 @@ export function AnalyseProbleme() {
                 onChange={(v) => setRep({ ...rep, [g.nom]: v })}
               />
               {r !== undefined && !ok ? (
-                <p className="text-[11px] text-rose-300">
+                <p className="text-[11px] text-rose-700">
                   C&apos;est du {nom(g.role).toLowerCase()} : {g.note}
                 </p>
               ) : null}

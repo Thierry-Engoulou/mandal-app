@@ -61,14 +61,14 @@ function NouveauMotDePassePage() {
 
   return (
     <main className="mx-auto max-w-md px-4 py-12">
-      <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
-        <h1 className="font-display text-2xl font-bold text-titre">Nouveau mot de passe</h1>
+      <div className="rounded-2xl border border-border bg-white p-8 shadow-sm">
+        <h1 className="font-display text-2xl font-bold text-navy">Nouveau mot de passe</h1>
         {pret === null ? (
           <p className="mt-3 text-sm text-muted-foreground">Vérification du lien…</p>
         ) : pret === false ? (
           <div className="mt-3 space-y-3 text-sm text-muted-foreground">
             <p>Ce lien n'est plus valable (il a expiré ou a déjà servi).</p>
-            <Link to="/mot-de-passe-oublie" className="font-medium text-lien hover:underline">
+            <Link to="/mot-de-passe-oublie" className="font-medium text-primary hover:underline">
               Demander un nouveau lien
             </Link>
           </div>

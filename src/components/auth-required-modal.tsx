@@ -31,10 +31,12 @@ export function AuthRequiredModal({
 }: AuthRequiredModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-md rounded-2xl bg-card p-6 sm:p-8">
+      <DialogContent className="max-w-md rounded-2xl bg-white p-6 sm:p-8">
         <DialogHeader className="text-center sm:text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-lien">{VOLET[category]}</p>
-          <DialogTitle className="mt-2 font-display text-xl font-bold text-titre sm:text-2xl">
+          <p className="text-xs font-bold uppercase tracking-wider text-primary">
+            {VOLET[category]}
+          </p>
+          <DialogTitle className="mt-2 font-display text-xl font-bold text-navy sm:text-2xl">
             Inscription requise pour ouvrir ce contenu
           </DialogTitle>
           <DialogDescription className="mt-2 text-sm leading-relaxed text-muted-foreground">

@@ -30,7 +30,7 @@ function ApplicationsPage() {
           <Link to="/" className="font-display text-xl font-extrabold tracking-tighter">
             M'ANDAL
           </Link>
-          <Link to="/courses" className="text-sm hover:text-lien transition-colors">
+          <Link to="/courses" className="text-sm hover:text-primary transition-colors">
             Modules
           </Link>
         </div>

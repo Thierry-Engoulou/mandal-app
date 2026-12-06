@@ -17,7 +17,7 @@ function ChefLayout() {
           <p className="mt-2 text-sm text-muted-foreground">
             Cet espace est réservé aux chefs d'établissement.
           </p>
-          <Link to="/etudiant" className="mt-6 inline-block text-sm font-medium text-lien">
+          <Link to="/etudiant" className="mt-6 inline-block text-sm font-medium text-primary">
             Retour à mon espace
           </Link>
         </div>

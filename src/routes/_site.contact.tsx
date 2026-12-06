@@ -60,7 +60,7 @@ function ContactPage() {
       />
       <main className="mx-auto grid max-w-7xl gap-10 px-5 py-10 lg:grid-cols-3 lg:px-8">
         <div className="space-y-4">
-          <h2 className="font-display text-xl font-bold text-titre">Nos coordonnées</h2>
+          <h2 className="font-display text-xl font-bold text-navy">Nos coordonnées</h2>
           <dl className="space-y-3 text-sm">
             <div>
               <dt className="font-semibold text-foreground">Téléphone et WhatsApp</dt>
@@ -69,7 +69,7 @@ function ContactPage() {
             <div>
               <dt className="font-semibold text-foreground">E-mail</dt>
               <dd>
-                <a href={`mailto:${SITE_INFO.email}`} className="text-lien hover:underline">
+                <a href={`mailto:${SITE_INFO.email}`} className="text-primary hover:underline">
                   {SITE_INFO.email}
                 </a>
               </dd>
@@ -84,7 +84,7 @@ function ContactPage() {
         <div className="lg:col-span-2">
           {envoye ? (
             <div className="rounded-2xl border border-border bg-secondary/60 p-8">
-              <h2 className="font-display text-xl font-bold text-titre">Message envoyé</h2>
+              <h2 className="font-display text-xl font-bold text-navy">Message envoyé</h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 Merci. L'équipe M'ANDAL te répondra au plus vite.
               </p>
@@ -99,10 +99,10 @@ function ContactPage() {
           ) : (
             <form
               onSubmit={(e) => void envoyer(e)}
-              className="relative space-y-4 rounded-2xl border border-border bg-card p-6"
+              className="relative space-y-4 rounded-2xl border border-border bg-white p-6"
             >
               {champPiege}
-              <h2 className="font-display text-xl font-bold text-titre">Écrire à l'équipe</h2>
+              <h2 className="font-display text-xl font-bold text-navy">Écrire à l'équipe</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="nom">Nom</Label>

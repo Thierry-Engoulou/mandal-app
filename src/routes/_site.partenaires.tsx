@@ -28,7 +28,7 @@ function PartenairesPage() {
       <main className="mx-auto max-w-5xl px-5 py-10 lg:px-8 lg:py-14">
         <ul className="grid gap-5 sm:grid-cols-2">
           {PARTENAIRES.map((p) => (
-            <li key={p.nom} className="flex gap-4 rounded-2xl border border-border bg-card p-5">
+            <li key={p.nom} className="flex gap-4 rounded-2xl border border-border bg-white p-5">
               <span className="flex size-20 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-2">
                 <img
                   src={p.src}
@@ -37,14 +37,14 @@ function PartenairesPage() {
                 />
               </span>
               <div>
-                <h2 className="font-display text-lg font-bold text-titre">{p.nom}</h2>
+                <h2 className="font-display text-lg font-bold text-navy">{p.nom}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">{p.role}</p>
                 {p.site ? (
                   <a
                     href={p.site}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-lien hover:underline"
+                    className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                   >
                     <ExternalLink className="size-3.5" /> Site officiel
                   </a>
@@ -55,7 +55,7 @@ function PartenairesPage() {
         </ul>
 
         <section className="mt-12 rounded-2xl border border-border bg-secondary/60 p-7">
-          <h2 className="font-display text-xl font-bold text-titre">Devenir partenaire</h2>
+          <h2 className="font-display text-xl font-bold text-navy">Devenir partenaire</h2>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             Entreprises, fondations, établissements, associations : vous pouvez soutenir le
             programme, parrainer des élèves ou contribuer aux contenus. Écrivez-nous pour en parler.

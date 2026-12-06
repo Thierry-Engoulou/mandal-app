@@ -320,7 +320,7 @@ function ComposerPage() {
       </Link>
 
       <header className="rounded-2xl bg-card p-5 shadow-sm">
-        <p className="text-xs font-bold uppercase tracking-wide text-lien">
+        <p className="text-xs font-bold uppercase tracking-wide text-primary">
           {epreuve.matiere} · {epreuve.niveau} · {formatDuree(epreuve.duree_minutes)}
         </p>
         <h1 className="font-display text-2xl font-bold text-foreground">{epreuve.titre}</h1>
@@ -330,7 +330,7 @@ function ComposerPage() {
         <Link
           to="/etudiant/messages"
           search={{ onglet: "epreuves", epreuve: epreuve.id }}
-          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-lien hover:underline"
+          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
         >
           <MessageCircleQuestion className="size-4" /> Une question sur le sujet ? Une erreur ?
           Écrire à l'enseignant
@@ -510,7 +510,7 @@ function ComposerPage() {
           ) : (
             <div className="rounded-xl bg-secondary/50 p-4 text-sm text-foreground">
               <p className="flex items-center gap-2 font-semibold">
-                <CheckCircle2 className="size-4 text-lien" />
+                <CheckCircle2 className="size-4 text-primary" />
                 {composition.rendu_auto || status === "transmise_auto"
                   ? "Temps écoulé : tes pages envoyées ont été transmises à ton enseignant."
                   : "Copie rendue : ton enseignant l'a reçue."}

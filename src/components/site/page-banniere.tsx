@@ -18,7 +18,7 @@ export function PageBanniere({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-card">
+    <section className="relative overflow-hidden border-b border-border bg-background">
       {banniere ? (
         <>
           <img
@@ -34,7 +34,7 @@ export function PageBanniere({
       ) : null}
       <div className="relative mx-auto flex min-h-56 max-w-7xl flex-col justify-center px-5 py-10 sm:min-h-72 lg:px-8">
         <FilAriane etapes={fil} />
-        <h1 className="mt-4 max-w-2xl font-display text-3xl font-bold tracking-tight text-titre sm:text-5xl">
+        <h1 className="mt-4 max-w-2xl font-display text-3xl font-bold tracking-tight text-navy sm:text-5xl">
           {titre}
         </h1>
         {sousTitre ? (

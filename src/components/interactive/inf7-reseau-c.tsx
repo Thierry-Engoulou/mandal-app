@@ -290,7 +290,7 @@ export function MonterReseau() {
           }}
           className={
             switchPresent
-              ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-300"
+              ? "rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-700"
               : "rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-muted-foreground"
           }
         >
@@ -333,7 +333,7 @@ export function MonterReseau() {
                 onClick={() => maj(i, "cable", !p.cable)}
                 className={
                   p.cable
-                    ? "rounded border border-emerald-500/50 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300"
+                    ? "rounded border border-emerald-500/50 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-700"
                     : "rounded border border-border bg-background px-2 py-0.5 text-[10px] text-muted-foreground"
                 }
               >

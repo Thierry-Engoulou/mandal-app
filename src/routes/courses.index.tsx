@@ -105,7 +105,7 @@ function CoursesPage() {
                         className="flex flex-col gap-4 rounded-2xl bg-card p-5 shadow-sm transition-shadow hover:shadow-md"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-lien">
+                          <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                             <GraduationCap className="size-5" aria-hidden="true" />
                           </span>
                           <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-muted-foreground">

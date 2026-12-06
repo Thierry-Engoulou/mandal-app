@@ -270,8 +270,8 @@ export function Surligner({
             ? "hover:bg-secondary"
             : verifie
               ? j.bon
-                ? "bg-emerald-500/25 text-emerald-200"
-                : "bg-rose-500/25 text-rose-200"
+                ? "bg-emerald-500/25 text-emerald-800"
+                : "bg-rose-500/25 text-rose-800"
               : "bg-primary/20";
           return (
             <button

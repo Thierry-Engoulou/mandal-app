@@ -34,7 +34,7 @@ function CreditsPhotosPage() {
         </p>
         <ul className="mt-8 grid gap-6 sm:grid-cols-2">
           {photos.map((b) => (
-            <li key={b.src} className="overflow-hidden rounded-2xl border border-border bg-card">
+            <li key={b.src} className="overflow-hidden rounded-2xl border border-border bg-white">
               <img
                 src={b.src}
                 alt={b.alt}
@@ -50,7 +50,7 @@ function CreditsPhotosPage() {
                     href={b.credit.source}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-lien hover:underline"
+                    className="font-semibold text-primary hover:underline"
                   >
                     Voir la photo originale
                   </a>

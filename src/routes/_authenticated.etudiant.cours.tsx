@@ -184,7 +184,7 @@ export function StudentCoursesIndexPage() {
                         )}
                         <div className="mt-2.5 flex flex-wrap items-center gap-2">
                           {p.matiereNom ? (
-                            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-lien">
+                            <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
                               {p.matiereNom}
                             </span>
                           ) : null}

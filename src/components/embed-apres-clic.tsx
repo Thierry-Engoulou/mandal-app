@@ -22,7 +22,7 @@ export function EmbedApresClic({
       onClick={() => setAffiche(true)}
       className={`flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-border bg-muted/40 p-6 text-center transition hover:bg-muted ${className ?? ""}`}
     >
-      <PlayCircle className="size-10 text-lien" aria-hidden="true" />
+      <PlayCircle className="size-10 text-primary" aria-hidden="true" />
       <span className="text-sm font-semibold text-foreground">Afficher : {titre}</span>
       <span className="max-w-sm text-xs text-muted-foreground">
         Contenu hébergé par {fournisseur}. En l'affichant, tu acceptes que {fournisseur} dépose ses

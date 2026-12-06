@@ -366,7 +366,7 @@ export function StructureTableau() {
               <Verdict tone="bad">{refus}</Verdict>
               {indice < borneBasse || indice > borneHaute ? (
                 <div className="rounded-lg border border-rose-500/40 bg-rose-500/5 p-2.5">
-                  <p className="text-xs font-semibold text-rose-300">La mémoire, vue de près</p>
+                  <p className="text-xs font-semibold text-rose-700">La mémoire, vue de près</p>
                   <div className="mt-1 flex flex-wrap gap-0.5">
                     {Array.from({ length: taille + 2 }, (_, k) => {
                       const idx = borneBasse - 1 + k;

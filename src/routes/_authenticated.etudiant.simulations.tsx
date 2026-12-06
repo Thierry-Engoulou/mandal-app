@@ -201,7 +201,7 @@ function SimulationsPage() {
                             search={{ chapitre: s.chapitreId, concept: s.id }}
                             className="group flex h-full items-start gap-3 rounded-xl border border-border p-3 transition hover:border-primary hover:bg-primary/5"
                           >
-                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400 dark:text-blue-400">
+                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
                               <Icone className="size-4" aria-hidden="true" />
                             </span>
                             <span className="min-w-0 flex-1">
@@ -212,7 +212,7 @@ function SimulationsPage() {
                                 {libelle} · {s.chapitre}
                               </span>
                             </span>
-                            <ArrowRight className="mt-1 size-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-lien" />
+                            <ArrowRight className="mt-1 size-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
                           </Link>
                         </li>
                       );

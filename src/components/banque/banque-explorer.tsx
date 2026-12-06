@@ -261,11 +261,11 @@ export function CarteEpreuve({
   return (
     <article className="flex flex-col gap-3 rounded-2xl bg-card p-4 shadow-sm">
       <div className="flex items-start gap-3">
-        <FileText className="mt-0.5 size-5 shrink-0 text-lien" />
+        <FileText className="mt-0.5 size-5 shrink-0 text-primary" />
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold leading-snug text-foreground">{e.titre}</h3>
           <div className="mt-2 flex flex-wrap gap-1.5">
-            <Badge className="bg-primary/10 text-lien">{e.type_examen}</Badge>
+            <Badge className="bg-primary/10 text-primary">{e.type_examen}</Badge>
             <Badge>{e.matiere}</Badge>
             <Badge>{e.classe}</Badge>
             {e.serie ? <Badge>Série {e.serie}</Badge> : null}

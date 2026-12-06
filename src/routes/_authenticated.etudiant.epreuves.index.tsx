@@ -103,7 +103,7 @@ function StudentEpreuvesPage() {
             const classe = Array.isArray(e.classes) ? e.classes[0] : e.classes;
             return (
               <div key={e.id} className="flex flex-col rounded-2xl bg-card p-4 shadow-sm">
-                <p className="text-xs font-bold uppercase tracking-wide text-lien">
+                <p className="text-xs font-bold uppercase tracking-wide text-primary">
                   {e.matiere} · {e.niveau}
                   {classe ? ` · ${classe.nom}` : ""}
                 </p>

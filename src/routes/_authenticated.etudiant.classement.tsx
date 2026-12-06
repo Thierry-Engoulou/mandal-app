@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/etudiant/classement")({
 
 function rankStyle(rank: number) {
   if (rank === 1) return "bg-warning/15 text-warning";
-  if (rank === 2) return "bg-primary/10 text-lien";
+  if (rank === 2) return "bg-primary/10 text-primary";
   if (rank === 3) return "bg-success/10 text-success";
   return "bg-muted text-muted-foreground";
 }
@@ -91,7 +91,7 @@ function StudentRankingPage() {
           { icon: Medal, label: "Badges obtenus", value: String(data?.badges ?? 0) },
         ].map((stat) => (
           <div key={stat.label} className="rounded-2xl bg-card p-5 shadow-sm">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-lien">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <stat.icon className="size-5" />
             </span>
             <p className="mt-3 text-sm text-muted-foreground">{stat.label}</p>

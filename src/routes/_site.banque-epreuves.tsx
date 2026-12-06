@@ -31,7 +31,7 @@ function BanqueEpreuvesPage() {
   const navigate = Route.useNavigate();
 
   return (
-    <div className="bg-card text-foreground">
+    <div className="bg-white text-foreground">
       <PageBanniere
         banniere={BANNIERES.banque}
         titre="Banque d'épreuves"
@@ -45,7 +45,7 @@ function BanqueEpreuvesPage() {
           onFiltresChange={(f) => void navigate({ search: f, replace: true })}
         />
 
-        <section className="grid gap-4 rounded-2xl border border-border bg-card p-6 md:grid-cols-3">
+        <section className="grid gap-4 rounded-2xl border border-border bg-white p-6 md:grid-cols-3">
           <Atout titre="Téléchargement libre">
             Toutes les épreuves publiées sont téléchargeables sans compte.
           </Atout>

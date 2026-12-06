@@ -82,7 +82,7 @@ function AdminBanquePage() {
     <div className="space-y-6 p-4 md:p-8">
       <header>
         <h1 className="flex items-center gap-2 font-display text-2xl font-bold tracking-tight">
-          <Library className="size-6 text-lien" /> Banque d'épreuves
+          <Library className="size-6 text-primary" /> Banque d'épreuves
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Valide les épreuves proposées par les enseignants, ajoute les tiennes et gère la banque

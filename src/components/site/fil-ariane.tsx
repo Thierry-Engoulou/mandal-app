@@ -19,7 +19,7 @@ export function FilAriane({ etapes, className }: { etapes: Etape[]; className?: 
                 <Link
                   to={e.to}
                   search={e.search as never}
-                  className="transition-colors hover:text-lien hover:underline"
+                  className="transition-colors hover:text-primary hover:underline"
                 >
                   {e.label}
                 </Link>

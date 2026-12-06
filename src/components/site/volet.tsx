@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export function VoletEntete({ titre, sousTitre }: { titre: string; sousTitre: string }) {
   return (
     <div className="border-b border-border pb-6">
-      <h1 className="font-display text-3xl font-bold tracking-tight text-titre sm:text-4xl">
+      <h1 className="font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
         {titre}
       </h1>
       <p className="mt-2 max-w-3xl text-base text-muted-foreground sm:text-lg">{sousTitre}</p>
@@ -63,7 +63,7 @@ export function RubriquesDepliantes({
           value={r.id}
           id={r.id}
           className={cn(
-            "scroll-mt-32 rounded-2xl border border-border bg-card px-5 transition-colors data-[state=open]:border-primary",
+            "scroll-mt-32 rounded-2xl border border-border bg-white px-5 transition-colors data-[state=open]:border-primary",
             imbriquee && "rounded-xl px-4",
           )}
         >
@@ -71,7 +71,7 @@ export function RubriquesDepliantes({
             <span>
               <span
                 className={cn(
-                  "block font-display font-bold text-titre transition-colors group-hover:text-lien",
+                  "block font-display font-bold text-navy transition-colors group-hover:text-primary",
                   imbriquee ? "text-base" : "text-lg sm:text-xl",
                 )}
               >

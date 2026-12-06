@@ -30,10 +30,10 @@ export function GalerieDefilante() {
   return (
     <section
       aria-labelledby="galerie-titre"
-      className="overflow-hidden border-t border-border bg-card py-10"
+      className="overflow-hidden border-t border-border bg-white py-10"
     >
       <div className="mx-auto mb-6 max-w-7xl px-5 lg:px-8">
-        <h2 id="galerie-titre" className="font-display text-2xl font-bold text-titre">
+        <h2 id="galerie-titre" className="font-display text-2xl font-bold text-navy">
           Nos événements M'ANDAL
         </h2>
       </div>

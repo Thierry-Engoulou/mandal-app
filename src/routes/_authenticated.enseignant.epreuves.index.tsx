@@ -283,7 +283,7 @@ function TeacherEpreuvesPage() {
               type="file"
               accept="application/pdf,image/*"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary/10 file:px-3 file:py-2 file:text-lien"
+              className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary/10 file:px-3 file:py-2 file:text-primary"
             />
           </div>
         </div>
@@ -318,7 +318,7 @@ function TeacherEpreuvesPage() {
               <div key={ep.id} className="rounded-2xl bg-card p-4 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-wide text-lien">
+                    <p className="text-xs font-bold uppercase tracking-wide text-primary">
                       {ep.matiere} · {ep.niveau}
                       {classe ? ` · ${classe.nom}` : ""}
                     </p>

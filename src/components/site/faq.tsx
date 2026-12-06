@@ -14,7 +14,7 @@ export function ListeFaq({ questions = FAQ }: { questions?: QuestionFaq[] }) {
           <div className="space-y-2 text-muted-foreground">
             <p className="leading-relaxed">{q.reponse}</p>
             {q.lien ? (
-              <Link to={q.lien.to} className="font-semibold text-lien hover:underline">
+              <Link to={q.lien.to} className="font-semibold text-primary hover:underline">
                 {q.lien.libelle}
               </Link>
             ) : null}

@@ -395,10 +395,10 @@ export function Stat({
 export function Verdict({ tone, children }: { tone: "ok" | "warn" | "bad"; children: ReactNode }) {
   const cls =
     tone === "ok"
-      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
       : tone === "warn"
-        ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
-        : "border-rose-500/30 bg-rose-500/10 text-rose-300";
+        ? "border-amber-500/30 bg-amber-500/10 text-amber-700"
+        : "border-rose-500/30 bg-rose-500/10 text-rose-700";
   return <p className={`rounded-lg border px-3 py-2 text-xs font-medium ${cls}`}>{children}</p>;
 }
 

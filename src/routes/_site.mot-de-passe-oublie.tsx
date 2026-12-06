@@ -35,8 +35,8 @@ function MotDePasseOubliePage() {
 
   return (
     <main className="mx-auto max-w-md px-4 py-12">
-      <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
-        <h1 className="font-display text-2xl font-bold text-titre">Mot de passe oublié</h1>
+      <div className="rounded-2xl border border-border bg-white p-8 shadow-sm">
+        <h1 className="font-display text-2xl font-bold text-navy">Mot de passe oublié</h1>
         {envoye ? (
           <p className="mt-3 text-sm text-muted-foreground">
             Si un compte existe avec l'adresse <strong>{email}</strong>, un e-mail vient d'être
@@ -67,7 +67,7 @@ function MotDePasseOubliePage() {
           </form>
         )}
         <p className="mt-6 text-center text-sm">
-          <Link to="/auth" className="font-medium text-lien hover:underline">
+          <Link to="/auth" className="font-medium text-primary hover:underline">
             Retour à la connexion
           </Link>
         </p>
