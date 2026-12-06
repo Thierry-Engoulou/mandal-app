@@ -211,3 +211,16 @@
     animation: none;
   }
 }
+
+/* Barre de navigation et pied de page : bleu pâle M'ANDAL (option A validée).
+   Les couleurs de texte et de bordure sont redéfinies localement pour rester lisibles. */
+.zone-barre {
+  --barre: #dcebf7;
+  --foreground: #0f3a63;
+  --muted-foreground: #35597d;
+  --border: #b9d4ec;
+  --secondary: #c6ddf1;
+  --primary: #0d63a5;
+  background-color: var(--barre);
+  color: var(--foreground);
+}

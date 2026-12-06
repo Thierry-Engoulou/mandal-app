@@ -198,7 +198,7 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white">
+    <header className="zone-barre sticky top-0 z-50 border-b border-border">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 lg:px-8">
         <Link to="/" aria-label="Accueil M'ANDAL" className="shrink-0 py-3">
           <MandalLogo className="2xl:[&_img]:h-14" />

@@ -10,7 +10,7 @@ export function MandalLogo({
   return (
     <div className={cn("flex items-center", className)} aria-label="M'Andal">
       <img
-        src="/images/logo-mandal.webp"
+        src="/images/logo-mandal-transparent.webp"
         alt="M'Andal, Mahol Andal"
         className={cn("h-11 w-auto object-contain", compact ? "max-w-28" : "max-w-40")}
       />

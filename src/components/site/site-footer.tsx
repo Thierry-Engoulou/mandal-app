@@ -9,7 +9,7 @@ import { ReseauxSociaux } from "@/components/site/reseaux-sociaux";
 /** Pied de page commun du site public. */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-white px-5 lg:px-8">
+    <footer className="zone-barre border-t border-border px-5 lg:px-8">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <MandalLogo />
