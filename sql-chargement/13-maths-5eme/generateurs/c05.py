@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Module 6 et début du module 7 — chapitres 5 à 8."""
+"""Module 6 et début du module 7, chapitres 5 à 8."""
 from build5 import texte, figure, interactif, quiz, ecrire
 
 # ===========================================================================
-# Chapitre 5 — La proportionnalité
+# Chapitre 5, La proportionnalité
 # ===========================================================================
 
 ecrire(5, [
@@ -154,7 +154,7 @@ On peut même lire un quatrième point sans calcul : pour 10 L, la droite donne 
 ])
 
 # ===========================================================================
-# Chapitre 6 — Les statistiques
+# Chapitre 6, Les statistiques
 # ===========================================================================
 
 ecrire(6, [
@@ -167,7 +167,7 @@ Le **caractère** est la propriété qu'on observe sur chaque individu : la tail
 
 Les **modalités** sont les différentes valeurs que peut prendre ce caractère. Pour le caractère « moyen de transport », les modalités pourraient être « à pied », « moto-taxi », « bus », « voiture ».
 
-Un caractère est **quantitatif** quand ses modalités sont des nombres qu'on peut compter ou mesurer — la note, la taille. Il est **qualitatif** quand ce sont des mots — la couleur, le village d'origine.
+Un caractère est **quantitatif** quand ses modalités sont des nombres qu'on peut compter ou mesurer (la note, la taille. Il est **qualitatif** quand ce sont des mots) la couleur, le village d'origine.
 
 **Exercice corrigé**
 
@@ -298,7 +298,7 @@ On peut maintenant dire que presque la moitié des élèves viennent à pied, ce
 ])
 
 # ===========================================================================
-# Chapitre 7 — Les distances et la médiatrice
+# Chapitre 7, Les distances et la médiatrice
 # ===========================================================================
 
 ecrire(7, [
@@ -377,7 +377,7 @@ Construis un point $M$ tel que $MA = MB$ et $MA = 5$ cm, avec $AB = 7$ cm.
 
 Puisque $MA = 5$ cm, le point $M$ est aussi sur le cercle de centre $A$ et de rayon 5 cm. On trace ce cercle.
 
-$M$ est donc à l'intersection de la médiatrice et de ce cercle. Il y a **deux solutions**, une de chaque côté du segment — et il faut le dire, c'est ce qu'attend le correcteur.
+$M$ est donc à l'intersection de la médiatrice et de ce cercle. Il y a **deux solutions**, une de chaque côté du segment, et il faut le dire, c'est ce qu'attend le correcteur.
 """),
 
     interactif("Simulation : construire au compas", "construction-compas-5",
@@ -408,7 +408,7 @@ $M$ est donc à l'intersection de la médiatrice et de ce cercle. Il y a **deux 
 ])
 
 # ===========================================================================
-# Chapitre 8 — Les triangles
+# Chapitre 8, Les triangles
 # ===========================================================================
 
 ecrire(8, [
@@ -524,7 +524,7 @@ Dans un triangle $ABC$, la droite $(d)$ passe par $A$ et coupe $[BC]$ en son mil
 
 *Correction.* Elle part du sommet $A$ et rejoint le milieu du côté opposé : c'est donc une **médiane**.
 
-Ce n'est pas une médiatrice, car une médiatrice n'a aucune raison de passer par $A$. Et ce n'est une hauteur que si, en plus, $(AI)$ est perpendiculaire à $(BC)$ — ce qui n'arriverait que si le triangle était isocèle en $A$.
+Ce n'est pas une médiatrice, car une médiatrice n'a aucune raison de passer par $A$. Et ce n'est une hauteur que si, en plus, $(AI)$ est perpendiculaire à $(BC)$, ce qui n'arriverait que si le triangle était isocèle en $A$.
 """),
 
     interactif("Simulation : hauteur, médiane, médiatrice, bissectrice", "droites-triangle-5",

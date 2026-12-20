@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Fin du module 7 et module 8 — chapitres 13 à 16 : repérage, prisme, sphère."""
+"""Fin du module 7 et module 8, chapitres 13 à 16 : repérage, prisme, sphère."""
 from build5 import texte, figure, interactif, quiz, ecrire
 
 # ===========================================================================
-# Chapitre 13 — Le repérage d'un point sur une droite
+# Chapitre 13, Le repérage d'un point sur une droite
 # ===========================================================================
 
 ecrire(13, [
@@ -30,10 +30,10 @@ Remarque : $A$ est plus loin de l'origine que $B$, bien que son abscisse soit pl
 """),
 
     interactif("Simulation : lire et placer une abscisse", "abscisse-droite-graduee",
-               "Place des points à partir de leur abscisse, puis lis l'abscisse de points déjà posés. Change l'unité et regarde ce qui change — et ce qui ne change pas."),
+               "Place des points à partir de leur abscisse, puis lis l'abscisse de points déjà posés. Change l'unité et regarde ce qui change, et ce qui ne change pas."),
 
     texte("La distance entre deux points", """
-Pour calculer la distance entre deux points $A$ et $B$ d'une droite graduée, on soustrait les abscisses — mais toujours dans le bon sens.
+Pour calculer la distance entre deux points $A$ et $B$ d'une droite graduée, on soustrait les abscisses, mais toujours dans le bon sens.
 
 $$AB = |x_B - x_A|$$
 
@@ -117,7 +117,7 @@ $$2 > 0{,}3 > -0{,}9 > -1{,}8 > -2{,}1$$
 ])
 
 # ===========================================================================
-# Chapitre 14 — Le repérage d'un point sur un quadrillage
+# Chapitre 14, Le repérage d'un point sur un quadrillage
 # ===========================================================================
 
 ecrire(14, [
@@ -246,7 +246,7 @@ Ce n'est pas un carré, puisque $5 \\neq 3$.
 ])
 
 # ===========================================================================
-# Chapitre 15 — Le prisme droit
+# Chapitre 15, Le prisme droit
 # ===========================================================================
 
 ecrire(15, [
@@ -259,7 +259,7 @@ Nombre de faces latérales : $n$, une par côté de la base.
 
 Nombre total de faces : $n + 2$, en ajoutant les deux bases.
 
-Nombre d'arêtes : $3n$ — $n$ sur chaque base, et $n$ arêtes latérales.
+Nombre d'arêtes : $3n$, $n$ sur chaque base, et $n$ arêtes latérales.
 
 Nombre de sommets : $2n$, les sommets des deux bases.
 
@@ -323,7 +323,7 @@ $$\\mathcal{V} = \\mathcal{A}_{\\text{base}} \\times h$$
 
 L'idée est la même que pour le pavé : on empile des tranches identiques, toutes de la forme de la base. Il y en a autant que la hauteur l'autorise.
 
-Cette formule marche pour le pavé droit, pour le cube, pour le prisme à base triangulaire, et même pour le cylindre — dont la base est un disque. C'est pour cela qu'il vaut mieux la retenir sous cette forme que sous la forme « longueur fois largeur fois hauteur », qui ne vaut que pour le pavé.
+Cette formule marche pour le pavé droit, pour le cube, pour le prisme à base triangulaire, et même pour le cylindre, dont la base est un disque. C'est pour cela qu'il vaut mieux la retenir sous cette forme que sous la forme « longueur fois largeur fois hauteur », qui ne vaut que pour le pavé.
 
 Attention aux unités. Une aire est en cm², un volume en cm³. Et pour les contenances : $1 \\text{ L} = 1 \\text{ dm}^3 = 1000 \\text{ cm}^3$.
 
@@ -370,7 +370,7 @@ $$5{,}4 \\text{ m}^3 = 5400 \\text{ L}$$
 ])
 
 # ===========================================================================
-# Chapitre 16 — La sphère et la boule
+# Chapitre 16, La sphère et la boule
 # ===========================================================================
 
 ecrire(16, [

@@ -1,7 +1,7 @@
 -- ---------------------------------------------------------------------------
--- M'Andal — Mathématiques, classe de 5ème
+-- M'Andal, Mathématiques, classe de 5ème
 -- Chapitre 15 : Le prisme droit
--- Module 8 : Solides de l'espace — 7 leçons
+-- Module 8 : Solides de l'espace, 7 leçons
 --
 -- Ce fichier n'a besoin de rien d'autre pour tourner. Si la matière, la classe,
 -- le programme ou le chapitre n'existent pas encore, il les crée lui-même au
@@ -53,7 +53,7 @@ BEGIN
 
   IF v_programme_id IS NULL THEN
     INSERT INTO public.programmes (matiere_id, classe_id, etablissement_id, titre, description)
-    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun) — 4 modules, 16 chapitres, 100 heures.')
+    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun), 4 modules, 16 chapitres, 100 heures.')
     RETURNING id INTO v_programme_id;
     RAISE NOTICE 'Programme de mathématiques de la 5ème : créé.';
   END IF;
@@ -86,7 +86,7 @@ Nombre de faces latérales : $n$, une par côté de la base.
 
 Nombre total de faces : $n + 2$, en ajoutant les deux bases.
 
-Nombre d''arêtes : $3n$ — $n$ sur chaque base, et $n$ arêtes latérales.
+Nombre d''arêtes : $3n$, $n$ sur chaque base, et $n$ arêtes latérales.
 
 Nombre de sommets : $2n$, les sommets des deux bases.
 
@@ -146,7 +146,7 @@ $$\mathcal{V} = \mathcal{A}_{\text{base}} \times h$$
 
 L''idée est la même que pour le pavé : on empile des tranches identiques, toutes de la forme de la base. Il y en a autant que la hauteur l''autorise.
 
-Cette formule marche pour le pavé droit, pour le cube, pour le prisme à base triangulaire, et même pour le cylindre — dont la base est un disque. C''est pour cela qu''il vaut mieux la retenir sous cette forme que sous la forme « longueur fois largeur fois hauteur », qui ne vaut que pour le pavé.
+Cette formule marche pour le pavé droit, pour le cube, pour le prisme à base triangulaire, et même pour le cylindre, dont la base est un disque. C''est pour cela qu''il vaut mieux la retenir sous cette forme que sous la forme « longueur fois largeur fois hauteur », qui ne vaut que pour le pavé.
 
 Attention aux unités. Une aire est en cm², un volume en cm³. Et pour les contenances : $1 \text{ L} = 1 \text{ dm}^3 = 1000 \text{ cm}^3$.
 

@@ -1,7 +1,7 @@
 -- ---------------------------------------------------------------------------
--- M'Andal — Mathématiques, classe de 5ème
+-- M'Andal, Mathématiques, classe de 5ème
 -- Chapitre 10 : Les symétries et leurs propriétés
--- Module 7 : Configurations et transformations élémentaires du plan — 7 leçons
+-- Module 7 : Configurations et transformations élémentaires du plan, 7 leçons
 --
 -- Ce fichier n'a besoin de rien d'autre pour tourner. Si la matière, la classe,
 -- le programme ou le chapitre n'existent pas encore, il les crée lui-même au
@@ -53,7 +53,7 @@ BEGIN
 
   IF v_programme_id IS NULL THEN
     INSERT INTO public.programmes (matiere_id, classe_id, etablissement_id, titre, description)
-    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun) — 4 modules, 16 chapitres, 100 heures.')
+    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun), 4 modules, 16 chapitres, 100 heures.')
     RETURNING id INTO v_programme_id;
     RAISE NOTICE 'Programme de mathématiques de la 5ème : créé.';
   END IF;
@@ -90,7 +90,7 @@ Elles conservent le **parallélisme** et l''**orthogonalité** : deux droites pa
 
 Elles conservent donc les **formes** et les **aires**. L''image d''un cercle est un cercle de même rayon, l''image d''un triangle rectangle est un triangle rectangle.
 
-Ce qu''elles ne conservent pas, c''est la position — et, pour la symétrie orthogonale, le **sens** : la figure est retournée, comme dans un miroir.
+Ce qu''elles ne conservent pas, c''est la position, et, pour la symétrie orthogonale, le **sens** : la figure est retournée, comme dans un miroir.
 
 **Exercice corrigé**
 
@@ -150,7 +150,7 @@ Un repère rapide : si une figure a un centre de symétrie, alors chaque point a
 
 Pour chacune de ces figures, dis si elle possède un axe de symétrie, un centre, les deux ou aucun : un losange, un triangle isocèle non équilatéral, un parallélogramme quelconque.
 
-*Correction.* Le **losange** possède deux axes — ses diagonales — et un centre, leur point d''intersection. Il a donc les deux.
+*Correction.* Le **losange** possède deux axes (ses diagonales) et un centre, leur point d''intersection. Il a donc les deux.
 
 Le **triangle isocèle** possède un axe, la médiatrice de sa base. Mais aucun centre : un demi-tour le mettrait la pointe en bas.
 

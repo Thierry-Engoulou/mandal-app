@@ -1,7 +1,7 @@
 -- ---------------------------------------------------------------------------
--- M'Andal — Mathématiques, classe de 5ème
+-- M'Andal, Mathématiques, classe de 5ème
 -- Chapitre 13 : Le repérage d'un point sur une droite
--- Module 7 : Configurations et transformations élémentaires du plan — 7 leçons
+-- Module 7 : Configurations et transformations élémentaires du plan, 7 leçons
 --
 -- Ce fichier n'a besoin de rien d'autre pour tourner. Si la matière, la classe,
 -- le programme ou le chapitre n'existent pas encore, il les crée lui-même au
@@ -53,7 +53,7 @@ BEGIN
 
   IF v_programme_id IS NULL THEN
     INSERT INTO public.programmes (matiere_id, classe_id, etablissement_id, titre, description)
-    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun) — 4 modules, 16 chapitres, 100 heures.')
+    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun), 4 modules, 16 chapitres, 100 heures.')
     RETURNING id INTO v_programme_id;
     RAISE NOTICE 'Programme de mathématiques de la 5ème : créé.';
   END IF;
@@ -99,9 +99,9 @@ Distance à zéro de $A$ : $OA = 3$ cm. Distance à zéro de $B$ : $OB = 2{,}5$ 
 Remarque : $A$ est plus loin de l''origine que $B$, bien que son abscisse soit plus petite. La distance ne tient pas compte du signe.', NULL, 12),
     (v_chapitre_id, 'Simulation : lire et placer une abscisse', 2, 'interactif', '{
   "widget": "abscisse-droite-graduee",
-  "consigne": "Place des points à partir de leur abscisse, puis lis l''abscisse de points déjà posés. Change l''unité et regarde ce qui change — et ce qui ne change pas."
+  "consigne": "Place des points à partir de leur abscisse, puis lis l''abscisse de points déjà posés. Change l''unité et regarde ce qui change, et ce qui ne change pas."
 }', NULL, 10),
-    (v_chapitre_id, 'La distance entre deux points', 3, 'texte', 'Pour calculer la distance entre deux points $A$ et $B$ d''une droite graduée, on soustrait les abscisses — mais toujours dans le bon sens.
+    (v_chapitre_id, 'La distance entre deux points', 3, 'texte', 'Pour calculer la distance entre deux points $A$ et $B$ d''une droite graduée, on soustrait les abscisses, mais toujours dans le bon sens.
 
 $$AB = |x_B - x_A|$$
 

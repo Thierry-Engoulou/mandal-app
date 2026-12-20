@@ -3,7 +3,7 @@
 
 Un fichier par chapitre, autonome, relançable sans rien dupliquer.
 Convention de nommage des programmes : « Mathématiques, 5ème », avec une
-virgule — c'est ainsi que la base les écrit depuis décembre. L'ancienne
+virgule, c'est ainsi que la base les écrit depuis décembre. L'ancienne
 orthographe au tiret reste acceptée en lecture, pour ne jamais créer de
 programme en double.
 """
@@ -17,7 +17,7 @@ PROGRAMME = "Mathématiques, 5ème"
 CLASSE = "5ème"
 MATIERE = "Mathématiques"
 DESCRIPTION = (
-    "Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun) — "
+    "Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun), "
     "4 modules, 16 chapitres, 100 heures."
 )
 
@@ -77,7 +77,7 @@ def interactif(titre, widget, consigne, duree=10):
         "type": "interactif",
         "contenu": json.dumps(
             {"widget": widget, "consigne": consigne}, ensure_ascii=False, indent=2
-        ),
+),
         "duree": duree,
     }
 
@@ -92,7 +92,7 @@ def quiz(titre, questions, duree=8):
         "type": "quiz",
         "contenu": json.dumps(
             {"titre": titre, "questions": questions}, ensure_ascii=False, indent=2
-        ),
+),
         "duree": duree,
     }
 
@@ -100,9 +100,9 @@ def quiz(titre, questions, duree=8):
 # ------------------------------------------------------------ l'écriture
 
 ENTETE = """-- ---------------------------------------------------------------------------
--- M'Andal — Mathématiques, classe de 5ème
+-- M'Andal, Mathématiques, classe de 5ème
 -- Chapitre {num} : {titre}
--- {module} — {n} leçons
+-- {module}, {n} leçons
 --
 -- Ce fichier n'a besoin de rien d'autre pour tourner. Si la matière, la classe,
 -- le programme ou le chapitre n'existent pas encore, il les crée lui-même au
@@ -195,7 +195,7 @@ def ecrire(num, concepts):
         print(
             f"  ⚠ chapitre {num} : {len(cours)} leçons de cours pour seulement "
             f"{len(sims)} simulations"
-        )
+)
 
     titre = TITRES[num]
     module = MODULE[num]
@@ -212,7 +212,7 @@ def ecrire(num, concepts):
         description=_q(DESCRIPTION),
         titre_sql=_q(titre),
         module_sql=_q(module),
-    )
+)
 
     lignes = []
     for i, c in enumerate(concepts, 1):
@@ -223,14 +223,14 @@ def ecrire(num, concepts):
                 ty=_q(c["type"]),
                 c=_q(c["contenu"]),
                 d=c["duree"],
-            )
-        )
+)
+)
     corps += ",\n".join(lignes) + ";\n\n"
     corps += (
         f"  RAISE NOTICE '{len(concepts)} leçons ajoutées au chapitre {num}, "
         f"{titre.replace(chr(39), chr(39) * 2)}.';\n"
         f"END ${TAG}$;\n"
-    )
+)
 
     assert corps.count(f"${TAG}$") == 2, f"chapitre {num} : balise de bloc abîmée"
     assert "@@" not in corps, f"chapitre {num} : marqueur oublié"
@@ -241,6 +241,6 @@ def ecrire(num, concepts):
         f.write(corps)
     print(
         f"ch{num:02d} {titre[:44]:46s} {len(concepts)} leçons "
-        f"({len(cours)} cours, {len(sims)} sim) — {os.path.getsize(chemin) // 1024} Ko"
-    )
+        f"({len(cours)} cours, {len(sims)} sim), {os.path.getsize(chemin) // 1024} Ko"
+)
     return chemin

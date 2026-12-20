@@ -1,7 +1,7 @@
 -- ---------------------------------------------------------------------------
--- M'Andal — Mathématiques, classe de 5ème
+-- M'Andal, Mathématiques, classe de 5ème
 -- Chapitre 6 : Les statistiques
--- Module 6 : Organisation et gestion des données — 8 leçons
+-- Module 6 : Organisation et gestion des données, 8 leçons
 --
 -- Ce fichier n'a besoin de rien d'autre pour tourner. Si la matière, la classe,
 -- le programme ou le chapitre n'existent pas encore, il les crée lui-même au
@@ -53,7 +53,7 @@ BEGIN
 
   IF v_programme_id IS NULL THEN
     INSERT INTO public.programmes (matiere_id, classe_id, etablissement_id, titre, description)
-    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun) — 4 modules, 16 chapitres, 100 heures.')
+    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun), 4 modules, 16 chapitres, 100 heures.')
     RETURNING id INTO v_programme_id;
     RAISE NOTICE 'Programme de mathématiques de la 5ème : créé.';
   END IF;
@@ -86,7 +86,7 @@ Le **caractère** est la propriété qu''on observe sur chaque individu : la tai
 
 Les **modalités** sont les différentes valeurs que peut prendre ce caractère. Pour le caractère « moyen de transport », les modalités pourraient être « à pied », « moto-taxi », « bus », « voiture ».
 
-Un caractère est **quantitatif** quand ses modalités sont des nombres qu''on peut compter ou mesurer — la note, la taille. Il est **qualitatif** quand ce sont des mots — la couleur, le village d''origine.
+Un caractère est **quantitatif** quand ses modalités sont des nombres qu''on peut compter ou mesurer (la note, la taille. Il est **qualitatif** quand ce sont des mots) la couleur, le village d''origine.
 
 **Exercice corrigé**
 

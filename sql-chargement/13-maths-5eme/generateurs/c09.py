@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Fin du module 7 — chapitres 9 à 12 : polygones, symétries, angles, cercle."""
+"""Fin du module 7, chapitres 9 à 12 : polygones, symétries, angles, cercle."""
 from build5 import texte, figure, interactif, quiz, ecrire
 
 # ===========================================================================
-# Chapitre 9 — Les polygones
+# Chapitre 9, Les polygones
 # ===========================================================================
 
 ecrire(9, [
@@ -49,7 +49,7 @@ ou ses côtés opposés sont de même longueur deux à deux ;
 
 ou ses **diagonales se coupent en leur milieu** ;
 
-ou ses angles opposés sont égaux — et alors deux angles consécutifs sont supplémentaires, leur somme vaut 180°.
+ou ses angles opposés sont égaux, et alors deux angles consécutifs sont supplémentaires, leur somme vaut 180°.
 
 La troisième est la plus utile en exercice : une seule vérification, sur le point d'intersection des diagonales.
 
@@ -78,7 +78,7 @@ Attention : un trapèze isocèle n'a pas de centre de symétrie. Avoir un axe et
 
 Résumons pour les figures du programme.
 
-Le parallélogramme a un centre de symétrie — le point d'intersection des diagonales — mais aucun axe.
+Le parallélogramme a un centre de symétrie (le point d'intersection des diagonales) mais aucun axe.
 
 Le rectangle a un centre et deux axes ; le losange, un centre et deux axes ; le carré, un centre et quatre axes.
 
@@ -158,7 +158,7 @@ Contrôle de bon sens : le trapèze est compris entre un rectangle de 15 m sur 1
 ])
 
 # ===========================================================================
-# Chapitre 10 — Les symétries et leurs propriétés
+# Chapitre 10, Les symétries et leurs propriétés
 # ===========================================================================
 
 ecrire(10, [
@@ -175,7 +175,7 @@ Elles conservent le **parallélisme** et l'**orthogonalité** : deux droites par
 
 Elles conservent donc les **formes** et les **aires**. L'image d'un cercle est un cercle de même rayon, l'image d'un triangle rectangle est un triangle rectangle.
 
-Ce qu'elles ne conservent pas, c'est la position — et, pour la symétrie orthogonale, le **sens** : la figure est retournée, comme dans un miroir.
+Ce qu'elles ne conservent pas, c'est la position, et, pour la symétrie orthogonale, le **sens** : la figure est retournée, comme dans un miroir.
 
 **Exercice corrigé**
 
@@ -239,7 +239,7 @@ Un repère rapide : si une figure a un centre de symétrie, alors chaque point a
 
 Pour chacune de ces figures, dis si elle possède un axe de symétrie, un centre, les deux ou aucun : un losange, un triangle isocèle non équilatéral, un parallélogramme quelconque.
 
-*Correction.* Le **losange** possède deux axes — ses diagonales — et un centre, leur point d'intersection. Il a donc les deux.
+*Correction.* Le **losange** possède deux axes (ses diagonales) et un centre, leur point d'intersection. Il a donc les deux.
 
 Le **triangle isocèle** possède un axe, la médiatrice de sa base. Mais aucun centre : un demi-tour le mettrait la pointe en bas.
 
@@ -274,7 +274,7 @@ Le **parallélogramme quelconque** possède un centre, l'intersection de ses dia
 ])
 
 # ===========================================================================
-# Chapitre 11 — Les angles
+# Chapitre 11, Les angles
 # ===========================================================================
 
 ecrire(11, [
@@ -410,7 +410,7 @@ Si le second mesurait 68°, les angles alternes-internes seraient différents. O
 ])
 
 # ===========================================================================
-# Chapitre 12 — Le cercle
+# Chapitre 12, Le cercle
 # ===========================================================================
 
 ecrire(12, [

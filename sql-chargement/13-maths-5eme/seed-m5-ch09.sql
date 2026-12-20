@@ -1,7 +1,7 @@
 -- ---------------------------------------------------------------------------
--- M'Andal — Mathématiques, classe de 5ème
+-- M'Andal, Mathématiques, classe de 5ème
 -- Chapitre 9 : Les polygones
--- Module 7 : Configurations et transformations élémentaires du plan — 9 leçons
+-- Module 7 : Configurations et transformations élémentaires du plan, 9 leçons
 --
 -- Ce fichier n'a besoin de rien d'autre pour tourner. Si la matière, la classe,
 -- le programme ou le chapitre n'existent pas encore, il les crée lui-même au
@@ -53,7 +53,7 @@ BEGIN
 
   IF v_programme_id IS NULL THEN
     INSERT INTO public.programmes (matiere_id, classe_id, etablissement_id, titre, description)
-    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun) — 4 modules, 16 chapitres, 100 heures.')
+    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun), 4 modules, 16 chapitres, 100 heures.')
     RETURNING id INTO v_programme_id;
     RAISE NOTICE 'Programme de mathématiques de la 5ème : créé.';
   END IF;
@@ -117,7 +117,7 @@ ou ses côtés opposés sont de même longueur deux à deux ;
 
 ou ses **diagonales se coupent en leur milieu** ;
 
-ou ses angles opposés sont égaux — et alors deux angles consécutifs sont supplémentaires, leur somme vaut 180°.
+ou ses angles opposés sont égaux, et alors deux angles consécutifs sont supplémentaires, leur somme vaut 180°.
 
 La troisième est la plus utile en exercice : une seule vérification, sur le point d''intersection des diagonales.
 
@@ -144,7 +144,7 @@ Attention : un trapèze isocèle n''a pas de centre de symétrie. Avoir un axe e
 
 Résumons pour les figures du programme.
 
-Le parallélogramme a un centre de symétrie — le point d''intersection des diagonales — mais aucun axe.
+Le parallélogramme a un centre de symétrie (le point d''intersection des diagonales) mais aucun axe.
 
 Le rectangle a un centre et deux axes ; le losange, un centre et deux axes ; le carré, un centre et quatre axes.
 

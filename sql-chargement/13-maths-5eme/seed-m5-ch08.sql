@@ -1,7 +1,7 @@
 -- ---------------------------------------------------------------------------
--- M'Andal — Mathématiques, classe de 5ème
+-- M'Andal, Mathématiques, classe de 5ème
 -- Chapitre 8 : Les triangles
--- Module 7 : Configurations et transformations élémentaires du plan — 9 leçons
+-- Module 7 : Configurations et transformations élémentaires du plan, 9 leçons
 --
 -- Ce fichier n'a besoin de rien d'autre pour tourner. Si la matière, la classe,
 -- le programme ou le chapitre n'existent pas encore, il les crée lui-même au
@@ -53,7 +53,7 @@ BEGIN
 
   IF v_programme_id IS NULL THEN
     INSERT INTO public.programmes (matiere_id, classe_id, etablissement_id, titre, description)
-    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun) — 4 modules, 16 chapitres, 100 heures.')
+    VALUES (v_matiere_id, v_classe_id, v_etab_id, 'Mathématiques, 5ème', 'Programme officiel de mathématiques, classe de 5ème (MINESEC, Cameroun), 4 modules, 16 chapitres, 100 heures.')
     RETURNING id INTO v_programme_id;
     RAISE NOTICE 'Programme de mathématiques de la 5ème : créé.';
   END IF;
@@ -183,7 +183,7 @@ Dans un triangle $ABC$, la droite $(d)$ passe par $A$ et coupe $[BC]$ en son mil
 
 *Correction.* Elle part du sommet $A$ et rejoint le milieu du côté opposé : c''est donc une **médiane**.
 
-Ce n''est pas une médiatrice, car une médiatrice n''a aucune raison de passer par $A$. Et ce n''est une hauteur que si, en plus, $(AI)$ est perpendiculaire à $(BC)$ — ce qui n''arriverait que si le triangle était isocèle en $A$.', NULL, 12),
+Ce n''est pas une médiatrice, car une médiatrice n''a aucune raison de passer par $A$. Et ce n''est une hauteur que si, en plus, $(AI)$ est perpendiculaire à $(BC)$, ce qui n''arriverait que si le triangle était isocèle en $A$.', NULL, 12),
     (v_chapitre_id, 'Simulation : hauteur, médiane, médiatrice, bissectrice', 8, 'interactif', '{
   "widget": "droites-triangle-5",
   "consigne": "Choisis la droite à tracer et déplace le sommet. Repère le moment où les quatre se confondent : il te dira quelle est la forme du triangle."

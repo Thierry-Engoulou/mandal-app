@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Module 5 — chapitres 1 à 4 : arithmétique, fractions, relatifs, calcul littéral."""
+"""Module 5, chapitres 1 à 4 : arithmétique, fractions, relatifs, calcul littéral."""
 from build5 import texte, figure, interactif, quiz, ecrire
 
 # ===========================================================================
-# Chapitre 1 — L'arithmétique
+# Chapitre 1, L'arithmétique
 # ===========================================================================
 
 ecrire(1, [
@@ -74,7 +74,7 @@ Le nombre 1 n'est **pas** premier. Il n'a qu'un seul diviseur, lui-même, et la 
 
 Le nombre 2 est premier, et c'est le seul nombre premier pair. Tous les autres nombres pairs se divisent par 2, ce qui leur donne un troisième diviseur.
 
-Pour savoir si un nombre est premier, tu l'essaies avec les diviseurs premiers successifs — 2, 3, 5, 7, 11... — et tu peux t'arrêter dès que le carré du diviseur dépasse le nombre.
+Pour savoir si un nombre est premier, tu l'essaies avec les diviseurs premiers successifs (2, 3, 5, 7, 11...) et tu peux t'arrêter dès que le carré du diviseur dépasse le nombre.
 
 **Exercice corrigé**
 
@@ -192,7 +192,7 @@ Pour 9 018 : 18 n'est pas divisible par 4, et la fin n'est pas dans la liste du 
 ])
 
 # ===========================================================================
-# Chapitre 2 — Les fractions
+# Chapitre 2, Les fractions
 # ===========================================================================
 
 ecrire(2, [
@@ -333,7 +333,7 @@ $$= \\frac{1}{1} \\times \\frac{2}{3} = \\frac{2}{3}$$
 ])
 
 # ===========================================================================
-# Chapitre 3 — Les nombres décimaux relatifs
+# Chapitre 3, Les nombres décimaux relatifs
 # ===========================================================================
 
 ecrire(3, [
@@ -446,7 +446,7 @@ Attention à ne pas confondre $(-3)^4 = 81$ et $-3^4 = -81$ : dans le second, se
 ])
 
 # ===========================================================================
-# Chapitre 4 — Le calcul littéral et les équations
+# Chapitre 4, Le calcul littéral et les équations
 # ===========================================================================
 
 ecrire(4, [
