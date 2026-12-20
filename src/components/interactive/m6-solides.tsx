@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
-/** Mathématiques 6ème — cube, pavé droit, cylindre : patrons et volumes. */
+/** Mathématiques 6ème, cube, pavé droit, cylindre : patrons et volumes. */
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
@@ -43,7 +43,7 @@ export function PatronPave() {
             </text>
           </g>
         </svg>
-      ) : (
+) : (
         <svg viewBox="0 0 380 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(90,40)">
             <polygon points={`0,${h * e} ${L * e},${h * e} ${L * e},${h * e + l * e} 0,${h * e + l * e}`} fill="#bbf7d0" stroke="#14532d" strokeWidth="1.6" />
@@ -51,7 +51,7 @@ export function PatronPave() {
             <polygon points={`${L * e},${h * e} ${L * e + 40},${h * e - 28} ${L * e + 40},${h * e + l * e - 28} ${L * e},${h * e + l * e}`} fill="#bfdbfe" stroke="#1e3a8a" strokeWidth="1.6" />
           </g>
         </svg>
-      )}
+)}
 
       <Ctrl label="longueur L (cm)" value={L} min={2} max={9} step={1} onChange={setL} />
       <Ctrl label="largeur l (cm)" value={l} min={2} max={7} step={1} onChange={setLa} />
@@ -73,7 +73,7 @@ export function PatronPave() {
         face à face une fois plié.
       </Verdict>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -108,9 +108,9 @@ export function VolumePave() {
                   strokeWidth="0.8"
                   opacity="0.85"
                 />
-              )),
-            ),
-          )}
+)),
+),
+)}
           <polygon
             points={`0,170 ${L * 20},170 ${L * 20 + l * 10},${170 - l * 10} ${l * 10},${170 - l * 10}`}
             fill="none"
@@ -150,7 +150,7 @@ export function VolumePave() {
         le volume est a × a × a.
       </p>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -198,7 +198,7 @@ const CAS_PATRONS: ReadonlyArray<Cas> = [
   },
 ];
 
-const CAS_VIDE: Cas = CAS_PATRONS[0] ?? { nom: "—", cases: [], ok: true, pourquoi: "—" };
+const CAS_VIDE: Cas = CAS_PATRONS[0] ?? { nom: "", cases: [], ok: true, pourquoi: "" };
 
 export function ReconnaitrePatron() {
   const [rang, setRang] = useState(0);
@@ -222,12 +222,12 @@ export function ReconnaitrePatron() {
               stroke="#2563eb"
               strokeWidth="1.6"
             />
-          ))}
+))}
         </g>
       </svg>
 
       <p className="text-sm font-semibold text-foreground">
-        Assemblage {rang + 1} sur {CAS_PATRONS.length} — {cas.nom}. Est-ce un
+        Assemblage {rang + 1} sur {CAS_PATRONS.length}, {cas.nom}. Est-ce un
         patron de cube ?
       </p>
 
@@ -257,9 +257,9 @@ export function ReconnaitrePatron() {
             Assemblage suivant
           </button>
         </div>
-      ) : null}
+) : null}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -315,7 +315,7 @@ export function PatronCylindre() {
         {fr(aireLat + aireDisques)} cm².
       </Verdict>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -377,8 +377,8 @@ export function VolumeCylindre() {
 
       <p className="text-xs text-muted-foreground">
         Double le rayon et regarde : le volume est multiplié par quatre, pas par
-        deux — parce que c'est l'aire de la base qui quadruple.
+        deux, parce que c'est l'aire de la base qui quadruple.
       </p>
     </div>
-  );
+);
 }

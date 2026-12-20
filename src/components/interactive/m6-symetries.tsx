@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
-/** Mathématiques 6ème — symétries et quadrilatères. */
+/** Mathématiques 6ème, symétries et quadrilatères. */
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
@@ -54,17 +54,17 @@ export function SymetrieCentrale() {
                   strokeWidth="1"
                   strokeDasharray="4 3"
                 />
-              );
+);
             })
           : null}
         <circle cx={cx} cy={cy} r="5" fill="#b91c1c" />
         <text x={cx + 8} y={cy - 5} fontSize="11" fontWeight="700" fill="#7f1d1d">O</text>
         {base.map((p, i) => (
           <circle key={`p${i}`} cx={p.x} cy={p.y} r="3" fill="#1e3a8a" />
-        ))}
+))}
         {image.map((p, i) => (
           <circle key={`i${i}`} cx={p.x} cy={p.y} r="3" fill="#14532d" />
-        ))}
+))}
       </svg>
 
       <Ctrl label="position horizontale du centre O" value={cx} min={40} max={340} step={2} onChange={setCx} />
@@ -86,7 +86,7 @@ export function SymetrieCentrale() {
         rotation d'un demi-tour.
       </Verdict>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -127,9 +127,9 @@ export function CentreDeSymetrie() {
         <g transform={tourne ? "rotate(180 140 105)" : undefined}>
           {figure === "cercle" ? (
             <circle cx="140" cy="105" r="62" fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-          ) : (
+) : (
             <polygon points={POLYGONES[figure]} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-          )}
+)}
           <circle cx="152" cy="80" r="4" fill="#b91c1c" />
         </g>
         <circle cx="140" cy="105" r="4" fill="#0f172a" />
@@ -177,14 +177,14 @@ export function CentreDeSymetrie() {
       {pari !== "" ? (
         <Verdict tone={correct ? "ok" : "bad"}>
           {vrai
-            ? "Oui : le contour se superpose exactement après le demi-tour. Le point rouge, lui, change de place — c'est normal, c'est un point de la figure, pas la figure."
+            ? "Oui : le contour se superpose exactement après le demi-tour. Le point rouge, lui, change de place, c'est normal, c'est un point de la figure, pas la figure."
             : "Non : le contour ne retombe pas sur lui-même. Un triangle et un trapèze ordinaire n'ont jamais de centre de symétrie."}
           {" "}
           {correct ? "Bien vu." : "Relance le demi-tour et regarde le contour seul."}
         </Verdict>
-      ) : null}
+) : null}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -219,7 +219,7 @@ export function SymetrieOrthogonalePliage() {
                   <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#94a3b8" strokeWidth="1" strokeDasharray="4 3" />
                   <rect x={axe - 5} y={p.y - 5} width="10" height="10" fill="none" stroke="#b91c1c" strokeWidth="0.8" />
                 </g>
-              );
+);
             })
           : null}
       </svg>
@@ -239,7 +239,7 @@ export function SymetrieOrthogonalePliage() {
         différentes, et c'est la confusion la plus courante au BEPC.
       </p>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -296,9 +296,9 @@ export function AxesDeSymetrie() {
       <svg viewBox="0 0 300 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg">
         {forme === "cercle" ? (
           <circle cx="150" cy="105" r="72" fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-        ) : (
+) : (
           <polygon points={DESSIN[forme]} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-        )}
+)}
         {montre
           ? traits.map((t, i) => (
               <line
@@ -311,7 +311,7 @@ export function AxesDeSymetrie() {
                 strokeWidth="1.6"
                 strokeDasharray="6 3"
               />
-            ))
+))
           : null}
       </svg>
 
@@ -342,7 +342,7 @@ export function AxesDeSymetrie() {
           <button key={k} type="button" onClick={() => setPari(k)} className={pari === k ? BTN_ON : BTN}>
             {k === 5 ? "une infinité" : k}
           </button>
-        ))}
+))}
         <button type="button" onClick={() => setMontre((m) => !m)} className={BTN}>
           {montre ? "Cacher les axes" : "Montrer les axes"}
         </button>
@@ -353,14 +353,14 @@ export function AxesDeSymetrie() {
           {n === 99
             ? "Le cercle a une infinité d'axes : toute droite passant par son centre."
             : n === 0
-              ? "Le parallélogramme n'a AUCUN axe de symétrie — alors qu'il a un centre. Avoir un centre n'oblige pas à avoir un axe."
+              ? "Le parallélogramme n'a AUCUN axe de symétrie, alors qu'il a un centre. Avoir un centre n'oblige pas à avoir un axe."
               : `${n} axe${n > 1 ? "s" : ""}.`}
           {" "}
           {correct ? "Bien compté." : "Affiche les axes pour vérifier."}
         </Verdict>
-      ) : null}
+) : null}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -415,7 +415,7 @@ export function FamilleParallelogrammes() {
         Tout part du parallélogramme. Les angles droits en font un rectangle ;
         les côtés égaux en font un losange ; les deux ensemble en font un carré.
         Un carré est donc aussi un rectangle, aussi un losange, et aussi un
-        parallélogramme — jamais l'inverse.
+        parallélogramme, jamais l'inverse.
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
@@ -424,7 +424,7 @@ export function FamilleParallelogrammes() {
         perpendiculaires, et dans le carré les deux.
       </p>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -464,7 +464,7 @@ export function AiresQuadrilateres() {
       <svg viewBox="0 0 380 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">
         {quad === "rectangle" ? (
           <rect x="50" y={160 - b * ech} width={a * ech} height={b * ech} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-        ) : null}
+) : null}
         {quad === "parallelogramme" ? (
           <g>
             <polygon
@@ -475,9 +475,9 @@ export function AiresQuadrilateres() {
             />
             {!decoupe ? (
               <line x1="84" y1={160 - b * ech} x2="84" y2="160" stroke="#b91c1c" strokeWidth="1.4" strokeDasharray="4 3" />
-            ) : null}
+) : null}
           </g>
-        ) : null}
+) : null}
         {quad === "losange" ? (
           <polygon
             points={`${50 + (a * ech) / 2},${160 - b * ech} ${50 + a * ech},${160 - (b * ech) / 2} ${50 + (a * ech) / 2},160 50,${160 - (b * ech) / 2}`}
@@ -485,7 +485,7 @@ export function AiresQuadrilateres() {
             stroke="#2563eb"
             strokeWidth="2"
           />
-        ) : null}
+) : null}
         {quad === "trapeze" ? (
           <polygon
             points={`50,160 ${50 + a * ech},160 ${50 + ((a + b) * ech) / 2},${160 - 4 * ech} ${50 + ((a - b) * ech) / 2},${160 - 4 * ech}`}
@@ -493,7 +493,7 @@ export function AiresQuadrilateres() {
             stroke="#2563eb"
             strokeWidth="2"
           />
-        ) : null}
+) : null}
       </svg>
 
       <Choice<Quad>
@@ -539,7 +539,7 @@ export function AiresQuadrilateres() {
               : "La hauteur est le trait rouge, pas le côté oblique. C'est l'erreur la plus fréquente."}
           </Verdict>
         </div>
-      ) : null}
+) : null}
     </div>
-  );
+);
 }
