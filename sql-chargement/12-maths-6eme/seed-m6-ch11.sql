@@ -198,7 +198,7 @@ d''une ligne.', NULL, 12),
 <text x="310" y="304" font-size="8.5" font-style="italic" fill="#475569">Le parallélogramme quelconque, lui, n&apos;en a aucun.</text>
 </svg>', NULL, 6),
     (v_chapitre_id, 'Simulation : plier la feuille', 3, 'interactif', '{
-  "widget": "symetrie-orthogonale",
+  "widget": "symetrie-orthogonale-pliage",
   "consigne": "Une figure, un axe que tu inclines, et un curseur qui plie la feuille de 0 à 180 degrés : tu vois la figure se rabattre et venir se poser sur son image. Les perpendiculaires à l''axe s''affichent avec leur petit carré et leur milieu, et tu vérifies que l''axe est bien la médiatrice de chaque segment. Un volet compare les deux symétries sur la même figure, côte à côte : l''une retourne la figure comme un gant, l''autre lui fait faire un demi-tour, et la différence de sens de parcours saute aux yeux."
 }', NULL, 10),
     (v_chapitre_id, 'Figures symétriques et axes de symétrie', 4, 'texte', 'Comme pour la symétrie centrale, on construit l''image d''une figure en

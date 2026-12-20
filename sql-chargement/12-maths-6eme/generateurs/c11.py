@@ -172,7 +172,7 @@ d'une ligne.
 
 figure("Le pliage, les deux symétries comparées, et les axes des figures", SVG_AXIALE),
 
-interactif("Simulation : plier la feuille", "symetrie-orthogonale",
+interactif("Simulation : plier la feuille", "symetrie-orthogonale-pliage",
  "Une figure, un axe que tu inclines, et un curseur qui plie la feuille de 0 à "
  "180 degrés : tu vois la figure se rabattre et venir se poser sur son image. "
  "Les perpendiculaires à l'axe s'affichent avec leur petit carré et leur "
