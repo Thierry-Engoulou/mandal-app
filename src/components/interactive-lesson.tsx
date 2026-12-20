@@ -538,6 +538,59 @@ import {
   ReligionDeuxUsages,
   VeriteValidite,
 } from "@/components/interactive/philo-dieu";
+import {
+  AdditionnerRelatifs,
+  ChiffreOuNombre,
+  ComparerDecimaux,
+  ComparerEntiers,
+  CriteresDivisibilite,
+  FractionsComparer,
+  FractionsOperations,
+  RelatifsDroiteGraduee,
+  VirguleDecalage,
+} from "@/components/interactive/m6-nombres";
+import {
+  ComparerSegmentsCompas,
+  MediatriceEquidistance,
+  MilieuSegment,
+  NotationsDroite,
+  ParalleleTransitivite,
+  PerpendiculaireUnique,
+  ReperageDroite,
+} from "@/components/interactive/m6-droites";
+import {
+  AireTriangle,
+  BissectriceCompas,
+  CercleVocabulaire,
+  ClasserAngles,
+  ConstruireTriangle,
+  DroitesDuTriangle,
+  MesurerAngleRapporteur,
+  PerimetreAireDisque,
+  TrianglesParticuliers,
+} from "@/components/interactive/m6-figures";
+import {
+  AiresQuadrilateres,
+  AxesDeSymetrie,
+  CentreDeSymetrie,
+  FamilleParallelogrammes,
+  SymetrieCentrale,
+  SymetrieOrthogonalePliage,
+} from "@/components/interactive/m6-symetries";
+import {
+  PatronCylindre,
+  PatronPave,
+  ReconnaitrePatron,
+  VolumeCylindre,
+  VolumePave,
+} from "@/components/interactive/m6-solides";
+import {
+  Echelles,
+  ExpressionsLitterales,
+  PourcentagesConcrets,
+  PrioritesOperations,
+  TableauProportionnalite,
+} from "@/components/interactive/m6-calcul";
 
 /**
  * Leçons de type "interactif" : des simulations que l'élève manipule directement
@@ -1132,7 +1185,7 @@ export const INTERACTIFS = [
     description: "Quatre points voient-ils le même segment sous le même angle ?",
   },
   {
-    value: "symetrie-orthogonale",
+    value: "symetrie-orthogonale-pliage",
     label: "La symétrie orthogonale",
     description: "Le milieu sur l'axe, la perpendicularité, et l'orientation retournée.",
   },
@@ -2771,6 +2824,217 @@ export const INTERACTIFS = [
     label: "La salle de questions",
     description: "Quatre gestes imposés, et dix questions dont deux sans réponse.",
   },
+  // maths 6ème — nombres
+  {
+    value: "chiffre-ou-nombre",
+    label: "Le chiffre et le nombre d'un rang",
+    description: "Surligner une seule case ou tout le bloc de gauche, et voir la différence.",
+  },
+  {
+    value: "comparer-entiers",
+    label: "Comparer deux entiers",
+    description: "D'abord compter les chiffres, puis comparer rang par rang.",
+  },
+  {
+    value: "criteres-divisibilite",
+    label: "Les critères de divisibilité",
+    description: "Parier sur 2, 3, 5, 9 et 10, puis appliquer chaque critère.",
+  },
+  {
+    value: "comparer-decimaux",
+    label: "Comparer deux décimaux",
+    description: "Compléter par des zéros pour que les deux écritures s'alignent.",
+  },
+  {
+    value: "virgule-decalage",
+    label: "La virgule qui se déplace",
+    description: "Multiplier et diviser par 10 et 100, en prévoyant le sens avant d'agir.",
+  },
+  {
+    value: "fractions-comparer",
+    label: "Comparer des fractions",
+    description: "Deux barres partagées : même numérateur, ou même dénominateur.",
+  },
+  {
+    value: "fractions-operations",
+    label: "Additionner des fractions",
+    description: "Réduire au même dénominateur, et voir pourquoi on n'additionne pas les dénominateurs.",
+  },
+  {
+    value: "relatifs-droite-graduee",
+    label: "Les relatifs sur la droite graduée",
+    description: "Abscisse, opposé, distance à zéro et milieu, sur une même droite.",
+  },
+  {
+    value: "additionner-relatifs",
+    label: "Additionner des relatifs",
+    description: "Prévoir le signe avant de calculer : mêmes signes, ou signes contraires.",
+  },
+  // maths 6ème — droites et segments
+  {
+    value: "notations-droite",
+    label: "La bonne notation",
+    description: "Droite, demi-droite, segment ou longueur : parenthèses, crochets, ou rien du tout.",
+  },
+  {
+    value: "perpendiculaire-unique",
+    label: "La perpendiculaire est unique",
+    description: "Chercher l'angle droit, puis essayer d'en poser une seconde.",
+  },
+  {
+    value: "parallele-transitivite",
+    label: "Le parallélisme se transmet",
+    description: "Deux droites perpendiculaires à une même troisième sont parallèles entre elles.",
+  },
+  {
+    value: "comparer-segments-compas",
+    label: "Comparer deux segments au compas",
+    description: "Prendre un écartement et le reporter, sans jamais mesurer.",
+  },
+  {
+    value: "milieu-segment",
+    label: "Où est le milieu ?",
+    description: "Les deux conditions à la fois : sur le segment, et à égale distance.",
+  },
+  {
+    value: "mediatrice-equidistance",
+    label: "La médiatrice au compas",
+    description: "Deux arcs qui se croisent, et tous les points à égale distance de A et de B.",
+  },
+  {
+    value: "reperage-droite",
+    label: "Repérage sur une droite graduée",
+    description: "Distance entre deux abscisses, et abscisse du milieu.",
+  },
+  // maths 6ème — cercle, angles, triangles
+  {
+    value: "cercle-vocabulaire",
+    label: "Le vocabulaire du cercle",
+    description: "Rayon, diamètre, corde, et un point dedans, dessus ou dehors.",
+  },
+  {
+    value: "perimetre-aire-disque",
+    label: "Périmètre ou aire du disque",
+    description: "Entourer d'un grillage ou peindre le fond : des cm, ou des cm².",
+  },
+  {
+    value: "mesurer-angle-rapporteur",
+    label: "Lire le rapporteur",
+    description: "Annoncer la nature de l'angle avant de lire, pour attraper la mauvaise graduation.",
+  },
+  {
+    value: "classer-angles",
+    label: "Classer les angles",
+    description: "Nul, aigu, droit, obtus, plat, rentrant, plein.",
+  },
+  {
+    value: "bissectrice-compas",
+    label: "La bissectrice au compas",
+    description: "Trois gestes, et les deux moitiés sont égales sans rien avoir mesuré.",
+  },
+  {
+    value: "construire-triangle",
+    label: "Construire un triangle",
+    description: "Trois longueurs, deux arcs, et le cas où aucun triangle n'est possible.",
+  },
+  {
+    value: "triangles-particuliers",
+    label: "Reconnaître un triangle",
+    description: "Déplacer un sommet pour obtenir isocèle, rectangle, puis équilatéral.",
+  },
+  {
+    value: "droites-du-triangle",
+    label: "Les droites du triangle",
+    description: "Hauteur, médiane, médiatrice et bissectrice, et ce qui les distingue.",
+  },
+  {
+    value: "aire-triangle",
+    label: "La base et sa hauteur",
+    description: "Changer de base : la hauteur change aussi, mais l'aire ne bouge pas.",
+  },
+  // maths 6ème — symétries et quadrilatères
+  {
+    value: "symetrie-centrale",
+    label: "La symétrie centrale",
+    description: "Le centre est le milieu de chaque segment, et la figure fait un demi-tour.",
+  },
+  {
+    value: "centre-de-symetrie",
+    label: "Un centre de symétrie ?",
+    description: "Faire tourner d'un demi-tour et regarder si le contour retombe sur lui-même.",
+  },
+  {
+    value: "symetrie-orthogonale-pliage",
+    label: "La symétrie orthogonale",
+    description: "Replier la feuille sur l'axe et vérifier que tout se superpose.",
+  },
+  {
+    value: "axes-de-symetrie",
+    label: "Combien d'axes de symétrie ?",
+    description: "Du parallélogramme qui n'en a aucun au cercle qui en a une infinité.",
+  },
+  {
+    value: "famille-parallelogrammes",
+    label: "La famille des parallélogrammes",
+    description: "Un angle droit, des côtés égaux, et le nom de la figure change.",
+  },
+  {
+    value: "aires-quadrilateres",
+    label: "L'aire des quadrilatères",
+    description: "Rectangle, parallélogramme, losange et trapèze, avec le découpage qui explique la formule.",
+  },
+  // maths 6ème — solides de l'espace
+  {
+    value: "patron-pave",
+    label: "Le patron du pavé droit",
+    description: "Six faces égales deux à deux, dépliées puis repliées.",
+  },
+  {
+    value: "volume-pave",
+    label: "Le volume du pavé",
+    description: "Poser les couches de cubes une à une, et compter.",
+  },
+  {
+    value: "reconnaitre-patron",
+    label: "Est-ce un patron de cube ?",
+    description: "Six carrés ne suffisent pas : encore faut-il qu'ils soient bien placés.",
+  },
+  {
+    value: "patron-cylindre",
+    label: "Le patron du cylindre",
+    description: "Dérouler la face latérale : sa largeur est le périmètre du disque, pas le diamètre.",
+  },
+  {
+    value: "volume-cylindre",
+    label: "Le volume du cylindre",
+    description: "Aire de la base fois hauteur, et la conversion en litres.",
+  },
+  // maths 6ème — calcul et proportionnalité
+  {
+    value: "priorites-operations",
+    label: "Les priorités opératoires",
+    description: "Deux résultats possibles, un seul juste, et le calcul déroulé étape par étape.",
+  },
+  {
+    value: "expressions-litterales",
+    label: "Une expression littérale",
+    description: "Une seule formule qui répond à une infinité de cas.",
+  },
+  {
+    value: "tableau-proportionnalite",
+    label: "Le tableau de proportionnalité",
+    description: "Calculer les quotients pour trancher, au lieu de deviner.",
+  },
+  {
+    value: "pourcentages-concrets",
+    label: "Les pourcentages",
+    description: "Part, remise et hausse, sur des prix du marché.",
+  },
+  {
+    value: "echelles",
+    label: "Les échelles",
+    description: "Du plan au terrain et retour, en multipliant ou en divisant.",
+  },
 ] as const;
 
 export type InteractifKey = (typeof INTERACTIFS)[number]["value"];
@@ -3259,6 +3523,53 @@ const WIDGETS: Record<string, typeof CercleTrigo> = {
   "exprimer-opinion": ExprimerOpinion,
   "presenter-stand": PresenterStand,
   "repondre-questions": RepondreQuestions,
+  // maths 6ème — nombres
+  "chiffre-ou-nombre": ChiffreOuNombre,
+  "comparer-entiers": ComparerEntiers,
+  "criteres-divisibilite": CriteresDivisibilite,
+  "comparer-decimaux": ComparerDecimaux,
+  "virgule-decalage": VirguleDecalage,
+  "fractions-comparer": FractionsComparer,
+  "fractions-operations": FractionsOperations,
+  "relatifs-droite-graduee": RelatifsDroiteGraduee,
+  "additionner-relatifs": AdditionnerRelatifs,
+  // maths 6ème — droites et segments
+  "notations-droite": NotationsDroite,
+  "perpendiculaire-unique": PerpendiculaireUnique,
+  "parallele-transitivite": ParalleleTransitivite,
+  "comparer-segments-compas": ComparerSegmentsCompas,
+  "milieu-segment": MilieuSegment,
+  "mediatrice-equidistance": MediatriceEquidistance,
+  "reperage-droite": ReperageDroite,
+  // maths 6ème — cercle, angles, triangles
+  "cercle-vocabulaire": CercleVocabulaire,
+  "perimetre-aire-disque": PerimetreAireDisque,
+  "mesurer-angle-rapporteur": MesurerAngleRapporteur,
+  "classer-angles": ClasserAngles,
+  "bissectrice-compas": BissectriceCompas,
+  "construire-triangle": ConstruireTriangle,
+  "triangles-particuliers": TrianglesParticuliers,
+  "droites-du-triangle": DroitesDuTriangle,
+  "aire-triangle": AireTriangle,
+  // maths 6ème — symétries et quadrilatères
+  "symetrie-centrale": SymetrieCentrale,
+  "centre-de-symetrie": CentreDeSymetrie,
+  "symetrie-orthogonale-pliage": SymetrieOrthogonalePliage,
+  "axes-de-symetrie": AxesDeSymetrie,
+  "famille-parallelogrammes": FamilleParallelogrammes,
+  "aires-quadrilateres": AiresQuadrilateres,
+  // maths 6ème — solides de l'espace
+  "patron-pave": PatronPave,
+  "volume-pave": VolumePave,
+  "reconnaitre-patron": ReconnaitrePatron,
+  "patron-cylindre": PatronCylindre,
+  "volume-cylindre": VolumeCylindre,
+  // maths 6ème — calcul et proportionnalité
+  "priorites-operations": PrioritesOperations,
+  "expressions-litterales": ExpressionsLitterales,
+  "tableau-proportionnalite": TableauProportionnalite,
+  "pourcentages-concrets": PourcentagesConcrets,
+  "echelles": Echelles,
 };
 
 type Spec = { widget?: string; consigne?: string };
