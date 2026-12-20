@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
-/** Mathématiques 6ème — cercle, angles, triangles. */
+/** Mathématiques 6ème, cercle, angles, triangles. */
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
@@ -65,7 +65,7 @@ export function CercleVocabulaire() {
         dépasser {2 * rayon}.
       </p>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -102,7 +102,7 @@ export function PerimetreAireDisque() {
       </div>
 
       <Verdict tone="warn">
-        Quand le rayon double, le périmètre double — mais l'aire est multipliée
+        Quand le rayon double, le périmètre double, mais l'aire est multipliée
         par quatre. Essaie avec r = 2 puis r = 4.
       </Verdict>
 
@@ -128,12 +128,12 @@ export function PerimetreAireDisque() {
       {choix !== "" ? (
         <Verdict tone={correct ? "ok" : "bad"}>
           {correct
-            ? `Oui : ${question === "grillage" ? `un tour, donc un périmètre, en cm — ${arrondi(p)} cm.` : `une surface, donc une aire, en cm² — ${arrondi(s)} cm².`}`
+            ? `Oui : ${question === "grillage" ? `un tour, donc un périmètre, en cm (${arrondi(p)} cm.` : `une surface, donc une aire, en cm²) ${arrondi(s)} cm².`}`
             : `Non. ${question === "grillage" ? "Entourer, c'est faire le tour : c'est un périmètre, et la réponse sera en cm." : "Peindre, c'est couvrir une surface : c'est une aire, et la réponse sera en cm²."}`}
         </Verdict>
-      ) : null}
+) : null}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -182,7 +182,7 @@ export function MesurerAngleRapporteur() {
                 {g}
               </text>
             </g>
-          );
+);
         })}
         <line x1="170" y1="160" x2="280" y2="160" stroke="#334155" strokeWidth="2.4" />
         <line
@@ -220,7 +220,7 @@ export function MesurerAngleRapporteur() {
         <button type="button" disabled={saisie === "" || nature === ""} onClick={() => setVerifie(true)} className={BTN}>
           Vérifier
         </button>
-      ) : (
+) : (
         <div className="space-y-2">
           <Verdict tone={correct ? "ok" : "bad"}>
             {correct
@@ -247,9 +247,9 @@ export function MesurerAngleRapporteur() {
             Angle suivant
           </button>
         </div>
-      )}
+)}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -292,7 +292,7 @@ export function ClasserAngles() {
         <circle cx="190" cy="120" r="3.5" fill="#0f172a" />
         {a === 90 ? <rect x="190" y="110" width="11" height="11" fill="none" stroke="#b91c1c" strokeWidth="1.4" /> : null}
         <text x="190" y="160" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0f172a">
-          {a}° — angle {nom}
+          {a}°, angle {nom}
         </text>
         <line x1="20" y1="30" x2="20" y2="30" stroke="none" />
         <text x="20" y="26" fontSize="9" fill="#64748b">seuils : 90° et 180°</text>
@@ -313,7 +313,7 @@ export function ClasserAngles() {
           : `Les deux angles formés par ces demi-droites font ensemble 360° : ${a}° et ${360 - a}°.`}
       </Verdict>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -352,21 +352,21 @@ export function BissectriceCompas() {
             <text x={ox + 74} y={oy + 16} fontSize="10" fill="#1e3a8a">A</text>
             <text x={ox + Math.cos(r1) * 70 - 14} y={oy - Math.sin(r1) * 70 - 6} fontSize="10" fill="#1e3a8a">B</text>
           </g>
-        ) : null}
+) : null}
 
         {etape >= 2 ? (
           <g>
             <circle cx={ox + 70} cy={oy} r="52" fill="none" stroke="#15803d" strokeWidth="1" strokeDasharray="4 3" />
             <circle cx={ox + Math.cos(r1) * 70} cy={oy - Math.sin(r1) * 70} r="52" fill="none" stroke="#15803d" strokeWidth="1" strokeDasharray="4 3" />
           </g>
-        ) : null}
+) : null}
 
         {etape >= 3 ? (
           <g>
             <line x1={ox} y1={oy} x2={ox + Math.cos(rb) * L} y2={oy - Math.sin(rb) * L} stroke="#b91c1c" strokeWidth="2.4" />
             <text x={ox + Math.cos(rb) * L + 4} y={oy - Math.sin(rb) * L} fontSize="11" fontWeight="700" fill="#7f1d1d">[OC)</text>
           </g>
-        ) : null}
+) : null}
       </svg>
 
       <Ctrl label="ouverture de l'angle" value={angle} min={20} max={160} step={1} onChange={(v) => { setAngle(v); setEtape(0); }} />
@@ -395,14 +395,14 @@ export function BissectriceCompas() {
             cette construction est plus précise que le rapporteur.
           </Verdict>
           <Verdict tone="warn">
-            Pourquoi cela marche : C est à égale distance de A et de B — même
-            écartement — et O aussi, par le premier arc. La droite (OC) est donc
+            Pourquoi cela marche : C est à égale distance de A et de B, même
+            écartement, et O aussi, par le premier arc. La droite (OC) est donc
             la médiatrice de [AB].
           </Verdict>
         </div>
-      ) : null}
+) : null}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -448,11 +448,11 @@ export function ConstruireTriangle() {
             <circle cx={x3} cy={y3} r="4" fill="#b91c1c" />
             <text x={x3 - 4} y={y3 - 8} fontSize="11" fontWeight="700" fill="#7f1d1d">C</text>
           </g>
-        ) : (
+) : (
           <text x="190" y="40" textAnchor="middle" fontSize="12" fontWeight="700" fill="#b91c1c">
             les deux arcs ne se croisent pas
           </text>
-        )}
+)}
       </svg>
 
       <Ctrl label="AB (cm)" value={a} min={2} max={10} step={1} onChange={setA} />
@@ -471,7 +471,7 @@ export function ConstruireTriangle() {
         {a + b + c} cm.
       </p>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -537,7 +537,7 @@ export function TrianglesParticuliers() {
             ? "Ses deux angles à la base sont égaux."
             : nature === "rectangle" || nature === "rectangle isocèle"
               ? "Son plus long côté est l'hypoténuse, opposée à l'angle droit."
-              : "Aucune particularité — et ce n'est pas un défaut : c'est le cas général."}
+              : "Aucune particularité, et ce n'est pas un défaut : c'est le cas général."}
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
@@ -545,7 +545,7 @@ export function TrianglesParticuliers() {
         rectangle isocèle. L'équilatéral n'a qu'une seule forme possible.
       </p>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -583,20 +583,20 @@ export function DroitesDuTriangle() {
             <line x1={ax} y1={ay} x2={piedHauteur.x} y2={piedHauteur.y} stroke="#b91c1c" strokeWidth="2.2" />
             <rect x={piedHauteur.x - 5} y={by - 11} width="11" height="11" fill="none" stroke="#b91c1c" strokeWidth="1.2" />
           </g>
-        ) : null}
+) : null}
         {famille === "mediane" ? (
           <g>
             <line x1={ax} y1={ay} x2={mBC.x} y2={mBC.y} stroke="#7c3aed" strokeWidth="2.2" />
             <circle cx={mBC.x} cy={mBC.y} r="3.5" fill="#7c3aed" />
           </g>
-        ) : null}
+) : null}
         {famille === "mediatrice" ? (
           <g>
             <line x1={mBC.x} y1={by - 70} x2={mBC.x} y2={by + 35} stroke="#15803d" strokeWidth="2.2" />
             <circle cx={mBC.x} cy={mBC.y} r="3.5" fill="#15803d" />
             <rect x={mBC.x} y={by - 11} width="11" height="11" fill="none" stroke="#b91c1c" strokeWidth="1.2" />
           </g>
-        ) : null}
+) : null}
         {famille === "bissectrice" ? (
           <line
             x1={ax}
@@ -606,7 +606,7 @@ export function DroitesDuTriangle() {
             stroke="#ca8a04"
             strokeWidth="2.2"
           />
-        ) : null}
+) : null}
       </svg>
 
       <Ctrl label="position du sommet A" value={ax} min={20} max={350} step={2} onChange={setAx} />
@@ -638,9 +638,9 @@ export function DroitesDuTriangle() {
           A est au-dessus du milieu de [BC] : le triangle est isocèle, et les
           quatre droites se confondent. C'est le seul cas où cela arrive.
         </Verdict>
-      ) : null}
+) : null}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -675,7 +675,7 @@ export function AireTriangle() {
             <line x1={ax} y1={ay} x2={ax} y2={by} stroke="#15803d" strokeWidth="2" strokeDasharray="5 3" />
             <rect x={ax - 5} y={by - 11} width="11" height="11" fill="none" stroke="#15803d" strokeWidth="1.2" />
           </g>
-        ) : null}
+) : null}
         {base === "AB" ? <line x1={ax} y1={ay} x2={bx} y2={by} stroke="#b91c1c" strokeWidth="4" /> : null}
         {base === "AC" ? <line x1={ax} y1={ay} x2={cx} y2={cy} stroke="#b91c1c" strokeWidth="4" /> : null}
         <circle cx={ax} cy={ay} r="4" fill="#0f172a" />
@@ -706,15 +706,15 @@ export function AireTriangle() {
       </div>
 
       <Verdict tone="ok">
-        La base et la hauteur changent quand tu changes de côté — mais leur
+        La base et la hauteur changent quand tu changes de côté, mais leur
         demi-produit, l'aire, ne bouge pas. C'est le meilleur moyen de vérifier
         un calcul : prends une autre base, tu dois retrouver le même nombre.
       </Verdict>
 
       <Verdict tone="warn">
         Déplace A horizontalement : la base [BC] et la hauteur restent les mêmes,
-        donc l'aire aussi — alors que le triangle se déforme complètement.
+        donc l'aire aussi, alors que le triangle se déforme complètement.
       </Verdict>
     </div>
-  );
+);
 }

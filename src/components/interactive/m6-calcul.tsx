@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
-/** Mathématiques 6ème — priorités, calcul littéral, proportionnalité. */
+/** Mathématiques 6ème, priorités, calcul littéral, proportionnalité. */
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
@@ -70,11 +70,11 @@ const CALCULS: ReadonlyArray<Calcul> = [
 ];
 
 const CALCUL_VIDE: Calcul = CALCULS[0] ?? {
-  expr: "—",
+  expr: "",
   etapes: [],
   juste: 0,
   piege: 0,
-  remarque: "—",
+  remarque: "",
 };
 
 export function PrioritesOperations() {
@@ -119,9 +119,9 @@ export function PrioritesOperations() {
             <div className="space-y-1 rounded-lg border border-border p-3 font-mono text-sm text-foreground">
               {c.etapes.slice(0, etape).map((s) => (
                 <div key={s}>{s}</div>
-              ))}
+))}
             </div>
-          ) : null}
+) : null}
 
           <button
             type="button"
@@ -135,9 +135,9 @@ export function PrioritesOperations() {
             Calcul suivant
           </button>
         </div>
-      ) : null}
+) : null}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -216,7 +216,7 @@ export function ExpressionsLitterales() {
         « quarante-quelque chose » : le signe × est seulement sous-entendu.
       </Verdict>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -254,7 +254,7 @@ const TABLEAUX: ReadonlyArray<{ titre: string; x: ReadonlyArray<number>; y: Read
   },
 ];
 
-const TABLEAU_VIDE = TABLEAUX[0] ?? { titre: "—", x: [], y: [], propo: true, mot: "—" };
+const TABLEAU_VIDE = TABLEAUX[0] ?? { titre: "", x: [], y: [], propo: true, mot: "" };
 
 export function TableauProportionnalite() {
   const [rang, setRang] = useState(0);
@@ -274,12 +274,12 @@ export function TableauProportionnalite() {
             <tr className="border-b border-border">
               {t.x.map((v) => (
                 <td key={`x${v}`} className="px-3 py-2 font-semibold text-foreground">{v}</td>
-              ))}
+))}
             </tr>
             <tr className={quotients ? "border-b border-border" : undefined}>
               {t.y.map((v, i) => (
                 <td key={`y${i}`} className="px-3 py-2 text-foreground">{v}</td>
-              ))}
+))}
             </tr>
             {quotients ? (
               <tr>
@@ -287,9 +287,9 @@ export function TableauProportionnalite() {
                   <td key={`q${i}`} className="px-3 py-2 text-xs text-muted-foreground">
                     {fr(v / (t.x[i] ?? 1))}
                   </td>
-                ))}
+))}
               </tr>
-            ) : null}
+) : null}
           </tbody>
         </table>
       </div>
@@ -324,9 +324,9 @@ export function TableauProportionnalite() {
             Tableau suivant
           </button>
         </div>
-      ) : null}
+) : null}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -385,11 +385,11 @@ export function PourcentagesConcrets() {
       <Verdict tone="warn">
         Un pourcentage n'est rien d'autre qu'une fraction de dénominateur 100 :
         {" "}{taux} % = {taux}/100. Et 50 % c'est la moitié, 25 % le quart, 10 %
-        c'est diviser par dix — à connaître de tête pour vérifier ses calculs au
+        c'est diviser par dix, à connaître de tête pour vérifier ses calculs au
         marché.
       </Verdict>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -447,5 +447,5 @@ export function Echelles() {
         tableau de proportionnalité : son coefficient est {denominateur}.
       </Verdict>
     </div>
-  );
+);
 }

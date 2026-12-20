@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
-/** Mathématiques 6ème — droites, segments, médiatrice, repérage. */
+/** Mathématiques 6ème, droites, segments, médiatrice, repérage. */
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
@@ -17,7 +17,7 @@ type Objet = "droite" | "demi" | "segment" | "longueur";
 const DEMANDES: ReadonlyArray<{ objet: Objet; enonce: string; bonne: string; pourquoi: string }> = [
   { objet: "droite", enonce: "la droite qui passe par A et B", bonne: "(AB)", pourquoi: "Deux parenthèses : l'objet est illimité des deux côtés." },
   { objet: "segment", enonce: "le segment d'extrémités A et B", bonne: "[AB]", pourquoi: "Deux crochets : l'objet est arrêté des deux côtés." },
-  { objet: "demi", enonce: "la demi-droite d'origine A passant par B", bonne: "[AB)", pourquoi: "Crochet du côté fermé — l'origine — et parenthèse du côté qui continue." },
+  { objet: "demi", enonce: "la demi-droite d'origine A passant par B", bonne: "[AB)", pourquoi: "Crochet du côté fermé (l'origine) et parenthèse du côté qui continue." },
   { objet: "longueur", enonce: "la longueur du segment [AB]", bonne: "AB", pourquoi: "Ni crochet ni parenthèse : c'est un nombre, et on peut écrire AB = 5 cm." },
   { objet: "demi", enonce: "la demi-droite d'origine B passant par A", bonne: "[BA)", pourquoi: "L'origine se écrit en premier, et c'est elle qui porte le crochet." },
   { objet: "droite", enonce: "la droite qui porte le segment [AB]", bonne: "(AB)", pourquoi: "Le support d'un segment est la droite qui le prolonge des deux côtés." },
@@ -25,9 +25,9 @@ const DEMANDES: ReadonlyArray<{ objet: Objet; enonce: string; bonne: string; pou
 
 const DEMANDE_VIDE = DEMANDES[0] ?? {
   objet: "droite" as Objet,
-  enonce: "—",
-  bonne: "—",
-  pourquoi: "—",
+  enonce: "",
+  bonne: "",
+  pourquoi: "",
 };
 
 const NOTATIONS = ["(AB)", "[AB]", "[AB)", "AB", "[BA)", "(BA)"] as const;
@@ -38,13 +38,13 @@ function FigureNotation({ objet }: { objet: Objet | null }) {
       <line x1="20" y1="35" x2="300" y2="35" stroke="#e2e8f0" strokeWidth="2" />
       {objet === "droite" ? (
         <line x1="20" y1="35" x2="300" y2="35" stroke="#2563eb" strokeWidth="3" />
-      ) : null}
+) : null}
       {objet === "demi" ? (
         <line x1="110" y1="35" x2="300" y2="35" stroke="#15803d" strokeWidth="3" />
-      ) : null}
+) : null}
       {objet === "segment" || objet === "longueur" ? (
         <line x1="110" y1="35" x2="210" y2="35" stroke="#ca8a04" strokeWidth="4" />
-      ) : null}
+) : null}
       <circle cx="110" cy="35" r="4" fill="#0f172a" />
       <circle cx="210" cy="35" r="4" fill="#0f172a" />
       <text x="106" y="24" fontSize="12" fontWeight="700" fill="#0f172a">A</text>
@@ -53,9 +53,9 @@ function FigureNotation({ objet }: { objet: Objet | null }) {
         <text x="160" y="58" textAnchor="middle" fontSize="11" fill="#78350f">
           un nombre de centimètres
         </text>
-      ) : null}
+) : null}
     </svg>
-  );
+);
 }
 
 export function NotationsDroite() {
@@ -89,7 +89,7 @@ export function NotationsDroite() {
           >
             {n}
           </button>
-        ))}
+))}
       </div>
 
       {!verifie ? (
@@ -101,7 +101,7 @@ export function NotationsDroite() {
         >
           Vérifier
         </button>
-      ) : (
+) : (
         <div className="space-y-2">
           <Verdict tone={correct ? "ok" : "bad"}>
             {correct ? "Juste." : `Non : c'est ${d.bonne}.`} {d.pourquoi}
@@ -112,7 +112,7 @@ export function NotationsDroite() {
               points, et un ensemble de points ne vaut pas 5 centimètres. C'est
               comme dire qu'une route est égale à trois kilomètres.
             </Verdict>
-          ) : null}
+) : null}
           <button
             type="button"
             onClick={() => {
@@ -125,9 +125,9 @@ export function NotationsDroite() {
             Suivante
           </button>
         </div>
-      )}
+)}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -166,7 +166,7 @@ export function PerpendiculaireUnique() {
               strokeWidth="1.2"
               strokeDasharray="4 3"
             />
-          );
+);
         })}
 
         <line
@@ -179,7 +179,7 @@ export function PerpendiculaireUnique() {
         />
         {bonne ? (
           <rect x={ax - 5} y={141} width="10" height="10" fill="none" stroke="#b91c1c" strokeWidth="1.4" />
-        ) : null}
+) : null}
       </svg>
 
       <Ctrl
@@ -217,9 +217,9 @@ export function PerpendiculaireUnique() {
           l'unicité : par un point donné, il ne passe qu'une seule
           perpendiculaire à une droite donnée.
         </Verdict>
-      ) : null}
+) : null}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -271,7 +271,7 @@ export function ParalleleTransitivite() {
                 {noms[i]}
               </text>
             </g>
-          );
+);
         })}
       </svg>
 
@@ -286,23 +286,23 @@ export function ParalleleTransitivite() {
             label={`${noms[i]} et ${noms[j]}`}
             value={relation(angles[i] ?? 0, angles[j] ?? 0)}
           />
-        ))}
+))}
       </div>
 
       {relation(d1, d3) === "perpendiculaires" && relation(d2, d3) === "perpendiculaires" ? (
         <Verdict tone="ok">
           (d1) et (d2) sont toutes deux perpendiculaires à (d3). Elles sont donc
-          parallèles entre elles — et le tableau le confirme tout seul. C'est la
+          parallèles entre elles, et le tableau le confirme tout seul. C'est la
           propriété qui sert à tracer une parallèle à l'équerre.
         </Verdict>
-      ) : (
+) : (
         <Verdict tone="warn">
           Rends (d1) et (d2) toutes deux perpendiculaires à (d3), et regarde ce
           qui arrive à leur relation l'une avec l'autre.
         </Verdict>
-      )}
+)}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -342,7 +342,7 @@ export function ComparerSegmentsCompas() {
               écartement reporté
             </text>
           </g>
-        ) : null}
+) : null}
       </svg>
 
       <Ctrl label="longueur de [AB]" value={ab} min={40} max={180} step={5} onChange={(v) => { setAb(v); setEcart(0); setReponse(""); }} />
@@ -362,14 +362,14 @@ export function ComparerSegmentsCompas() {
           L'écartement garde la longueur AB pendant le déplacement. Reporté
           depuis C, il tombe {ecart < cd ? "avant" : ecart > cd ? "après" : "exactement sur"} D.
         </Verdict>
-      ) : null}
+) : null}
 
       <div className="flex gap-2">
         {(["<", "=", ">"] as const).map((s) => (
           <button key={s} type="button" onClick={() => setReponse(s)} className={reponse === s ? BTN_ON : BTN}>
             AB {s} CD
           </button>
-        ))}
+))}
       </div>
 
       {reponse !== "" ? (
@@ -379,9 +379,9 @@ export function ComparerSegmentsCompas() {
             ? "Les deux segments sont superposables."
             : "Le compas ne mesure pas : il reporte. C'est plus précis qu'une règle graduée."}
         </Verdict>
-      ) : null}
+) : null}
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -430,13 +430,13 @@ export function MilieuSegment() {
         {estMilieu
           ? "Les deux conditions sont réunies : I appartient à [AB] et IA = IB. C'est le milieu."
           : !surSegment && egales
-            ? "Les distances sont presque égales, mais I n'est PAS sur le segment. Ce n'est donc pas le milieu — il faut les deux conditions."
+            ? "Les distances sont presque égales, mais I n'est PAS sur le segment. Ce n'est donc pas le milieu, il faut les deux conditions."
             : surSegment
               ? "I est bien sur le segment, mais IA et IB diffèrent encore."
               : "I n'est ni sur le segment, ni à égale distance."}
       </Verdict>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -481,24 +481,24 @@ export function MediatriceEquidistance() {
             <line x1={xa} y1={cy} x2={cx} y2={my} stroke="#7c3aed" strokeWidth="1" strokeDasharray="3 2" />
             <line x1={xb} y1={cy} x2={cx} y2={my} stroke="#7c3aed" strokeWidth="1" strokeDasharray="3 2" />
           </g>
-        ) : (
+) : (
           <text x="190" y="40" textAnchor="middle" fontSize="11" fontWeight="700" fill="#b91c1c">
             les arcs ne se croisent pas
           </text>
-        )}
+)}
       </svg>
 
       <Ctrl label="écartement du compas" value={ouverture} min={40} max={130} step={2} onChange={setOuverture} />
       {assez ? (
         <Ctrl label="position de M sur la médiatrice" value={m} min={0} max={100} step={1} onChange={setM} />
-      ) : null}
+) : null}
 
       {assez ? (
         <div className="grid gap-2 sm:grid-cols-2">
           <Stat label="MA" value={String(Math.round(ma))} />
           <Stat label="MB" value={String(Math.round(mb))} />
         </div>
-      ) : null}
+) : null}
 
       <Verdict tone={assez ? "ok" : "bad"}>
         {assez
@@ -506,7 +506,7 @@ export function MediatriceEquidistance() {
           : `L'écartement (${ouverture}) ne dépasse pas la moitié de AB (${demi}) : les arcs restent chacun de leur côté et ne se rencontrent jamais. Sans point d'intersection, aucune droite à tracer.`}
       </Verdict>
     </div>
-  );
+);
 }
 
 /* ------------------------------------------------------------------ */
@@ -538,14 +538,14 @@ export function ReperageDroite() {
             <line x1={px(c)} y1={c === 0 ? 46 : 50} x2={px(c)} y2={c === 0 ? 64 : 60} stroke="#334155" strokeWidth="1" />
             <text x={px(c)} y={80} textAnchor="middle" fontSize="9" fill="#475569">{c}</text>
           </g>
-        ))}
+))}
         <circle cx={px(a)} cy="55" r="5" fill="#b91c1c" />
         <circle cx={px(b)} cy="55" r="5" fill="#15803d" />
         <text x={px(a)} y="36" textAnchor="middle" fontSize="11" fontWeight="700" fill="#7f1d1d">A</text>
         <text x={px(b)} y="36" textAnchor="middle" fontSize="11" fontWeight="700" fill="#14532d">B</text>
         {verifie ? (
           <circle cx={px(milieu)} cy="55" r="4" fill="#7c3aed" />
-        ) : null}
+) : null}
       </svg>
 
       <Ctrl label="abscisse de A" value={a} min={-8} max={8} step={1} onChange={(v) => { setA(v); setVerifie(false); setSaisie(""); }} />
@@ -573,7 +573,7 @@ export function ReperageDroite() {
         <button type="button" disabled={saisie.trim() === ""} onClick={() => setVerifie(true)} className={BTN}>
           Vérifier
         </button>
-      ) : (
+) : (
         <div className="space-y-2">
           <Verdict tone={correct ? "ok" : "bad"}>
             {correct ? "Juste." : `Non : ${attendu}.`}{" "}
@@ -585,7 +585,7 @@ export function ReperageDroite() {
             Recommencer
           </button>
         </div>
-      )}
+)}
     </div>
-  );
+);
 }
