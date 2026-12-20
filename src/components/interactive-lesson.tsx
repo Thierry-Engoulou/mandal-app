@@ -591,6 +591,72 @@ import {
   PrioritesOperations,
   TableauProportionnalite,
 } from "@/components/interactive/m6-calcul";
+import {
+  CribleEratosthene,
+  Criteres4Et25,
+  DecompositionFacteursPremiers,
+  DivisionEuclidiennePasAPas,
+  FractionIrreductible5,
+  FractionsMemeDenominateur,
+  FractionsQuatreOperations,
+  FractionsSommeDifference,
+  PgdcPpmc,
+  PuissancesMachine,
+  RangerRelatifs5,
+  RegleDesSignes,
+  SommeRelatifsFlechee,
+} from "@/components/interactive/m5-nombres";
+import {
+  BalanceEquation5,
+  CoefficientsNommes,
+  FrequencesStatistiques,
+  GraphiqueProportionnalite,
+  MiseEnEquation,
+  PourcentageEchelle5,
+  ProportionnaliteQuotients,
+  TableauEffectifs,
+  ValeurNumerique3Lettres,
+  VocabulaireStatistique,
+} from "@/components/interactive/m5-calcul";
+import {
+  AireTriangle5,
+  ConstructionCompas5,
+  DroitesTriangle5,
+  InegaliteTriangulaire,
+  MediatriceEnsemblePoints,
+  SommeAnglesTriangle,
+  TrianglesParticuliers5,
+} from "@/components/interactive/m5-geometrie";
+import {
+  AiresParallelogrammeTrapeze,
+  AxesCentresConfiguration,
+  FamilleQuadrilateres5,
+  PolygoneRegulier5,
+  SymetriesConservation,
+  SymetriesPolygones,
+  TableauCorrespondance,
+} from "@/components/interactive/m5-polygones";
+import {
+  AnglesOpposesSommet,
+  AnglesParallelesSecante,
+  CercleCirconscrit,
+  CercleTangentePosition,
+  ComplementaireSupplementaire,
+  PositionsDeuxCercles,
+} from "@/components/interactive/m5-angles";
+import {
+  AbscisseDroiteGraduee,
+  AireSphere,
+  CoordonneesQuadrillage,
+  DistanceMilieuAbscisses,
+  FigureSurQuadrillage,
+  PatronPrismeDroit,
+  PrismeDenombrement,
+  RangerDecimauxRelatifs,
+  SphereOuBoule,
+  VolumeBoule,
+  VolumePrisme,
+} from "@/components/interactive/m5-reperage";
 
 /**
  * Leçons de type "interactif" : des simulations que l'élève manipule directement
@@ -3035,6 +3101,282 @@ export const INTERACTIFS = [
     label: "Les échelles",
     description: "Du plan au terrain et retour, en multipliant ou en divisant.",
   },
+  // maths 5eme, arithmetique et fractions
+  {
+    value: "division-euclidienne-pas-a-pas",
+    label: "Poser la division euclidienne",
+    description: "Le quotient, le reste, et la condition qui rend le couple unique.",
+  },
+  {
+    value: "puissances-machine",
+    label: "La machine à puissances",
+    description: "La base, l'exposant, et l'écart avec une simple multiplication.",
+  },
+  {
+    value: "crible-eratosthene",
+    label: "Le crible des nombres premiers",
+    description: "Barrer les multiples de 2, 3, 5 et 7, et voir ce qui reste debout.",
+  },
+  {
+    value: "decomposition-facteurs-premiers",
+    label: "L'arbre des facteurs premiers",
+    description: "Diviser par le plus petit facteur premier jusqu'à tomber sur 1.",
+  },
+  {
+    value: "pgdc-ppmc",
+    label: "Diviseurs et multiples communs",
+    description: "Les deux listes se colorent, et le PGDC comme le PPMC apparaissent.",
+  },
+  {
+    value: "criteres-4-et-25",
+    label: "Les critères du 4 et du 25",
+    description: "Seuls les deux derniers chiffres comptent, et on voit pourquoi.",
+  },
+  {
+    value: "fraction-irreductible-5",
+    label: "Simplifier une fraction",
+    description: "Diviser le haut et le bas jusqu'à l'irréductible, avec le PGDC affiché.",
+  },
+  {
+    value: "fractions-meme-denominateur",
+    label: "Au même dénominateur",
+    description: "Deux barres redécoupées par le PPMC, donc comparables case par case.",
+  },
+  {
+    value: "fractions-somme-difference",
+    label: "Additionner deux fractions",
+    description: "Réduire d'abord, et voir pourquoi on n'additionne pas les dénominateurs.",
+  },
+  {
+    value: "fractions-quatre-operations",
+    label: "Les quatre opérations sur les fractions",
+    description: "L'étape qui change selon l'opération, et la simplification finale.",
+  },
+  {
+    value: "ranger-relatifs-5",
+    label: "Ranger des relatifs",
+    description: "Les placer sur la droite graduée, puis lire le classement de gauche à droite.",
+  },
+  {
+    value: "somme-relatifs-flechee",
+    label: "La somme des relatifs en flèches",
+    description: "Deux flèches qui s'enchaînent, et le point d'arrivée donne le résultat.",
+  },
+  {
+    value: "regle-des-signes",
+    label: "La règle des signes",
+    description: "Prévoir le signe d'un produit ou d'un quotient avant de calculer.",
+  },
+  // maths 5eme, calcul litteral, proportionnalite et statistiques
+  {
+    value: "valeur-numerique-3-lettres",
+    label: "La valeur numérique",
+    description: "Trois lettres à remplacer, parenthèses comprises quand les nombres sont négatifs.",
+  },
+  {
+    value: "balance-equation-5",
+    label: "La balance des équations",
+    description: "Faire la même chose des deux côtés jusqu'à isoler l'inconnue.",
+  },
+  {
+    value: "mise-en-equation",
+    label: "De l'énoncé à l'équation",
+    description: "Choisir la bonne traduction parmi plusieurs, les pièges compris.",
+  },
+  {
+    value: "proportionnalite-quotients",
+    label: "Proportionnel ou pas",
+    description: "Calculer les quotients pour trancher, au lieu de deviner.",
+  },
+  {
+    value: "coefficients-nommes",
+    label: "Vitesse, débit, masse volumique",
+    description: "Trois coefficients portant un nom, et le piège des unités.",
+  },
+  {
+    value: "pourcentage-echelle-5",
+    label: "Pourcentages et échelles",
+    description: "Part, remise, hausse, puis le passage du plan au terrain.",
+  },
+  {
+    value: "graphique-proportionnalite",
+    label: "La droite qui passe par l'origine",
+    description: "Ajouter des frais fixes et regarder la droite décoller de l'origine.",
+  },
+  {
+    value: "vocabulaire-statistique",
+    label: "Le vocabulaire statistique",
+    description: "Population, caractère, modalités, et la nature du caractère.",
+  },
+  {
+    value: "tableau-effectifs",
+    label: "Construire le tableau des effectifs",
+    description: "Dépouiller une liste de relevés, avec le contrôle de la somme.",
+  },
+  {
+    value: "frequences-statistiques",
+    label: "Des effectifs aux fréquences",
+    description: "La somme des fréquences doit toujours tomber sur 1.",
+  },
+  // maths 5eme, distances et triangles
+  {
+    value: "inegalite-triangulaire",
+    label: "L'inégalité triangulaire",
+    description: "Chercher le moment exact où le triangle cesse d'exister.",
+  },
+  {
+    value: "mediatrice-ensemble-points",
+    label: "La médiatrice, ensemble de points",
+    description: "Marquer tous les points à égale distance de A et de B, et voir la droite naître.",
+  },
+  {
+    value: "construction-compas-5",
+    label: "Construire au compas",
+    description: "Reporter une longueur, trouver un milieu, tracer une médiatrice.",
+  },
+  {
+    value: "somme-angles-triangle",
+    label: "Les 180 degrés du triangle",
+    description: "Déformer le triangle : les angles changent, leur somme non.",
+  },
+  {
+    value: "triangles-particuliers-5",
+    label: "Reconnaître un triangle",
+    description: "Isocèle, équilatéral, rectangle, et les cas qui se cumulent.",
+  },
+  {
+    value: "aire-triangle-5",
+    label: "La base et sa hauteur",
+    description: "Changer de base : la hauteur suit, mais l'aire ne bouge pas.",
+  },
+  {
+    value: "droites-triangle-5",
+    label: "Les droites du triangle",
+    description: "Hauteur, médiane, médiatrice et bissectrice, et ce qui les distingue.",
+  },
+  // maths 5eme, polygones et symetries
+  {
+    value: "polygone-regulier-5",
+    label: "L'angle au centre",
+    description: "Reporter l'angle tout autour du cercle jusqu'à refermer le polygone.",
+  },
+  {
+    value: "famille-quadrilateres-5",
+    label: "La famille des quadrilatères",
+    description: "Les quatre caractérisations du parallélogramme, diagonales comprises.",
+  },
+  {
+    value: "symetries-polygones",
+    label: "Axes et centre d'une figure",
+    description: "Le pli puis le demi-tour, sur sept figures du programme.",
+  },
+  {
+    value: "aires-parallelogramme-trapeze",
+    label: "Découper pour trouver l'aire",
+    description: "Le triangle qu'on glisse, et le trapèze qu'on retourne.",
+  },
+  {
+    value: "symetries-conservation",
+    label: "Ce que les symétries conservent",
+    description: "Longueurs, angles et aires mesurés des deux côtés.",
+  },
+  {
+    value: "tableau-correspondance",
+    label: "Rédiger une justification",
+    description: "Correspondance, propriété, conclusion, dans cet ordre imposé.",
+  },
+  {
+    value: "axes-centres-configuration",
+    label: "Axe, centre, ou ni l'un ni l'autre",
+    description: "Parier avant de tester, sur cinq figures classiques.",
+  },
+  // maths 5eme, angles et cercle
+  {
+    value: "complementaire-supplementaire",
+    label: "Complémentaire ou supplémentaire",
+    description: "Les deux seuils, 90 et 180, et le cas où le complémentaire n'existe pas.",
+  },
+  {
+    value: "angles-opposes-sommet",
+    label: "Les quatre angles de deux sécantes",
+    description: "Deux couleurs, et l'égalité des angles opposés par le sommet.",
+  },
+  {
+    value: "angles-paralleles-secante",
+    label: "Alternes-internes et correspondants",
+    description: "Incliner une droite jusqu'à rompre l'égalité des angles.",
+  },
+  {
+    value: "cercle-circonscrit",
+    label: "Le cercle circonscrit",
+    description: "Les trois médiatrices concourantes, et le cas du triangle rectangle.",
+  },
+  {
+    value: "positions-deux-cercles",
+    label: "Deux cercles qui se rapprochent",
+    description: "Les cinq positions relatives et leurs deux valeurs charnières.",
+  },
+  {
+    value: "cercle-tangente-position",
+    label: "Dedans, dessus, dehors",
+    description: "La position d'un point, et la tangente perpendiculaire au rayon.",
+  },
+  // maths 5eme, reperage et solides
+  {
+    value: "abscisse-droite-graduee",
+    label: "Abscisse et distance à zéro",
+    description: "L'opposé, la distance à zéro, et l'effet du changement d'unité.",
+  },
+  {
+    value: "distance-milieu-abscisses",
+    label: "Distance et milieu",
+    description: "Le calcul déroulé, avec le piège du double signe moins.",
+  },
+  {
+    value: "ranger-decimaux-relatifs",
+    label: "Ranger sur la droite",
+    description: "Ordre croissant ou décroissant, vérifié par la lecture de la droite.",
+  },
+  {
+    value: "coordonnees-quadrillage",
+    label: "Lire et placer un point",
+    description: "On avance puis on monte, et inverser les coordonnées change le point.",
+  },
+  {
+    value: "figure-sur-quadrillage",
+    label: "Des coordonnées à la figure",
+    description: "Reconnaître un rectangle, un carré, un parallélogramme ou un trapèze.",
+  },
+  {
+    value: "prisme-denombrement",
+    label: "Compter les faces, arêtes et sommets",
+    description: "Les trois formules, contrôlées par la relation d'Euler.",
+  },
+  {
+    value: "patron-prisme-droit",
+    label: "Déplier le prisme",
+    description: "La largeur du grand rectangle est le périmètre de la base.",
+  },
+  {
+    value: "volume-prisme",
+    label: "Empiler les tranches",
+    description: "Aire de la base fois hauteur, quelle que soit la forme de la base.",
+  },
+  {
+    value: "sphere-ou-boule",
+    label: "Sphère ou boule",
+    description: "Recouvrir ou remplir, une aire ou un volume.",
+  },
+  {
+    value: "aire-sphere",
+    label: "Quatre fois le grand cercle",
+    description: "La formule de l'aire, et le piège du diamètre donné à la place du rayon.",
+  },
+  {
+    value: "volume-boule",
+    label: "Le volume au cube",
+    description: "Doubler le rayon multiplie le volume par huit.",
+  },
 ] as const;
 
 export type InteractifKey = (typeof INTERACTIFS)[number]["value"];
@@ -3570,6 +3912,66 @@ const WIDGETS: Record<string, typeof CercleTrigo> = {
   "tableau-proportionnalite": TableauProportionnalite,
   "pourcentages-concrets": PourcentagesConcrets,
   "echelles": Echelles,
+  // maths 5eme, arithmetique et fractions
+  "division-euclidienne-pas-a-pas": DivisionEuclidiennePasAPas,
+  "puissances-machine": PuissancesMachine,
+  "crible-eratosthene": CribleEratosthene,
+  "decomposition-facteurs-premiers": DecompositionFacteursPremiers,
+  "pgdc-ppmc": PgdcPpmc,
+  "criteres-4-et-25": Criteres4Et25,
+  "fraction-irreductible-5": FractionIrreductible5,
+  "fractions-meme-denominateur": FractionsMemeDenominateur,
+  "fractions-somme-difference": FractionsSommeDifference,
+  "fractions-quatre-operations": FractionsQuatreOperations,
+  "ranger-relatifs-5": RangerRelatifs5,
+  "somme-relatifs-flechee": SommeRelatifsFlechee,
+  "regle-des-signes": RegleDesSignes,
+  // maths 5eme, calcul litteral, proportionnalite et statistiques
+  "valeur-numerique-3-lettres": ValeurNumerique3Lettres,
+  "balance-equation-5": BalanceEquation5,
+  "mise-en-equation": MiseEnEquation,
+  "proportionnalite-quotients": ProportionnaliteQuotients,
+  "coefficients-nommes": CoefficientsNommes,
+  "pourcentage-echelle-5": PourcentageEchelle5,
+  "graphique-proportionnalite": GraphiqueProportionnalite,
+  "vocabulaire-statistique": VocabulaireStatistique,
+  "tableau-effectifs": TableauEffectifs,
+  "frequences-statistiques": FrequencesStatistiques,
+  // maths 5eme, distances et triangles
+  "inegalite-triangulaire": InegaliteTriangulaire,
+  "mediatrice-ensemble-points": MediatriceEnsemblePoints,
+  "construction-compas-5": ConstructionCompas5,
+  "somme-angles-triangle": SommeAnglesTriangle,
+  "triangles-particuliers-5": TrianglesParticuliers5,
+  "aire-triangle-5": AireTriangle5,
+  "droites-triangle-5": DroitesTriangle5,
+  // maths 5eme, polygones et symetries
+  "polygone-regulier-5": PolygoneRegulier5,
+  "famille-quadrilateres-5": FamilleQuadrilateres5,
+  "symetries-polygones": SymetriesPolygones,
+  "aires-parallelogramme-trapeze": AiresParallelogrammeTrapeze,
+  "symetries-conservation": SymetriesConservation,
+  "tableau-correspondance": TableauCorrespondance,
+  "axes-centres-configuration": AxesCentresConfiguration,
+  // maths 5eme, angles et cercle
+  "complementaire-supplementaire": ComplementaireSupplementaire,
+  "angles-opposes-sommet": AnglesOpposesSommet,
+  "angles-paralleles-secante": AnglesParallelesSecante,
+  "cercle-circonscrit": CercleCirconscrit,
+  "positions-deux-cercles": PositionsDeuxCercles,
+  "cercle-tangente-position": CercleTangentePosition,
+  // maths 5eme, reperage et solides
+  "abscisse-droite-graduee": AbscisseDroiteGraduee,
+  "distance-milieu-abscisses": DistanceMilieuAbscisses,
+  "ranger-decimaux-relatifs": RangerDecimauxRelatifs,
+  "coordonnees-quadrillage": CoordonneesQuadrillage,
+  "figure-sur-quadrillage": FigureSurQuadrillage,
+  "prisme-denombrement": PrismeDenombrement,
+  "patron-prisme-droit": PatronPrismeDroit,
+  "volume-prisme": VolumePrisme,
+  "sphere-ou-boule": SphereOuBoule,
+  "aire-sphere": AireSphere,
+  "volume-boule": VolumeBoule,
 };
 
 type Spec = { widget?: string; consigne?: string };
