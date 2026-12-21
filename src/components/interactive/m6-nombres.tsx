@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 /* ------------------------------------------------------------------ */
 /* 1. Le chiffre et le nombre d'un rang                                */
@@ -31,21 +30,18 @@ export function ChiffreOuNombre() {
   const position = RANGS.indexOf(cible);
   const puissance = 10 ** position;
   const chiffres = String(n).split("");
-  const attendu = mode === "chiffre"
-    ? Math.floor(n / puissance) % 10
-    : Math.floor(n / puissance);
+  const attendu = mode === "chiffre" ? Math.floor(n / puissance) % 10 : Math.floor(n / puissance);
   const correct = saisie.trim() !== "" && Number(saisie) === attendu;
 
   // Indices des chiffres à surligner, comptés depuis la gauche.
-  const debutSurlignage = mode === "chiffre"
-    ? chiffres.length - 1 - position
-    : 0;
+  const debutSurlignage = mode === "chiffre" ? chiffres.length - 1 - position : 0;
   const finSurlignage = chiffres.length - 1 - position;
 
   return (
     <div className="space-y-3">
       <p className="text-xs text-muted-foreground">
-        Nombre {rang + 1} sur {NOMBRES_RANG.length}, {essais > 0 ? `${justes} / ${essais}` : "aucune réponse encore"}
+        Nombre {rang + 1} sur {NOMBRES_RANG.length},{" "}
+        {essais > 0 ? `${justes} / ${essais}` : "aucune réponse encore"}
       </p>
 
       <div className="flex justify-center gap-1 rounded-lg border border-border bg-secondary/40 p-4">
@@ -62,7 +58,7 @@ export function ChiffreOuNombre() {
             >
               {c}
             </span>
-);
+          );
         })}
       </div>
 
@@ -113,7 +109,7 @@ export function ChiffreOuNombre() {
         >
           Vérifier
         </button>
-) : (
+      ) : (
         <div className="space-y-2">
           <Verdict tone={correct ? "ok" : "bad"}>
             {correct ? "Juste." : `Non : la réponse est ${attendu}.`}{" "}
@@ -133,9 +129,9 @@ export function ChiffreOuNombre() {
             Nombre suivant
           </button>
         </div>
-)}
+      )}
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -198,11 +194,9 @@ export function ComparerEntiers() {
             >
               {c}
             </span>
-))}
+          ))}
         </div>
-        <div className="text-base text-muted-foreground">
-          {reponse === "" ? "?" : reponse}
-        </div>
+        <div className="text-base text-muted-foreground">{reponse === "" ? "?" : reponse}</div>
         <div>
           {sb.split("").map((c, i) => (
             <span
@@ -217,7 +211,7 @@ export function ComparerEntiers() {
             >
               {c}
             </span>
-))}
+          ))}
         </div>
       </div>
 
@@ -225,7 +219,7 @@ export function ComparerEntiers() {
         <button type="button" onClick={() => setEtape(1)} className={BTN}>
           Règle 1 : compter les chiffres
         </button>
-) : null}
+      ) : null}
 
       {etape >= 1 ? (
         <Verdict tone={memeLongueur ? "warn" : "ok"}>
@@ -234,13 +228,13 @@ export function ComparerEntiers() {
             ? "Autant de chiffres : la règle 1 ne tranche pas, il faut comparer rang par rang."
             : `La règle 1 suffit : ${sa.length > sb.length ? a : b} est le plus grand, sans regarder un seul chiffre.`}
         </Verdict>
-) : null}
+      ) : null}
 
       {etape === 1 && memeLongueur ? (
         <button type="button" onClick={() => setEtape(2)} className={BTN}>
           Règle 2 : comparer de gauche à droite
         </button>
-) : null}
+      ) : null}
 
       {etape >= 2 && memeLongueur ? (
         <Verdict tone="ok">
@@ -248,7 +242,7 @@ export function ComparerEntiers() {
             ? "Aucun chiffre ne diffère : les deux nombres sont égaux."
             : `Les ${decisif} premiers chiffres sont égaux. Au rang suivant, ${sa[decisif]} contre ${sb[decisif]} : c'est décidé, inutile de lire la suite.`}
         </Verdict>
-) : null}
+      ) : null}
 
       {etape >= 1 ? (
         <div className="flex gap-2">
@@ -261,15 +255,15 @@ export function ComparerEntiers() {
             >
               {s}
             </button>
-))}
+          ))}
         </div>
-) : null}
+      ) : null}
 
       {reponse !== "" ? (
         <div className="space-y-2">
           <Verdict tone={correct ? "ok" : "bad"}>
-            {correct ? "Juste." : `Non : ${a} ${vraie} ${b}.`} La pointe du signe
-            est toujours du côté du plus petit.
+            {correct ? "Juste." : `Non : ${a} ${vraie} ${b}.`} La pointe du signe est toujours du
+            côté du plus petit.
           </Verdict>
           <button
             type="button"
@@ -283,9 +277,9 @@ export function ComparerEntiers() {
             Paire suivante
           </button>
         </div>
-) : null}
+      ) : null}
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -300,7 +294,8 @@ function critere(n: number, d: number): string {
   const somme = String(n)
     .split("")
     .reduce((s, c) => s + Number(c), 0);
-  if (d === 2) return `le chiffre des unités est ${unites}, ${unites % 2 === 0 ? "pair" : "impair"}`;
+  if (d === 2)
+    return `le chiffre des unités est ${unites}, ${unites % 2 === 0 ? "pair" : "impair"}`;
   if (d === 5) return `le chiffre des unités est ${unites}`;
   if (d === 10) return `le nombre ${unites === 0 ? "se termine" : "ne se termine pas"} par 0`;
   return `la somme des chiffres vaut ${somme}, ${somme % d === 0 ? "multiple" : "non multiple"} de ${d}`;
@@ -334,14 +329,14 @@ export function CriteresDivisibilite() {
           >
             {d}
           </button>
-))}
+        ))}
       </div>
 
       {!verifie ? (
         <button type="button" onClick={() => setVerifie(true)} className={BTN}>
           Appliquer les critères
         </button>
-) : (
+      ) : (
         <div className="space-y-2">
           {DIVISEURS.map((d) => {
             const vrai = n % d === 0;
@@ -355,11 +350,12 @@ export function CriteresDivisibilite() {
                     : "rounded border border-rose-500/30 bg-rose-500/5 p-2 text-xs"
                 }
               >
-                <span className="font-semibold">Par {d} : {vrai ? "oui" : "non"}</span>{" "}
-                {critere(n, d)}.
-                {vrai ? ` Et en effet, ${n} ÷ ${d} = ${n / d}.` : ""}
+                <span className="font-semibold">
+                  Par {d} : {vrai ? "oui" : "non"}
+                </span>{" "}
+                {critere(n, d)}.{vrai ? ` Et en effet, ${n} ÷ ${d} = ${n / d}.` : ""}
               </div>
-);
+            );
           })}
           <button
             type="button"
@@ -373,9 +369,9 @@ export function CriteresDivisibilite() {
             Nombre suivant
           </button>
         </div>
-)}
+      )}
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -396,10 +392,7 @@ function complete(a: string, b: string): [string, string] {
   const [ea, da = ""] = a.split(",");
   const [eb, db = ""] = b.split(",");
   const n = Math.max(da.length, db.length);
-  return [
-    `${ea ?? "0"},${da.padEnd(n, "0")}`,
-    `${eb ?? "0"},${db.padEnd(n, "0")}`,
-  ];
+  return [`${ea ?? "0"},${da.padEnd(n, "0")}`, `${eb ?? "0"},${db.padEnd(n, "0")}`];
 }
 
 export function ComparerDecimaux() {
@@ -424,9 +417,7 @@ export function ComparerDecimaux() {
 
       <div className="space-y-1 rounded-lg border border-border bg-secondary/40 p-4 text-center font-mono text-2xl text-foreground">
         <div>{affichage[0]}</div>
-        <div className="text-base text-muted-foreground">
-          {reponse === "" ? "?" : reponse}
-        </div>
+        <div className="text-base text-muted-foreground">{reponse === "" ? "?" : reponse}</div>
         <div>{affichage[1]}</div>
       </div>
 
@@ -434,12 +425,12 @@ export function ComparerDecimaux() {
         <button type="button" onClick={() => setAligne(true)} className={BTN}>
           Compléter par des zéros
         </button>
-) : (
+      ) : (
         <Verdict tone="ok">
-          Les deux écritures ont maintenant autant de décimales. Avoir plus de
-          chiffres après la virgule ne rend pas un nombre plus grand.
+          Les deux écritures ont maintenant autant de décimales. Avoir plus de chiffres après la
+          virgule ne rend pas un nombre plus grand.
         </Verdict>
-)}
+      )}
 
       <div className="flex gap-2">
         {(["<", "=", ">"] as const).map((s) => (
@@ -451,7 +442,7 @@ export function ComparerDecimaux() {
           >
             {s}
           </button>
-))}
+        ))}
       </div>
 
       {reponse !== "" ? (
@@ -471,9 +462,9 @@ export function ComparerDecimaux() {
             Paire suivante
           </button>
         </div>
-) : null}
+      ) : null}
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -527,23 +518,26 @@ export function VirguleDecalage() {
 
       <div className="grid gap-2 sm:grid-cols-2">
         <Stat label="le nombre est" value={grand ? "grand" : valeur < 1 ? "petit" : "moyen"} />
-        <Stat label="rangs déplacés depuis 3,45" value={String(Math.round(Math.log10(valeur / 3.45)))} />
+        <Stat
+          label="rangs déplacés depuis 3,45"
+          value={String(Math.round(Math.log10(valeur / 3.45)))}
+        />
       </div>
 
       <Verdict tone="warn">
-        Avant de bouger la virgule, demande-toi si le résultat doit être plus
-        grand ou plus petit. C'est plus sûr que d'apprendre le sens par cœur.
+        Avant de bouger la virgule, demande-toi si le résultat doit être plus grand ou plus petit.
+        C'est plus sûr que d'apprendre le sens par cœur.
       </Verdict>
 
       {journal.length > 0 ? (
         <div className="rounded-lg border border-border p-2 text-xs text-muted-foreground">
           {journal.map((l) => (
             <div key={l}>{l}</div>
-))}
+          ))}
         </div>
-) : null}
+      ) : null}
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -566,9 +560,9 @@ function Barre({ num, den, teinte }: { num: number; den: number; teinte: string 
           stroke="#94a3b8"
           strokeWidth="0.8"
         />
-))}
+      ))}
     </svg>
-);
+  );
 }
 
 const PAIRES_FRAC: ReadonlyArray<readonly [number, number, number, number]> = [
@@ -621,7 +615,7 @@ export function FractionsComparer() {
           >
             {s}
           </button>
-))}
+        ))}
       </div>
 
       {reponse !== "" ? (
@@ -645,9 +639,9 @@ export function FractionsComparer() {
             Paire suivante
           </button>
         </div>
-) : null}
+      ) : null}
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -689,20 +683,19 @@ export function FractionsOperations() {
 
       {d1 === d2 ? (
         <Verdict tone="ok">
-          Les dénominateurs sont déjà les mêmes : on additionne les numérateurs
-          et on garde le dénominateur.
+          Les dénominateurs sont déjà les mêmes : on additionne les numérateurs et on garde le
+          dénominateur.
         </Verdict>
-) : etape === 0 ? (
+      ) : etape === 0 ? (
         <Verdict tone="warn">
-          Les dénominateurs diffèrent : les parts n'ont pas la même taille, elles
-          ne s'empilent pas. Il faut d'abord les redécouper.
+          Les dénominateurs diffèrent : les parts n'ont pas la même taille, elles ne s'empilent pas.
+          Il faut d'abord les redécouper.
         </Verdict>
-) : (
+      ) : (
         <Verdict tone="ok">
-          Au même dénominateur : {a1}/{den} + {a2}/{den}. Maintenant les parts
-          s'empilent.
+          Au même dénominateur : {a1}/{den} + {a2}/{den}. Maintenant les parts s'empilent.
         </Verdict>
-)}
+      )}
 
       <div className="space-y-2">
         <Barre num={etape === 0 ? n1 : a1} den={etape === 0 ? d1 : den} teinte="#bfdbfe" />
@@ -714,17 +707,13 @@ export function FractionsOperations() {
           <button type="button" onClick={() => setEtape(1)} className={BTN}>
             Réduire au même dénominateur
           </button>
-) : null}
+        ) : null}
         {etape < 2 ? (
           <button type="button" onClick={() => setEtape(2)} className={BTN}>
             Additionner
           </button>
-) : null}
-        <button
-          type="button"
-          onClick={() => setFaute((f) => !f)}
-          className={BTN}
-        >
+        ) : null}
+        <button type="button" onClick={() => setFaute((f) => !f)} className={BTN}>
           {faute ? "Cacher" : "Et si j'additionnais les dénominateurs ?"}
         </button>
       </div>
@@ -735,17 +724,16 @@ export function FractionsOperations() {
           {g > 1 ? ` = ${sn / g}/${den / g} après simplification` : ""}.
           {sn === den ? " C'est-à-dire 1 : le tout." : ""}
         </Verdict>
-) : null}
+      ) : null}
 
       {faute ? (
         <Verdict tone="bad">
-          En additionnant les dénominateurs, on obtiendrait {n1 + n2}/{d1 + d2},
-          soit environ {((n1 + n2) / (d1 + d2)).toFixed(2).replace(".", ",")}. Or
-          la vraie somme vaut environ {(sn / den).toFixed(2).replace(".", ",")}.
-          Le dénominateur est le NOM de la part : il ne s'additionne pas, comme
-          on n'additionne pas le mot « mangue » quand on compte des mangues.
+          En additionnant les dénominateurs, on obtiendrait {n1 + n2}/{d1 + d2}, soit environ{" "}
+          {((n1 + n2) / (d1 + d2)).toFixed(2).replace(".", ",")}. Or la vraie somme vaut environ{" "}
+          {(sn / den).toFixed(2).replace(".", ",")}. Le dénominateur est le NOM de la part : il ne
+          s'additionne pas, comme on n'additionne pas le mot « mangue » quand on compte des mangues.
         </Verdict>
-) : null}
+      ) : null}
 
       <button
         type="button"
@@ -759,7 +747,7 @@ export function FractionsOperations() {
         Somme suivante
       </button>
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -792,7 +780,7 @@ function DroiteGraduee({
             {c}
           </text>
         </g>
-))}
+      ))}
       {points.map((p) => (
         <g key={p.nom}>
           <circle cx={px(p.x)} cy={60} r={5} fill={p.teinte} />
@@ -807,9 +795,9 @@ function DroiteGraduee({
             {p.nom}
           </text>
         </g>
-))}
+      ))}
     </svg>
-);
+  );
 }
 
 export function RelatifsDroiteGraduee() {
@@ -847,12 +835,11 @@ export function RelatifsDroiteGraduee() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        La distance AB se calcule « grande abscisse moins petite abscisse » :{" "}
-        {Math.max(a, b)} − ({Math.min(a, b)}) = {distance}. Elle est toujours
-        positive.
+        La distance AB se calcule « grande abscisse moins petite abscisse » : {Math.max(a, b)} − (
+        {Math.min(a, b)}) = {distance}. Elle est toujours positive.
       </p>
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -903,14 +890,14 @@ export function AdditionnerRelatifs() {
           >
             {s === "+" ? "positif" : s === "−" ? "négatif" : "nul"}
           </button>
-))}
+        ))}
       </div>
 
       {pari !== "" && !montre ? (
         <button type="button" onClick={() => setMontre(true)} className={BTN}>
           Calculer
         </button>
-) : null}
+      ) : null}
 
       {montre ? (
         <div className="space-y-2">
@@ -939,7 +926,7 @@ export function AdditionnerRelatifs() {
             Addition suivante
           </button>
         </div>
-) : null}
+      ) : null}
     </div>
-);
+  );
 }

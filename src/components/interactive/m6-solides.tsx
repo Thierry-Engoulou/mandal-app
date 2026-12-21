@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 const PI = 3.14;
 
@@ -32,26 +31,95 @@ export function PatronPave() {
       {!plie ? (
         <svg viewBox="0 0 380 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(40,25)">
-            <rect x={h * e} y="0" width={L * e} height={h * e} fill="#fde68a" stroke="#92400e" strokeWidth="1.4" />
-            <rect x="0" y={h * e} width={h * e} height={l * e} fill="#bfdbfe" stroke="#1e3a8a" strokeWidth="1.4" />
-            <rect x={h * e} y={h * e} width={L * e} height={l * e} fill="#bbf7d0" stroke="#14532d" strokeWidth="1.4" />
-            <rect x={h * e + L * e} y={h * e} width={h * e} height={l * e} fill="#bfdbfe" stroke="#1e3a8a" strokeWidth="1.4" />
-            <rect x={h * e} y={h * e + l * e} width={L * e} height={h * e} fill="#fde68a" stroke="#92400e" strokeWidth="1.4" />
-            <rect x={h * e} y={2 * h * e + l * e} width={L * e} height={l * e} fill="#bbf7d0" stroke="#14532d" strokeWidth="1.4" />
-            <text x={h * e + (L * e) / 2} y={h * e + (l * e) / 2} textAnchor="middle" fontSize="10" fill="#14532d">
+            <rect
+              x={h * e}
+              y="0"
+              width={L * e}
+              height={h * e}
+              fill="#fde68a"
+              stroke="#92400e"
+              strokeWidth="1.4"
+            />
+            <rect
+              x="0"
+              y={h * e}
+              width={h * e}
+              height={l * e}
+              fill="#bfdbfe"
+              stroke="#1e3a8a"
+              strokeWidth="1.4"
+            />
+            <rect
+              x={h * e}
+              y={h * e}
+              width={L * e}
+              height={l * e}
+              fill="#bbf7d0"
+              stroke="#14532d"
+              strokeWidth="1.4"
+            />
+            <rect
+              x={h * e + L * e}
+              y={h * e}
+              width={h * e}
+              height={l * e}
+              fill="#bfdbfe"
+              stroke="#1e3a8a"
+              strokeWidth="1.4"
+            />
+            <rect
+              x={h * e}
+              y={h * e + l * e}
+              width={L * e}
+              height={h * e}
+              fill="#fde68a"
+              stroke="#92400e"
+              strokeWidth="1.4"
+            />
+            <rect
+              x={h * e}
+              y={2 * h * e + l * e}
+              width={L * e}
+              height={l * e}
+              fill="#bbf7d0"
+              stroke="#14532d"
+              strokeWidth="1.4"
+            />
+            <text
+              x={h * e + (L * e) / 2}
+              y={h * e + (l * e) / 2}
+              textAnchor="middle"
+              fontSize="10"
+              fill="#14532d"
+            >
               L × l
             </text>
           </g>
         </svg>
-) : (
+      ) : (
         <svg viewBox="0 0 380 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(90,40)">
-            <polygon points={`0,${h * e} ${L * e},${h * e} ${L * e},${h * e + l * e} 0,${h * e + l * e}`} fill="#bbf7d0" stroke="#14532d" strokeWidth="1.6" />
-            <polygon points={`0,${h * e} ${L * e},${h * e} ${L * e + 40},${h * e - 28} 40,${h * e - 28}`} fill="#fde68a" stroke="#92400e" strokeWidth="1.6" />
-            <polygon points={`${L * e},${h * e} ${L * e + 40},${h * e - 28} ${L * e + 40},${h * e + l * e - 28} ${L * e},${h * e + l * e}`} fill="#bfdbfe" stroke="#1e3a8a" strokeWidth="1.6" />
+            <polygon
+              points={`0,${h * e} ${L * e},${h * e} ${L * e},${h * e + l * e} 0,${h * e + l * e}`}
+              fill="#bbf7d0"
+              stroke="#14532d"
+              strokeWidth="1.6"
+            />
+            <polygon
+              points={`0,${h * e} ${L * e},${h * e} ${L * e + 40},${h * e - 28} 40,${h * e - 28}`}
+              fill="#fde68a"
+              stroke="#92400e"
+              strokeWidth="1.6"
+            />
+            <polygon
+              points={`${L * e},${h * e} ${L * e + 40},${h * e - 28} ${L * e + 40},${h * e + l * e - 28} ${L * e},${h * e + l * e}`}
+              fill="#bfdbfe"
+              stroke="#1e3a8a"
+              strokeWidth="1.6"
+            />
           </g>
         </svg>
-)}
+      )}
 
       <Ctrl label="longueur L (cm)" value={L} min={2} max={9} step={1} onChange={setL} />
       <Ctrl label="largeur l (cm)" value={l} min={2} max={7} step={1} onChange={setLa} />
@@ -67,13 +135,12 @@ export function PatronPave() {
       </div>
 
       <Verdict tone="ok">
-        Six faces, égales deux à deux : deux de {L} × {l}, deux de {L} × {h},
-        deux de {l} × {h}. Aire totale = 2 × ({L * l} + {L * h} + {l * h}) ={" "}
-        {total} cm². Les faces de même couleur sont celles qui se retrouvent
-        face à face une fois plié.
+        Six faces, égales deux à deux : deux de {L} × {l}, deux de {L} × {h}, deux de {l} × {h}.
+        Aire totale = 2 × ({L * l} + {L * h} + {l * h}) = {total} cm². Les faces de même couleur
+        sont celles qui se retrouvent face à face une fois plié.
       </Verdict>
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -108,9 +175,9 @@ export function VolumePave() {
                   strokeWidth="0.8"
                   opacity="0.85"
                 />
-)),
-),
-)}
+              )),
+            ),
+          )}
           <polygon
             points={`0,170 ${L * 20},170 ${L * 20 + l * 10},${170 - l * 10} ${l * 10},${170 - l * 10}`}
             fill="none"
@@ -120,12 +187,47 @@ export function VolumePave() {
         </g>
       </svg>
 
-      <Ctrl label="longueur (cubes)" value={L} min={1} max={8} step={1} onChange={(x) => { setL(x); setRempli(0); }} />
-      <Ctrl label="largeur (cubes)" value={l} min={1} max={6} step={1} onChange={(x) => { setLa(x); setRempli(0); }} />
-      <Ctrl label="hauteur (cubes)" value={h} min={1} max={6} step={1} onChange={(x) => { setH(x); setRempli(0); }} />
+      <Ctrl
+        label="longueur (cubes)"
+        value={L}
+        min={1}
+        max={8}
+        step={1}
+        onChange={(x) => {
+          setL(x);
+          setRempli(0);
+        }}
+      />
+      <Ctrl
+        label="largeur (cubes)"
+        value={l}
+        min={1}
+        max={6}
+        step={1}
+        onChange={(x) => {
+          setLa(x);
+          setRempli(0);
+        }}
+      />
+      <Ctrl
+        label="hauteur (cubes)"
+        value={h}
+        min={1}
+        max={6}
+        step={1}
+        onChange={(x) => {
+          setH(x);
+          setRempli(0);
+        }}
+      />
 
       <div className="flex gap-2">
-        <button type="button" disabled={rempli >= h} onClick={() => setRempli((r) => r + 1)} className={BTN}>
+        <button
+          type="button"
+          disabled={rempli >= h}
+          onClick={() => setRempli((r) => r + 1)}
+          className={BTN}
+        >
           Poser une couche
         </button>
         <button type="button" onClick={() => setRempli(0)} className={BTN}>
@@ -146,55 +248,107 @@ export function VolumePave() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        1 cm³ est le volume d'un cube de 1 cm d'arête. Pour un cube d'arête a,
-        le volume est a × a × a.
+        1 cm³ est le volume d'un cube de 1 cm d'arête. Pour un cube d'arête a, le volume est a × a ×
+        a.
       </p>
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
 /* 3. Est-ce un patron ?                                               */
 /* ------------------------------------------------------------------ */
 
-type Cas = { nom: string; cases: ReadonlyArray<readonly [number, number]>; ok: boolean; pourquoi: string };
+type Cas = {
+  nom: string;
+  cases: ReadonlyArray<readonly [number, number]>;
+  ok: boolean;
+  pourquoi: string;
+};
 
 const CAS_PATRONS: ReadonlyArray<Cas> = [
   {
     nom: "la croix latine",
-    cases: [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [1, 3]],
+    cases: [
+      [1, 0],
+      [0, 1],
+      [1, 1],
+      [2, 1],
+      [1, 2],
+      [1, 3],
+    ],
     ok: true,
-    pourquoi: "C'est le patron le plus connu du cube : une bande de quatre, plus une face de chaque côté.",
+    pourquoi:
+      "C'est le patron le plus connu du cube : une bande de quatre, plus une face de chaque côté.",
   },
   {
     nom: "la bande de six",
-    cases: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1]],
+    cases: [
+      [0, 1],
+      [1, 1],
+      [2, 1],
+      [3, 1],
+      [4, 1],
+      [5, 1],
+    ],
     ok: false,
-    pourquoi: "En pliant une bande de six, les deux bouts se recouvrent et il manque les deux faces du dessus et du dessous. Six carrés ne suffisent pas : il faut qu'ils soient bien placés.",
+    pourquoi:
+      "En pliant une bande de six, les deux bouts se recouvrent et il manque les deux faces du dessus et du dessous. Six carrés ne suffisent pas : il faut qu'ils soient bien placés.",
   },
   {
     nom: "l'escalier",
-    cases: [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 3]],
+    cases: [
+      [0, 0],
+      [0, 1],
+      [1, 1],
+      [1, 2],
+      [2, 2],
+      [2, 3],
+    ],
     ok: true,
-    pourquoi: "Un escalier de six carrés se referme bien : chaque virage fait tourner d'un quart de tour.",
+    pourquoi:
+      "Un escalier de six carrés se referme bien : chaque virage fait tourner d'un quart de tour.",
   },
   {
     nom: "le T renversé",
-    cases: [[0, 2], [1, 2], [2, 2], [3, 2], [1, 0], [1, 1]],
+    cases: [
+      [0, 2],
+      [1, 2],
+      [2, 2],
+      [3, 2],
+      [1, 0],
+      [1, 1],
+    ],
     ok: true,
     pourquoi: "Bande de quatre plus deux carrés empilés sur un même côté : cela se referme.",
   },
   {
     nom: "le carré 2 × 3",
-    cases: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]],
+    cases: [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [0, 1],
+      [1, 1],
+      [2, 1],
+    ],
     ok: false,
-    pourquoi: "Un rectangle plein de six carrés ne se plie pas en cube : deux faces se superposent et deux manquent.",
+    pourquoi:
+      "Un rectangle plein de six carrés ne se plie pas en cube : deux faces se superposent et deux manquent.",
   },
   {
     nom: "la croix avec un bras écarté",
-    cases: [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [3, 2]],
+    cases: [
+      [1, 0],
+      [0, 1],
+      [1, 1],
+      [2, 1],
+      [1, 2],
+      [3, 2],
+    ],
     ok: false,
-    pourquoi: "Le dernier carré n'est pas accroché du bon côté : en pliant, il vient se poser sur une face déjà occupée.",
+    pourquoi:
+      "Le dernier carré n'est pas accroché du bon côté : en pliant, il vient se poser sur une face déjà occupée.",
   },
 ];
 
@@ -222,20 +376,27 @@ export function ReconnaitrePatron() {
               stroke="#2563eb"
               strokeWidth="1.6"
             />
-))}
+          ))}
         </g>
       </svg>
 
       <p className="text-sm font-semibold text-foreground">
-        Assemblage {rang + 1} sur {CAS_PATRONS.length}, {cas.nom}. Est-ce un
-        patron de cube ?
+        Assemblage {rang + 1} sur {CAS_PATRONS.length}, {cas.nom}. Est-ce un patron de cube ?
       </p>
 
       <div className="flex gap-2">
-        <button type="button" onClick={() => setPari("oui")} className={pari === "oui" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("oui")}
+          className={pari === "oui" ? BTN_ON : BTN}
+        >
           oui
         </button>
-        <button type="button" onClick={() => setPari("non")} className={pari === "non" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("non")}
+          className={pari === "non" ? BTN_ON : BTN}
+        >
           non
         </button>
       </div>
@@ -257,9 +418,9 @@ export function ReconnaitrePatron() {
             Assemblage suivant
           </button>
         </div>
-) : null}
+      ) : null}
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -281,7 +442,15 @@ export function PatronCylindre() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
         <g transform="translate(40,25)">
-          <ellipse cx={r * e} cy={14} rx={r * e} ry={10} fill="#bbf7d0" stroke="#14532d" strokeWidth="1.4" />
+          <ellipse
+            cx={r * e}
+            cy={14}
+            rx={r * e}
+            ry={10}
+            fill="#bbf7d0"
+            stroke="#14532d"
+            strokeWidth="1.4"
+          />
           <rect
             x={0}
             y={30}
@@ -291,7 +460,15 @@ export function PatronCylindre() {
             stroke="#1e3a8a"
             strokeWidth="1.4"
           />
-          <ellipse cx={r * e} cy={40 + h * e} rx={r * e} ry={10} fill="#bbf7d0" stroke="#14532d" strokeWidth="1.4" />
+          <ellipse
+            cx={r * e}
+            cy={40 + h * e}
+            rx={r * e}
+            ry={10}
+            fill="#bbf7d0"
+            stroke="#14532d"
+            strokeWidth="1.4"
+          />
           <text x={6} y={30 + (h * e) / 2} fontSize="10" fill="#1e3a8a">
             {deroule > 50 ? "rectangle déroulé" : "enroulé"}
           </text>
@@ -300,7 +477,14 @@ export function PatronCylindre() {
 
       <Ctrl label="rayon (cm)" value={r} min={1} max={6} step={1} onChange={setR} />
       <Ctrl label="hauteur (cm)" value={h} min={2} max={10} step={1} onChange={setH} />
-      <Ctrl label="dérouler la face latérale (%)" value={deroule} min={0} max={100} step={5} onChange={setDeroule} />
+      <Ctrl
+        label="dérouler la face latérale (%)"
+        value={deroule}
+        min={0}
+        max={100}
+        step={5}
+        onChange={setDeroule}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="largeur du rectangle" value={`${fr(circonference)} cm`} />
@@ -309,13 +493,12 @@ export function PatronCylindre() {
       </div>
 
       <Verdict tone="ok">
-        La largeur du rectangle n'est pas le diamètre : c'est le PÉRIMÈTRE du
-        disque, 2 × π × {r} = {fr(circonference)} cm. C'est la longueur qu'il
-        faut pour faire le tour. Aire totale du patron :{" "}
-        {fr(aireLat + aireDisques)} cm².
+        La largeur du rectangle n'est pas le diamètre : c'est le PÉRIMÈTRE du disque, 2 × π × {r} ={" "}
+        {fr(circonference)} cm. C'est la longueur qu'il faut pour faire le tour. Aire totale du
+        patron : {fr(aireLat + aireDisques)} cm².
       </Verdict>
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -335,13 +518,48 @@ export function VolumeCylindre() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg">
         <g transform="translate(120,20)">
-          <ellipse cx={r * 12} cy={170 - h * 13} rx={r * 12} ry={9} fill="#bfdbfe" stroke="#1e3a8a" strokeWidth="1.4" />
-          <rect x={0} y={170 - h * 13} width={r * 24} height={h * 13} fill="#dbeafe" stroke="#1e3a8a" strokeWidth="1.4" />
-          <ellipse cx={r * 12} cy={170} rx={r * 12} ry={9} fill="#93c5fd" stroke="#1e3a8a" strokeWidth="1.4" />
+          <ellipse
+            cx={r * 12}
+            cy={170 - h * 13}
+            rx={r * 12}
+            ry={9}
+            fill="#bfdbfe"
+            stroke="#1e3a8a"
+            strokeWidth="1.4"
+          />
+          <rect
+            x={0}
+            y={170 - h * 13}
+            width={r * 24}
+            height={h * 13}
+            fill="#dbeafe"
+            stroke="#1e3a8a"
+            strokeWidth="1.4"
+          />
+          <ellipse
+            cx={r * 12}
+            cy={170}
+            rx={r * 12}
+            ry={9}
+            fill="#93c5fd"
+            stroke="#1e3a8a"
+            strokeWidth="1.4"
+          />
           <line x1={r * 12} y1={170} x2={r * 24} y2={170} stroke="#b91c1c" strokeWidth="1.6" />
-          <text x={r * 12 + 6} y={186} fontSize="10" fill="#7f1d1d">r = {r}</text>
-          <line x1={r * 24 + 14} y1={170 - h * 13} x2={r * 24 + 14} y2={170} stroke="#15803d" strokeWidth="1.6" />
-          <text x={r * 24 + 18} y={170 - (h * 13) / 2} fontSize="10" fill="#14532d">h = {h}</text>
+          <text x={r * 12 + 6} y={186} fontSize="10" fill="#7f1d1d">
+            r = {r}
+          </text>
+          <line
+            x1={r * 24 + 14}
+            y1={170 - h * 13}
+            x2={r * 24 + 14}
+            y2={170}
+            stroke="#15803d"
+            strokeWidth="1.6"
+          />
+          <text x={r * 24 + 18} y={170 - (h * 13) / 2} fontSize="10" fill="#14532d">
+            h = {h}
+          </text>
         </g>
       </svg>
 
@@ -364,21 +582,19 @@ export function VolumeCylindre() {
       </div>
 
       <Verdict tone="ok">
-        Volume = aire de la base × hauteur = {fr(base)} × {h} = {fr(v)} cm³. Le
-        raisonnement est le même que pour le pavé : on empile des tranches
-        identiques.
+        Volume = aire de la base × hauteur = {fr(base)} × {h} = {fr(v)} cm³. Le raisonnement est le
+        même que pour le pavé : on empile des tranches identiques.
       </Verdict>
 
       <Verdict tone="warn">
-        1 litre = 1 000 cm³, donc ce récipient contient {fr(v / 1000, 3)} L.
-        C'est la conversion qui tombe dans tous les problèmes de seau, de citerne
-        et de bidon.
+        1 litre = 1 000 cm³, donc ce récipient contient {fr(v / 1000, 3)} L. C'est la conversion qui
+        tombe dans tous les problèmes de seau, de citerne et de bidon.
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Double le rayon et regarde : le volume est multiplié par quatre, pas par
-        deux, parce que c'est l'aire de la base qui quadruple.
+        Double le rayon et regarde : le volume est multiplié par quatre, pas par deux, parce que
+        c'est l'aire de la base qui quadruple.
       </p>
     </div>
-);
+  );
 }

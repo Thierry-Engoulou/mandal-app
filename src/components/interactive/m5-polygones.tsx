@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 function fr(x: number, n = 1): string {
   return (Math.round(x * 10 ** n) / 10 ** n).toString().replace(".", ",");
@@ -46,9 +45,19 @@ export function PolygoneRegulier5() {
   return (
     <div className="space-y-3">
       <svg viewBox="0 0 300 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg">
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#cbd5e1" strokeWidth="1.2" strokeDasharray="4 3" />
+        <circle
+          cx={cx}
+          cy={cy}
+          r={r}
+          fill="none"
+          stroke="#cbd5e1"
+          strokeWidth="1.2"
+          strokeDasharray="4 3"
+        />
         <circle cx={cx} cy={cy} r="3.5" fill="#0f172a" />
-        <text x={cx + 6} y={cy - 5} fontSize="10" fill="#0f172a">O</text>
+        <text x={cx + 6} y={cy - 5} fontSize="10" fill="#0f172a">
+          O
+        </text>
 
         {ferme ? (
           <polygon
@@ -61,14 +70,30 @@ export function PolygoneRegulier5() {
           montres.map((p, i) => {
             const q = montres[i + 1];
             return q ? (
-              <line key={i} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#2563eb" strokeWidth="2.2" />
+              <line
+                key={i}
+                x1={p.x}
+                y1={p.y}
+                x2={q.x}
+                y2={q.y}
+                stroke="#2563eb"
+                strokeWidth="2.2"
+              />
             ) : null;
           })
         )}
 
         {montres.map((p, i) => (
           <g key={i}>
-            <line x1={cx} y1={cy} x2={p.x} y2={p.y} stroke="#b91c1c" strokeWidth="1" strokeDasharray="3 2" />
+            <line
+              x1={cx}
+              y1={cy}
+              x2={p.x}
+              y2={p.y}
+              stroke="#b91c1c"
+              strokeWidth="1"
+              strokeDasharray="3 2"
+            />
             <circle cx={p.x} cy={p.y} r="4" fill="#b91c1c" />
           </g>
         ))}
@@ -78,7 +103,17 @@ export function PolygoneRegulier5() {
         </text>
       </svg>
 
-      <Ctrl label="nombre de côtés" value={n} min={3} max={12} step={1} onChange={(v) => { setN(v); setPoses(0); }} />
+      <Ctrl
+        label="nombre de côtés"
+        value={n}
+        min={3}
+        max={12}
+        step={1}
+        onChange={(v) => {
+          setN(v);
+          setPoses(0);
+        }}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="angle au centre" value={`${fr(angleCentre)}°`} />
@@ -87,7 +122,12 @@ export function PolygoneRegulier5() {
       </div>
 
       <div className="flex gap-2">
-        <button type="button" disabled={ferme} onClick={() => setPoses((p) => p + 1)} className={BTN}>
+        <button
+          type="button"
+          disabled={ferme}
+          onClick={() => setPoses((p) => p + 1)}
+          className={BTN}
+        >
           Reporter l'angle au centre
         </button>
         <button type="button" onClick={() => setPoses(0)} className={BTN}>
@@ -102,9 +142,9 @@ export function PolygoneRegulier5() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Un polygone est régulier quand tous ses côtés ont la même longueur et
-        tous ses angles la même mesure. Les deux conditions comptent : un losange
-        a quatre côtés égaux mais n'est pas régulier.
+        Un polygone est régulier quand tous ses côtés ont la même longueur et tous ses angles la
+        même mesure. Les deux conditions comptent : un losange a quatre côtés égaux mais n'est pas
+        régulier.
       </p>
     </div>
   );
@@ -152,17 +192,52 @@ export function FamilleQuadrilateres5() {
         />
         {diagonales ? (
           <g>
-            <line x1={p0.x} y1={p0.y} x2={p2.x} y2={p2.y} stroke="#b91c1c" strokeWidth="1.6" strokeDasharray="5 3" />
-            <line x1={p1.x} y1={p1.y} x2={p3.x} y2={p3.y} stroke="#15803d" strokeWidth="1.6" strokeDasharray="5 3" />
+            <line
+              x1={p0.x}
+              y1={p0.y}
+              x2={p2.x}
+              y2={p2.y}
+              stroke="#b91c1c"
+              strokeWidth="1.6"
+              strokeDasharray="5 3"
+            />
+            <line
+              x1={p1.x}
+              y1={p1.y}
+              x2={p3.x}
+              y2={p3.y}
+              stroke="#15803d"
+              strokeWidth="1.6"
+              strokeDasharray="5 3"
+            />
             <circle cx={centre.x} cy={centre.y} r="4.5" fill="#7c3aed" />
           </g>
         ) : null}
-        {droit ? <rect x={x0} y={y0 - 12} width="12" height="12" fill="none" stroke="#b91c1c" strokeWidth="1.4" /> : null}
-        <text x="300" y="30" fontSize="13" fontWeight="700" fill="#1e3a8a">{nom}</text>
+        {droit ? (
+          <rect
+            x={x0}
+            y={y0 - 12}
+            width="12"
+            height="12"
+            fill="none"
+            stroke="#b91c1c"
+            strokeWidth="1.4"
+          />
+        ) : null}
+        <text x="300" y="30" fontSize="13" fontWeight="700" fill="#1e3a8a">
+          {nom}
+        </text>
       </svg>
 
       <Ctrl label="angle (degrés)" value={angle} min={30} max={150} step={1} onChange={setAngle} />
-      <Ctrl label="longueur du grand côté" value={cote} min={60} max={200} step={2} onChange={setCote} />
+      <Ctrl
+        label="longueur du grand côté"
+        value={cote}
+        min={60}
+        max={200}
+        step={2}
+        onChange={setCote}
+      />
 
       <button type="button" onClick={() => setDiagonales((d) => !d)} className={BTN}>
         {diagonales ? "Cacher les diagonales" : "Montrer les diagonales"}
@@ -177,10 +252,9 @@ export function FamilleQuadrilateres5() {
       ) : null}
 
       <Verdict tone="ok">
-        Tout part du parallélogramme. Un angle droit en fait un rectangle, des
-        côtés consécutifs égaux en font un losange, les deux ensemble en font un
-        carré. Un carré est donc aussi un rectangle, aussi un losange et aussi un
-        parallélogramme, jamais l'inverse.
+        Tout part du parallélogramme. Un angle droit en fait un rectangle, des côtés consécutifs
+        égaux en font un losange, les deux ensemble en font un carré. Un carré est donc aussi un
+        rectangle, aussi un losange et aussi un parallélogramme, jamais l'inverse.
       </Verdict>
 
       <Verdict tone="warn">
@@ -276,7 +350,11 @@ export function SymetriesPolygones() {
       <Choice<FormeSym>
         label="Figure"
         value={forme}
-        onChange={(v) => { setForme(v); setTourne(false); setAxes(false); }}
+        onChange={(v) => {
+          setForme(v);
+          setTourne(false);
+          setAxes(false);
+        }}
         options={[
           { value: "parallelogramme", label: "parallélogramme" },
           { value: "rectangle", label: "rectangle" },
@@ -287,7 +365,11 @@ export function SymetriesPolygones() {
       <Choice<FormeSym>
         label="Ou bien"
         value={forme}
-        onChange={(v) => { setForme(v); setTourne(false); setAxes(false); }}
+        onChange={(v) => {
+          setForme(v);
+          setTourne(false);
+          setAxes(false);
+        }}
         options={[
           { value: "trapeze-isocele", label: "trapèze isocèle" },
           { value: "hexagone", label: "hexagone régulier" },
@@ -296,7 +378,11 @@ export function SymetriesPolygones() {
       />
 
       <div className="flex gap-2">
-        <button type="button" onClick={() => setTourne((t) => !t)} className={tourne ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setTourne((t) => !t)}
+          className={tourne ? BTN_ON : BTN}
+        >
           Faire le demi-tour
         </button>
         <button type="button" onClick={() => setAxes((a) => !a)} className={axes ? BTN_ON : BTN}>
@@ -316,10 +402,9 @@ export function SymetriesPolygones() {
       </Verdict>
 
       <Verdict tone="warn">
-        Avoir un axe et avoir un centre sont deux choses indépendantes. Le
-        parallélogramme a un centre sans aucun axe, le triangle isocèle a un axe
-        sans centre. Et un polygone régulier à n côtés a n axes, mais un centre
-        seulement si n est pair.
+        Avoir un axe et avoir un centre sont deux choses indépendantes. Le parallélogramme a un
+        centre sans aucun axe, le triangle isocèle a un axe sans centre. Et un polygone régulier à n
+        côtés a n axes, mais un centre seulement si n est pair.
       </Verdict>
     </div>
   );
@@ -350,11 +435,23 @@ export function AiresParallelogrammeTrapeze() {
             />
             {!decoupe ? (
               <g>
-                <line x1={40 + decalage} y1={180 - h * ech} x2={40 + decalage} y2="180" stroke="#b91c1c" strokeWidth="1.6" strokeDasharray="4 3" />
-                <text x={44 + decalage} y={180 - (h * ech) / 2} fontSize="10" fill="#7f1d1d">h = {h}</text>
+                <line
+                  x1={40 + decalage}
+                  y1={180 - h * ech}
+                  x2={40 + decalage}
+                  y2="180"
+                  stroke="#b91c1c"
+                  strokeWidth="1.6"
+                  strokeDasharray="4 3"
+                />
+                <text x={44 + decalage} y={180 - (h * ech) / 2} fontSize="10" fill="#7f1d1d">
+                  h = {h}
+                </text>
               </g>
             ) : null}
-            <text x={40 + (B * ech) / 2} y="196" textAnchor="middle" fontSize="10" fill="#1e3a8a">base = {B}</text>
+            <text x={40 + (B * ech) / 2} y="196" textAnchor="middle" fontSize="10" fill="#1e3a8a">
+              base = {B}
+            </text>
           </g>
         ) : (
           <g>
@@ -373,8 +470,18 @@ export function AiresParallelogrammeTrapeze() {
                 opacity="0.85"
               />
             ) : null}
-            <text x={40 + (B * ech) / 2} y="196" textAnchor="middle" fontSize="10" fill="#1e3a8a">grande base = {B}</text>
-            <text x={40 + (B * ech) / 2} y={176 - h * ech} textAnchor="middle" fontSize="10" fill="#1e3a8a">petite base = {b}</text>
+            <text x={40 + (B * ech) / 2} y="196" textAnchor="middle" fontSize="10" fill="#1e3a8a">
+              grande base = {B}
+            </text>
+            <text
+              x={40 + (B * ech) / 2}
+              y={176 - h * ech}
+              textAnchor="middle"
+              fontSize="10"
+              fill="#1e3a8a"
+            >
+              petite base = {b}
+            </text>
           </g>
         )}
       </svg>
@@ -382,14 +489,25 @@ export function AiresParallelogrammeTrapeze() {
       <Choice<"parallelogramme" | "trapeze">
         label="Figure"
         value={figure}
-        onChange={(v) => { setFigure(v); setDecoupe(false); setRetourne(false); }}
+        onChange={(v) => {
+          setFigure(v);
+          setDecoupe(false);
+          setRetourne(false);
+        }}
         options={[
           { value: "parallelogramme", label: "parallélogramme" },
           { value: "trapeze", label: "trapèze" },
         ]}
       />
 
-      <Ctrl label={figure === "trapeze" ? "grande base B" : "base"} value={B} min={4} max={13} step={1} onChange={setB} />
+      <Ctrl
+        label={figure === "trapeze" ? "grande base B" : "base"}
+        value={B}
+        min={4}
+        max={13}
+        step={1}
+        onChange={setB}
+      />
       {figure === "trapeze" ? (
         <Ctrl label="petite base b" value={b} min={1} max={12} step={1} onChange={setb} />
       ) : null}
@@ -400,7 +518,9 @@ export function AiresParallelogrammeTrapeze() {
       {figure === "parallelogramme" ? (
         <div className="space-y-2">
           <button type="button" onClick={() => setDecoupe((d) => !d)} className={BTN}>
-            {decoupe ? "Remettre le triangle à droite" : "Découper le triangle et le glisser à gauche"}
+            {decoupe
+              ? "Remettre le triangle à droite"
+              : "Découper le triangle et le glisser à gauche"}
           </button>
           <Verdict tone={decoupe ? "ok" : "warn"}>
             {decoupe
@@ -437,7 +557,9 @@ const TRIANGLE: ReadonlyArray<Pt> = [
 ];
 
 function cheminPts(pts: ReadonlyArray<Pt>): string {
-  return pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ") + " Z";
+  return (
+    pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ") + " Z"
+  );
 }
 
 export function SymetriesConservation() {
@@ -481,9 +603,15 @@ export function SymetriesConservation() {
         )}
         <path d={cheminPts(TRIANGLE)} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
         <path d={cheminPts(image)} fill="#dcfce7" stroke="#15803d" strokeWidth="2" />
-        <text x="72" y="48" fontSize="11" fontWeight="700" fill="#1e3a8a">A</text>
-        <text x="58" y="132" fontSize="11" fontWeight="700" fill="#1e3a8a">B</text>
-        <text x="164" y="136" fontSize="11" fontWeight="700" fill="#1e3a8a">C</text>
+        <text x="72" y="48" fontSize="11" fontWeight="700" fill="#1e3a8a">
+          A
+        </text>
+        <text x="58" y="132" fontSize="11" fontWeight="700" fill="#1e3a8a">
+          B
+        </text>
+        <text x="164" y="136" fontSize="11" fontWeight="700" fill="#1e3a8a">
+          C
+        </text>
       </svg>
 
       <Choice<"centrale" | "orthogonale">
@@ -529,9 +657,9 @@ export function SymetriesConservation() {
       </div>
 
       <Verdict tone="ok">
-        Les deux colonnes sont identiques. Les symétries conservent les longueurs,
-        les angles, les aires, l'alignement, le parallélisme et l'orthogonalité.
-        La seule chose qui change, c'est la position.
+        Les deux colonnes sont identiques. Les symétries conservent les longueurs, les angles, les
+        aires, l'alignement, le parallélisme et l'orthogonalité. La seule chose qui change, c'est la
+        position.
       </Verdict>
 
       <Verdict tone="warn">
@@ -546,7 +674,10 @@ export function SymetriesConservation() {
 type Morceau = { texte: string; role: "correspondance" | "propriete" | "conclusion" | "piege" };
 
 const MORCEAUX: ReadonlyArray<Morceau> = [
-  { texte: "Par la symétrie de centre O, le segment [AB] a pour image [A'B'].", role: "correspondance" },
+  {
+    texte: "Par la symétrie de centre O, le segment [AB] a pour image [A'B'].",
+    role: "correspondance",
+  },
   { texte: "Or la symétrie centrale conserve les distances.", role: "propriete" },
   { texte: "Donc A'B' = AB = 5 cm.", role: "conclusion" },
   { texte: "Je mesure [A'B'] sur la figure et je trouve 5 cm.", role: "piege" },
@@ -576,10 +707,14 @@ export function TableauCorrespondance() {
       <div className="rounded-lg border border-border bg-secondary/40 p-3 text-sm">
         <p className="mb-2 text-xs font-semibold text-foreground">La rédaction en cours</p>
         {choisis.length === 0 ? (
-          <p className="text-muted-foreground">Rien encore. Commence par dire ce qui correspond à quoi.</p>
+          <p className="text-muted-foreground">
+            Rien encore. Commence par dire ce qui correspond à quoi.
+          </p>
         ) : (
           choisis.map((i) => (
-            <p key={i} className="text-foreground">{MORCEAUX[i]?.texte ?? ""}</p>
+            <p key={i} className="text-foreground">
+              {MORCEAUX[i]?.texte ?? ""}
+            </p>
           ))
         )}
       </div>
@@ -610,8 +745,8 @@ export function TableauCorrespondance() {
             {m.texte}
             {dernierRefus(i) && m.role === "piege" ? (
               <span className="block pt-1 text-[11px] text-rose-600">
-                Mesurer ne démontre rien : une mesure peut être fausse, et elle ne
-                vaut que pour cette figure.
+                Mesurer ne démontre rien : une mesure peut être fausse, et elle ne vaut que pour
+                cette figure.
               </span>
             ) : null}
           </button>
@@ -621,8 +756,8 @@ export function TableauCorrespondance() {
       {fini ? (
         <div className="space-y-2">
           <Verdict tone="ok">
-            Correspondance, propriété, conclusion. C'est ce triplet que le barème
-            récompense, et il vaut pour toutes les justifications de géométrie.
+            Correspondance, propriété, conclusion. C'est ce triplet que le barème récompense, et il
+            vaut pour toutes les justifications de géométrie.
           </Verdict>
           <button type="button" onClick={() => setChoisis([])} className={BTN}>
             Recommencer
@@ -630,8 +765,7 @@ export function TableauCorrespondance() {
         </div>
       ) : (
         <Verdict tone="warn">
-          Les morceaux posés dans le désordre sont refusés. L'ordre fait partie de
-          la démonstration.
+          Les morceaux posés dans le désordre sont refusés. L'ordre fait partie de la démonstration.
         </Verdict>
       )}
     </div>
@@ -687,7 +821,7 @@ export function AxesCentresConfiguration() {
   const [verifie, setVerifie] = useState(false);
 
   const c = CAS[rang] ?? CAS_VIDE;
-  const axeOk = pariAxe === (c.axes > 0);
+  const axeOk = pariAxe === c.axes > 0;
   const centreOk = pariCentre === c.centre;
 
   return (

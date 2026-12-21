@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 const PI = 3.14;
 
@@ -32,18 +31,39 @@ function Droite({
   const px = (x: number) => 25 + ((x - min) / (max - min)) * 330;
   const crans = Array.from({ length: max - min + 1 }, (_, i) => min + i);
   return (
-    <svg viewBox={`0 0 380 ${hauteur}`} width="100%" height={hauteur} xmlns="http://www.w3.org/2000/svg">
+    <svg
+      viewBox={`0 0 380 ${hauteur}`}
+      width="100%"
+      height={hauteur}
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <line x1="15" y1="58" x2="370" y2="58" stroke="#334155" strokeWidth="2" />
       {crans.map((c) => (
         <g key={c}>
-          <line x1={px(c)} y1={c === 0 ? 49 : 53} x2={px(c)} y2={c === 0 ? 67 : 63} stroke="#334155" strokeWidth="1" />
-          <text x={px(c)} y={82} textAnchor="middle" fontSize="9" fill="#475569">{c}</text>
+          <line
+            x1={px(c)}
+            y1={c === 0 ? 49 : 53}
+            x2={px(c)}
+            y2={c === 0 ? 67 : 63}
+            stroke="#334155"
+            strokeWidth="1"
+          />
+          <text x={px(c)} y={82} textAnchor="middle" fontSize="9" fill="#475569">
+            {c}
+          </text>
         </g>
       ))}
       {points.map((p) => (
         <g key={p.nom}>
           <circle cx={px(p.x)} cy={58} r={5} fill={p.teinte} />
-          <text x={px(p.x)} y={38} textAnchor="middle" fontSize="10" fontWeight="700" fill={p.teinte}>
+          <text
+            x={px(p.x)}
+            y={38}
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="700"
+            fill={p.teinte}
+          >
             {p.nom}
           </text>
         </g>
@@ -69,7 +89,14 @@ export function AbscisseDroiteGraduee() {
       />
 
       <Ctrl label="abscisse de M" value={x} min={-8} max={8} step={1} onChange={setX} />
-      <Ctrl label="unité de la droite (cm)" value={unite} min={1} max={5} step={1} onChange={setUnite} />
+      <Ctrl
+        label="unité de la droite (cm)"
+        value={unite}
+        min={1}
+        max={5}
+        step={1}
+        onChange={setUnite}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="abscisse de M" value={fr(x)} />
@@ -78,9 +105,8 @@ export function AbscisseDroiteGraduee() {
       </div>
 
       <Verdict tone="ok">
-        La distance à zéro de {fr(x)} vaut {distance} : c'est le nombre sans son
-        signe. Avec une unité de {unite} cm, la longueur OM mesure{" "}
-        {fr(distance * unite)} cm.
+        La distance à zéro de {fr(x)} vaut {distance} : c'est le nombre sans son signe. Avec une
+        unité de {unite} cm, la longueur OM mesure {fr(distance * unite)} cm.
       </Verdict>
 
       <Verdict tone="warn">
@@ -90,9 +116,9 @@ export function AbscisseDroiteGraduee() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Change l'unité : la position relative des points ne bouge pas, seule la
-        longueur en centimètres change. Un point n'a qu'une seule abscisse, et une
-        abscisse ne désigne qu'un seul point.
+        Change l'unité : la position relative des points ne bouge pas, seule la longueur en
+        centimètres change. Un point n'a qu'une seule abscisse, et une abscisse ne désigne qu'un
+        seul point.
       </p>
     </div>
   );
@@ -115,17 +141,42 @@ export function DistanceMilieuAbscisses() {
         points={[
           { x: a, nom: `A(${a})`, teinte: "#b91c1c" },
           { x: b, nom: `B(${b})`, teinte: "#15803d" },
-          ...(montre && cible === "milieu" ? [{ x: milieu, nom: `I(${fr(milieu)})`, teinte: "#7c3aed" }] : []),
+          ...(montre && cible === "milieu"
+            ? [{ x: milieu, nom: `I(${fr(milieu)})`, teinte: "#7c3aed" }]
+            : []),
         ]}
       />
 
-      <Ctrl label="abscisse de A" value={a} min={-8} max={8} step={1} onChange={(v) => { setA(v); setMontre(false); }} />
-      <Ctrl label="abscisse de B" value={b} min={-8} max={8} step={1} onChange={(v) => { setB(v); setMontre(false); }} />
+      <Ctrl
+        label="abscisse de A"
+        value={a}
+        min={-8}
+        max={8}
+        step={1}
+        onChange={(v) => {
+          setA(v);
+          setMontre(false);
+        }}
+      />
+      <Ctrl
+        label="abscisse de B"
+        value={b}
+        min={-8}
+        max={8}
+        step={1}
+        onChange={(v) => {
+          setB(v);
+          setMontre(false);
+        }}
+      />
 
       <Choice<"distance" | "milieu">
         label="On cherche"
         value={cible}
-        onChange={(v) => { setCible(v); setMontre(false); }}
+        onChange={(v) => {
+          setCible(v);
+          setMontre(false);
+        }}
         options={[
           { value: "distance", label: "la distance AB" },
           { value: "milieu", label: "l'abscisse du milieu" },
@@ -141,14 +192,12 @@ export function DistanceMilieuAbscisses() {
           {cible === "distance" ? (
             <div className="space-y-2">
               <Verdict tone="ok">
-                AB = grande abscisse moins petite abscisse = {grand} − ({petit}) ={" "}
-                {distance}.
+                AB = grande abscisse moins petite abscisse = {grand} − ({petit}) = {distance}.
               </Verdict>
               {petit < 0 ? (
                 <Verdict tone="warn">
-                  Attention au double signe moins : soustraire {petit} revient à
-                  ajouter {Math.abs(petit)}. C'est l'erreur la plus courante de ce
-                  calcul.
+                  Attention au double signe moins : soustraire {petit} revient à ajouter{" "}
+                  {Math.abs(petit)}. C'est l'erreur la plus courante de ce calcul.
                 </Verdict>
               ) : null}
               <Stat label="distance AB" value={String(distance)} />
@@ -156,13 +205,11 @@ export function DistanceMilieuAbscisses() {
           ) : (
             <div className="space-y-2">
               <Verdict tone="ok">
-                Le milieu est la demi-somme : ({a} + {b}) ÷ 2 = {a + b} ÷ 2 ={" "}
-                {fr(milieu)}.
+                Le milieu est la demi-somme : ({a} + {b}) ÷ 2 = {a + b} ÷ 2 = {fr(milieu)}.
               </Verdict>
               <Verdict tone="warn">
-                Contrôle : IA = {fr(Math.abs(milieu - a))} et IB ={" "}
-                {fr(Math.abs(b - milieu))}. Les deux sont égales, et chacune vaut
-                la moitié de {distance}.
+                Contrôle : IA = {fr(Math.abs(milieu - a))} et IB = {fr(Math.abs(b - milieu))}. Les
+                deux sont égales, et chacune vaut la moitié de {distance}.
               </Verdict>
               <Stat label="abscisse du milieu" value={fr(milieu)} />
             </div>
@@ -174,8 +221,8 @@ export function DistanceMilieuAbscisses() {
       )}
 
       <p className="text-xs text-muted-foreground">
-        Une distance est toujours positive. Si tu trouves un résultat négatif, tu
-        as soustrait à l'envers : change simplement le signe.
+        Une distance est toujours positive. Si tu trouves un résultat négatif, tu as soustrait à
+        l'envers : change simplement le signe.
       </p>
     </div>
   );
@@ -214,7 +261,10 @@ export function RangerDecimauxRelatifs() {
       <Choice<"croissant" | "decroissant">
         label="Ordre demandé"
         value={sens}
-        onChange={(v) => { setSens(v); setMontre(false); }}
+        onChange={(v) => {
+          setSens(v);
+          setMontre(false);
+        }}
         options={[
           { value: "croissant", label: "croissant" },
           { value: "decroissant", label: "décroissant" },
@@ -236,9 +286,8 @@ export function RangerDecimauxRelatifs() {
               : "Décroissant, c'est du plus grand au plus petit, donc de droite à gauche sur la droite graduée."}
           </Verdict>
           <p className="text-xs text-muted-foreground">
-            Entre deux négatifs, c'est celui qui a la plus petite distance à zéro
-            qui est le plus grand. Par exemple −2,05 est plus grand que −2,5,
-            parce que 2,05 est plus petit que 2,5.
+            Entre deux négatifs, c'est celui qui a la plus petite distance à zéro qui est le plus
+            grand. Par exemple −2,05 est plus grand que −2,5, parce que 2,05 est plus petit que 2,5.
           </p>
           <button
             type="button"
@@ -282,18 +331,46 @@ function Repere({
       <line x1={px(0)} y1={py(0)} x2={px(10) + 10} y2={py(0)} stroke="#334155" strokeWidth="2" />
       <line x1={px(0)} y1={py(0)} x2={px(0)} y2={py(6) - 10} stroke="#334155" strokeWidth="2" />
       {Array.from({ length: 11 }, (_, i) => i).map((i) => (
-        <text key={`tx${i}`} x={px(i)} y={py(0) + 14} textAnchor="middle" fontSize="9" fill="#475569">{i}</text>
+        <text
+          key={`tx${i}`}
+          x={px(i)}
+          y={py(0) + 14}
+          textAnchor="middle"
+          fontSize="9"
+          fill="#475569"
+        >
+          {i}
+        </text>
       ))}
       {Array.from({ length: 7 }, (_, i) => i).map((i) => (
-        <text key={`ty${i}`} x={px(0) - 12} y={py(i) + 4} textAnchor="middle" fontSize="9" fill="#475569">{i}</text>
+        <text
+          key={`ty${i}`}
+          x={px(0) - 12}
+          y={py(i) + 4}
+          textAnchor="middle"
+          fontSize="9"
+          fill="#475569"
+        >
+          {i}
+        </text>
       ))}
       {segments.map((s, i) => (
-        <line key={i} x1={px(s[0])} y1={py(s[1])} x2={px(s[2])} y2={py(s[3])} stroke="#2563eb" strokeWidth="2.4" />
+        <line
+          key={i}
+          x1={px(s[0])}
+          y1={py(s[1])}
+          x2={px(s[2])}
+          y2={py(s[3])}
+          stroke="#2563eb"
+          strokeWidth="2.4"
+        />
       ))}
       {points.map((p) => (
         <g key={p.nom}>
           <circle cx={px(p.x)} cy={py(p.y)} r="5" fill={p.teinte} />
-          <text x={px(p.x) + 8} y={py(p.y) - 7} fontSize="10" fontWeight="700" fill={p.teinte}>{p.nom}</text>
+          <text x={px(p.x) + 8} y={py(p.y) - 7} fontSize="10" fontWeight="700" fill={p.teinte}>
+            {p.nom}
+          </text>
         </g>
       ))}
     </svg>
@@ -317,13 +394,17 @@ export function CoordonneesQuadrillage() {
       <Ctrl label="abscisse x (on avance)" value={x} min={0} max={10} step={1} onChange={setX} />
       <Ctrl label="ordonnée y (on monte)" value={y} min={0} max={6} step={1} onChange={setY} />
 
-      <button type="button" onClick={() => setInverse((i) => !i)} className={inverse ? BTN_ON : BTN}>
+      <button
+        type="button"
+        onClick={() => setInverse((i) => !i)}
+        className={inverse ? BTN_ON : BTN}
+      >
         {inverse ? "Cacher le point aux coordonnées inversées" : "Placer aussi le point (y ; x)"}
       </button>
 
       <Verdict tone="ok">
-        Pour placer M, on avance de {x} sur l'axe horizontal, puis on monte de{" "}
-        {y}. L'abscisse se lit toujours en premier.
+        Pour placer M, on avance de {x} sur l'axe horizontal, puis on monte de {y}. L'abscisse se
+        lit toujours en premier.
       </Verdict>
 
       {inverse ? (
@@ -347,30 +428,55 @@ export function CoordonneesQuadrillage() {
   );
 }
 
-type Quadri = { nom: string; pts: ReadonlyArray<readonly [number, number]>; nature: string; mot: string };
+type Quadri = {
+  nom: string;
+  pts: ReadonlyArray<readonly [number, number]>;
+  nature: string;
+  mot: string;
+};
 
 const FIGURES: ReadonlyArray<Quadri> = [
   {
     nom: "A(1 ; 2) B(6 ; 2) C(6 ; 5) D(1 ; 5)",
-    pts: [[1, 2], [6, 2], [6, 5], [1, 5]],
+    pts: [
+      [1, 2],
+      [6, 2],
+      [6, 5],
+      [1, 5],
+    ],
     nature: "rectangle de 5 sur 3",
     mot: "Les côtés sont alternativement horizontaux de longueur 5 et verticaux de longueur 3. Ce n'est pas un carré, puisque 5 et 3 diffèrent. Son aire vaut 15 unités.",
   },
   {
     nom: "A(2 ; 1) B(6 ; 1) C(6 ; 5) D(2 ; 5)",
-    pts: [[2, 1], [6, 1], [6, 5], [2, 5]],
+    pts: [
+      [2, 1],
+      [6, 1],
+      [6, 5],
+      [2, 5],
+    ],
     nature: "carré de côté 4",
     mot: "Les quatre côtés mesurent 4, et les côtés consécutifs sont perpendiculaires. Son aire vaut 16 unités.",
   },
   {
     nom: "A(1 ; 1) B(5 ; 1) C(7 ; 4) D(3 ; 4)",
-    pts: [[1, 1], [5, 1], [7, 4], [3, 4]],
+    pts: [
+      [1, 1],
+      [5, 1],
+      [7, 4],
+      [3, 4],
+    ],
     nature: "parallélogramme",
     mot: "Les côtés opposés sont parallèles et de même longueur, mais aucun angle n'est droit. Sa base vaut 4 et sa hauteur 3, donc son aire vaut 12 unités.",
   },
   {
     nom: "A(1 ; 1) B(8 ; 1) C(6 ; 4) D(3 ; 4)",
-    pts: [[1, 1], [8, 1], [6, 4], [3, 4]],
+    pts: [
+      [1, 1],
+      [8, 1],
+      [6, 4],
+      [3, 4],
+    ],
     nature: "trapèze",
     mot: "Deux côtés opposés seulement sont parallèles, les horizontaux, de longueurs 7 et 3. L'aire vaut (7 + 3) × 3 ÷ 2 = 15 unités.",
   },
@@ -415,10 +521,9 @@ export function FigureSurQuadrillage() {
             {f.nature}. {f.mot}
           </Verdict>
           <Verdict tone="warn">
-            Deux points de même ordonnée donnent un segment horizontal, deux
-            points de même abscisse un segment vertical. Pour la longueur, on
-            soustrait la coordonnée qui change, et on peut toujours vérifier en
-            comptant les carreaux.
+            Deux points de même ordonnée donnent un segment horizontal, deux points de même abscisse
+            un segment vertical. Pour la longueur, on soustrait la coordonnée qui change, et on peut
+            toujours vérifier en comptant les carreaux.
           </Verdict>
           <button
             type="button"
@@ -440,7 +545,12 @@ export function FigureSurQuadrillage() {
 /* Chapitre 15 : le prisme droit                                       */
 /* ================================================================== */
 
-function BaseReguliere(n: number, cx: number, cy: number, r: number): ReadonlyArray<readonly [number, number]> {
+function BaseReguliere(
+  n: number,
+  cx: number,
+  cy: number,
+  r: number,
+): ReadonlyArray<readonly [number, number]> {
   return Array.from({ length: n }, (_, i) => {
     const a = (-90 + (i * 360) / n) * (Math.PI / 180);
     return [cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.45] as const;
@@ -494,7 +604,14 @@ export function PrismeDenombrement() {
           : null}
       </svg>
 
-      <Ctrl label="nombre de côtés de la base" value={n} min={3} max={10} step={1} onChange={setN} />
+      <Ctrl
+        label="nombre de côtés de la base"
+        value={n}
+        min={3}
+        max={10}
+        step={1}
+        onChange={setN}
+      />
 
       <Choice<"faces" | "aretes" | "sommets">
         label="Ce qu'on compte"
@@ -522,14 +639,14 @@ export function PrismeDenombrement() {
       </Verdict>
 
       <Verdict tone="warn">
-        Contrôle possible avec la relation d'Euler, sommets moins arêtes plus
-        faces égale 2 : {valeurs.sommets} − {valeurs.aretes} + {valeurs.faces} ={" "}
+        Contrôle possible avec la relation d'Euler, sommets moins arêtes plus faces égale 2 :{" "}
+        {valeurs.sommets} − {valeurs.aretes} + {valeurs.faces} ={" "}
         {valeurs.sommets - valeurs.aretes + valeurs.faces}.
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Le pavé droit que tu connais depuis la 6ème est un prisme droit dont la
-        base est un rectangle. Le cube aussi.
+        Le pavé droit que tu connais depuis la 6ème est un prisme droit dont la base est un
+        rectangle. Le cube aussi.
       </p>
     </div>
   );
@@ -552,7 +669,15 @@ export function PatronPrismeDroit() {
       <svg viewBox="0 0 380 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
         {!plie ? (
           <g transform="translate(30,30)">
-            <rect x="0" y="35" width={Math.min(perimetre * ech, 310)} height={Math.min(h * ech, 100)} fill="#bfdbfe" stroke="#1e3a8a" strokeWidth="1.6" />
+            <rect
+              x="0"
+              y="35"
+              width={Math.min(perimetre * ech, 310)}
+              height={Math.min(h * ech, 100)}
+              fill="#bfdbfe"
+              stroke="#1e3a8a"
+              strokeWidth="1.6"
+            />
             {Array.from({ length: n - 1 }, (_, i) => i + 1).map((i) => (
               <line
                 key={i}
@@ -566,34 +691,56 @@ export function PatronPrismeDroit() {
               />
             ))}
             <polygon
-              points={BaseReguliere(n, 40, 18, 26).map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}
+              points={BaseReguliere(n, 40, 18, 26)
+                .map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`)
+                .join(" ")}
               fill="#bbf7d0"
               stroke="#14532d"
               strokeWidth="1.6"
             />
             <polygon
-              points={BaseReguliere(n, 40, 155, 26).map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}
+              points={BaseReguliere(n, 40, 155, 26)
+                .map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`)
+                .join(" ")}
               fill="#bbf7d0"
               stroke="#14532d"
               strokeWidth="1.6"
             />
-            <text x={Math.min(perimetre * ech, 310) / 2} y="30" textAnchor="middle" fontSize="10" fill="#1e3a8a">
+            <text
+              x={Math.min(perimetre * ech, 310) / 2}
+              y="30"
+              textAnchor="middle"
+              fontSize="10"
+              fill="#1e3a8a"
+            >
               largeur = périmètre de la base = {perimetre}
             </text>
           </g>
         ) : (
           <g transform="translate(120,25)">
             <polygon
-              points={BaseReguliere(n, 60, 30, 55).map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}
+              points={BaseReguliere(n, 60, 30, 55)
+                .map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`)
+                .join(" ")}
               fill="#bbf7d0"
               stroke="#14532d"
               strokeWidth="1.6"
             />
             {BaseReguliere(n, 60, 30, 55).map((p, i) => (
-              <line key={i} x1={p[0]} y1={p[1]} x2={p[0]} y2={p[1] + Math.min(h * ech, 100)} stroke="#1e3a8a" strokeWidth="1.3" />
+              <line
+                key={i}
+                x1={p[0]}
+                y1={p[1]}
+                x2={p[0]}
+                y2={p[1] + Math.min(h * ech, 100)}
+                stroke="#1e3a8a"
+                strokeWidth="1.3"
+              />
             ))}
             <polygon
-              points={BaseReguliere(n, 60, 30 + Math.min(h * ech, 100), 55).map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}
+              points={BaseReguliere(n, 60, 30 + Math.min(h * ech, 100), 55)
+                .map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`)
+                .join(" ")}
               fill="#bfdbfe"
               stroke="#1e3a8a"
               strokeWidth="1.6"
@@ -603,7 +750,14 @@ export function PatronPrismeDroit() {
       </svg>
 
       <Ctrl label="nombre de côtés de la base" value={n} min={3} max={8} step={1} onChange={setN} />
-      <Ctrl label="longueur d'un côté (cm)" value={cote} min={2} max={9} step={1} onChange={setCote} />
+      <Ctrl
+        label="longueur d'un côté (cm)"
+        value={cote}
+        min={2}
+        max={9}
+        step={1}
+        onChange={setCote}
+      />
       <Ctrl label="hauteur du prisme (cm)" value={h} min={3} max={12} step={1} onChange={setH} />
 
       <button type="button" onClick={() => setPlie((p) => !p)} className={BTN}>
@@ -617,15 +771,15 @@ export function PatronPrismeDroit() {
       </div>
 
       <Verdict tone="ok">
-        La face latérale dépliée est un seul grand rectangle. Sa largeur est le
-        périmètre de la base, {perimetre} cm, et sa hauteur celle du prisme,{" "}
-        {h} cm. D'où l'aire latérale {perimetre} × {h} = {fr(aireLat)} cm².
+        La face latérale dépliée est un seul grand rectangle. Sa largeur est le périmètre de la
+        base, {perimetre} cm, et sa hauteur celle du prisme, {h} cm. D'où l'aire latérale{" "}
+        {perimetre} × {h} = {fr(aireLat)} cm².
       </Verdict>
 
       <Verdict tone="warn">
-        L'aire totale ajoute les deux bases : {fr(aireLat)} + 2 × {fr(aireBase)} ={" "}
-        {fr(aireTot)} cm². C'est la même idée que pour le cylindre, où ce qui fait
-        le tour se déplie aussi en rectangle.
+        L'aire totale ajoute les deux bases : {fr(aireLat)} + 2 × {fr(aireBase)} = {fr(aireTot)}{" "}
+        cm². C'est la même idée que pour le cylindre, où ce qui fait le tour se déplie aussi en
+        rectangle.
       </Verdict>
     </div>
   );
@@ -647,11 +801,32 @@ export function VolumePrisme() {
           {Array.from({ length: posees }, (_, k) => k).map((k) => (
             <g key={k} transform={`translate(0,${150 - k * 11})`}>
               {forme === "triangle" ? (
-                <polygon points="0,0 80,0 40,-26" fill="#93c5fd" fillOpacity="0.85" stroke="#1e3a8a" strokeWidth="0.8" />
+                <polygon
+                  points="0,0 80,0 40,-26"
+                  fill="#93c5fd"
+                  fillOpacity="0.85"
+                  stroke="#1e3a8a"
+                  strokeWidth="0.8"
+                />
               ) : forme === "rectangle" ? (
-                <rect x="0" y="-22" width="80" height="22" fill="#93c5fd" fillOpacity="0.85" stroke="#1e3a8a" strokeWidth="0.8" />
+                <rect
+                  x="0"
+                  y="-22"
+                  width="80"
+                  height="22"
+                  fill="#93c5fd"
+                  fillOpacity="0.85"
+                  stroke="#1e3a8a"
+                  strokeWidth="0.8"
+                />
               ) : (
-                <polygon points="0,0 80,0 62,-24 18,-24" fill="#93c5fd" fillOpacity="0.85" stroke="#1e3a8a" strokeWidth="0.8" />
+                <polygon
+                  points="0,0 80,0 62,-24 18,-24"
+                  fill="#93c5fd"
+                  fillOpacity="0.85"
+                  stroke="#1e3a8a"
+                  strokeWidth="0.8"
+                />
               )}
             </g>
           ))}
@@ -659,19 +834,37 @@ export function VolumePrisme() {
             {forme === "triangle" ? (
               <polygon points="0,0 80,0 40,-26" fill="none" stroke="#334155" strokeWidth="1.8" />
             ) : forme === "rectangle" ? (
-              <rect x="0" y="-22" width="80" height="22" fill="none" stroke="#334155" strokeWidth="1.8" />
+              <rect
+                x="0"
+                y="-22"
+                width="80"
+                height="22"
+                fill="none"
+                stroke="#334155"
+                strokeWidth="1.8"
+              />
             ) : (
-              <polygon points="0,0 80,0 62,-24 18,-24" fill="none" stroke="#334155" strokeWidth="1.8" />
+              <polygon
+                points="0,0 80,0 62,-24 18,-24"
+                fill="none"
+                stroke="#334155"
+                strokeWidth="1.8"
+              />
             )}
           </g>
-          <text x="140" y="40" fontSize="10" fill="#475569">tranches posées : {posees} / {h}</text>
+          <text x="140" y="40" fontSize="10" fill="#475569">
+            tranches posées : {posees} / {h}
+          </text>
         </g>
       </svg>
 
       <Choice<"triangle" | "rectangle" | "trapeze">
         label="Forme de la base"
         value={forme}
-        onChange={(v) => { setForme(v); setTranches(0); }}
+        onChange={(v) => {
+          setForme(v);
+          setTranches(0);
+        }}
         options={[
           { value: "triangle", label: "triangle" },
           { value: "rectangle", label: "rectangle" },
@@ -679,11 +872,33 @@ export function VolumePrisme() {
         ]}
       />
 
-      <Ctrl label="aire de la base (cm²)" value={aireBase} min={1} max={20} step={1} onChange={setAireBase} />
-      <Ctrl label="hauteur (cm)" value={h} min={2} max={14} step={1} onChange={(v) => { setH(v); setTranches(0); }} />
+      <Ctrl
+        label="aire de la base (cm²)"
+        value={aireBase}
+        min={1}
+        max={20}
+        step={1}
+        onChange={setAireBase}
+      />
+      <Ctrl
+        label="hauteur (cm)"
+        value={h}
+        min={2}
+        max={14}
+        step={1}
+        onChange={(v) => {
+          setH(v);
+          setTranches(0);
+        }}
+      />
 
       <div className="flex gap-2">
-        <button type="button" disabled={posees >= h} onClick={() => setTranches((t) => t + 1)} className={BTN}>
+        <button
+          type="button"
+          disabled={posees >= h}
+          onClick={() => setTranches((t) => t + 1)}
+          className={BTN}
+        >
           Poser une tranche
         </button>
         <button type="button" onClick={() => setTranches(h)} className={BTN}>
@@ -703,10 +918,9 @@ export function VolumePrisme() {
       </Verdict>
 
       <Verdict tone="warn">
-        Retiens la formule sous cette forme, aire de la base fois hauteur, et non
-        longueur fois largeur fois hauteur. Elle vaut alors pour le pavé, le cube,
-        le prisme à base triangulaire et même le cylindre, dont la base est un
-        disque. Et 1 L = 1 dm³ = 1 000 cm³.
+        Retiens la formule sous cette forme, aire de la base fois hauteur, et non longueur fois
+        largeur fois hauteur. Elle vaut alors pour le pavé, le cube, le prisme à base triangulaire
+        et même le cylindre, dont la base est un disque. Et 1 L = 1 dm³ = 1 000 cm³.
       </Verdict>
     </div>
   );
@@ -760,14 +974,32 @@ export function SphereOuBoule() {
       <svg viewBox="0 0 320 160" width="100%" height="160" xmlns="http://www.w3.org/2000/svg">
         <g>
           <circle cx="90" cy="80" r="52" fill="none" stroke="#2563eb" strokeWidth="3" />
-          <ellipse cx="90" cy="80" rx="52" ry="17" fill="none" stroke="#2563eb" strokeWidth="1" strokeDasharray="4 3" />
+          <ellipse
+            cx="90"
+            cy="80"
+            rx="52"
+            ry="17"
+            fill="none"
+            stroke="#2563eb"
+            strokeWidth="1"
+            strokeDasharray="4 3"
+          />
           <text x="90" y="150" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1e3a8a">
             la sphère : la surface
           </text>
         </g>
         <g>
           <circle cx="230" cy="80" r="52" fill="#86efac" stroke="#14532d" strokeWidth="2" />
-          <ellipse cx="230" cy="80" rx="52" ry="17" fill="none" stroke="#14532d" strokeWidth="1" strokeDasharray="4 3" />
+          <ellipse
+            cx="230"
+            cy="80"
+            rx="52"
+            ry="17"
+            fill="none"
+            stroke="#14532d"
+            strokeWidth="1"
+            strokeDasharray="4 3"
+          />
           <text x="230" y="150" textAnchor="middle" fontSize="11" fontWeight="700" fill="#14532d">
             la boule : le volume plein
           </text>
@@ -779,10 +1011,18 @@ export function SphereOuBoule() {
       </p>
 
       <div className="flex gap-2">
-        <button type="button" onClick={() => setChoix("sphere")} className={choix === "sphere" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setChoix("sphere")}
+          className={choix === "sphere" ? BTN_ON : BTN}
+        >
           la sphère (une aire)
         </button>
-        <button type="button" onClick={() => setChoix("boule")} className={choix === "boule" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setChoix("boule")}
+          className={choix === "boule" ? BTN_ON : BTN}
+        >
           la boule (un volume)
         </button>
       </div>
@@ -793,9 +1033,8 @@ export function SphereOuBoule() {
             C'est {s.reponse === "sphere" ? "la sphère" : "la boule"}. {s.mot}
           </Verdict>
           <Verdict tone="warn">
-            Le réflexe : recouvrir, peindre, emballer renvoient à la sphère et à
-            une aire en cm². Remplir, contenir, peser renvoient à la boule et à un
-            volume en cm³.
+            Le réflexe : recouvrir, peindre, emballer renvoient à la sphère et à une aire en cm².
+            Remplir, contenir, peser renvoient à la boule et à un volume en cm³.
           </Verdict>
           <button
             type="button"
@@ -824,9 +1063,29 @@ export function AireSphere() {
   return (
     <div className="space-y-3">
       <svg viewBox="0 0 380 170" width="100%" height="170" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="80" cy="85" r={Math.min(rayon * 5, 62)} fill="#dbeafe" stroke="#2563eb" strokeWidth="2.4" />
-        <line x1="80" y1="85" x2={80 + Math.min(rayon * 5, 62)} y2="85" stroke="#b91c1c" strokeWidth="2" />
-        <text x={80 + Math.min(rayon * 5, 62) / 2} y="79" textAnchor="middle" fontSize="9" fill="#7f1d1d">
+        <circle
+          cx="80"
+          cy="85"
+          r={Math.min(rayon * 5, 62)}
+          fill="#dbeafe"
+          stroke="#2563eb"
+          strokeWidth="2.4"
+        />
+        <line
+          x1="80"
+          y1="85"
+          x2={80 + Math.min(rayon * 5, 62)}
+          y2="85"
+          stroke="#b91c1c"
+          strokeWidth="2"
+        />
+        <text
+          x={80 + Math.min(rayon * 5, 62) / 2}
+          y="79"
+          textAnchor="middle"
+          fontSize="9"
+          fill="#7f1d1d"
+        >
           r = {fr(rayon)}
         </text>
         {[0, 1, 2, 3].map((i) => (
@@ -855,7 +1114,14 @@ export function AireSphere() {
         ]}
       />
 
-      <Ctrl label={donnee === "rayon" ? "rayon (cm)" : "diamètre (cm)"} value={r} min={1} max={30} step={1} onChange={setR} />
+      <Ctrl
+        label={donnee === "rayon" ? "rayon (cm)" : "diamètre (cm)"}
+        value={r}
+        min={1}
+        max={30}
+        step={1}
+        onChange={setR}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="rayon utilisé" value={`${fr(rayon)} cm`} />
@@ -864,8 +1130,8 @@ export function AireSphere() {
       </div>
 
       <Verdict tone="ok">
-        Aire = 4 × π × r × r = 4 × 3,14 × {fr(rayon)} × {fr(rayon)} ={" "}
-        {fr(aire)} cm². C'est exactement quatre fois l'aire du grand cercle.
+        Aire = 4 × π × r × r = 4 × 3,14 × {fr(rayon)} × {fr(rayon)} = {fr(aire)} cm². C'est
+        exactement quatre fois l'aire du grand cercle.
       </Verdict>
 
       <Verdict tone="warn">
@@ -901,13 +1167,48 @@ export function VolumeBoule() {
             strokeDasharray="5 3"
           />
         ) : null}
-        <circle cx="95" cy="95" r={Math.min(r * 13, 70)} fill="#93c5fd" stroke="#1e3a8a" strokeWidth="2" />
-        <ellipse cx="95" cy="95" rx={Math.min(r * 13, 70)} ry={Math.min(r * 4.5, 24)} fill="none" stroke="#1e3a8a" strokeWidth="1" strokeDasharray="4 3" />
-        <line x1="95" y1="95" x2={95 + Math.min(r * 13, 70)} y2="95" stroke="#b91c1c" strokeWidth="2" />
-        <text x={95 + Math.min(r * 13, 70) / 2} y="89" textAnchor="middle" fontSize="9" fill="#7f1d1d">r = {r}</text>
-        <text x="215" y="60" fontSize="11" fill="#1e3a8a">volume = {fr(volume)} cm³</text>
+        <circle
+          cx="95"
+          cy="95"
+          r={Math.min(r * 13, 70)}
+          fill="#93c5fd"
+          stroke="#1e3a8a"
+          strokeWidth="2"
+        />
+        <ellipse
+          cx="95"
+          cy="95"
+          rx={Math.min(r * 13, 70)}
+          ry={Math.min(r * 4.5, 24)}
+          fill="none"
+          stroke="#1e3a8a"
+          strokeWidth="1"
+          strokeDasharray="4 3"
+        />
+        <line
+          x1="95"
+          y1="95"
+          x2={95 + Math.min(r * 13, 70)}
+          y2="95"
+          stroke="#b91c1c"
+          strokeWidth="2"
+        />
+        <text
+          x={95 + Math.min(r * 13, 70) / 2}
+          y="89"
+          textAnchor="middle"
+          fontSize="9"
+          fill="#7f1d1d"
+        >
+          r = {r}
+        </text>
+        <text x="215" y="60" fontSize="11" fill="#1e3a8a">
+          volume = {fr(volume)} cm³
+        </text>
         {comparer ? (
-          <text x="215" y="80" fontSize="11" fill="#92400e">cube qui la contient = {fr(cube)} cm³</text>
+          <text x="215" y="80" fontSize="11" fill="#92400e">
+            cube qui la contient = {fr(cube)} cm³
+          </text>
         ) : null}
         <text x="215" y="105" fontSize="11" fill="#14532d">
           soit {fr(volume / 1000, 3)} litre{volume / 1000 >= 2 ? "s" : ""}
@@ -926,7 +1227,11 @@ export function VolumeBoule() {
         ]}
       />
 
-      <button type="button" onClick={() => setComparer((c) => !c)} className={comparer ? BTN_ON : BTN}>
+      <button
+        type="button"
+        onClick={() => setComparer((c) => !c)}
+        className={comparer ? BTN_ON : BTN}
+      >
         {comparer ? "Cacher le cube" : "Comparer au cube qui la contient"}
       </button>
 
@@ -936,23 +1241,22 @@ export function VolumeBoule() {
       />
 
       <Verdict tone="ok">
-        Volume = 4/3 × π × r × r × r. Calcule d'abord {r} × {r} × {r} = {r ** 3},
-        multiplie par 3,14, multiplie par 4, puis divise par 3. En quatre temps,
-        dans cet ordre, on ne se trompe pas.
+        Volume = 4/3 × π × r × r × r. Calcule d'abord {r} × {r} × {r} = {r ** 3}, multiplie par
+        3,14, multiplie par 4, puis divise par 3. En quatre temps, dans cet ordre, on ne se trompe
+        pas.
       </Verdict>
 
       <Verdict tone="warn">
-        Si le rayon double et passe à {2 * r}, le volume passe à{" "}
-        {fr(doubleVolume)} cm³, soit huit fois plus. C'est parce que le volume
-        dépend du rayon au cube. Une mangue deux fois plus large pèse huit fois
-        plus lourd, à matière égale.
+        Si le rayon double et passe à {2 * r}, le volume passe à {fr(doubleVolume)} cm³, soit huit
+        fois plus. C'est parce que le volume dépend du rayon au cube. Une mangue deux fois plus
+        large pèse huit fois plus lourd, à matière égale.
       </Verdict>
 
       {comparer ? (
         <p className="text-xs text-muted-foreground">
-          La boule occupe {fr((volume / cube) * 100, 0)} % du cube qui la
-          contient, et cette proportion ne change jamais, quel que soit le rayon.
-          C'est un bon contrôle de bon sens pour vérifier un calcul.
+          La boule occupe {fr((volume / cube) * 100, 0)} % du cube qui la contient, et cette
+          proportion ne change jamais, quel que soit le rayon. C'est un bon contrôle de bon sens
+          pour vérifier un calcul.
         </p>
       ) : null}
     </div>

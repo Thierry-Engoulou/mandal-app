@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 type Pt = { x: number; y: number };
 
@@ -18,9 +17,11 @@ const FIGURE: ReadonlyArray<Pt> = [
 ];
 
 function chemin(pts: ReadonlyArray<Pt>, ox: number, oy: number): string {
-  return pts
-    .map((p, i) => `${i === 0 ? "M" : "L"} ${(ox + p.x).toFixed(1)} ${(oy + p.y).toFixed(1)}`)
-    .join(" ") + " Z";
+  return (
+    pts
+      .map((p, i) => `${i === 0 ? "M" : "L"} ${(ox + p.x).toFixed(1)} ${(oy + p.y).toFixed(1)}`)
+      .join(" ") + " Z"
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -54,39 +55,54 @@ export function SymetrieCentrale() {
                   strokeWidth="1"
                   strokeDasharray="4 3"
                 />
-);
+              );
             })
           : null}
         <circle cx={cx} cy={cy} r="5" fill="#b91c1c" />
-        <text x={cx + 8} y={cy - 5} fontSize="11" fontWeight="700" fill="#7f1d1d">O</text>
+        <text x={cx + 8} y={cy - 5} fontSize="11" fontWeight="700" fill="#7f1d1d">
+          O
+        </text>
         {base.map((p, i) => (
           <circle key={`p${i}`} cx={p.x} cy={p.y} r="3" fill="#1e3a8a" />
-))}
+        ))}
         {image.map((p, i) => (
           <circle key={`i${i}`} cx={p.x} cy={p.y} r="3" fill="#14532d" />
-))}
+        ))}
       </svg>
 
-      <Ctrl label="position horizontale du centre O" value={cx} min={40} max={340} step={2} onChange={setCx} />
-      <Ctrl label="position verticale du centre O" value={cy} min={20} max={200} step={2} onChange={setCy} />
+      <Ctrl
+        label="position horizontale du centre O"
+        value={cx}
+        min={40}
+        max={340}
+        step={2}
+        onChange={setCx}
+      />
+      <Ctrl
+        label="position verticale du centre O"
+        value={cy}
+        min={20}
+        max={200}
+        step={2}
+        onChange={setCy}
+      />
 
       <button type="button" onClick={() => setMontreTraits((m) => !m)} className={BTN}>
         {montreTraits ? "Cacher les traits" : "Montrer les traits"}
       </button>
 
       <Verdict tone="ok">
-        Pour chaque sommet, O est le MILIEU du segment qui le relie à son image.
-        C'est la définition, et elle suffit à tout construire : on prolonge, on
-        reporte la même longueur de l'autre côté.
+        Pour chaque sommet, O est le MILIEU du segment qui le relie à son image. C'est la
+        définition, et elle suffit à tout construire : on prolonge, on reporte la même longueur de
+        l'autre côté.
       </Verdict>
 
       <Verdict tone="warn">
-        Regarde l'ordre des sommets : la figure verte est retournée, comme si on
-        avait fait un demi-tour autour de O. Ce n'est pas un miroir, c'est une
-        rotation d'un demi-tour.
+        Regarde l'ordre des sommets : la figure verte est retournée, comme si on avait fait un
+        demi-tour autour de O. Ce n'est pas un miroir, c'est une rotation d'un demi-tour.
       </Verdict>
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -127,19 +143,25 @@ export function CentreDeSymetrie() {
         <g transform={tourne ? "rotate(180 140 105)" : undefined}>
           {figure === "cercle" ? (
             <circle cx="140" cy="105" r="62" fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-) : (
+          ) : (
             <polygon points={POLYGONES[figure]} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-)}
+          )}
           <circle cx="152" cy="80" r="4" fill="#b91c1c" />
         </g>
         <circle cx="140" cy="105" r="4" fill="#0f172a" />
-        <text x="146" y="118" fontSize="10" fill="#0f172a">O</text>
+        <text x="146" y="118" fontSize="10" fill="#0f172a">
+          O
+        </text>
       </svg>
 
       <Choice<FigureNom>
         label="Figure"
         value={figure}
-        onChange={(v) => { setFigure(v); setPari(""); setTourne(false); }}
+        onChange={(v) => {
+          setFigure(v);
+          setPari("");
+          setTourne(false);
+        }}
         options={[
           { value: "parallelogramme", label: "parallélogramme" },
           { value: "triangle", label: "triangle" },
@@ -150,7 +172,11 @@ export function CentreDeSymetrie() {
       <Choice<FigureNom>
         label="Ou bien"
         value={figure}
-        onChange={(v) => { setFigure(v); setPari(""); setTourne(false); }}
+        onChange={(v) => {
+          setFigure(v);
+          setPari("");
+          setTourne(false);
+        }}
         options={[
           { value: "cercle", label: "cercle" },
           { value: "losange", label: "losange" },
@@ -158,15 +184,22 @@ export function CentreDeSymetrie() {
       />
 
       <p className="text-sm text-muted-foreground">
-        Si on la fait tourner d'un demi-tour autour de O, retombe-t-elle sur
-        elle-même ?
+        Si on la fait tourner d'un demi-tour autour de O, retombe-t-elle sur elle-même ?
       </p>
 
       <div className="flex gap-2">
-        <button type="button" onClick={() => setPari("oui")} className={pari === "oui" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("oui")}
+          className={pari === "oui" ? BTN_ON : BTN}
+        >
           oui
         </button>
-        <button type="button" onClick={() => setPari("non")} className={pari === "non" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("non")}
+          className={pari === "non" ? BTN_ON : BTN}
+        >
           non
         </button>
         <button type="button" onClick={() => setTourne((t) => !t)} className={BTN}>
@@ -178,13 +211,12 @@ export function CentreDeSymetrie() {
         <Verdict tone={correct ? "ok" : "bad"}>
           {vrai
             ? "Oui : le contour se superpose exactement après le demi-tour. Le point rouge, lui, change de place, c'est normal, c'est un point de la figure, pas la figure."
-            : "Non : le contour ne retombe pas sur lui-même. Un triangle et un trapèze ordinaire n'ont jamais de centre de symétrie."}
-          {" "}
+            : "Non : le contour ne retombe pas sur lui-même. Un triangle et un trapèze ordinaire n'ont jamais de centre de symétrie."}{" "}
           {correct ? "Bien vu." : "Relance le demi-tour et regarde le contour seul."}
         </Verdict>
-) : null}
+      ) : null}
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -208,24 +240,62 @@ export function SymetrieOrthogonalePliage() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">
         <line x1={axe} y1="10" x2={axe} y2="205" stroke="#b91c1c" strokeWidth="2" />
-        <text x={axe + 5} y="22" fontSize="11" fontWeight="700" fill="#7f1d1d">(d)</text>
+        <text x={axe + 5} y="22" fontSize="11" fontWeight="700" fill="#7f1d1d">
+          (d)
+        </text>
         <path d={chemin(base, 0, 0)} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-        <path d={chemin(plie, 0, 0)} fill="#dcfce7" opacity="0.75" stroke="#15803d" strokeWidth="2" />
+        <path
+          d={chemin(plie, 0, 0)}
+          fill="#dcfce7"
+          opacity="0.75"
+          stroke="#15803d"
+          strokeWidth="2"
+        />
         {pliage === 0
           ? base.map((p, i) => {
               const q = image[i] ?? p;
               return (
                 <g key={`g${i}`}>
-                  <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#94a3b8" strokeWidth="1" strokeDasharray="4 3" />
-                  <rect x={axe - 5} y={p.y - 5} width="10" height="10" fill="none" stroke="#b91c1c" strokeWidth="0.8" />
+                  <line
+                    x1={p.x}
+                    y1={p.y}
+                    x2={q.x}
+                    y2={q.y}
+                    stroke="#94a3b8"
+                    strokeWidth="1"
+                    strokeDasharray="4 3"
+                  />
+                  <rect
+                    x={axe - 5}
+                    y={p.y - 5}
+                    width="10"
+                    height="10"
+                    fill="none"
+                    stroke="#b91c1c"
+                    strokeWidth="0.8"
+                  />
                 </g>
-);
+              );
             })
           : null}
       </svg>
 
-      <Ctrl label="position de l'axe (d)" value={axe} min={150} max={330} step={2} onChange={setAxe} />
-      <Ctrl label="replier la feuille (%)" value={pliage} min={0} max={100} step={5} onChange={setPliage} />
+      <Ctrl
+        label="position de l'axe (d)"
+        value={axe}
+        min={150}
+        max={330}
+        step={2}
+        onChange={setAxe}
+      />
+      <Ctrl
+        label="replier la feuille (%)"
+        value={pliage}
+        min={0}
+        max={100}
+        step={5}
+        onChange={setPliage}
+      />
 
       <Verdict tone={pliage >= 95 ? "ok" : "warn"}>
         {pliage >= 95
@@ -234,19 +304,20 @@ export function SymetrieOrthogonalePliage() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        La symétrie orthogonale retourne la figure comme un miroir ; la symétrie
-        centrale la fait tourner d'un demi-tour. Ce sont deux choses
-        différentes, et c'est la confusion la plus courante au BEPC.
+        La symétrie orthogonale retourne la figure comme un miroir ; la symétrie centrale la fait
+        tourner d'un demi-tour. Ce sont deux choses différentes, et c'est la confusion la plus
+        courante au BEPC.
       </p>
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
 /* 4. Combien d'axes de symétrie ?                                     */
 /* ------------------------------------------------------------------ */
 
-type Forme = "carre" | "rectangle" | "losange" | "parallelogramme" | "equilateral" | "isocele" | "cercle";
+type Forme =
+  "carre" | "rectangle" | "losange" | "parallelogramme" | "equilateral" | "isocele" | "cercle";
 
 const AXES: Record<Forme, number> = {
   carre: 4,
@@ -278,17 +349,37 @@ export function AxesDeSymetrie() {
 
   const traits: ReadonlyArray<readonly [number, number, number, number]> =
     forme === "carre"
-      ? [[150, 30, 150, 180], [80, 105, 220, 105], [85, 40, 215, 170], [215, 40, 85, 170]]
+      ? [
+          [150, 30, 150, 180],
+          [80, 105, 220, 105],
+          [85, 40, 215, 170],
+          [215, 40, 85, 170],
+        ]
       : forme === "rectangle"
-        ? [[150, 55, 150, 155], [50, 105, 250, 105]]
+        ? [
+            [150, 55, 150, 155],
+            [50, 105, 250, 105],
+          ]
         : forme === "losange"
-          ? [[150, 25, 150, 185], [65, 105, 235, 105]]
+          ? [
+              [150, 25, 150, 185],
+              [65, 105, 235, 105],
+            ]
           : forme === "equilateral"
-            ? [[150, 28, 150, 178], [75, 55, 205, 150], [225, 55, 95, 150]]
+            ? [
+                [150, 28, 150, 178],
+                [75, 55, 205, 150],
+                [225, 55, 95, 150],
+              ]
             : forme === "isocele"
               ? [[150, 28, 150, 178]]
               : forme === "cercle"
-                ? [[150, 30, 150, 180], [75, 105, 225, 105], [90, 50, 210, 160], [210, 50, 90, 160]]
+                ? [
+                    [150, 30, 150, 180],
+                    [75, 105, 225, 105],
+                    [90, 50, 210, 160],
+                    [210, 50, 90, 160],
+                  ]
                 : [];
 
   return (
@@ -296,9 +387,9 @@ export function AxesDeSymetrie() {
       <svg viewBox="0 0 300 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg">
         {forme === "cercle" ? (
           <circle cx="150" cy="105" r="72" fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-) : (
+        ) : (
           <polygon points={DESSIN[forme]} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-)}
+        )}
         {montre
           ? traits.map((t, i) => (
               <line
@@ -311,14 +402,18 @@ export function AxesDeSymetrie() {
                 strokeWidth="1.6"
                 strokeDasharray="6 3"
               />
-))
+            ))
           : null}
       </svg>
 
       <Choice<Forme>
         label="Figure"
         value={forme}
-        onChange={(v) => { setForme(v); setMontre(false); setPari(null); }}
+        onChange={(v) => {
+          setForme(v);
+          setMontre(false);
+          setPari(null);
+        }}
         options={[
           { value: "carre", label: "carré" },
           { value: "rectangle", label: "rectangle" },
@@ -329,7 +424,11 @@ export function AxesDeSymetrie() {
       <Choice<Forme>
         label="Ou bien"
         value={forme}
-        onChange={(v) => { setForme(v); setMontre(false); setPari(null); }}
+        onChange={(v) => {
+          setForme(v);
+          setMontre(false);
+          setPari(null);
+        }}
         options={[
           { value: "equilateral", label: "triangle équilatéral" },
           { value: "isocele", label: "triangle isocèle" },
@@ -339,10 +438,15 @@ export function AxesDeSymetrie() {
 
       <div className="flex flex-wrap gap-2">
         {[0, 1, 2, 3, 4, 5].map((k) => (
-          <button key={k} type="button" onClick={() => setPari(k)} className={pari === k ? BTN_ON : BTN}>
+          <button
+            key={k}
+            type="button"
+            onClick={() => setPari(k)}
+            className={pari === k ? BTN_ON : BTN}
+          >
             {k === 5 ? "une infinité" : k}
           </button>
-))}
+        ))}
         <button type="button" onClick={() => setMontre((m) => !m)} className={BTN}>
           {montre ? "Cacher les axes" : "Montrer les axes"}
         </button>
@@ -354,13 +458,12 @@ export function AxesDeSymetrie() {
             ? "Le cercle a une infinité d'axes : toute droite passant par son centre."
             : n === 0
               ? "Le parallélogramme n'a AUCUN axe de symétrie, alors qu'il a un centre. Avoir un centre n'oblige pas à avoir un axe."
-              : `${n} axe${n > 1 ? "s" : ""}.`}
-          {" "}
+              : `${n} axe${n > 1 ? "s" : ""}.`}{" "}
           {correct ? "Bien compté." : "Affiche les axes pour vérifier."}
         </Verdict>
-) : null}
+      ) : null}
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -398,12 +501,31 @@ export function FamilleParallelogrammes() {
           stroke="#2563eb"
           strokeWidth="2.4"
         />
-        {droit ? <rect x={x0} y={y0 - 12} width="12" height="12" fill="none" stroke="#b91c1c" strokeWidth="1.4" /> : null}
-        <text x="300" y="30" fontSize="13" fontWeight="700" fill="#1e3a8a">{nom}</text>
+        {droit ? (
+          <rect
+            x={x0}
+            y={y0 - 12}
+            width="12"
+            height="12"
+            fill="none"
+            stroke="#b91c1c"
+            strokeWidth="1.4"
+          />
+        ) : null}
+        <text x="300" y="30" fontSize="13" fontWeight="700" fill="#1e3a8a">
+          {nom}
+        </text>
       </svg>
 
       <Ctrl label="angle (degrés)" value={angle} min={30} max={150} step={1} onChange={setAngle} />
-      <Ctrl label="longueur du grand côté" value={cote} min={60} max={200} step={2} onChange={setCote} />
+      <Ctrl
+        label="longueur du grand côté"
+        value={cote}
+        min={60}
+        max={200}
+        step={2}
+        onChange={setCote}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="angles droits" value={droit ? "oui" : "non"} />
@@ -412,19 +534,18 @@ export function FamilleParallelogrammes() {
       </div>
 
       <Verdict tone="ok">
-        Tout part du parallélogramme. Les angles droits en font un rectangle ;
-        les côtés égaux en font un losange ; les deux ensemble en font un carré.
-        Un carré est donc aussi un rectangle, aussi un losange, et aussi un
-        parallélogramme, jamais l'inverse.
+        Tout part du parallélogramme. Les angles droits en font un rectangle ; les côtés égaux en
+        font un losange ; les deux ensemble en font un carré. Un carré est donc aussi un rectangle,
+        aussi un losange, et aussi un parallélogramme, jamais l'inverse.
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Propriété commune à toute la famille : les diagonales se coupent en leur
-        milieu. Dans le rectangle elles sont en plus égales, dans le losange
-        perpendiculaires, et dans le carré les deux.
+        Propriété commune à toute la famille : les diagonales se coupent en leur milieu. Dans le
+        rectangle elles sont en plus égales, dans le losange perpendiculaires, et dans le carré les
+        deux.
       </p>
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -463,8 +584,16 @@ export function AiresQuadrilateres() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">
         {quad === "rectangle" ? (
-          <rect x="50" y={160 - b * ech} width={a * ech} height={b * ech} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-) : null}
+          <rect
+            x="50"
+            y={160 - b * ech}
+            width={a * ech}
+            height={b * ech}
+            fill="#dbeafe"
+            stroke="#2563eb"
+            strokeWidth="2"
+          />
+        ) : null}
         {quad === "parallelogramme" ? (
           <g>
             <polygon
@@ -474,10 +603,18 @@ export function AiresQuadrilateres() {
               strokeWidth="2"
             />
             {!decoupe ? (
-              <line x1="84" y1={160 - b * ech} x2="84" y2="160" stroke="#b91c1c" strokeWidth="1.4" strokeDasharray="4 3" />
-) : null}
+              <line
+                x1="84"
+                y1={160 - b * ech}
+                x2="84"
+                y2="160"
+                stroke="#b91c1c"
+                strokeWidth="1.4"
+                strokeDasharray="4 3"
+              />
+            ) : null}
           </g>
-) : null}
+        ) : null}
         {quad === "losange" ? (
           <polygon
             points={`${50 + (a * ech) / 2},${160 - b * ech} ${50 + a * ech},${160 - (b * ech) / 2} ${50 + (a * ech) / 2},160 50,${160 - (b * ech) / 2}`}
@@ -485,7 +622,7 @@ export function AiresQuadrilateres() {
             stroke="#2563eb"
             strokeWidth="2"
           />
-) : null}
+        ) : null}
         {quad === "trapeze" ? (
           <polygon
             points={`50,160 ${50 + a * ech},160 ${50 + ((a + b) * ech) / 2},${160 - 4 * ech} ${50 + ((a - b) * ech) / 2},${160 - 4 * ech}`}
@@ -493,13 +630,16 @@ export function AiresQuadrilateres() {
             stroke="#2563eb"
             strokeWidth="2"
           />
-) : null}
+        ) : null}
       </svg>
 
       <Choice<Quad>
         label="Quadrilatère"
         value={quad}
-        onChange={(v) => { setQuad(v); setDecoupe(false); }}
+        onChange={(v) => {
+          setQuad(v);
+          setDecoupe(false);
+        }}
         options={[
           { value: "rectangle", label: "rectangle" },
           { value: "parallelogramme", label: "parallélogramme" },
@@ -509,7 +649,13 @@ export function AiresQuadrilateres() {
       />
 
       <Ctrl
-        label={quad === "losange" ? "grande diagonale (cm)" : quad === "trapeze" ? "grande base (cm)" : "base (cm)"}
+        label={
+          quad === "losange"
+            ? "grande diagonale (cm)"
+            : quad === "trapeze"
+              ? "grande base (cm)"
+              : "base (cm)"
+        }
         value={a}
         min={3}
         max={14}
@@ -517,7 +663,13 @@ export function AiresQuadrilateres() {
         onChange={setA}
       />
       <Ctrl
-        label={quad === "losange" ? "petite diagonale (cm)" : quad === "trapeze" ? "petite base (cm)" : "hauteur (cm)"}
+        label={
+          quad === "losange"
+            ? "petite diagonale (cm)"
+            : quad === "trapeze"
+              ? "petite base (cm)"
+              : "hauteur (cm)"
+        }
         value={b}
         min={2}
         max={9}
@@ -531,7 +683,9 @@ export function AiresQuadrilateres() {
       {quad === "parallelogramme" ? (
         <div className="space-y-2">
           <button type="button" onClick={() => setDecoupe((d) => !d)} className={BTN}>
-            {decoupe ? "Remettre le triangle à droite" : "Découper le triangle et le glisser à gauche"}
+            {decoupe
+              ? "Remettre le triangle à droite"
+              : "Découper le triangle et le glisser à gauche"}
           </button>
           <Verdict tone="warn">
             {decoupe
@@ -539,7 +693,7 @@ export function AiresQuadrilateres() {
               : "La hauteur est le trait rouge, pas le côté oblique. C'est l'erreur la plus fréquente."}
           </Verdict>
         </div>
-) : null}
+      ) : null}
     </div>
-);
+  );
 }

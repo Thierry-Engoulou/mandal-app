@@ -2924,7 +2924,8 @@ export const INTERACTIFS = [
   {
     value: "fractions-operations",
     label: "Additionner des fractions",
-    description: "Réduire au même dénominateur, et voir pourquoi on n'additionne pas les dénominateurs.",
+    description:
+      "Réduire au même dénominateur, et voir pourquoi on n'additionne pas les dénominateurs.",
   },
   {
     value: "relatifs-droite-graduee",
@@ -2940,7 +2941,8 @@ export const INTERACTIFS = [
   {
     value: "notations-droite",
     label: "La bonne notation",
-    description: "Droite, demi-droite, segment ou longueur : parenthèses, crochets, ou rien du tout.",
+    description:
+      "Droite, demi-droite, segment ou longueur : parenthèses, crochets, ou rien du tout.",
   },
   {
     value: "perpendiculaire-unique",
@@ -2986,7 +2988,8 @@ export const INTERACTIFS = [
   {
     value: "mesurer-angle-rapporteur",
     label: "Lire le rapporteur",
-    description: "Annoncer la nature de l'angle avant de lire, pour attraper la mauvaise graduation.",
+    description:
+      "Annoncer la nature de l'angle avant de lire, pour attraper la mauvaise graduation.",
   },
   {
     value: "classer-angles",
@@ -3047,7 +3050,8 @@ export const INTERACTIFS = [
   {
     value: "aires-quadrilateres",
     label: "L'aire des quadrilatères",
-    description: "Rectangle, parallélogramme, losange et trapèze, avec le découpage qui explique la formule.",
+    description:
+      "Rectangle, parallélogramme, losange et trapèze, avec le découpage qui explique la formule.",
   },
   // maths 6ème — solides de l'espace
   {
@@ -3068,7 +3072,8 @@ export const INTERACTIFS = [
   {
     value: "patron-cylindre",
     label: "Le patron du cylindre",
-    description: "Dérouler la face latérale : sa largeur est le périmètre du disque, pas le diamètre.",
+    description:
+      "Dérouler la face latérale : sa largeur est le périmètre du disque, pas le diamètre.",
   },
   {
     value: "volume-cylindre",
@@ -3171,7 +3176,8 @@ export const INTERACTIFS = [
   {
     value: "valeur-numerique-3-lettres",
     label: "La valeur numérique",
-    description: "Trois lettres à remplacer, parenthèses comprises quand les nombres sont négatifs.",
+    description:
+      "Trois lettres à remplacer, parenthèses comprises quand les nombres sont négatifs.",
   },
   {
     value: "balance-equation-5",
@@ -3911,7 +3917,7 @@ const WIDGETS: Record<string, typeof CercleTrigo> = {
   "expressions-litterales": ExpressionsLitterales,
   "tableau-proportionnalite": TableauProportionnalite,
   "pourcentages-concrets": PourcentagesConcrets,
-  "echelles": Echelles,
+  echelles: Echelles,
   // maths 5eme, arithmetique et fractions
   "division-euclidienne-pas-a-pas": DivisionEuclidiennePasAPas,
   "puissances-machine": PuissancesMachine,
