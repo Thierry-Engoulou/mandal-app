@@ -26,8 +26,22 @@ function useFiche(userId: string | undefined) {
         .select("*")
         .eq("id", userId!)
         .maybeSingle();
-      if (error) throw error;
-      return data;
+      if (!error && data) return data;
+      // Table absente ou fiche pas encore créée : copie de secours du compte.
+      const { data: u } = await supabase.auth.getUser();
+      const m = (u.user?.user_metadata ?? {}) as Record<string, unknown>;
+      const t = (k: string) => (typeof m[k] === "string" && m[k] ? (m[k] as string) : null);
+      if (!t("statut") && !t("sexe") && !t("localite")) return null;
+      return {
+        id: userId!,
+        sexe: t("sexe"),
+        date_naissance: t("date_naissance"),
+        telephone: t("telephone"),
+        localite: t("localite"),
+        statut: t("statut"),
+        etablissement_nom: t("etablissement_nom"),
+        updated_at: "",
+      };
     },
   });
 }
@@ -82,21 +96,23 @@ export function FicheProfil({
       return;
     }
     setEnvoi(true);
-    const { error } = await supabase.from("profils_prives").upsert(
-      {
-        id: userId,
-        sexe: sexe || null,
-        date_naissance: dateNaissance || null,
-        telephone: telephone || null,
-        localite: localite || null,
-        statut: statut || null,
-        etablissement_nom: scolarise ? etablissement || null : null,
-      },
-      { onConflict: "id" },
-    );
+    const valeurs = {
+      sexe: sexe || null,
+      date_naissance: dateNaissance || null,
+      telephone: telephone.trim() || null,
+      localite: localite.trim() || null,
+      statut: statut || null,
+      etablissement_nom: scolarise ? etablissement.trim() || null : null,
+    };
+    // Copie de secours dans le compte, puis fiche privée.
+    const copie = await supabase.auth.updateUser({ data: valeurs });
+    const { error } = await supabase
+      .from("profils_prives")
+      .upsert({ id: userId, ...valeurs }, { onConflict: "id" });
     setEnvoi(false);
-    if (error) {
-      toast.error(error.message);
+    const tableAbsente = error?.code === "PGRST205" || error?.code === "42P01";
+    if (copie.error || (error && !tableAbsente)) {
+      toast.error((error ?? copie.error)?.message ?? "Enregistrement impossible.");
       return;
     }
     toast.success("Informations enregistrées.");

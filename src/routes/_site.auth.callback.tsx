@@ -245,6 +245,17 @@ function AuthCallback() {
 /** Enregistre la fiche privée et le nom saisi ; une erreur ne bloque pas la connexion. */
 async function enregistrerFiche(userId: string, f: Record<string, string>) {
   const vide = (v: string | undefined) => (v && v.trim() ? v.trim() : null);
+  // Copie de secours dans le compte : rien n'est perdu si la table manque.
+  await supabase.auth.updateUser({
+    data: {
+      statut: vide(f["statut"]),
+      sexe: vide(f["sexe"]),
+      date_naissance: vide(f["date_naissance"]),
+      telephone: vide(f["telephone"]),
+      localite: vide(f["localite"]),
+      etablissement_nom: vide(f["etablissement_nom"]),
+    },
+  });
   const { error } = await supabase.from("profils_prives").upsert(
     {
       id: userId,

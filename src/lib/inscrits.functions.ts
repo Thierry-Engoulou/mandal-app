@@ -106,6 +106,12 @@ export const listerInscrits = createServerFn({ method: "GET" })
         { email: u.email ?? null, classe: (u.user_metadata?.["classe_id"] as string) ?? null },
       ]),
     );
+    // Copie de secours de la fiche, gardée dans le compte (utile si la table
+    // profils_prives n'existe pas encore ou si l'enregistrement a échoué).
+    const metaDe = new Map(
+      (utilisateurs.data?.users ?? []).map((u) => [u.id, u.user_metadata ?? {}]),
+    );
+    const texte = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
     const derniere = new Map<string, NonNullable<typeof journal.data>[number]>();
     const nb = new Map<string, number>();
     for (const c of journal.data ?? []) {
@@ -115,20 +121,22 @@ export const listerInscrits = createServerFn({ method: "GET" })
 
     return (profils.data ?? []).map((p) => {
       const f = ficheDe.get(p.id);
+      const m = metaDe.get(p.id) ?? {};
       const c = derniere.get(p.id);
       return {
         id: p.id,
         nom: p.nom,
         prenom: p.prenom,
         nom_complet: [p.prenom, p.nom].filter(Boolean).join(" ") || p.full_name || "Sans nom",
-        sexe: f?.sexe ?? null,
-        date_naissance: f?.date_naissance ?? null,
+        sexe: f?.sexe ?? texte(m["sexe"]),
+        date_naissance: f?.date_naissance ?? texte(m["date_naissance"]),
         email: emailDe.get(p.id)?.email ?? null,
-        telephone: f?.telephone ?? null,
-        localite: f?.localite ?? null,
-        statut: f?.statut ?? null,
+        telephone: f?.telephone ?? texte(m["telephone"]),
+        localite: f?.localite ?? texte(m["localite"]),
+        statut: f?.statut ?? texte(m["statut"]),
         role: p.role,
-        etablissement: f?.etablissement_nom ?? p.etablissements?.nom ?? null,
+        etablissement:
+          f?.etablissement_nom ?? texte(m["etablissement_nom"]) ?? p.etablissements?.nom ?? null,
         classe: libelleClasse(emailDe.get(p.id)?.classe) ?? (p.niveau || null),
         inscrit_le: p.created_at,
         derniere_connexion: c?.created_at ?? null,

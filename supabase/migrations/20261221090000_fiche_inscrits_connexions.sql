@@ -167,3 +167,38 @@ BEGIN
 END;
 $$;
 REVOKE EXECUTE ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 4. Reprise : fiches saisies avant l'exécution de ce script
+-- ---------------------------------------------------------------------------
+-- Le site garde aussi la fiche dans les métadonnées du compte ; on la recopie
+-- ici. Une ligne invalide est ignorée sans bloquer les autres. Ré-exécutable.
+DO $$
+DECLARE
+  u record;
+  m jsonb;
+BEGIN
+  FOR u IN SELECT id, raw_user_meta_data FROM auth.users WHERE raw_user_meta_data ? 'statut' LOOP
+    m := u.raw_user_meta_data;
+    BEGIN
+      INSERT INTO public.profils_prives
+        (id, sexe, date_naissance, telephone, localite, statut, etablissement_nom)
+      VALUES (
+        u.id,
+        CASE WHEN m->>'sexe' IN ('F', 'M') THEN m->>'sexe' END,
+        NULLIF(m->>'date_naissance', '')::date,
+        NULLIF(m->>'telephone', ''),
+        NULLIF(m->>'localite', ''),
+        CASE WHEN m->>'statut' IN ('eleve', 'etudiant', 'enseignant', 'parent') THEN m->>'statut' END,
+        NULLIF(m->>'etablissement_nom', '')
+      )
+      ON CONFLICT (id) DO NOTHING;
+    EXCEPTION WHEN others THEN
+      RAISE WARNING 'Fiche non reprise pour % : %', u.id, SQLERRM;
+    END;
+  END LOOP;
+END;
+$$;
+
+-- Demande à l'API de prendre en compte les nouvelles tables tout de suite.
+NOTIFY pgrst, 'reload schema';
