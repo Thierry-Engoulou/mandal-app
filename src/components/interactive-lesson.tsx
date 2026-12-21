@@ -2998,7 +2998,7 @@ export const INTERACTIFS = [
     label: "La salle de questions",
     description: "Quatre gestes imposés, et dix questions dont deux sans réponse.",
   },
-  // maths 6ème — nombres
+  // maths 6eme, nombres
   {
     value: "chiffre-ou-nombre",
     label: "Le chiffre et le nombre d'un rang",
@@ -3044,7 +3044,7 @@ export const INTERACTIFS = [
     label: "Additionner des relatifs",
     description: "Prévoir le signe avant de calculer : mêmes signes, ou signes contraires.",
   },
-  // maths 6ème — droites et segments
+  // maths 6eme, droites et segments
   {
     value: "notations-droite",
     label: "La bonne notation",
@@ -3080,7 +3080,7 @@ export const INTERACTIFS = [
     label: "Repérage sur une droite graduée",
     description: "Distance entre deux abscisses, et abscisse du milieu.",
   },
-  // maths 6ème — cercle, angles, triangles
+  // maths 6eme, cercle, angles, triangles
   {
     value: "cercle-vocabulaire",
     label: "Le vocabulaire du cercle",
@@ -3126,7 +3126,7 @@ export const INTERACTIFS = [
     label: "La base et sa hauteur",
     description: "Changer de base : la hauteur change aussi, mais l'aire ne bouge pas.",
   },
-  // maths 6ème — symétries et quadrilatères
+  // maths 6eme, symétries et quadrilatères
   {
     value: "symetrie-centrale",
     label: "La symétrie centrale",
@@ -3157,7 +3157,7 @@ export const INTERACTIFS = [
     label: "L'aire des quadrilatères",
     description: "Rectangle, parallélogramme, losange et trapèze, avec le découpage qui explique la formule.",
   },
-  // maths 6ème — solides de l'espace
+  // maths 6eme, solides de l'espace
   {
     value: "patron-pave",
     label: "Le patron du pavé droit",
@@ -3183,7 +3183,7 @@ export const INTERACTIFS = [
     label: "Le volume du cylindre",
     description: "Aire de la base fois hauteur, et la conversion en litres.",
   },
-  // maths 6ème — calcul et proportionnalité
+  // maths 6eme, calcul et proportionnalité
   {
     value: "priorites-operations",
     label: "Les priorités opératoires",
@@ -4405,7 +4405,7 @@ const WIDGETS: Record<string, typeof CercleTrigo> = {
   "exprimer-opinion": ExprimerOpinion,
   "presenter-stand": PresenterStand,
   "repondre-questions": RepondreQuestions,
-  // maths 6ème — nombres
+  // maths 6eme, nombres
   "chiffre-ou-nombre": ChiffreOuNombre,
   "comparer-entiers": ComparerEntiers,
   "criteres-divisibilite": CriteresDivisibilite,
@@ -4415,7 +4415,7 @@ const WIDGETS: Record<string, typeof CercleTrigo> = {
   "fractions-operations": FractionsOperations,
   "relatifs-droite-graduee": RelatifsDroiteGraduee,
   "additionner-relatifs": AdditionnerRelatifs,
-  // maths 6ème — droites et segments
+  // maths 6eme, droites et segments
   "notations-droite": NotationsDroite,
   "perpendiculaire-unique": PerpendiculaireUnique,
   "parallele-transitivite": ParalleleTransitivite,
@@ -4423,7 +4423,7 @@ const WIDGETS: Record<string, typeof CercleTrigo> = {
   "milieu-segment": MilieuSegment,
   "mediatrice-equidistance": MediatriceEquidistance,
   "reperage-droite": ReperageDroite,
-  // maths 6ème — cercle, angles, triangles
+  // maths 6eme, cercle, angles, triangles
   "cercle-vocabulaire": CercleVocabulaire,
   "perimetre-aire-disque": PerimetreAireDisque,
   "mesurer-angle-rapporteur": MesurerAngleRapporteur,
@@ -4433,20 +4433,20 @@ const WIDGETS: Record<string, typeof CercleTrigo> = {
   "triangles-particuliers": TrianglesParticuliers,
   "droites-du-triangle": DroitesDuTriangle,
   "aire-triangle": AireTriangle,
-  // maths 6ème — symétries et quadrilatères
+  // maths 6eme, symétries et quadrilatères
   "symetrie-centrale": SymetrieCentrale,
   "centre-de-symetrie": CentreDeSymetrie,
   "symetrie-orthogonale-pliage": SymetrieOrthogonalePliage,
   "axes-de-symetrie": AxesDeSymetrie,
   "famille-parallelogrammes": FamilleParallelogrammes,
   "aires-quadrilateres": AiresQuadrilateres,
-  // maths 6ème — solides de l'espace
+  // maths 6eme, solides de l'espace
   "patron-pave": PatronPave,
   "volume-pave": VolumePave,
   "reconnaitre-patron": ReconnaitrePatron,
   "patron-cylindre": PatronCylindre,
   "volume-cylindre": VolumeCylindre,
-  // maths 6ème — calcul et proportionnalité
+  // maths 6eme, calcul et proportionnalité
   "priorites-operations": PrioritesOperations,
   "expressions-litterales": ExpressionsLitterales,
   "tableau-proportionnalite": TableauProportionnalite,
