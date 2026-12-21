@@ -157,6 +157,19 @@ function nomTelechargement(e: Pick<EpreuveBanque, "titre">, corrige: boolean) {
   return `${base || "epreuve"}${corrige ? "_corrige" : ""}_Mandal.pdf`;
 }
 
+/** Enregistre un téléchargement dans les statistiques, sans jamais bloquer l'élève. */
+async function compterTelechargement(id: string) {
+  const envoi = supabase
+    .rpc("compter_telechargement_epreuve", {
+      p_id: id,
+      ...(compterVisites() ? { p_visiteur: identifiantVisiteur() } : {}),
+    })
+    .then(({ error }) => {
+      if (error) console.debug("[Statistiques] téléchargement non compté :", error.message);
+    });
+  await Promise.race([envoi, new Promise((r) => setTimeout(r, 2000))]);
+}
+
 /** Ouvre (aperçu) ou télécharge le sujet ou le corrigé. */
 export async function ouvrirFichier(
   e: Pick<EpreuveBanque, "id" | "titre" | "fichier_path" | "corrige_path" | "statut">,
@@ -177,12 +190,10 @@ export async function ouvrirFichier(
     fenetre?.close();
     throw new Error(error?.message ?? "Lien indisponible.");
   }
+  // Chaque ouverture (téléchargement ou aperçu) d'une épreuve publiée est comptée.
+  // On attend l'envoi (au plus 2 s) : sans cela, la requête pouvait ne jamais partir.
+  if (e.statut === "publiee") await compterTelechargement(e.id);
   if (options.telecharger) {
-    if (e.statut === "publiee")
-      void supabase.rpc("compter_telechargement_epreuve", {
-        p_id: e.id,
-        ...(compterVisites() ? { p_visiteur: identifiantVisiteur() } : {}),
-      });
     window.location.assign(data.signedUrl);
   } else if (fenetre) {
     fenetre.location.href = data.signedUrl;
