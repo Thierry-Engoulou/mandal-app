@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { usePersonnesEnLigne } from "@/lib/presence";
 import { useMemo, useState } from "react";
 import {
   AlertTriangle,
@@ -223,6 +224,8 @@ function AdminDashboardPage() {
           </p>
         ) : null}
       </div>
+
+      <EnLigne />
 
       {/* Indicateurs */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -568,6 +571,31 @@ function Raccourci({
       </div>
       <h3 className="mt-4 font-display text-lg font-bold text-white">{titre}</h3>
       <p className="mt-2 text-xs leading-relaxed text-slate-300">{children}</p>
+    </Link>
+  );
+}
+
+/** Nombre de personnes sur le site en ce moment (temps réel, anonyme). */
+function EnLigne() {
+  const { total, connectes, visiteurs } = usePersonnesEnLigne();
+  return (
+    <Link
+      to="/admin/inscrits"
+      className="flex flex-wrap items-center gap-3 rounded-2xl border border-success/30 bg-success/10 px-5 py-4 transition hover:border-success/60"
+    >
+      <span className="relative flex size-3">
+        <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
+        <span className="relative inline-flex size-3 rounded-full bg-success" />
+      </span>
+      <span className="font-display text-2xl font-bold text-foreground">{total}</span>
+      <span className="text-sm font-semibold text-foreground">
+        personne{total > 1 ? "s" : ""} en ligne maintenant
+      </span>
+      <span className="text-sm text-muted-foreground">
+        {connectes} connectée{connectes > 1 ? "s" : ""} à un compte, {visiteurs} visiteur
+        {visiteurs > 1 ? "s" : ""}
+      </span>
+      <span className="ml-auto text-sm font-semibold text-primary">Voir les inscrits →</span>
     </Link>
   );
 }

@@ -18,3 +18,14 @@ export const GROUPES_CLASSES: { groupe: string; options: { valeur: string; libel
       ],
     },
   ];
+
+/** Libellé lisible d'une classe ou d'un concours choisi à l'inscription. */
+export function libelleClasse(valeur: string | null | undefined): string | null {
+  if (!valeur) return null;
+  for (const g of GROUPES_CLASSES) {
+    const o = g.options.find((x) => x.valeur === valeur);
+    if (o) return o.libelle;
+  }
+  // Identifiant d'une classe créée par un établissement.
+  return /^[0-9a-f-]{36}$/i.test(valeur) ? "Classe d'un établissement" : valeur;
+}

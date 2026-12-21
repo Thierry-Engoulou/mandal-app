@@ -3,7 +3,12 @@ import { useEffect, useState, useRef } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { TriangleAlert } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { GOOGLE_SIGNUP_CLASSE_KEY, GOOGLE_SIGNUP_ROLE_KEY, homeForRole } from "@/lib/role-home";
+import {
+  GOOGLE_SIGNUP_CLASSE_KEY,
+  GOOGLE_SIGNUP_FICHE_KEY,
+  GOOGLE_SIGNUP_ROLE_KEY,
+  homeForRole,
+} from "@/lib/role-home";
 
 export const Route = createFileRoute("/_site/auth/callback")({
   ssr: false,
@@ -165,11 +170,15 @@ function AuthCallback() {
         // Inscription « enseignant » via Google : convertit le profil élève tout neuf.
         let wantedRole: string | null = null;
         let wantedClasse: string | null = null;
+        let fiche: Record<string, string> | null = null;
         try {
           wantedRole = localStorage.getItem(GOOGLE_SIGNUP_ROLE_KEY);
           wantedClasse = localStorage.getItem(GOOGLE_SIGNUP_CLASSE_KEY);
+          const brut = localStorage.getItem(GOOGLE_SIGNUP_FICHE_KEY);
+          fiche = brut ? (JSON.parse(brut) as Record<string, string>) : null;
           localStorage.removeItem(GOOGLE_SIGNUP_ROLE_KEY);
           localStorage.removeItem(GOOGLE_SIGNUP_CLASSE_KEY);
+          localStorage.removeItem(GOOGLE_SIGNUP_FICHE_KEY);
         } catch {
           // stockage indisponible (navigation privée) : on garde le rôle actuel
         }
@@ -185,6 +194,9 @@ function AuthCallback() {
         if (wantedClasse && role === "student") {
           await supabase.auth.updateUser({ data: { classe_id: wantedClasse } });
         }
+
+        // Fiche saisie sur la page d'inscription (sexe, naissance, téléphone, localité…).
+        if (fiche) await enregistrerFiche(user.id, fiche);
 
         navigate({ to: homeForRole(role), replace: true });
       } catch (e) {
@@ -228,4 +240,30 @@ function AuthCallback() {
       </div>
     </div>
   );
+}
+
+/** Enregistre la fiche privée et le nom saisi ; une erreur ne bloque pas la connexion. */
+async function enregistrerFiche(userId: string, f: Record<string, string>) {
+  const vide = (v: string | undefined) => (v && v.trim() ? v.trim() : null);
+  const { error } = await supabase.from("profils_prives").upsert(
+    {
+      id: userId,
+      statut: vide(f["statut"]),
+      sexe: vide(f["sexe"]),
+      date_naissance: vide(f["date_naissance"]),
+      telephone: vide(f["telephone"]),
+      localite: vide(f["localite"]),
+      etablissement_nom: vide(f["etablissement_nom"]),
+    },
+    { onConflict: "id" },
+  );
+  if (error) console.warn("[Inscription] fiche non enregistrée :", error.message);
+  const nom = vide(f["nom"]);
+  const prenom = vide(f["prenom"]);
+  if (nom && prenom) {
+    await supabase
+      .from("profiles")
+      .update({ nom, prenom, full_name: `${prenom} ${nom}` })
+      .eq("id", userId);
+  }
 }

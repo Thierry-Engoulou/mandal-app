@@ -1458,6 +1458,75 @@ export type Database = {
           },
         ]
       }
+      connexions: {
+        Row: {
+          appareil: string | null
+          created_at: string
+          id: number
+          navigateur: string | null
+          pays: string | null
+          region: string | null
+          systeme: string | null
+          user_id: string
+          ville: string | null
+        }
+        Insert: {
+          appareil?: string | null
+          created_at?: string
+          id?: never
+          navigateur?: string | null
+          pays?: string | null
+          region?: string | null
+          systeme?: string | null
+          user_id: string
+          ville?: string | null
+        }
+        Update: {
+          appareil?: string | null
+          created_at?: string
+          id?: never
+          navigateur?: string | null
+          pays?: string | null
+          region?: string | null
+          systeme?: string | null
+          user_id?: string
+          ville?: string | null
+        }
+        Relationships: []
+      }
+      profils_prives: {
+        Row: {
+          date_naissance: string | null
+          etablissement_nom: string | null
+          id: string
+          localite: string | null
+          sexe: string | null
+          statut: string | null
+          telephone: string | null
+          updated_at: string
+        }
+        Insert: {
+          date_naissance?: string | null
+          etablissement_nom?: string | null
+          id: string
+          localite?: string | null
+          sexe?: string | null
+          statut?: string | null
+          telephone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          date_naissance?: string | null
+          etablissement_nom?: string | null
+          id?: string
+          localite?: string | null
+          sexe?: string | null
+          statut?: string | null
+          telephone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
