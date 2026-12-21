@@ -19,3 +19,7 @@ export const GOOGLE_SIGNUP_ROLE_KEY = "mandal.inscription.role";
 
 /** Classe ou concours choisi sur la page d'inscription avant de partir chez Google. */
 export const GOOGLE_SIGNUP_CLASSE_KEY = "mandal.inscription.classe";
+
+/** Fiche (sexe, date de naissance, téléphone, localité, statut…) saisie avant
+ *  de partir chez Google : enregistrée au retour dans profils_prives. */
+export const GOOGLE_SIGNUP_FICHE_KEY = "mandal.inscription.fiche";

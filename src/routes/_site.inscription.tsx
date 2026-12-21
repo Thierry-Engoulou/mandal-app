@@ -3,7 +3,12 @@ import { enTetePage } from "@/lib/seo";
 import { useState, useEffect } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
-import { GOOGLE_SIGNUP_CLASSE_KEY, GOOGLE_SIGNUP_ROLE_KEY } from "@/lib/role-home";
+import {
+  GOOGLE_SIGNUP_CLASSE_KEY,
+  GOOGLE_SIGNUP_FICHE_KEY,
+  GOOGLE_SIGNUP_ROLE_KEY,
+} from "@/lib/role-home";
+import { ageDepuis } from "@/lib/appareil";
 import { GoogleIcon } from "@/components/google-icon";
 import { useAppMobile } from "@/lib/app-mobile";
 import { Button } from "@/components/ui/button";
@@ -31,12 +36,20 @@ export const Route = createFileRoute("/_site/inscription")({
 
 function SignupPage() {
   const navigate = useNavigate();
-  const [fullName, setFullName] = useState("");
+  const [nom, setNom] = useState("");
+  const [prenom, setPrenom] = useState("");
+  const [sexe, setSexe] = useState<"F" | "M" | "">("");
+  const [dateNaissance, setDateNaissance] = useState("");
   const [identifier, setIdentifier] = useState("");
+  const [telephone, setTelephone] = useState("");
+  const [localite, setLocalite] = useState("");
+  const [etablissementNom, setEtablissementNom] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   // Aucun choix par défaut : l'élève choisit lui-même son profil et sa classe.
-  const [role, setRole] = useState<"student" | "teacher" | null>(null);
+  const [statut, setStatut] = useState<Statut | null>(null);
+  const role = statut === null ? null : statut === "enseignant" ? "teacher" : "student";
+  const scolarise = statut === "eleve" || statut === "etudiant";
   const [selectedClassId, setSelectedClassId] = useState("");
   const [dbClasses, setDbClasses] = useState<
     Array<{ id: string; nom: string; niveau?: string | null }>
@@ -65,10 +78,31 @@ function SignupPage() {
   // chez Google, puis appliqué par /auth/callback.
   /** Profil et classe (pour un élève) sont obligatoires. */
   const choixIncomplet = () => {
-    if (!role) return "Choisis ton profil : élève ou étudiant, ou enseignant.";
-    if (role === "student" && !selectedClassId) return "Choisis ta classe ou ton concours.";
+    if (!nom.trim() || !prenom.trim()) return "Indique ton nom et ton prénom.";
+    if (!sexe) return "Indique ton sexe.";
+    if (!dateNaissance) return "Indique ta date de naissance.";
+    const age = ageDepuis(dateNaissance);
+    if (age === null || age < 5) return "Vérifie ta date de naissance.";
+    if (!telephoneValide(telephone))
+      return "Indique un numéro de téléphone valide (ex. 6XXXXXXXX).";
+    if (!localite.trim()) return "Indique ta ville ou ta localité.";
+    if (!statut) return "Choisis ton statut : élève, étudiant, enseignant ou parent.";
+    if (scolarise && !etablissementNom.trim()) return "Indique ton établissement.";
+    if (scolarise && !selectedClassId) return "Choisis ta classe ou ton concours.";
     return null;
   };
+
+  /** Fiche transmise à la base (table profils_prives). */
+  const fiche = () => ({
+    statut: statut ?? "",
+    sexe,
+    date_naissance: dateNaissance,
+    telephone: telephone.trim(),
+    localite: localite.trim(),
+    etablissement_nom: scolarise ? etablissementNom.trim() : "",
+    nom: nom.trim(),
+    prenom: prenom.trim(),
+  });
 
   const handleGoogleSignup = async () => {
     const manque = choixIncomplet();
@@ -83,7 +117,8 @@ function SignupPage() {
     setGoogleLoading(true);
     try {
       localStorage.setItem(GOOGLE_SIGNUP_ROLE_KEY, role ?? "student");
-      if (role === "student") localStorage.setItem(GOOGLE_SIGNUP_CLASSE_KEY, selectedClassId);
+      if (scolarise) localStorage.setItem(GOOGLE_SIGNUP_CLASSE_KEY, selectedClassId);
+      localStorage.setItem(GOOGLE_SIGNUP_FICHE_KEY, JSON.stringify(fiche()));
     } catch {
       // stockage indisponible : le compte sera créé en élève
     }
@@ -130,9 +165,10 @@ function SignupPage() {
       password,
       options: {
         data: {
-          full_name: fullName,
+          full_name: `${prenom.trim()} ${nom.trim()}`,
           role: role ?? "student",
-          classe_id: role === "student" ? selectedClassId : undefined,
+          classe_id: scolarise ? selectedClassId : undefined,
+          ...fiche(),
         },
         emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
@@ -164,7 +200,8 @@ function SignupPage() {
           <div className="mb-6 flex flex-col items-center text-center">
             <h1 className="font-display text-2xl font-bold text-navy">Créer un compte M'ANDAL</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Accède directement aux cours de ta classe.
+              Gratuit, pour les élèves, les étudiants, les enseignants et les parents. Les champs
+              marqués <span className="text-destructive">*</span> sont obligatoires.
             </p>
           </div>
 
@@ -184,27 +221,87 @@ function SignupPage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="fullName">Nom complet</Label>
-                <Input
-                  id="fullName"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  required
-                  placeholder="Jean Dupont"
-                  className="rounded-xl"
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Champ
+                  id="nom"
+                  label="Nom"
+                  value={nom}
+                  onChange={setNom}
+                  placeholder="Ex. : Ngo Mbappe"
+                  autoComplete="family-name"
+                />
+                <Champ
+                  id="prenom"
+                  label="Prénom"
+                  value={prenom}
+                  onChange={setPrenom}
+                  placeholder="Ex. : Awa"
+                  autoComplete="given-name"
                 />
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="identifier">Email ou Téléphone</Label>
-                <Input
-                  id="identifier"
-                  value={identifier}
-                  onChange={(e) => setIdentifier(e.target.value)}
-                  required
-                  placeholder="email@exemple.com ou 6XXXXXXXX"
-                  className="rounded-xl"
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label>
+                    Sexe <span className="text-destructive">*</span>
+                  </Label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {(
+                      [
+                        ["F", "Féminin"],
+                        ["M", "Masculin"],
+                      ] as const
+                    ).map(([v, l]) => (
+                      <Choix key={v} actif={sexe === v} onClick={() => setSexe(v)}>
+                        {l}
+                      </Choix>
+                    ))}
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="dateNaissance">
+                    Date de naissance <span className="text-destructive">*</span>
+                  </Label>
+                  <Input
+                    id="dateNaissance"
+                    type="date"
+                    value={dateNaissance}
+                    onChange={(e) => setDateNaissance(e.target.value)}
+                    max={new Date().toISOString().slice(0, 10)}
+                    required
+                    autoComplete="bday"
+                    className="rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <Champ
+                id="identifier"
+                label="Adresse e-mail"
+                type="email"
+                value={identifier}
+                onChange={setIdentifier}
+                placeholder="email@exemple.com"
+                autoComplete="email"
+              />
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Champ
+                  id="telephone"
+                  label="Téléphone"
+                  type="tel"
+                  value={telephone}
+                  onChange={setTelephone}
+                  placeholder="6XXXXXXXX"
+                  autoComplete="tel"
+                />
+                <Champ
+                  id="localite"
+                  label="Ville ou localité"
+                  value={localite}
+                  onChange={setLocalite}
+                  placeholder="Ex. : Méri, Ngambè, Douala"
+                  autoComplete="address-level2"
                 />
               </div>
 
@@ -262,38 +359,34 @@ function SignupPage() {
                 <Label>
                   Je suis <span className="text-destructive">*</span>
                 </Label>
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setRole("student")}
-                    aria-pressed={role === "student"}
-                    className={cn(
-                      "flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-colors",
-                      role === "student"
-                        ? "border-primary bg-primary/10 text-primary font-bold"
-                        : "border-border bg-card text-muted-foreground hover:bg-secondary",
-                    )}
-                  >
-                    Élève ou étudiant
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setRole("teacher")}
-                    aria-pressed={role === "teacher"}
-                    className={cn(
-                      "flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-colors",
-                      role === "teacher"
-                        ? "border-primary bg-primary/10 text-primary font-bold"
-                        : "border-border bg-card text-muted-foreground hover:bg-secondary",
-                    )}
-                  >
-                    Enseignant
-                  </button>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {STATUTS.map(([v, l]) => (
+                    <Choix key={v} actif={statut === v} onClick={() => setStatut(v)}>
+                      {l}
+                    </Choix>
+                  ))}
                 </div>
+                {statut === "enseignant" ? (
+                  <p className="text-xs text-muted-foreground">
+                    Les comptes enseignants sont validés par l'équipe M'ANDAL avant de pouvoir
+                    publier.
+                  </p>
+                ) : null}
               </div>
 
+              {scolarise ? (
+                <Champ
+                  id="etablissement"
+                  label="Établissement fréquenté"
+                  value={etablissementNom}
+                  onChange={setEtablissementNom}
+                  placeholder="Ex. : Lycée bilingue de Ngambè"
+                  autoComplete="organization"
+                />
+              ) : null}
+
               {/* Sélecteur de Classe / Niveau pour l'élève */}
-              {role === "student" && (
+              {scolarise && (
                 <div className="space-y-2">
                   <Label htmlFor="classeSelect">
                     Classe ou concours <span className="text-destructive">*</span>
@@ -384,9 +477,7 @@ function SignupPage() {
                     )}
                     {role === "teacher"
                       ? "S'inscrire avec Google comme enseignant"
-                      : role === "student"
-                        ? "S'inscrire avec Google comme élève"
-                        : "S'inscrire avec Google"}
+                      : "S'inscrire avec Google"}
                   </Button>
                 </>
               )}
@@ -401,6 +492,83 @@ function SignupPage() {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+type Statut = "eleve" | "etudiant" | "enseignant" | "parent";
+
+const STATUTS: [Statut, string][] = [
+  ["eleve", "Élève"],
+  ["etudiant", "Étudiant"],
+  ["enseignant", "Enseignant"],
+  ["parent", "Parent"],
+];
+
+/** Numéro de 8 à 15 chiffres, avec ou sans indicatif (+237) ni espaces. */
+function telephoneValide(v: string) {
+  const chiffres = v.replace(/[\s.()-]/g, "").replace(/^\+/, "");
+  return /^\d{8,15}$/.test(chiffres);
+}
+
+function Choix({
+  actif,
+  onClick,
+  children,
+}: {
+  actif: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={actif}
+      className={cn(
+        "flex items-center justify-center rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
+        actif
+          ? "border-primary bg-primary/10 font-bold text-primary"
+          : "border-border bg-card text-muted-foreground hover:bg-secondary",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+function Champ({
+  id,
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+  autoComplete,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder: string;
+  type?: string;
+  autoComplete?: string;
+}) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={id}>
+        {label} <span className="text-destructive">*</span>
+      </Label>
+      <Input
+        id={id}
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        required
+        placeholder={placeholder}
+        autoComplete={autoComplete}
+        className="rounded-xl"
+      />
     </div>
   );
 }

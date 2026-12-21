@@ -10,6 +10,7 @@ import { TeacherStatusBadge } from "@/components/teacher-status-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { FicheProfil } from "@/components/fiche-profil";
 
 export const Route = createFileRoute("/_authenticated/enseignant/parametres")({
   component: TeacherSettingsPage,
@@ -159,6 +160,8 @@ function TeacherSettingsPage() {
           </div>
         </form>
       </section>
+
+      <FicheProfil userId={profile?.id} statutParDefaut="enseignant" />
 
       <section className="rounded-2xl bg-card p-6 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">

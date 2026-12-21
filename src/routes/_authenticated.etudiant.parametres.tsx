@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { FicheProfil } from "@/components/fiche-profil";
 
 export const Route = createFileRoute("/_authenticated/etudiant/parametres")({
   component: StudentSettingsPage,
@@ -67,6 +68,7 @@ const MATIERES = [
 
 const SECTIONS = [
   ["profil", "Profil"],
+  ["informations", "Mes informations"],
   ["compte", "Compte et sécurité"],
   ["notifications", "Notifications"],
   ["apprentissage", "Préférences d'apprentissage"],
@@ -148,6 +150,7 @@ function StudentSettingsPage() {
       {compte ? (
         <>
           <SectionProfil meta={meta} />
+          <FicheProfil userId={compte.id} statutParDefaut="eleve" />
           <SectionCompte email={compte.email ?? ""} meta={meta} />
           <SectionNotifications meta={meta} />
           <SectionApprentissage meta={meta} />

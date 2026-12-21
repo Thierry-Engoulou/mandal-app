@@ -38,6 +38,18 @@ function ConfidentialitePage() {
           établissement.
         </li>
         <li>
+          <strong>Ta fiche d'inscription</strong> : sexe, date de naissance (pour connaître ton
+          âge), numéro de téléphone, ville ou localité, statut (élève, étudiant, enseignant ou
+          parent) et établissement fréquenté. Seuls toi et l'équipe M'ANDAL pouvez la voir ; tes
+          enseignants n'y ont pas accès. Tu peux la modifier à tout moment dans tes Paramètres.
+        </li>
+        <li>
+          <strong>Tes connexions</strong> : quand tu te connectes à ton compte, nous notons la date,
+          la ville approximative (déduite de l'adresse internet par notre hébergeur ; l'adresse
+          elle-même n'est pas conservée) et le type d'appareil (téléphone, tablette ou ordinateur,
+          système et navigateur).
+        </li>
+        <li>
           <strong>Ton travail</strong> : cours suivis, résultats d'examens, épreuves composées,
           photos de copies que tu envoies, épreuves blanches générées.
         </li>
@@ -52,7 +64,8 @@ function ConfidentialitePage() {
         <li>
           <strong>Statistiques anonymes</strong> : pages visitées et téléchargements, rattachés à un
           identifiant tiré au hasard, sans nom ni adresse IP (voir la{" "}
-          <Link to="/cookies">page Cookies</Link>).
+          <Link to="/cookies">page Cookies</Link>). Le nombre de personnes présentes sur le site à
+          un instant donné est calculé en direct, sans rien enregistrer.
         </li>
       </ul>
 
@@ -62,6 +75,10 @@ function ConfidentialitePage() {
           Te fournir le service : cours, exercices, corrections, messagerie (exécution du service).
         </li>
         <li>Permettre aux enseignants de suivre leurs élèves et de corriger leurs copies.</li>
+        <li>
+          Connaître les personnes que nous accompagnons (âge, localité, statut) pour adapter nos
+          actions, et pouvoir les contacter au sujet du service.
+        </li>
         <li>Mesurer la fréquentation du site de façon anonyme (intérêt légitime).</li>
         <li>Assurer la sécurité des comptes et du service (intérêt légitime).</li>
       </ul>
@@ -104,6 +121,8 @@ function ConfidentialitePage() {
       <ul>
         <li>Compte et travail scolaire : tant que ton compte existe.</li>
         <li>Demandes d'inscription non retenues : 12 mois maximum.</li>
+        <li>Fiche d'inscription : tant que ton compte existe.</li>
+        <li>Historique des connexions (ville, appareil) : 180 jours.</li>
         <li>Statistiques anonymes : 13 mois maximum pour l'identifiant du navigateur.</li>
       </ul>
 

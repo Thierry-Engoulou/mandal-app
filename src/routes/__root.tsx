@@ -16,6 +16,7 @@ import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { enregistrerVisite } from "../lib/site-analytics";
+import { useSuiviPresence } from "../lib/presence";
 
 function NotFoundComponent() {
   return (
@@ -144,6 +145,9 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  // Personnes en ligne (anonyme) et ville / appareil des comptes connectés.
+  useSuiviPresence();
 
   // Statistiques de fréquentation (anonymes), pour toutes les pages.
   useEffect(() => {
