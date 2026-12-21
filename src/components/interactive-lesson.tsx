@@ -657,6 +657,114 @@ import {
   VolumeBoule,
   VolumePrisme,
 } from "@/components/interactive/m5-reperage";
+import {
+  ChoisirPgdcOuPpmc,
+  CritereDecimalite,
+  EncadrementMultiplication,
+  EnsemblesNombres,
+  PgdcPpmcDecomposition,
+  PuissancesRelatives4,
+} from "@/components/interactive/m4-arithmetique";
+import {
+  DevelopperDistributivite,
+  EquationPremierDegre4,
+  FactoriserMethode,
+  IdentitesRemarquablesAires,
+  InequationSensInverse,
+  MiseEnInequation,
+} from "@/components/interactive/m4-calcul";
+import {
+  DiagrammeBatonsBandes,
+  FrequencesMode,
+  LineariteTableau,
+  MoyennePonderee,
+  ProduitEnCroix,
+} from "@/components/interactive/m4-donnees";
+import {
+  AngleCentreArc,
+  BissectriceEquidistance4,
+  DistancePointDroite,
+  DroiteCerclePositions,
+  PointsConcoursTriangle,
+  PythagoreReciproque,
+  RelationMetriqueHauteur,
+  TangentesPointExterieur,
+  TheoremeMilieux,
+} from "@/components/interactive/m4-geometrie";
+import {
+  CoordonneesPlan4,
+  RelationChasles,
+  TranslationConservation,
+  TranslationVecteur,
+  TypesDeReperes,
+  VecteurTroisCaracteres,
+  VecteursParallelogramme,
+} from "@/components/interactive/m4-vecteurs";
+import {
+  ConeTroisLongueurs,
+  DroitesEspacePave,
+  PatronConeSecteur,
+  PatronPyramideCarree,
+  PositionsPlansEspace,
+  PyramideDenombrement,
+  VolumeConeTiers,
+  VolumePyramideTiers,
+} from "@/components/interactive/m4-espace";
+import {
+  EquationsFormes2a,
+  FractionRationnelle2a,
+  ProduitsRemarquablesDegre3,
+  RadicauxConjugue,
+  SystemesDeuxMethodes,
+  TableauSignes2a,
+  ValeurAbsolueIntervalles,
+} from "@/components/interactive/s2a-nombres";
+import {
+  ArbresDenombrement,
+  DiagrammeCirculaire2a,
+  DiagrammeVenn,
+  FonctionsUsuelles2a,
+  ImageAntecedentCourbe,
+  ProportionnaliteSituations2a,
+  TableauStatistique2a,
+  TauxAccroissement2a,
+} from "@/components/interactive/s2a-fonctions";
+import {
+  EncadrementDifference2c,
+  EquationsFormes2c,
+  FonctionsReference2c,
+  FormeCanonique2c,
+  ImagesDirecteReciproque,
+  LoiCompositionInterne,
+  ProgrammationLineaire2c,
+  StructureGroupe,
+  TauxVariations2c,
+  ValeurAbsolueDistance,
+} from "@/components/interactive/s2c-calcul";
+import {
+  DispersionEcartType,
+  PositionStatistique2c,
+  SeriesGroupeesCumuls,
+} from "@/components/interactive/s2c-statistiques";
+import {
+  AngleInscritCentre,
+  AnglesAssocies,
+  BasePlanCoordonnees,
+  CercleTrigonometriqueRadian,
+  DeterminantColinearite,
+  QuadrilatereInscriptible,
+  RelationsTrigonometriques,
+} from "@/components/interactive/s2c-vecteurs";
+import {
+  AxiomesIncidenceEspace,
+  CercleEquation2c,
+  DroiteEquations2c,
+  HomothetieCheminMinimum,
+  IsometriesPlan,
+  PositionsRelativesCube,
+  ProduitScalaireExpressions,
+  RelationsMetriquesTriangle,
+} from "@/components/interactive/s2c-geometrie";
 
 /**
  * Leçons de type "interactif" : des simulations que l'élève manipule directement
@@ -3377,6 +3485,438 @@ export const INTERACTIFS = [
     label: "Le volume au cube",
     description: "Doubler le rayon multiplie le volume par huit.",
   },
+  // maths 4eme, arithmetique et rationnels
+  {
+    value: "pgdc-ppmc-decomposition",
+    label: "PGDC et PPMC par décomposition",
+    description: "Comparer les exposants des facteurs premiers, le plus petit pour le PGDC, le plus grand pour le PPMC.",
+  },
+  {
+    value: "choisir-pgdc-ou-ppmc",
+    label: "PGDC ou PPMC ?",
+    description: "Reconnaître l'outil à partir de l'énoncé, avant tout calcul.",
+  },
+  {
+    value: "ensembles-nombres",
+    label: "À quel ensemble appartient ce nombre ?",
+    description: "Ranger un nombre dans le plus petit ensemble qui le contient, de N à Q.",
+  },
+  {
+    value: "critere-decimalite",
+    label: "Cette fraction est-elle décimale ?",
+    description: "Simplifier d'abord, décomposer le dénominateur, puis conclure.",
+  },
+  {
+    value: "puissances-relatives-4",
+    label: "Puissances et écriture scientifique",
+    description: "Exposants négatifs et déplacement de la virgule.",
+  },
+  {
+    value: "encadrement-multiplication",
+    label: "Encadrer en multipliant",
+    description: "Le coefficient négatif fait basculer les deux bornes.",
+  },
+  // maths 4eme, calcul litteral et equations
+  {
+    value: "developper-distributivite",
+    label: "Développer terme à terme",
+    description: "Le calcul déroulé pas à pas, avec le piège des signes.",
+  },
+  {
+    value: "identites-remarquables-aires",
+    label: "Les identités par les aires",
+    description: "Découper le carré de côté a plus b et voir apparaître le double produit.",
+  },
+  {
+    value: "factoriser-methode",
+    label: "Factoriser pas à pas",
+    description: "Choisir entre facteur commun et identité remarquable.",
+  },
+  {
+    value: "equation-premier-degre-4",
+    label: "Résoudre pas à pas",
+    description: "Faire la même chose des deux côtés jusqu'à isoler l'inconnue.",
+  },
+  {
+    value: "inequation-sens-inverse",
+    label: "L'inégalité qui bascule",
+    description: "Diviser par un nombre négatif inverse le sens, et la zone solution change de côté.",
+  },
+  {
+    value: "mise-en-inequation",
+    label: "Traduire un énoncé",
+    description: "Repérer les mots qui imposent le sens de l'inégalité.",
+  },
+  // maths 4eme, proportionnalite et statistiques
+  {
+    value: "produit-en-croix",
+    label: "Le produit en croix",
+    description: "Croiser les diagonales d'un tableau et isoler l'inconnue.",
+  },
+  {
+    value: "linearite-tableau",
+    label: "Jouer avec les colonnes",
+    description: "Additionner ou multiplier des colonnes pour atteindre la valeur cherchée.",
+  },
+  {
+    value: "frequences-mode",
+    label: "Fréquences et mode",
+    description: "Le mode est la modalité, pas son effectif, et la série peut être bimodale.",
+  },
+  {
+    value: "moyenne-ponderee",
+    label: "Calculer la moyenne",
+    description: "Comparer la moyenne pondérée et la moyenne naïve des valeurs.",
+  },
+  {
+    value: "diagramme-batons-bandes",
+    label: "Lire et construire un diagramme",
+    description: "Voir comment un axe tronqué déforme la lecture.",
+  },
+  // maths 4eme, distances, triangles et cercle
+  {
+    value: "distance-point-droite",
+    label: "La plus courte distance",
+    description: "Déplacer un point sur la droite et chercher le minimum.",
+  },
+  {
+    value: "bissectrice-equidistance-4",
+    label: "La bissectrice, ensemble de points",
+    description: "Marquer les points équidistants des deux côtés de l'angle.",
+  },
+  {
+    value: "theoreme-milieux",
+    label: "Le théorème des milieux",
+    description: "Le rapport entre IJ et BC reste bloqué sur un demi.",
+  },
+  {
+    value: "points-concours-triangle",
+    label: "Les quatre points de concours",
+    description: "Chaque famille de droites et le point qu'elle détermine.",
+  },
+  {
+    value: "pythagore-reciproque",
+    label: "Pythagore et sa réciproque",
+    description: "Calculer les deux membres séparément, puis comparer.",
+  },
+  {
+    value: "relation-metrique-hauteur",
+    label: "La relation AB fois AC",
+    description: "Calculer l'aire de deux façons et en déduire la hauteur.",
+  },
+  {
+    value: "droite-cercle-positions",
+    label: "La droite qui s'approche du cercle",
+    description: "Extérieure, tangente ou sécante selon la distance au centre.",
+  },
+  {
+    value: "tangentes-point-exterieur",
+    label: "Les deux tangentes depuis un point",
+    description: "Le cercle de diamètre OP donne les points de contact.",
+  },
+  {
+    value: "angle-centre-arc",
+    label: "Angle au centre et arc",
+    description: "La longueur de l'arc est proportionnelle à l'angle.",
+  },
+  // maths 4eme, vecteurs, translation et reperage
+  {
+    value: "vecteur-trois-caracteres",
+    label: "Direction, sens et longueur",
+    description: "Les trois caractéristiques doivent coïncider pour que deux vecteurs soient égaux.",
+  },
+  {
+    value: "vecteurs-parallelogramme",
+    label: "Égalité de vecteurs et parallélogramme",
+    description: "Deux vecteurs égaux donnent un parallélogramme, ordre des lettres compris.",
+  },
+  {
+    value: "relation-chasles",
+    label: "La relation de Chasles",
+    description: "Enchaîner deux vecteurs et voir le point intermédiaire disparaître.",
+  },
+  {
+    value: "translation-vecteur",
+    label: "Glisser une figure",
+    description: "Comparer une translation et une symétrie sur le sens de parcours.",
+  },
+  {
+    value: "translation-conservation",
+    label: "Ce que la translation conserve",
+    description: "Longueurs, angles et cercles mesurés avant et après.",
+  },
+  {
+    value: "types-de-reperes",
+    label: "Quel type de repère ?",
+    description: "Quelconque, orthogonal ou orthonormé, et ce que devient un cercle.",
+  },
+  {
+    value: "coordonnees-plan-4",
+    label: "Les quatre quarts du plan",
+    description: "Coordonnées négatives et points posés sur les axes.",
+  },
+  // maths 4eme, espace, pyramide et cone
+  {
+    value: "droites-espace-pave",
+    label: "Les droites d'un pavé droit",
+    description: "Repérer les paires non coplanaires, propres à l'espace.",
+  },
+  {
+    value: "positions-plans-espace",
+    label: "Droites et plans de l'espace",
+    description: "Deux plans sécants se coupent selon une droite, jamais selon un point.",
+  },
+  {
+    value: "pyramide-denombrement",
+    label: "Dénombrer une pyramide",
+    description: "Faces, arêtes et sommets, contrôlés par la formule d'Euler.",
+  },
+  {
+    value: "volume-pyramide-tiers",
+    label: "La pyramide, tiers du prisme",
+    description: "Verser trois pyramides dans le prisme correspondant.",
+  },
+  {
+    value: "patron-pyramide-carree",
+    label: "Le patron de la pyramide",
+    description: "Calculer l'apothème par Pythagore avant de tracer les triangles.",
+  },
+  {
+    value: "cone-trois-longueurs",
+    label: "Rayon, hauteur et génératrice",
+    description: "Les trois longueurs forment un triangle rectangle.",
+  },
+  {
+    value: "patron-cone-secteur",
+    label: "Le patron du cône",
+    description: "L'arc du secteur doit égaler le périmètre du disque de base.",
+  },
+  {
+    value: "volume-cone-tiers",
+    label: "Le cône, tiers du cylindre",
+    description: "Aire latérale avec la génératrice, volume avec la hauteur.",
+  },
+  // maths 2nde A, calcul dans R et equations
+  {
+    value: "radicaux-conjugue",
+    label: "Simplifier un radical",
+    description: "Extraire les carrés parfaits et supprimer la racine du dénominateur.",
+  },
+  {
+    value: "valeur-absolue-intervalles",
+    label: "Valeur absolue et intervalles",
+    description: "La distance à zéro, et les crochets ouverts ou fermés.",
+  },
+  {
+    value: "produits-remarquables-degre3",
+    label: "Les produits remarquables",
+    description: "Les identités de degré 2 et 3, vérifiées sur des valeurs.",
+  },
+  {
+    value: "fraction-rationnelle-2a",
+    label: "Simplifier avec condition d'existence",
+    description: "Factoriser, écarter les valeurs interdites, puis simplifier.",
+  },
+  {
+    value: "equations-formes-2a",
+    label: "Produit, valeur absolue, quotient",
+    description: "Chaque forme a sa méthode et ses pièges.",
+  },
+  {
+    value: "tableau-signes-2a",
+    label: "Dresser un tableau de signes",
+    description: "Placer les racines et lire la solution d'une inéquation produit.",
+  },
+  {
+    value: "systemes-deux-methodes",
+    label: "Résoudre un système",
+    description: "Substitution ou combinaison, avec les deux droites visualisées.",
+  },
+  // maths 2nde A, fonctions, donnees et denombrement
+  {
+    value: "fonctions-usuelles-2a",
+    label: "Les cinq fonctions usuelles",
+    description: "Droite, V, parabole, racine et hyperbole.",
+  },
+  {
+    value: "image-antecedent-courbe",
+    label: "Lire images et antécédents",
+    description: "Deux lectures en sens contraires sur la même courbe.",
+  },
+  {
+    value: "taux-accroissement-2a",
+    label: "Le taux d'accroissement",
+    description: "La pente du segment donne le sens de variation.",
+  },
+  {
+    value: "proportionnalite-situations-2a",
+    label: "Partages, pourcentages et taux",
+    description: "Quatre situations, un seul coefficient à reconnaître.",
+  },
+  {
+    value: "tableau-statistique-2a",
+    label: "Tableau statistique complet",
+    description: "Effectifs, fréquences, mode et moyenne, avec leurs contrôles.",
+  },
+  {
+    value: "diagramme-circulaire-2a",
+    label: "Construire un diagramme circulaire",
+    description: "Chaque angle vaut la fréquence multipliée par le tour complet.",
+  },
+  {
+    value: "diagramme-venn",
+    label: "Le diagramme de Venn",
+    description: "Remplir l'intersection d'abord pour éviter les doubles comptages.",
+  },
+  {
+    value: "arbres-denombrement",
+    label: "Arbre de choix et arbre des parties",
+    description: "Multiplier les possibilités, ou compter les sous-ensembles.",
+  },
+  // maths 2nde C, calcul dans R, equations, fonctions et groupe
+  {
+    value: "encadrement-difference-2c",
+    label: "Encadrer une différence",
+    description: "Ajouter l'opposé, et voir l'erreur classique donner un encadrement absurde.",
+  },
+  {
+    value: "valeur-absolue-distance",
+    label: "La valeur absolue comme distance",
+    description: "Une inégalité devient directement un intervalle centré.",
+  },
+  {
+    value: "equations-formes-2c",
+    label: "Les formes d'équations",
+    description: "Produit nul, valeur absolue, quotient nul et valeurs interdites.",
+  },
+  {
+    value: "forme-canonique-2c",
+    label: "La forme canonique",
+    description: "Compléter le carré, puis factoriser une différence de deux carrés.",
+  },
+  {
+    value: "programmation-lineaire-2c",
+    label: "Programmation linéaire",
+    description: "L'optimum est toujours atteint en un sommet du polygone.",
+  },
+  {
+    value: "images-directe-reciproque",
+    label: "Image directe et image réciproque",
+    description: "Deux lectures en sens contraires sur un intervalle.",
+  },
+  {
+    value: "taux-variations-2c",
+    label: "Taux d'accroissement et variations",
+    description: "Le calcul littéral du taux de la fonction inverse.",
+  },
+  {
+    value: "fonctions-reference-2c",
+    label: "Les six fonctions de référence",
+    description: "Comparer la parabole et la cubique sur le même repère.",
+  },
+  {
+    value: "loi-composition-interne",
+    label: "Vérifier les propriétés d'une loi",
+    description: "Un contre-exemple suffit à rejeter une propriété.",
+  },
+  {
+    value: "structure-groupe",
+    label: "Est-ce un groupe ?",
+    description: "Les quatre conditions, et celle qui échoue dans chaque cas.",
+  },
+  // maths 2nde C, series groupees et dispersion
+  {
+    value: "series-groupees-cumuls",
+    label: "Classes, centres et cumuls",
+    description: "Histogramme et effectifs cumulés, avec leurs contrôles.",
+  },
+  {
+    value: "position-statistique-2c",
+    label: "Mode, moyenne et médiane",
+    description: "Une valeur extrême déplace la moyenne mais pas la médiane.",
+  },
+  {
+    value: "dispersion-ecart-type",
+    label: "La dispersion d'une série",
+    description: "Deux séries de même moyenne que l'écart-type distingue.",
+  },
+  // maths 2nde C, vecteurs, angles et trigonometrie
+  {
+    value: "base-plan-coordonnees",
+    label: "Base du plan et coordonnées",
+    description: "Deux vecteurs colinéaires ne forment pas une base.",
+  },
+  {
+    value: "determinant-colinearite",
+    label: "Le déterminant et l'alignement",
+    description: "Il s'annule exactement au moment de l'alignement.",
+  },
+  {
+    value: "angle-inscrit-centre",
+    label: "L'angle inscrit",
+    description: "Il vaut la moitié de l'angle au centre, où que soit son sommet sur l'arc.",
+  },
+  {
+    value: "quadrilatere-inscriptible",
+    label: "Quadrilatère inscriptible",
+    description: "Les angles opposés restent supplémentaires.",
+  },
+  {
+    value: "cercle-trigonometrique-radian",
+    label: "Du degré au radian",
+    description: "La longueur d'un arc devient simple en radians.",
+  },
+  {
+    value: "relations-trigonometriques",
+    label: "Cosinus, sinus et tangente",
+    description: "La relation fondamentale reste vraie partout sur le cercle.",
+  },
+  {
+    value: "angles-associes",
+    label: "Les angles associés",
+    description: "Lire les signes sur le cercle plutôt qu'apprendre les formules.",
+  },
+  // maths 2nde C, produit scalaire, droites, cercles et espace
+  {
+    value: "produit-scalaire-expressions",
+    label: "Les quatre expressions",
+    description: "Le même couple de vecteurs calculé de quatre façons.",
+  },
+  {
+    value: "relations-metriques-triangle",
+    label: "Al-Kashi et la loi des sinus",
+    description: "Avec un angle droit, Al-Kashi redevient Pythagore.",
+  },
+  {
+    value: "droite-equations-2c",
+    label: "Paramétrique et cartésienne",
+    description: "Le paramètre parcourt la droite, les coefficients donnent le normal.",
+  },
+  {
+    value: "cercle-equation-2c",
+    label: "Équation de cercle et intersections",
+    description: "Compléter les carrés, puis couper par une droite.",
+  },
+  {
+    value: "isometries-plan",
+    label: "Les quatre isométries",
+    description: "Points fixes et sens de parcours les distinguent.",
+  },
+  {
+    value: "homothetie-chemin-minimum",
+    label: "Homothétie et chemin minimum",
+    description: "Les aires suivent le carré du rapport, et la symétrie redresse un chemin.",
+  },
+  {
+    value: "axiomes-incidence-espace",
+    label: "Déterminer un plan",
+    description: "Trois points alignés laissent passer une infinité de plans.",
+  },
+  {
+    value: "positions-relatives-cube",
+    label: "Positions relatives dans le cube",
+    description: "Droites, droites et plans, et plans entre eux.",
+  },
 ] as const;
 
 export type InteractifKey = (typeof INTERACTIFS)[number]["value"];
@@ -3972,6 +4512,102 @@ const WIDGETS: Record<string, typeof CercleTrigo> = {
   "sphere-ou-boule": SphereOuBoule,
   "aire-sphere": AireSphere,
   "volume-boule": VolumeBoule,
+  // maths 4eme, arithmetique et rationnels
+  "pgdc-ppmc-decomposition": PgdcPpmcDecomposition,
+  "choisir-pgdc-ou-ppmc": ChoisirPgdcOuPpmc,
+  "ensembles-nombres": EnsemblesNombres,
+  "critere-decimalite": CritereDecimalite,
+  "puissances-relatives-4": PuissancesRelatives4,
+  "encadrement-multiplication": EncadrementMultiplication,
+  // maths 4eme, calcul litteral et equations
+  "developper-distributivite": DevelopperDistributivite,
+  "identites-remarquables-aires": IdentitesRemarquablesAires,
+  "factoriser-methode": FactoriserMethode,
+  "equation-premier-degre-4": EquationPremierDegre4,
+  "inequation-sens-inverse": InequationSensInverse,
+  "mise-en-inequation": MiseEnInequation,
+  // maths 4eme, proportionnalite et statistiques
+  "produit-en-croix": ProduitEnCroix,
+  "linearite-tableau": LineariteTableau,
+  "frequences-mode": FrequencesMode,
+  "moyenne-ponderee": MoyennePonderee,
+  "diagramme-batons-bandes": DiagrammeBatonsBandes,
+  // maths 4eme, distances, triangles et cercle
+  "distance-point-droite": DistancePointDroite,
+  "bissectrice-equidistance-4": BissectriceEquidistance4,
+  "theoreme-milieux": TheoremeMilieux,
+  "points-concours-triangle": PointsConcoursTriangle,
+  "pythagore-reciproque": PythagoreReciproque,
+  "relation-metrique-hauteur": RelationMetriqueHauteur,
+  "droite-cercle-positions": DroiteCerclePositions,
+  "tangentes-point-exterieur": TangentesPointExterieur,
+  "angle-centre-arc": AngleCentreArc,
+  // maths 4eme, vecteurs, translation et reperage
+  "vecteur-trois-caracteres": VecteurTroisCaracteres,
+  "vecteurs-parallelogramme": VecteursParallelogramme,
+  "relation-chasles": RelationChasles,
+  "translation-vecteur": TranslationVecteur,
+  "translation-conservation": TranslationConservation,
+  "types-de-reperes": TypesDeReperes,
+  "coordonnees-plan-4": CoordonneesPlan4,
+  // maths 4eme, espace, pyramide et cone
+  "droites-espace-pave": DroitesEspacePave,
+  "positions-plans-espace": PositionsPlansEspace,
+  "pyramide-denombrement": PyramideDenombrement,
+  "volume-pyramide-tiers": VolumePyramideTiers,
+  "patron-pyramide-carree": PatronPyramideCarree,
+  "cone-trois-longueurs": ConeTroisLongueurs,
+  "patron-cone-secteur": PatronConeSecteur,
+  "volume-cone-tiers": VolumeConeTiers,
+  // maths 2nde A, calcul dans R et equations
+  "radicaux-conjugue": RadicauxConjugue,
+  "valeur-absolue-intervalles": ValeurAbsolueIntervalles,
+  "produits-remarquables-degre3": ProduitsRemarquablesDegre3,
+  "fraction-rationnelle-2a": FractionRationnelle2a,
+  "equations-formes-2a": EquationsFormes2a,
+  "tableau-signes-2a": TableauSignes2a,
+  "systemes-deux-methodes": SystemesDeuxMethodes,
+  // maths 2nde A, fonctions, donnees et denombrement
+  "fonctions-usuelles-2a": FonctionsUsuelles2a,
+  "image-antecedent-courbe": ImageAntecedentCourbe,
+  "taux-accroissement-2a": TauxAccroissement2a,
+  "proportionnalite-situations-2a": ProportionnaliteSituations2a,
+  "tableau-statistique-2a": TableauStatistique2a,
+  "diagramme-circulaire-2a": DiagrammeCirculaire2a,
+  "diagramme-venn": DiagrammeVenn,
+  "arbres-denombrement": ArbresDenombrement,
+  // maths 2nde C, calcul dans R, equations, fonctions et groupe
+  "encadrement-difference-2c": EncadrementDifference2c,
+  "valeur-absolue-distance": ValeurAbsolueDistance,
+  "equations-formes-2c": EquationsFormes2c,
+  "forme-canonique-2c": FormeCanonique2c,
+  "programmation-lineaire-2c": ProgrammationLineaire2c,
+  "images-directe-reciproque": ImagesDirecteReciproque,
+  "taux-variations-2c": TauxVariations2c,
+  "fonctions-reference-2c": FonctionsReference2c,
+  "loi-composition-interne": LoiCompositionInterne,
+  "structure-groupe": StructureGroupe,
+  // maths 2nde C, series groupees et dispersion
+  "series-groupees-cumuls": SeriesGroupeesCumuls,
+  "position-statistique-2c": PositionStatistique2c,
+  "dispersion-ecart-type": DispersionEcartType,
+  // maths 2nde C, vecteurs, angles et trigonometrie
+  "base-plan-coordonnees": BasePlanCoordonnees,
+  "determinant-colinearite": DeterminantColinearite,
+  "angle-inscrit-centre": AngleInscritCentre,
+  "quadrilatere-inscriptible": QuadrilatereInscriptible,
+  "cercle-trigonometrique-radian": CercleTrigonometriqueRadian,
+  "relations-trigonometriques": RelationsTrigonometriques,
+  "angles-associes": AnglesAssocies,
+  // maths 2nde C, produit scalaire, droites, cercles et espace
+  "produit-scalaire-expressions": ProduitScalaireExpressions,
+  "relations-metriques-triangle": RelationsMetriquesTriangle,
+  "droite-equations-2c": DroiteEquations2c,
+  "cercle-equation-2c": CercleEquation2c,
+  "isometries-plan": IsometriesPlan,
+  "homothetie-chemin-minimum": HomothetieCheminMinimum,
+  "axiomes-incidence-espace": AxiomesIncidenceEspace,
+  "positions-relatives-cube": PositionsRelativesCube,
 };
 
 type Spec = { widget?: string; consigne?: string };
