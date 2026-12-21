@@ -86,7 +86,7 @@ function AdminDashboardPage() {
   const etabsFn = useServerFn(listEtablissements);
   const [lastRefreshed, setLastRefreshed] = useState<Date>(new Date());
 
-  const { data, isLoading, refetch, isFetching } = useQuery({
+  const { data, isLoading, refetch, isFetching, dataUpdatedAt } = useQuery({
     queryKey: ["admin-dashboard-stats"],
     queryFn: async () => {
       const [profils, invitations, etablissements, stats, journal] = await Promise.all([
@@ -105,7 +105,9 @@ function AdminDashboardPage() {
         journal: journal.data ?? [],
       };
     },
-    refetchInterval: 60000,
+    // Mise à jour automatique toutes les 30 s et au retour sur l'onglet.
+    refetchInterval: 30000,
+    refetchOnWindowFocus: true,
   });
 
   const s: StatistiquesSite | null = data?.stats ?? null;
@@ -208,7 +210,11 @@ function AdminDashboardPage() {
               ? `Mesure de la fréquentation depuis le ${new Date(s.depuis).toLocaleDateString("fr-FR")}`
               : "La mesure de fréquentation démarre avec les premières visites."}
           </span>
-          <span>Dernière actualisation : {lastRefreshed.toLocaleTimeString("fr-FR")}</span>
+          <span>
+            Dernière actualisation :{" "}
+            {new Date(dataUpdatedAt || lastRefreshed).toLocaleTimeString("fr-FR")} (automatique
+            toutes les 30 s)
+          </span>
         </div>
         {!isLoading && !s ? (
           <p className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-300">

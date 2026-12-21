@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 function fr(x: number, n = 2): string {
   return (Math.round(x * 10 ** n) / 10 ** n).toString().replace(".", ",");
@@ -30,7 +29,8 @@ const CALCULS: ReadonlyArray<Calcul> = [
     etapes: ["3 × 4 = 12", "5 + 12 = 17"],
     juste: 17,
     piege: 32,
-    remarque: "De gauche à droite on trouverait 8 × 4 = 32. La multiplication passe avant l'addition.",
+    remarque:
+      "De gauche à droite on trouverait 8 × 4 = 32. La multiplication passe avant l'addition.",
   },
   {
     expr: "(5 + 3) × 4",
@@ -51,7 +51,8 @@ const CALCULS: ReadonlyArray<Calcul> = [
     etapes: ["12 − 5 = 7", "7 + 3 = 10"],
     juste: 10,
     piege: 4,
-    remarque: "Addition et soustraction ont la MÊME priorité : on va de gauche à droite. Faire 5 + 3 d'abord donnerait 4, et ce serait faux.",
+    remarque:
+      "Addition et soustraction ont la MÊME priorité : on va de gauche à droite. Faire 5 + 3 d'abord donnerait 4, et ce serait faux.",
   },
   {
     expr: "2 × (7 − 3) + 6 ÷ 2",
@@ -65,7 +66,8 @@ const CALCULS: ReadonlyArray<Calcul> = [
     etapes: ["36 ÷ 6 = 6", "6 × 2 = 12"],
     juste: 12,
     piege: 3,
-    remarque: "Multiplication et division ont aussi la même priorité : gauche à droite. Faire 6 × 2 d'abord donnerait 3.",
+    remarque:
+      "Multiplication et division ont aussi la même priorité : gauche à droite. Faire 6 × 2 d'abord donnerait 3.",
   },
 ];
 
@@ -92,10 +94,18 @@ export function PrioritesOperations() {
       </div>
 
       <div className="flex gap-2">
-        <button type="button" onClick={() => setChoix(c.juste)} className={choix === c.juste ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setChoix(c.juste)}
+          className={choix === c.juste ? BTN_ON : BTN}
+        >
           {fr(c.juste)}
         </button>
-        <button type="button" onClick={() => setChoix(c.piege)} className={choix === c.piege ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setChoix(c.piege)}
+          className={choix === c.piege ? BTN_ON : BTN}
+        >
           {fr(c.piege)}
         </button>
       </div>
@@ -103,7 +113,8 @@ export function PrioritesOperations() {
       {choix !== null ? (
         <div className="space-y-2">
           <Verdict tone={correct ? "ok" : "bad"}>
-            {correct ? `Juste : ${fr(c.juste)}.` : `Non : le résultat est ${fr(c.juste)}.`} {c.remarque}
+            {correct ? `Juste : ${fr(c.juste)}.` : `Non : le résultat est ${fr(c.juste)}.`}{" "}
+            {c.remarque}
           </Verdict>
 
           <button
@@ -119,9 +130,9 @@ export function PrioritesOperations() {
             <div className="space-y-1 rounded-lg border border-border p-3 font-mono text-sm text-foreground">
               {c.etapes.slice(0, etape).map((s) => (
                 <div key={s}>{s}</div>
-))}
+              ))}
             </div>
-) : null}
+          ) : null}
 
           <button
             type="button"
@@ -135,9 +146,9 @@ export function PrioritesOperations() {
             Calcul suivant
           </button>
         </div>
-) : null}
+      ) : null}
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -146,7 +157,10 @@ export function PrioritesOperations() {
 
 type Modele = "perimetre" | "achat" | "age" | "salle";
 
-const MODELES: Record<Modele, { enonce: string; formule: string; calc: (x: number) => number; unite: string }> = {
+const MODELES: Record<
+  Modele,
+  { enonce: string; formule: string; calc: (x: number) => number; unite: string }
+> = {
   perimetre: {
     enonce: "Un carré de côté c. Quel est son périmètre ?",
     formule: "P = 4 × c",
@@ -154,7 +168,8 @@ const MODELES: Record<Modele, { enonce: string; formule: string; calc: (x: numbe
     unite: "cm",
   },
   achat: {
-    enonce: "Un cahier coûte 350 F. J'en achète n, et je paie 200 F de transport. Combien en tout ?",
+    enonce:
+      "Un cahier coûte 350 F. J'en achète n, et je paie 200 F de transport. Combien en tout ?",
     formule: "T = 350 × n + 200",
     calc: (n) => 350 * n + 200,
     unite: "F",
@@ -207,23 +222,29 @@ export function ExpressionsLitterales() {
       </div>
 
       <Verdict tone="ok">
-        La formule ne change pas ; seule la lettre change de valeur. C'est tout
-        l'intérêt : une seule écriture répond à une infinité de cas.
+        La formule ne change pas ; seule la lettre change de valeur. C'est tout l'intérêt : une
+        seule écriture répond à une infinité de cas.
       </Verdict>
 
       <Verdict tone="warn">
-        On écrit 4c plutôt que 4 × c, mais jamais c4. Et 4c ne veut pas dire
-        « quarante-quelque chose » : le signe × est seulement sous-entendu.
+        On écrit 4c plutôt que 4 × c, mais jamais c4. Et 4c ne veut pas dire « quarante-quelque
+        chose » : le signe × est seulement sous-entendu.
       </Verdict>
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
 /* 3. Le tableau de proportionnalité                                   */
 /* ------------------------------------------------------------------ */
 
-const TABLEAUX: ReadonlyArray<{ titre: string; x: ReadonlyArray<number>; y: ReadonlyArray<number>; propo: boolean; mot: string }> = [
+const TABLEAUX: ReadonlyArray<{
+  titre: string;
+  x: ReadonlyArray<number>;
+  y: ReadonlyArray<number>;
+  propo: boolean;
+  mot: string;
+}> = [
   {
     titre: "Kilos d'arachides et prix payé",
     x: [1, 2, 5, 8],
@@ -273,13 +294,17 @@ export function TableauProportionnalite() {
           <tbody>
             <tr className="border-b border-border">
               {t.x.map((v) => (
-                <td key={`x${v}`} className="px-3 py-2 font-semibold text-foreground">{v}</td>
-))}
+                <td key={`x${v}`} className="px-3 py-2 font-semibold text-foreground">
+                  {v}
+                </td>
+              ))}
             </tr>
             <tr className={quotients ? "border-b border-border" : undefined}>
               {t.y.map((v, i) => (
-                <td key={`y${i}`} className="px-3 py-2 text-foreground">{v}</td>
-))}
+                <td key={`y${i}`} className="px-3 py-2 text-foreground">
+                  {v}
+                </td>
+              ))}
             </tr>
             {quotients ? (
               <tr>
@@ -287,18 +312,26 @@ export function TableauProportionnalite() {
                   <td key={`q${i}`} className="px-3 py-2 text-xs text-muted-foreground">
                     {fr(v / (t.x[i] ?? 1))}
                   </td>
-))}
+                ))}
               </tr>
-) : null}
+            ) : null}
           </tbody>
         </table>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => setPari("oui")} className={pari === "oui" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("oui")}
+          className={pari === "oui" ? BTN_ON : BTN}
+        >
           proportionnel
         </button>
-        <button type="button" onClick={() => setPari("non")} className={pari === "non" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("non")}
+          className={pari === "non" ? BTN_ON : BTN}
+        >
           pas proportionnel
         </button>
         <button type="button" onClick={() => setQuotients((q) => !q)} className={BTN}>
@@ -324,9 +357,9 @@ export function TableauProportionnalite() {
             Tableau suivant
           </button>
         </div>
-) : null}
+      ) : null}
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -344,14 +377,29 @@ export function PourcentagesConcrets() {
   return (
     <div className="space-y-3">
       <svg viewBox="0 0 320 70" width="100%" height="70" xmlns="http://www.w3.org/2000/svg">
-        <rect x="10" y="20" width="300" height="30" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.2" />
+        <rect
+          x="10"
+          y="20"
+          width="300"
+          height="30"
+          fill="#f1f5f9"
+          stroke="#64748b"
+          strokeWidth="1.2"
+        />
         <rect x="10" y="20" width={(300 * taux) / 100} height="30" fill="#93c5fd" />
         <text x="160" y="40" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0f172a">
           {taux} %
         </text>
       </svg>
 
-      <Ctrl label="montant de départ (F)" value={total} min={500} max={20000} step={500} onChange={setTotal} />
+      <Ctrl
+        label="montant de départ (F)"
+        value={total}
+        min={500}
+        max={20000}
+        step={500}
+        onChange={setTotal}
+      />
       <Ctrl label="pourcentage" value={taux} min={1} max={100} step={1} onChange={setTaux} />
 
       <Choice<"remise" | "part" | "hausse">
@@ -383,13 +431,12 @@ export function PourcentagesConcrets() {
       </Verdict>
 
       <Verdict tone="warn">
-        Un pourcentage n'est rien d'autre qu'une fraction de dénominateur 100 :
-        {" "}{taux} % = {taux}/100. Et 50 % c'est la moitié, 25 % le quart, 10 %
-        c'est diviser par dix, à connaître de tête pour vérifier ses calculs au
-        marché.
+        Un pourcentage n'est rien d'autre qu'une fraction de dénominateur 100 : {taux} % = {taux}
+        /100. Et 50 % c'est la moitié, 25 % le quart, 10 % c'est diviser par dix, à connaître de
+        tête pour vérifier ses calculs au marché.
       </Verdict>
     </div>
-);
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -407,14 +454,48 @@ export function Echelles() {
   return (
     <div className="space-y-3">
       <svg viewBox="0 0 380 130" width="100%" height="130" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="25" width={surPlan * 9} height={surPlan * 5} fill="#dbeafe" stroke="#2563eb" strokeWidth="1.6" />
-        <text x="20" y="20" fontSize="10" fill="#1e3a8a">sur le plan : {surPlan} cm</text>
-        <rect x="200" y="25" width={Math.min(reelM * 10, 160)} height={Math.min(reelM * 6, 90)} fill="#dcfce7" stroke="#15803d" strokeWidth="1.6" />
-        <text x="200" y="20" fontSize="10" fill="#14532d">en vrai : {reelM < 1 ? `${reelCm} cm` : `${reelM} m`}</text>
+        <rect
+          x="20"
+          y="25"
+          width={surPlan * 9}
+          height={surPlan * 5}
+          fill="#dbeafe"
+          stroke="#2563eb"
+          strokeWidth="1.6"
+        />
+        <text x="20" y="20" fontSize="10" fill="#1e3a8a">
+          sur le plan : {surPlan} cm
+        </text>
+        <rect
+          x="200"
+          y="25"
+          width={Math.min(reelM * 10, 160)}
+          height={Math.min(reelM * 6, 90)}
+          fill="#dcfce7"
+          stroke="#15803d"
+          strokeWidth="1.6"
+        />
+        <text x="200" y="20" fontSize="10" fill="#14532d">
+          en vrai : {reelM < 1 ? `${reelCm} cm` : `${reelM} m`}
+        </text>
       </svg>
 
-      <Ctrl label="échelle 1 / …" value={denominateur} min={10} max={2000} step={10} onChange={setDenominateur} />
-      <Ctrl label="mesure sur le plan (cm)" value={surPlan} min={1} max={14} step={1} onChange={setSurPlan} />
+      <Ctrl
+        label="échelle 1 / …"
+        value={denominateur}
+        min={10}
+        max={2000}
+        step={10}
+        onChange={setDenominateur}
+      />
+      <Ctrl
+        label="mesure sur le plan (cm)"
+        value={surPlan}
+        min={1}
+        max={14}
+        step={1}
+        onChange={setSurPlan}
+      />
 
       <Choice<"vers-reel" | "vers-plan">
         label="On cherche"
@@ -430,22 +511,23 @@ export function Echelles() {
         <Stat label="échelle" value={`1 / ${denominateur}`} />
         <Stat
           label={sens === "vers-reel" ? "mesure réelle" : "mesure sur le plan"}
-          value={sens === "vers-reel" ? (reelM < 1 ? `${reelCm} cm` : `${fr(reelM)} m`) : `${surPlan} cm`}
+          value={
+            sens === "vers-reel" ? (reelM < 1 ? `${reelCm} cm` : `${fr(reelM)} m`) : `${surPlan} cm`
+          }
         />
       </div>
 
       <Verdict tone="ok">
-        À l'échelle 1 / {denominateur}, 1 cm du plan représente {denominateur} cm
-        en vrai. Donc {surPlan} cm du plan valent {surPlan} × {denominateur} ={" "}
-        {reelCm} cm, soit {fr(reelM)} m. Pour revenir au plan, on divise par{" "}
-        {denominateur}.
+        À l'échelle 1 / {denominateur}, 1 cm du plan représente {denominateur} cm en vrai. Donc{" "}
+        {surPlan} cm du plan valent {surPlan} × {denominateur} = {reelCm} cm, soit {fr(reelM)} m.
+        Pour revenir au plan, on divise par {denominateur}.
       </Verdict>
 
       <Verdict tone="warn">
-        Plus le dénominateur est grand, plus le dessin est petit : une carte au
-        1 / 1 000 est bien plus réduite qu'un plan au 1 / 50. Et l'échelle est un
-        tableau de proportionnalité : son coefficient est {denominateur}.
+        Plus le dénominateur est grand, plus le dessin est petit : une carte au 1 / 1 000 est bien
+        plus réduite qu'un plan au 1 / 50. Et l'échelle est un tableau de proportionnalité : son
+        coefficient est {denominateur}.
       </Verdict>
     </div>
-);
+  );
 }

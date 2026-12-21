@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 function fr(x: number, n = 2): string {
   return (Math.round(x * 10 ** n) / 10 ** n).toString().replace(".", ",");
@@ -42,10 +41,7 @@ export function ValeurNumerique3Lettres() {
     return x < 0 ? `(${x})` : String(x);
   }
 
-  const substitue = e.texte
-    .replace(/a/g, entre(a))
-    .replace(/b/g, entre(b))
-    .replace(/c/g, entre(c));
+  const substitue = e.texte.replace(/a/g, entre(a)).replace(/b/g, entre(b)).replace(/c/g, entre(c));
 
   return (
     <div className="space-y-3">
@@ -58,9 +54,39 @@ export function ValeurNumerique3Lettres() {
         ) : null}
       </div>
 
-      <Ctrl label="valeur de a" value={a} min={-10} max={10} step={1} onChange={(v) => { setA(v); setMontre(false); }} />
-      <Ctrl label="valeur de b" value={b} min={-10} max={10} step={1} onChange={(v) => { setB(v); setMontre(false); }} />
-      <Ctrl label="valeur de c" value={c} min={-10} max={10} step={1} onChange={(v) => { setC(v); setMontre(false); }} />
+      <Ctrl
+        label="valeur de a"
+        value={a}
+        min={-10}
+        max={10}
+        step={1}
+        onChange={(v) => {
+          setA(v);
+          setMontre(false);
+        }}
+      />
+      <Ctrl
+        label="valeur de b"
+        value={b}
+        min={-10}
+        max={10}
+        step={1}
+        onChange={(v) => {
+          setB(v);
+          setMontre(false);
+        }}
+      />
+      <Ctrl
+        label="valeur de c"
+        value={c}
+        min={-10}
+        max={10}
+        step={1}
+        onChange={(v) => {
+          setC(v);
+          setMontre(false);
+        }}
+      />
 
       {!montre ? (
         <button type="button" onClick={() => setMontre(true)} className={BTN}>
@@ -70,14 +96,13 @@ export function ValeurNumerique3Lettres() {
         <div className="space-y-2">
           <Stat label="valeur numérique" value={String(valeur)} />
           <Verdict tone="ok">
-            Chaque lettre a été remplacée par sa valeur, puis le calcul a été fait
-            en respectant les priorités.
+            Chaque lettre a été remplacée par sa valeur, puis le calcul a été fait en respectant les
+            priorités.
           </Verdict>
           {a < 0 || b < 0 || c < 0 ? (
             <Verdict tone="warn">
-              Remarque les parenthèses autour des nombres négatifs. Sans elles,
-              2a avec a négatif se lirait comme une soustraction, et le résultat
-              serait faux.
+              Remarque les parenthèses autour des nombres négatifs. Sans elles, 2a avec a négatif se
+              lirait comme une soustraction, et le résultat serait faux.
             </Verdict>
           ) : null}
           <button
@@ -112,7 +137,8 @@ export function BalanceEquation5() {
 
   const eq = EQUATIONS[rang] ?? EQUATION_VIDE;
   const solution = eq.type === "somme" ? eq.b - eq.a : eq.b / eq.a;
-  const enonce = eq.type === "somme" ? `${fr(eq.a)} + x = ${fr(eq.b)}` : `${fr(eq.a)}x = ${fr(eq.b)}`;
+  const enonce =
+    eq.type === "somme" ? `${fr(eq.a)} + x = ${fr(eq.b)}` : `${fr(eq.a)}x = ${fr(eq.b)}`;
   const geste =
     eq.type === "somme"
       ? `On enlève ${fr(eq.a)} des deux côtés.`
@@ -128,11 +154,35 @@ export function BalanceEquation5() {
         <line x1="190" y1="40" x2="190" y2="120" stroke="#334155" strokeWidth="3" />
         <polygon points="170,125 210,125 190,105" fill="#334155" />
         <line x1="70" y1="40" x2="310" y2="40" stroke="#334155" strokeWidth="3" />
-        <rect x="35" y="45" width="100" height="42" rx="6" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.6" />
-        <rect x="245" y="45" width="100" height="42" rx="6" fill="#dcfce7" stroke="#15803d" strokeWidth="1.6" />
-        <text x="85" y="72" textAnchor="middle" fontSize="17" fontWeight="700" fill="#1e3a8a">{gauche}</text>
-        <text x="295" y="72" textAnchor="middle" fontSize="17" fontWeight="700" fill="#14532d">{droite}</text>
-        <text x="190" y="30" textAnchor="middle" fontSize="11" fill="#475569">en équilibre</text>
+        <rect
+          x="35"
+          y="45"
+          width="100"
+          height="42"
+          rx="6"
+          fill="#dbeafe"
+          stroke="#2563eb"
+          strokeWidth="1.6"
+        />
+        <rect
+          x="245"
+          y="45"
+          width="100"
+          height="42"
+          rx="6"
+          fill="#dcfce7"
+          stroke="#15803d"
+          strokeWidth="1.6"
+        />
+        <text x="85" y="72" textAnchor="middle" fontSize="17" fontWeight="700" fill="#1e3a8a">
+          {gauche}
+        </text>
+        <text x="295" y="72" textAnchor="middle" fontSize="17" fontWeight="700" fill="#14532d">
+          {droite}
+        </text>
+        <text x="190" y="30" textAnchor="middle" fontSize="11" fill="#475569">
+          en équilibre
+        </text>
       </svg>
 
       <p className="text-center text-lg font-semibold text-foreground">{enonce}</p>
@@ -140,8 +190,8 @@ export function BalanceEquation5() {
       {etape === 0 ? (
         <div className="space-y-2">
           <Verdict tone="warn">
-            Tant que tu fais la même chose des deux côtés, la balance reste en
-            équilibre. C'est la seule règle.
+            Tant que tu fais la même chose des deux côtés, la balance reste en équilibre. C'est la
+            seule règle.
           </Verdict>
           <button type="button" onClick={() => setEtape(1)} className={BTN}>
             {geste}
@@ -158,8 +208,7 @@ export function BalanceEquation5() {
           </Verdict>
           {!Number.isInteger(solution) ? (
             <Verdict tone="warn">
-              La solution n'est pas un entier, et c'est normal. Ne force jamais un
-              résultat rond.
+              La solution n'est pas un entier, et c'est normal. Ne force jamais un résultat rond.
             </Verdict>
           ) : null}
           <button
@@ -193,8 +242,7 @@ const PROBLEMES: ReadonlyArray<Probleme> = [
     inconnue: "Soit x le prix d'un cahier, en francs CFA.",
     bonne: "5x + 300 = 2550",
     pieges: ["5(x + 300) = 2550", "x + 300 = 2550", "5x − 300 = 2550"],
-    solution:
-      "5x = 2250, donc x = 450. Un cahier coûte 450 F CFA, et 5 × 450 + 300 = 2 550 F.",
+    solution: "5x = 2250, donc x = 450. Un cahier coûte 450 F CFA, et 5 × 450 + 300 = 2 550 F.",
   },
   {
     enonce:
@@ -211,8 +259,7 @@ const PROBLEMES: ReadonlyArray<Probleme> = [
     inconnue: "Soit x le nombre de kilomètres parcourus.",
     bonne: "150x + 500 = 2300",
     pieges: ["150x = 2300 + 500", "500x + 150 = 2300", "150(x + 500) = 2300"],
-    solution:
-      "150x = 1800, donc x = 12. La course a fait 12 km, et 150 × 12 + 500 = 2 300 F.",
+    solution: "150x = 1800, donc x = 12. La course a fait 12 km, et 150 × 12 + 500 = 2 300 F.",
   },
 ];
 
@@ -240,9 +287,7 @@ export function MiseEnEquation() {
 
       <p className="text-sm font-semibold text-foreground">{p.inconnue}</p>
 
-      <p className="text-sm text-muted-foreground">
-        Quelle équation traduit l'énoncé ?
-      </p>
+      <p className="text-sm text-muted-foreground">Quelle équation traduit l'énoncé ?</p>
 
       <div className="space-y-2">
         {propositions.map((e) => (
@@ -269,8 +314,8 @@ export function MiseEnEquation() {
               : `Cette équation ne colle pas à l'énoncé. La bonne est ${p.bonne}. ${p.solution}`}
           </Verdict>
           <Verdict tone="warn">
-            N'oublie jamais la dernière étape : répondre par une phrase, avec
-            l'unité, et vérifier que le résultat a un sens.
+            N'oublie jamais la dernière étape : répondre par une phrase, avec l'unité, et vérifier
+            que le résultat a un sens.
           </Verdict>
           <button
             type="button"
@@ -350,12 +395,16 @@ export function ProportionnaliteQuotients() {
           <tbody>
             <tr className="border-b border-border">
               {t.x.map((v) => (
-                <td key={`x${v}`} className="px-3 py-2 font-semibold text-foreground">{v}</td>
+                <td key={`x${v}`} className="px-3 py-2 font-semibold text-foreground">
+                  {v}
+                </td>
               ))}
             </tr>
             <tr className={quotients ? "border-b border-border" : undefined}>
               {t.y.map((v, i) => (
-                <td key={`y${i}`} className="px-3 py-2 text-foreground">{v}</td>
+                <td key={`y${i}`} className="px-3 py-2 text-foreground">
+                  {v}
+                </td>
               ))}
             </tr>
             {quotients ? (
@@ -372,10 +421,18 @@ export function ProportionnaliteQuotients() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => setPari("oui")} className={pari === "oui" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("oui")}
+          className={pari === "oui" ? BTN_ON : BTN}
+        >
           proportionnel
         </button>
-        <button type="button" onClick={() => setPari("non")} className={pari === "non" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("non")}
+          className={pari === "non" ? BTN_ON : BTN}
+        >
           pas proportionnel
         </button>
         <button type="button" onClick={() => setQuotients((q) => !q)} className={BTN}>
@@ -413,7 +470,17 @@ export function CoefficientsNommes() {
   const [haut, setHaut] = useState(240);
   const [bas, setBas] = useState(3);
 
-  const config: Record<Grandeur, { nom: string; formule: string; hautLabel: string; basLabel: string; unite: string; exemple: string }> = {
+  const config: Record<
+    Grandeur,
+    {
+      nom: string;
+      formule: string;
+      hautLabel: string;
+      basLabel: string;
+      unite: string;
+      exemple: string;
+    }
+  > = {
     vitesse: {
       nom: "vitesse moyenne",
       formule: "v = d ÷ t",
@@ -468,18 +535,20 @@ export function CoefficientsNommes() {
 
       <div className="grid gap-2 sm:grid-cols-2">
         <Stat label={c.nom} value={`${fr(valeur)} ${c.unite}`} />
-        <Stat label="formule inverse" value={`${c.hautLabel.split(" ")[0]} = ${fr(valeur)} × ${bas}`} />
+        <Stat
+          label="formule inverse"
+          value={`${c.hautLabel.split(" ")[0]} = ${fr(valeur)} × ${bas}`}
+        />
       </div>
 
       <Verdict tone="ok">
-        {c.exemple} Dans les trois cas c'est la même idée : une grandeur rapportée
-        à une autre, c'est-à-dire un coefficient de proportionnalité.
+        {c.exemple} Dans les trois cas c'est la même idée : une grandeur rapportée à une autre,
+        c'est-à-dire un coefficient de proportionnalité.
       </Verdict>
 
       <Verdict tone="warn">
-        Convertis toujours avant de diviser. Une distance en kilomètres divisée
-        par une durée en minutes ne donne pas des km/h, et c'est le piège le plus
-        fréquent de ce chapitre.
+        Convertis toujours avant de diviser. Une distance en kilomètres divisée par une durée en
+        minutes ne donne pas des km/h, et c'est le piège le plus fréquent de ce chapitre.
       </Verdict>
     </div>
   );
@@ -513,14 +582,29 @@ export function PourcentageEchelle5() {
       {mode === "pourcentage" ? (
         <div className="space-y-3">
           <svg viewBox="0 0 320 60" width="100%" height="60" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="15" width="300" height="30" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.2" />
+            <rect
+              x="10"
+              y="15"
+              width="300"
+              height="30"
+              fill="#f1f5f9"
+              stroke="#64748b"
+              strokeWidth="1.2"
+            />
             <rect x="10" y="15" width={(300 * taux) / 100} height="30" fill="#93c5fd" />
             <text x="160" y="35" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0f172a">
               {taux} %
             </text>
           </svg>
 
-          <Ctrl label="montant de départ (F)" value={total} min={500} max={20000} step={500} onChange={setTotal} />
+          <Ctrl
+            label="montant de départ (F)"
+            value={total}
+            min={500}
+            max={20000}
+            step={500}
+            onChange={setTotal}
+          />
           <Ctrl label="pourcentage" value={taux} min={1} max={100} step={1} onChange={setTaux} />
 
           <Choice<"part" | "remise" | "hausse">
@@ -536,7 +620,10 @@ export function PourcentageEchelle5() {
 
           <div className="grid gap-2 sm:grid-cols-2">
             <Stat label={`${taux} % de ${total}`} value={`${fr(part)} F`} />
-            <Stat label={sens === "part" ? "la part" : sens === "remise" ? "à payer" : "nouveau prix"} value={`${fr(resultat)} F`} />
+            <Stat
+              label={sens === "part" ? "la part" : sens === "remise" ? "à payer" : "nouveau prix"}
+              value={`${fr(resultat)} F`}
+            />
           </div>
 
           <Verdict tone="ok">
@@ -551,16 +638,48 @@ export function PourcentageEchelle5() {
       ) : (
         <div className="space-y-3">
           <svg viewBox="0 0 380 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="25" width={Math.min(surPlan * 10, 120)} height={Math.min(surPlan * 6, 70)} fill="#dbeafe" stroke="#2563eb" strokeWidth="1.6" />
-            <text x="20" y="18" fontSize="10" fill="#1e3a8a">sur le plan : {fr(surPlan)} cm</text>
-            <rect x="200" y="25" width={Math.min(reelM * 9, 160)} height={Math.min(reelM * 5, 70)} fill="#dcfce7" stroke="#15803d" strokeWidth="1.6" />
+            <rect
+              x="20"
+              y="25"
+              width={Math.min(surPlan * 10, 120)}
+              height={Math.min(surPlan * 6, 70)}
+              fill="#dbeafe"
+              stroke="#2563eb"
+              strokeWidth="1.6"
+            />
+            <text x="20" y="18" fontSize="10" fill="#1e3a8a">
+              sur le plan : {fr(surPlan)} cm
+            </text>
+            <rect
+              x="200"
+              y="25"
+              width={Math.min(reelM * 9, 160)}
+              height={Math.min(reelM * 5, 70)}
+              fill="#dcfce7"
+              stroke="#15803d"
+              strokeWidth="1.6"
+            />
             <text x="200" y="18" fontSize="10" fill="#14532d">
               en vrai : {reelM < 1 ? `${fr(reelCm)} cm` : `${fr(reelM)} m`}
             </text>
           </svg>
 
-          <Ctrl label="échelle 1 sur" value={denominateur} min={10} max={2000} step={10} onChange={setDenominateur} />
-          <Ctrl label="mesure sur le plan (cm)" value={surPlan} min={0.5} max={14} step={0.5} onChange={setSurPlan} />
+          <Ctrl
+            label="échelle 1 sur"
+            value={denominateur}
+            min={10}
+            max={2000}
+            step={10}
+            onChange={setDenominateur}
+          />
+          <Ctrl
+            label="mesure sur le plan (cm)"
+            value={surPlan}
+            min={0.5}
+            max={14}
+            step={0.5}
+            onChange={setSurPlan}
+          />
 
           <div className="grid gap-2 sm:grid-cols-2">
             <Stat label="échelle" value={`1 / ${denominateur}`} />
@@ -568,15 +687,14 @@ export function PourcentageEchelle5() {
           </div>
 
           <Verdict tone="ok">
-            À l'échelle 1 sur {denominateur}, 1 cm du plan représente{" "}
-            {denominateur} cm en vrai. Donc {fr(surPlan)} × {denominateur} ={" "}
-            {fr(reelCm)} cm, soit {fr(reelM)} m. Pour revenir au plan, on divise
-            par {denominateur}.
+            À l'échelle 1 sur {denominateur}, 1 cm du plan représente {denominateur} cm en vrai.
+            Donc {fr(surPlan)} × {denominateur} = {fr(reelCm)} cm, soit {fr(reelM)} m. Pour revenir
+            au plan, on divise par {denominateur}.
           </Verdict>
 
           <Verdict tone="warn">
-            Plus le dénominateur est grand, plus le dessin est petit. Une carte au
-            1 sur 1 000 est bien plus réduite qu'un plan au 1 sur 50.
+            Plus le dénominateur est grand, plus le dessin est petit. Une carte au 1 sur 1 000 est
+            bien plus réduite qu'un plan au 1 sur 50.
           </Verdict>
         </div>
       )}
@@ -599,9 +717,15 @@ export function GraphiqueProportionnalite() {
         <line x1="50" y1="185" x2="350" y2="185" stroke="#334155" strokeWidth="1.8" />
         <line x1="50" y1="185" x2="50" y2="25" stroke="#334155" strokeWidth="1.8" />
         <circle cx="50" cy="185" r="3.5" fill="#0f172a" />
-        <text x="30" y="198" fontSize="9" fill="#475569">O</text>
-        <text x="300" y="205" fontSize="9" fill="#475569">litres</text>
-        <text x="56" y="20" fontSize="9" fill="#475569">prix</text>
+        <text x="30" y="198" fontSize="9" fill="#475569">
+          O
+        </text>
+        <text x="300" y="205" fontSize="9" fill="#475569">
+          litres
+        </text>
+        <text x="56" y="20" fontSize="9" fill="#475569">
+          prix
+        </text>
 
         <line
           x1={px(0)}
@@ -625,7 +749,14 @@ export function GraphiqueProportionnalite() {
         ) : null}
       </svg>
 
-      <Ctrl label="prix du litre (F)" value={coefficient} min={100} max={1200} step={50} onChange={setCoefficient} />
+      <Ctrl
+        label="prix du litre (F)"
+        value={coefficient}
+        min={100}
+        max={1200}
+        step={50}
+        onChange={setCoefficient}
+      />
       <Ctrl label="frais fixes (F)" value={fixe} min={0} max={3000} step={100} onChange={setFixe} />
 
       <div className="grid gap-2 sm:grid-cols-2">
@@ -640,8 +771,8 @@ export function GraphiqueProportionnalite() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        C'est le test graphique le plus rapide. Les points alignés ne suffisent
-        pas : il faut aussi que la droite vise l'origine.
+        C'est le test graphique le plus rapide. Les points alignés ne suffisent pas : il faut aussi
+        que la droite vise l'origine.
       </p>
     </div>
   );
@@ -661,7 +792,8 @@ type Enquete = {
 
 const ENQUETES: ReadonlyArray<Enquete> = [
   {
-    situation: "On interroge les 50 élèves d'une classe de 5ème sur leur moyen de transport pour venir au collège.",
+    situation:
+      "On interroge les 50 élèves d'une classe de 5ème sur leur moyen de transport pour venir au collège.",
     population: "les 50 élèves de la classe",
     caractere: "le moyen de transport",
     nature: "qualitatif",
@@ -717,13 +849,26 @@ export function VocabulaireStatistique() {
       </p>
 
       <div className="flex gap-2">
-        <button type="button" onClick={() => setNature("quantitatif")} className={nature === "quantitatif" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setNature("quantitatif")}
+          className={nature === "quantitatif" ? BTN_ON : BTN}
+        >
           quantitatif
         </button>
-        <button type="button" onClick={() => setNature("qualitatif")} className={nature === "qualitatif" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setNature("qualitatif")}
+          className={nature === "qualitatif" ? BTN_ON : BTN}
+        >
           qualitatif
         </button>
-        <button type="button" disabled={nature === ""} onClick={() => setMontre(true)} className={BTN}>
+        <button
+          type="button"
+          disabled={nature === ""}
+          onClick={() => setMontre(true)}
+          className={BTN}
+        >
           Vérifier
         </button>
       </div>
@@ -732,7 +877,10 @@ export function VocabulaireStatistique() {
         <div className="space-y-2">
           <Verdict tone={correct ? "ok" : "bad"}>
             Le caractère est {e.nature}, parce que ses modalités sont{" "}
-            {e.nature === "quantitatif" ? "des nombres qu'on peut compter ou mesurer" : "des mots et non des nombres"}.
+            {e.nature === "quantitatif"
+              ? "des nombres qu'on peut compter ou mesurer"
+              : "des mots et non des nombres"}
+            .
           </Verdict>
           <div className="grid gap-2 sm:grid-cols-3">
             <Stat label="population" value={e.population} />
@@ -775,9 +923,7 @@ export function TableauEffectifs() {
   return (
     <div className="space-y-3">
       <div className="rounded-lg border border-border bg-secondary/40 p-3">
-        <p className="mb-1 text-xs font-semibold text-foreground">
-          Les 20 notes relevées
-        </p>
+        <p className="mb-1 text-xs font-semibold text-foreground">Les 20 notes relevées</p>
         <p className="font-mono text-sm text-foreground">{RELEVES.join("  ")}</p>
       </div>
 
@@ -809,7 +955,13 @@ export function TableauEffectifs() {
               +
             </button>
             {verifie ? (
-              <span className={(comptes[n] ?? 0) === vrais[n] ? "text-xs text-emerald-600" : "text-xs text-rose-600"}>
+              <span
+                className={
+                  (comptes[n] ?? 0) === vrais[n]
+                    ? "text-xs text-emerald-600"
+                    : "text-xs text-rose-600"
+                }
+              >
                 {(comptes[n] ?? 0) === vrais[n] ? "juste" : `c'est ${vrais[n]}`}
               </span>
             ) : null}
@@ -820,8 +972,15 @@ export function TableauEffectifs() {
       <Stat label="somme des effectifs" value={`${total} / 20`} />
 
       {!verifie ? (
-        <button type="button" disabled={total !== RELEVES.length} onClick={() => setVerifie(true)} className={BTN}>
-          {total === RELEVES.length ? "Vérifier le dépouillement" : "La somme doit d'abord tomber sur 20"}
+        <button
+          type="button"
+          disabled={total !== RELEVES.length}
+          onClick={() => setVerifie(true)}
+          className={BTN}
+        >
+          {total === RELEVES.length
+            ? "Vérifier le dépouillement"
+            : "La somme doit d'abord tomber sur 20"}
         </button>
       ) : (
         <div className="space-y-2">
@@ -831,9 +990,8 @@ export function TableauEffectifs() {
               : "La somme tombait bien sur 20, mais la répartition est fausse : un relevé a été compté dans la mauvaise case."}
           </Verdict>
           <Verdict tone="warn">
-            Le contrôle de la somme attrape les oublis, pas les erreurs de case.
-            Utilise des bâtons de comptage groupés par cinq, c'est la méthode la
-            moins risquée.
+            Le contrôle de la somme attrape les oublis, pas les erreurs de case. Utilise des bâtons
+            de comptage groupés par cinq, c'est la méthode la moins risquée.
           </Verdict>
           <button
             type="button"
@@ -872,7 +1030,9 @@ export function FrequencesStatistiques() {
             <tr className="border-b border-border">
               <th className="px-2 py-2 text-left text-xs text-muted-foreground">modalité</th>
               {MODALITES.map((m) => (
-                <th key={m} className="px-2 py-2 text-xs font-semibold text-foreground">{m}</th>
+                <th key={m} className="px-2 py-2 text-xs font-semibold text-foreground">
+                  {m}
+                </th>
               ))}
               <th className="px-2 py-2 text-xs text-muted-foreground">total</th>
             </tr>
@@ -881,23 +1041,33 @@ export function FrequencesStatistiques() {
             <tr className="border-b border-border">
               <td className="px-2 py-2 text-left text-xs text-muted-foreground">effectif</td>
               {effectifs.map((e, i) => (
-                <td key={i} className="px-2 py-2 text-foreground">{e}</td>
+                <td key={i} className="px-2 py-2 text-foreground">
+                  {e}
+                </td>
               ))}
               <td className="px-2 py-2 font-semibold text-foreground">{total}</td>
             </tr>
             <tr className="border-b border-border">
               <td className="px-2 py-2 text-left text-xs text-muted-foreground">fréquence</td>
               {frequences.map((f, i) => (
-                <td key={i} className="px-2 py-2 text-xs text-foreground">{fr(f, 3)}</td>
+                <td key={i} className="px-2 py-2 text-xs text-foreground">
+                  {fr(f, 3)}
+                </td>
               ))}
-              <td className="px-2 py-2 text-xs font-semibold text-primary">{fr(sommeFrequences, 3)}</td>
+              <td className="px-2 py-2 text-xs font-semibold text-primary">
+                {fr(sommeFrequences, 3)}
+              </td>
             </tr>
             <tr>
               <td className="px-2 py-2 text-left text-xs text-muted-foreground">en pourcentage</td>
               {frequences.map((f, i) => (
-                <td key={i} className="px-2 py-2 text-xs text-foreground">{fr(f * 100, 1)} %</td>
+                <td key={i} className="px-2 py-2 text-xs text-foreground">
+                  {fr(f * 100, 1)} %
+                </td>
               ))}
-              <td className="px-2 py-2 text-xs font-semibold text-primary">{fr(sommeFrequences * 100, 1)} %</td>
+              <td className="px-2 py-2 text-xs font-semibold text-primary">
+                {fr(sommeFrequences * 100, 1)} %
+              </td>
             </tr>
           </tbody>
         </table>
@@ -916,15 +1086,13 @@ export function FrequencesStatistiques() {
       ))}
 
       <Verdict tone={Math.abs(sommeFrequences - 1) < 0.0005 ? "ok" : "warn"}>
-        La somme des fréquences vaut {fr(sommeFrequences, 3)}. Elle doit toujours
-        tomber sur 1, c'est-à-dire 100 %. C'est ton contrôle : si tu ne tombes pas
-        sur 1, cherche ton erreur.
+        La somme des fréquences vaut {fr(sommeFrequences, 3)}. Elle doit toujours tomber sur 1,
+        c'est-à-dire 100 %. C'est ton contrôle : si tu ne tombes pas sur 1, cherche ton erreur.
       </Verdict>
 
       <Verdict tone="warn">
-        L'effectif seul ne permet pas de comparer deux groupes de tailles
-        différentes. Dix élèves absents sur 20, ce n'est pas la même chose que dix
-        sur 200. La fréquence règle ce problème.
+        L'effectif seul ne permet pas de comparer deux groupes de tailles différentes. Dix élèves
+        absents sur 20, ce n'est pas la même chose que dix sur 200. La fréquence règle ce problème.
       </Verdict>
     </div>
   );

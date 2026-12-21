@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 function fr(x: number, n = 2): string {
   return (Math.round(x * 10 ** n) / 10 ** n).toString().replace(".", ",");
@@ -48,8 +47,28 @@ export function DivisionEuclidiennePasAPas() {
         </span>
       </div>
 
-      <Ctrl label="dividende a" value={a} min={10} max={999} step={1} onChange={(v) => { setA(v); setMontre(false); }} />
-      <Ctrl label="diviseur b" value={b} min={2} max={30} step={1} onChange={(v) => { setB(v); setMontre(false); }} />
+      <Ctrl
+        label="dividende a"
+        value={a}
+        min={10}
+        max={999}
+        step={1}
+        onChange={(v) => {
+          setA(v);
+          setMontre(false);
+        }}
+      />
+      <Ctrl
+        label="diviseur b"
+        value={b}
+        min={2}
+        max={30}
+        step={1}
+        onChange={(v) => {
+          setB(v);
+          setMontre(false);
+        }}
+      />
 
       {!montre ? (
         <button type="button" onClick={() => setMontre(true)} className={BTN}>
@@ -63,14 +82,13 @@ export function DivisionEuclidiennePasAPas() {
             <Stat label="r est-il plus petit que b ?" value={r < b ? "oui" : "non"} />
           </div>
           <Verdict tone="ok">
-            {b} × {q} = {b * q}, et il manque {r} pour atteindre {a}. Le reste {r} est
-            bien plus petit que le diviseur {b} : le couple est le bon.
+            {b} × {q} = {b * q}, et il manque {r} pour atteindre {a}. Le reste {r} est bien plus
+            petit que le diviseur {b} : le couple est le bon.
           </Verdict>
           {r === 0 ? (
             <Verdict tone="warn">
-              Le reste est nul : {a} est divisible par {b}. On dit aussi que {b} est
-              un diviseur de {a}, ou que {a} est un multiple de {b}. Trois façons de
-              dire la même chose.
+              Le reste est nul : {a} est divisible par {b}. On dit aussi que {b} est un diviseur de{" "}
+              {a}, ou que {a} est un multiple de {b}. Trois façons de dire la même chose.
             </Verdict>
           ) : null}
           <button type="button" onClick={() => setMontre(false)} className={BTN}>
@@ -112,18 +130,27 @@ export function PuissancesMachine() {
       </div>
 
       <Verdict tone="warn">
-        Ne confonds jamais les deux. {base}<sup>{exposant}</sup> vaut{" "}
-        {valeur.toLocaleString("fr-FR")}, alors que {base} × {exposant} ne vaut que{" "}
-        {base * exposant}. L'écart grandit très vite.
+        Ne confonds jamais les deux. {base}
+        <sup>{exposant}</sup> vaut {valeur.toLocaleString("fr-FR")}, alors que {base} × {exposant}{" "}
+        ne vaut que {base * exposant}. L'écart grandit très vite.
       </Verdict>
 
-      <Ctrl label="second exposant m" value={second} min={1} max={6} step={1} onChange={setSecond} />
+      <Ctrl
+        label="second exposant m"
+        value={second}
+        min={1}
+        max={6}
+        step={1}
+        onChange={setSecond}
+      />
 
       <Verdict tone="ok">
-        {base}<sup>{exposant}</sup> × {base}<sup>{second}</sup> = {base}
-        <sup>{exposant + second}</sup> = {produit.toLocaleString("fr-FR")}. On additionne
-        les exposants, parce qu'on met bout à bout {exposant} facteurs et {second}{" "}
-        facteurs, soit {exposant + second} en tout.
+        {base}
+        <sup>{exposant}</sup> × {base}
+        <sup>{second}</sup> = {base}
+        <sup>{exposant + second}</sup> = {produit.toLocaleString("fr-FR")}. On additionne les
+        exposants, parce qu'on met bout à bout {exposant} facteurs et {second} facteurs, soit{" "}
+        {exposant + second} en tout.
       </Verdict>
     </div>
   );
@@ -255,8 +282,7 @@ export function DecompositionFacteursPremiers() {
       {fini ? (
         <div className="space-y-2">
           <Verdict tone="ok">
-            {depart} = {ecriture}. Cette écriture est unique : c'est la carte
-            d'identité du nombre.
+            {depart} = {ecriture}. Cette écriture est unique : c'est la carte d'identité du nombre.
           </Verdict>
           <button
             type="button"
@@ -271,8 +297,8 @@ export function DecompositionFacteursPremiers() {
         </div>
       ) : (
         <Verdict tone="warn">
-          Prends toujours le plus petit diviseur premier possible, et recommence
-          avec le quotient. Tu t'arrêtes quand tu tombes sur 1.
+          Prends toujours le plus petit diviseur premier possible, et recommence avec le quotient.
+          Tu t'arrêtes quand tu tombes sur 1.
         </Verdict>
       )}
     </div>
@@ -290,7 +316,15 @@ export function PgdcPpmc() {
   const multA = Array.from({ length: 8 }, (_, i) => a * (i + 1));
   const multB = Array.from({ length: 8 }, (_, i) => b * (i + 1));
 
-  function Liste({ items, communs, teinte }: { items: ReadonlyArray<number>; communs: ReadonlyArray<number>; teinte: string }) {
+  function Liste({
+    items,
+    communs,
+    teinte,
+  }: {
+    items: ReadonlyArray<number>;
+    communs: ReadonlyArray<number>;
+    teinte: string;
+  }) {
     return (
       <div className="flex flex-wrap gap-1">
         {items.map((n) => (
@@ -337,10 +371,9 @@ export function PgdcPpmc() {
       </div>
 
       <Verdict tone="ok">
-        Le PGDC est le plus grand nombre surligné dans les diviseurs, le PPMC est
-        le plus petit surligné dans les multiples. Contrôle utile : PGDC × PPMC ={" "}
-        {g} × {p} = {g * p}, et {a} × {b} = {a * b}. Les deux produits sont toujours
-        égaux.
+        Le PGDC est le plus grand nombre surligné dans les diviseurs, le PPMC est le plus petit
+        surligné dans les multiples. Contrôle utile : PGDC × PPMC = {g} × {p} = {g * p}, et {a} ×{" "}
+        {b} = {a * b}. Les deux produits sont toujours égaux.
       </Verdict>
     </div>
   );
@@ -378,8 +411,7 @@ export function Criteres4Et25() {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Seuls les deux derniers chiffres comptent, parce que 100 est divisible par
-        4 et par 25.
+        Seuls les deux derniers chiffres comptent, parce que 100 est divisible par 4 et par 25.
       </p>
 
       <div className="grid gap-2 sm:grid-cols-2">
@@ -415,9 +447,10 @@ export function Criteres4Et25() {
             {div4 ? `, et ${n} ÷ 4 = ${n / 4}` : ""}.
           </Verdict>
           <Verdict tone={pari25 === div25 ? "ok" : "bad"}>
-            Par 25 : le nombre se termine par {texte.slice(-2)}, {div25 ? "qui figure" : "qui ne figure pas"}{" "}
-            dans la liste 00, 25, 50, 75. Donc {n} {div25 ? "est" : "n'est pas"}{" "}
-            divisible par 25{div25 ? `, et ${n} ÷ 25 = ${n / 25}` : ""}.
+            Par 25 : le nombre se termine par {texte.slice(-2)},{" "}
+            {div25 ? "qui figure" : "qui ne figure pas"} dans la liste 00, 25, 50, 75. Donc {n}{" "}
+            {div25 ? "est" : "n'est pas"} divisible par 25
+            {div25 ? `, et ${n} ÷ 25 = ${n / 25}` : ""}.
           </Verdict>
           <button
             type="button"
@@ -473,8 +506,8 @@ export function FractionIrreductible5() {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Divise le haut et le bas par un même nombre. La valeur ne change pas,
-        seule l'écriture change.
+        Divise le haut et le bas par un même nombre. La valeur ne change pas, seule l'écriture
+        change.
       </p>
 
       <div className="flex flex-wrap gap-2">
@@ -564,10 +597,50 @@ export function FractionsMemeDenominateur() {
       <Barre num={reduit ? a2 : n2} den={reduit ? den : d2} teinte="#bbf7d0" />
 
       <div className="grid gap-2 sm:grid-cols-2">
-        <Ctrl label="numérateur de la première" value={n1} min={1} max={11} step={1} onChange={(v) => { setN1(v); setReduit(false); }} />
-        <Ctrl label="dénominateur de la première" value={d1} min={2} max={12} step={1} onChange={(v) => { setD1(v); setReduit(false); }} />
-        <Ctrl label="numérateur de la seconde" value={n2} min={1} max={11} step={1} onChange={(v) => { setN2(v); setReduit(false); }} />
-        <Ctrl label="dénominateur de la seconde" value={d2} min={2} max={12} step={1} onChange={(v) => { setD2(v); setReduit(false); }} />
+        <Ctrl
+          label="numérateur de la première"
+          value={n1}
+          min={1}
+          max={11}
+          step={1}
+          onChange={(v) => {
+            setN1(v);
+            setReduit(false);
+          }}
+        />
+        <Ctrl
+          label="dénominateur de la première"
+          value={d1}
+          min={2}
+          max={12}
+          step={1}
+          onChange={(v) => {
+            setD1(v);
+            setReduit(false);
+          }}
+        />
+        <Ctrl
+          label="numérateur de la seconde"
+          value={n2}
+          min={1}
+          max={11}
+          step={1}
+          onChange={(v) => {
+            setN2(v);
+            setReduit(false);
+          }}
+        />
+        <Ctrl
+          label="dénominateur de la seconde"
+          value={d2}
+          min={2}
+          max={12}
+          step={1}
+          onChange={(v) => {
+            setD2(v);
+            setReduit(false);
+          }}
+        />
       </div>
 
       {!reduit ? (
@@ -577,9 +650,9 @@ export function FractionsMemeDenominateur() {
       ) : (
         <div className="space-y-2">
           <Verdict tone="ok">
-            Le PPMC de {d1} et {d2} vaut {den}. Les deux barres sont maintenant
-            découpées pareil, donc comparables case par case : {a1}/{den} {vraie}{" "}
-            {a2}/{den}, autrement dit {n1}/{d1} {vraie} {n2}/{d2}.
+            Le PPMC de {d1} et {d2} vaut {den}. Les deux barres sont maintenant découpées pareil,
+            donc comparables case par case : {a1}/{den} {vraie} {a2}/{den}, autrement dit {n1}/{d1}{" "}
+            {vraie} {n2}/{d2}.
           </Verdict>
           <button type="button" onClick={() => setReduit(false)} className={BTN}>
             Revenir aux fractions de départ
@@ -632,9 +705,9 @@ export function FractionsSommeDifference() {
       </div>
 
       <Verdict tone="ok">
-        Au dénominateur commun {den}, les deux fractions deviennent {a1}/{den} et{" "}
-        {a2}/{den}. On {op === "plus" ? "additionne" : "soustrait"} alors les
-        numérateurs, et on garde le dénominateur.
+        Au dénominateur commun {den}, les deux fractions deviennent {a1}/{den} et {a2}/{den}. On{" "}
+        {op === "plus" ? "additionne" : "soustrait"} alors les numérateurs, et on garde le
+        dénominateur.
       </Verdict>
 
       <button type="button" onClick={() => setFaute((f) => !f)} className={BTN}>
@@ -643,10 +716,9 @@ export function FractionsSommeDifference() {
 
       {faute ? (
         <Verdict tone="bad">
-          On obtiendrait {n1 + n2}/{d1 + d2}, soit environ{" "}
-          {fr((n1 + n2) / (d1 + d2))}, alors que la vraie réponse vaut environ{" "}
-          {fr(sn / den)}. Le dénominateur est le nom de la part, pas une quantité :
-          on n'additionne pas le mot "cinquième" comme on additionne des objets.
+          On obtiendrait {n1 + n2}/{d1 + d2}, soit environ {fr((n1 + n2) / (d1 + d2))}, alors que la
+          vraie réponse vaut environ {fr(sn / den)}. Le dénominateur est le nom de la part, pas une
+          quantité : on n'additionne pas le mot "cinquième" comme on additionne des objets.
         </Verdict>
       ) : null}
     </div>
@@ -717,15 +789,15 @@ export function FractionsQuatreOperations() {
 
       {g > 1 ? (
         <Verdict tone="warn">
-          Le résultat se simplifie par {g}. Un devoir rendu avec une fraction non
-          simplifiée perd des points, même quand le calcul est juste.
+          Le résultat se simplifie par {g}. Un devoir rendu avec une fraction non simplifiée perd
+          des points, même quand le calcul est juste.
         </Verdict>
       ) : null}
 
       {op === "×" ? (
         <p className="text-xs text-muted-foreground">
-          Astuce : simplifie avant de multiplier, en croix si besoin. C'est bien
-          plus court que de simplifier un gros produit à la fin.
+          Astuce : simplifie avant de multiplier, en croix si besoin. C'est bien plus court que de
+          simplifier un gros produit à la fin.
         </p>
       ) : null}
     </div>
@@ -752,14 +824,30 @@ function DroiteRelatifs({
       <line x1="15" y1="55" x2="370" y2="55" stroke="#334155" strokeWidth="2" />
       {crans.map((c) => (
         <g key={c}>
-          <line x1={px(c)} y1={c === 0 ? 46 : 50} x2={px(c)} y2={c === 0 ? 64 : 60} stroke="#334155" strokeWidth="1" />
-          <text x={px(c)} y={78} textAnchor="middle" fontSize="9" fill="#475569">{c}</text>
+          <line
+            x1={px(c)}
+            y1={c === 0 ? 46 : 50}
+            x2={px(c)}
+            y2={c === 0 ? 64 : 60}
+            stroke="#334155"
+            strokeWidth="1"
+          />
+          <text x={px(c)} y={78} textAnchor="middle" fontSize="9" fill="#475569">
+            {c}
+          </text>
         </g>
       ))}
       {points.map((p) => (
         <g key={p.nom}>
           <circle cx={px(p.x)} cy={55} r={5} fill={p.teinte} />
-          <text x={px(p.x)} y={36} textAnchor="middle" fontSize="10" fontWeight="700" fill={p.teinte}>
+          <text
+            x={px(p.x)}
+            y={36}
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="700"
+            fill={p.teinte}
+          >
             {p.nom}
           </text>
         </g>
@@ -803,13 +891,10 @@ export function RangerRelatifs5() {
         </button>
       ) : (
         <div className="space-y-2">
-          <Verdict tone="ok">
-            {triee.map((x) => fr(x)).join(" < ")}
-          </Verdict>
+          <Verdict tone="ok">{triee.map((x) => fr(x)).join(" < ")}</Verdict>
           <Verdict tone="warn">
-            Il suffit de lire la droite de gauche à droite. Le plus à gauche est
-            toujours le plus petit, même quand sa distance à zéro est la plus
-            grande.
+            Il suffit de lire la droite de gauche à droite. Le plus à gauche est toujours le plus
+            petit, même quand sa distance à zéro est la plus grande.
           </Verdict>
           <button
             type="button"
@@ -841,20 +926,52 @@ export function SommeRelatifsFlechee() {
         <line x1="15" y1="105" x2="370" y2="105" stroke="#334155" strokeWidth="2" />
         {Array.from({ length: 17 }, (_, i) => -16 + i * 2).map((c) => (
           <g key={c}>
-            <line x1={px(c)} y1={c === 0 ? 96 : 100} x2={px(c)} y2={c === 0 ? 114 : 110} stroke="#334155" strokeWidth="1" />
-            <text x={px(c)} y={128} textAnchor="middle" fontSize="8" fill="#475569">{c}</text>
+            <line
+              x1={px(c)}
+              y1={c === 0 ? 96 : 100}
+              x2={px(c)}
+              y2={c === 0 ? 114 : 110}
+              stroke="#334155"
+              strokeWidth="1"
+            />
+            <text x={px(c)} y={128} textAnchor="middle" fontSize="8" fill="#475569">
+              {c}
+            </text>
           </g>
         ))}
         <line x1={px(0)} y1="72" x2={px(a)} y2="72" stroke="#2563eb" strokeWidth="3" />
         <circle cx={px(a)} cy="72" r="4" fill="#2563eb" />
-        <text x={(px(0) + px(a)) / 2} y="64" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1e3a8a">{a}</text>
+        <text
+          x={(px(0) + px(a)) / 2}
+          y="64"
+          textAnchor="middle"
+          fontSize="10"
+          fontWeight="700"
+          fill="#1e3a8a"
+        >
+          {a}
+        </text>
         <line x1={px(a)} y1="46" x2={px(somme)} y2="46" stroke="#15803d" strokeWidth="3" />
         <circle cx={px(somme)} cy="46" r="4" fill="#15803d" />
-        <text x={(px(a) + px(somme)) / 2} y="38" textAnchor="middle" fontSize="10" fontWeight="700" fill="#14532d">
+        <text
+          x={(px(a) + px(somme)) / 2}
+          y="38"
+          textAnchor="middle"
+          fontSize="10"
+          fontWeight="700"
+          fill="#14532d"
+        >
           {b > 0 ? `+${b}` : b}
         </text>
         <circle cx={px(somme)} cy="105" r="5.5" fill="#b91c1c" />
-        <text x={px(somme)} y="146" textAnchor="middle" fontSize="11" fontWeight="700" fill="#7f1d1d">
+        <text
+          x={px(somme)}
+          y="146"
+          textAnchor="middle"
+          fontSize="11"
+          fontWeight="700"
+          fill="#7f1d1d"
+        >
           {somme}
         </text>
       </svg>
@@ -873,8 +990,8 @@ export function SommeRelatifsFlechee() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Pour une soustraction, transforme d'abord : a − b revient à a + (−b). Tu
-        n'auras plus qu'une seule règle à appliquer.
+        Pour une soustraction, transforme d'abord : a − b revient à a + (−b). Tu n'auras plus qu'une
+        seule règle à appliquer.
       </p>
     </div>
   );
@@ -898,13 +1015,36 @@ export function RegleDesSignes() {
         </span>
       </div>
 
-      <Ctrl label="premier nombre" value={a} min={-12} max={12} step={1} onChange={(v) => { setA(v === 0 ? 1 : v); setPari(""); }} />
-      <Ctrl label="second nombre" value={b} min={-12} max={12} step={1} onChange={(v) => { setB(v === 0 ? 1 : v); setPari(""); }} />
+      <Ctrl
+        label="premier nombre"
+        value={a}
+        min={-12}
+        max={12}
+        step={1}
+        onChange={(v) => {
+          setA(v === 0 ? 1 : v);
+          setPari("");
+        }}
+      />
+      <Ctrl
+        label="second nombre"
+        value={b}
+        min={-12}
+        max={12}
+        step={1}
+        onChange={(v) => {
+          setB(v === 0 ? 1 : v);
+          setPari("");
+        }}
+      />
 
       <Choice<"×" | "÷">
         label="Opération"
         value={op}
-        onChange={(v) => { setOp(v); setPari(""); }}
+        onChange={(v) => {
+          setOp(v);
+          setPari("");
+        }}
         options={[
           { value: "×", label: "multiplication" },
           { value: "÷", label: "division" },
@@ -934,10 +1074,9 @@ export function RegleDesSignes() {
       ) : null}
 
       <Verdict tone="warn">
-        Avec plusieurs facteurs, compte simplement les signes moins. Un nombre
-        pair de moins donne un résultat positif, un nombre impair donne un
-        résultat négatif. C'est pour cela que (−2) puissance 4 vaut +16, alors que
-        (−2) puissance 3 vaut −8.
+        Avec plusieurs facteurs, compte simplement les signes moins. Un nombre pair de moins donne
+        un résultat positif, un nombre impair donne un résultat négatif. C'est pour cela que (−2)
+        puissance 4 vaut +16, alors que (−2) puissance 3 vaut −8.
       </Verdict>
     </div>
   );
