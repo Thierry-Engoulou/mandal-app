@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 function fr(x: number, n = 2): string {
   return (Math.round(x * 10 ** n) / 10 ** n).toString().replace(".", ",");
@@ -35,13 +34,11 @@ export function SeriesGroupeesCumuls() {
     return v;
   }, 0);
 
-  const cumulDecroissant = effectifs.map((_, i) =>
-    effectifs.slice(i).reduce((s, v) => s + v, 0),
-  );
+  const cumulDecroissant = effectifs.map((_, i) => effectifs.slice(i).reduce((s, v) => s + v, 0));
 
   const cumuls = sens === "croissant" ? cumulCroissant : cumulDecroissant;
   const dernier = cumuls[cumuls.length - 1] ?? 0;
-  const attendu = sens === "croissant" ? total : effectifs[effectifs.length - 1] ?? 0;
+  const attendu = sens === "croissant" ? total : (effectifs[effectifs.length - 1] ?? 0);
 
   function regler(i: number, v: number) {
     setEffectifs((e) => e.map((x, j) => (j === i ? v : x)));
@@ -65,7 +62,15 @@ export function SeriesGroupeesCumuls() {
               stroke="#1e3a8a"
               strokeWidth="1.3"
             />
-            <text x={88 + i * 76} y={134 - (e / maxi) * 110} textAnchor="middle" fontSize="10" fill="#1e3a8a">{e}</text>
+            <text
+              x={88 + i * 76}
+              y={134 - (e / maxi) * 110}
+              textAnchor="middle"
+              fontSize="10"
+              fill="#1e3a8a"
+            >
+              {e}
+            </text>
           </g>
         ))}
         {CLASSES.map((c, i) => (
@@ -84,7 +89,9 @@ export function SeriesGroupeesCumuls() {
             <tr className="border-b border-border">
               <th className="px-2 py-2 text-left text-muted-foreground">classe</th>
               {CLASSES.map((c, i) => (
-                <th key={i} className="px-2 py-2 text-foreground">{c[0]} à {c[1]}</th>
+                <th key={i} className="px-2 py-2 text-foreground">
+                  {c[0]} à {c[1]}
+                </th>
               ))}
             </tr>
           </thead>
@@ -92,19 +99,25 @@ export function SeriesGroupeesCumuls() {
             <tr className="border-b border-border">
               <td className="px-2 py-2 text-left text-muted-foreground">centre</td>
               {centres.map((c, i) => (
-                <td key={i} className="px-2 py-2 text-foreground">{c}</td>
+                <td key={i} className="px-2 py-2 text-foreground">
+                  {c}
+                </td>
               ))}
             </tr>
             <tr className="border-b border-border">
               <td className="px-2 py-2 text-left text-muted-foreground">effectif</td>
               {effectifs.map((e, i) => (
-                <td key={i} className="px-2 py-2 text-foreground">{e}</td>
+                <td key={i} className="px-2 py-2 text-foreground">
+                  {e}
+                </td>
               ))}
             </tr>
             <tr>
               <td className="px-2 py-2 text-left text-muted-foreground">cumul {sens}</td>
               {cumuls.map((c, i) => (
-                <td key={i} className="px-2 py-2 font-semibold text-primary">{c}</td>
+                <td key={i} className="px-2 py-2 font-semibold text-primary">
+                  {c}
+                </td>
               ))}
             </tr>
           </tbody>
@@ -112,7 +125,15 @@ export function SeriesGroupeesCumuls() {
       </div>
 
       {CLASSES.map((c, i) => (
-        <Ctrl key={i} label={`effectif de ${c[0]} à ${c[1]}`} value={effectifs[i] ?? 0} min={0} max={30} step={1} onChange={(v) => regler(i, v)} />
+        <Ctrl
+          key={i}
+          label={`effectif de ${c[0]} à ${c[1]}`}
+          value={effectifs[i] ?? 0}
+          min={0}
+          max={30}
+          step={1}
+          onChange={(v) => regler(i, v)}
+        />
       ))}
 
       <Choice<"croissant" | "decroissant">
@@ -132,9 +153,9 @@ export function SeriesGroupeesCumuls() {
       </Verdict>
 
       <Verdict tone="warn">
-        Le centre de classe représente toute la classe dans les calculs. Et les
-        rectangles de l'histogramme sont accolés, sans espace, parce que les
-        classes sont continues. C'est ce qui le distingue du diagramme à bâtons.
+        Le centre de classe représente toute la classe dans les calculs. Et les rectangles de
+        l'histogramme sont accolés, sans espace, parce que les classes sont continues. C'est ce qui
+        le distingue du diagramme à bâtons.
       </Verdict>
     </div>
   );
@@ -161,7 +182,7 @@ export function PositionStatistique2c() {
     cumul += effs[i] ?? 0;
     if (avant < total / 2 && cumul >= total / 2) {
       const c = CLASSES[i];
-      mediane = c ? c[1] : vals[i] ?? 0;
+      mediane = c ? c[1] : (vals[i] ?? 0);
       break;
     }
   }
@@ -179,10 +200,22 @@ export function PositionStatistique2c() {
       </div>
 
       {CLASSES.map((c, i) => (
-        <Ctrl key={i} label={`effectif de ${c[0]} à ${c[1]}`} value={effectifs[i] ?? 0} min={0} max={30} step={1} onChange={(v) => regler(i, v)} />
+        <Ctrl
+          key={i}
+          label={`effectif de ${c[0]} à ${c[1]}`}
+          value={effectifs[i] ?? 0}
+          min={0}
+          max={30}
+          step={1}
+          onChange={(v) => regler(i, v)}
+        />
       ))}
 
-      <button type="button" onClick={() => setExtreme((e) => !e)} className={extreme ? BTN_ON : BTN}>
+      <button
+        type="button"
+        onClick={() => setExtreme((e) => !e)}
+        className={extreme ? BTN_ON : BTN}
+      >
         {extreme ? "Retirer la valeur extrême" : "Ajouter un individu de 260"}
       </button>
 
@@ -193,9 +226,9 @@ export function PositionStatistique2c() {
       </Verdict>
 
       <Verdict tone="warn">
-        Dans un village où une personne gagne mille fois plus que les autres, la
-        moyenne des revenus est trompeuse, alors que la médiane reste
-        représentative. C'est exactement ce que montre le bouton.
+        Dans un village où une personne gagne mille fois plus que les autres, la moyenne des revenus
+        est trompeuse, alors que la médiane reste représentative. C'est exactement ce que montre le
+        bouton.
       </Verdict>
     </div>
   );
@@ -237,16 +270,36 @@ export function DispersionEcartType() {
         {serieA.map((v, i) => (
           <circle key={`a${i}`} cx={px(v)} cy="45" r="5" fill="#2563eb" opacity="0.8" />
         ))}
-        <line x1={px(moyenneA)} y1="30" x2={px(moyenneA)} y2="60" stroke="#b91c1c" strokeWidth="2" />
-        <text x="20" y="26" fontSize="10" fill="#1e3a8a">série A, écart-type {fr(sigmaA)}</text>
+        <line
+          x1={px(moyenneA)}
+          y1="30"
+          x2={px(moyenneA)}
+          y2="60"
+          stroke="#b91c1c"
+          strokeWidth="2"
+        />
+        <text x="20" y="26" fontSize="10" fill="#1e3a8a">
+          série A, écart-type {fr(sigmaA)}
+        </text>
 
         <line x1="20" y1="105" x2="370" y2="105" stroke="#334155" strokeWidth="1.3" />
         {serieB.map((v, i) => (
           <circle key={`b${i}`} cx={px(v)} cy="105" r="5" fill="#15803d" opacity="0.8" />
         ))}
-        <line x1={px(moyenneB)} y1="90" x2={px(moyenneB)} y2="120" stroke="#b91c1c" strokeWidth="2" />
-        <text x="20" y="86" fontSize="10" fill="#14532d">série B, écart-type {fr(sigmaB)}</text>
-        <text x="20" y="134" fontSize="9" fill="#64748b">le trait rouge marque la moyenne</text>
+        <line
+          x1={px(moyenneB)}
+          y1="90"
+          x2={px(moyenneB)}
+          y2="120"
+          stroke="#b91c1c"
+          strokeWidth="2"
+        />
+        <text x="20" y="86" fontSize="10" fill="#14532d">
+          série B, écart-type {fr(sigmaB)}
+        </text>
+        <text x="20" y="134" fontSize="9" fill="#64748b">
+          le trait rouge marque la moyenne
+        </text>
       </svg>
 
       <Choice<"A" | "B">
@@ -260,7 +313,15 @@ export function DispersionEcartType() {
       />
 
       {serie.map((v, i) => (
-        <Ctrl key={i} label={`valeur ${i + 1}`} value={v} min={0} max={20} step={1} onChange={(x) => regler(i, x)} />
+        <Ctrl
+          key={i}
+          label={`valeur ${i + 1}`}
+          value={v}
+          min={0}
+          max={20}
+          step={1}
+          onChange={(x) => regler(i, x)}
+        />
       ))}
 
       <div className="grid gap-2 sm:grid-cols-4">
@@ -271,22 +332,20 @@ export function DispersionEcartType() {
       </div>
 
       <Verdict tone="ok">
-        Variance = moyenne des carrés moins carré de la moyenne ={" "}
-        {fr(moyenneCarres)} − {fr(moyenne * moyenne)} = {fr(variance)}.
-        L'écart-type en est la racine, soit {fr(ecartType)}.
+        Variance = moyenne des carrés moins carré de la moyenne = {fr(moyenneCarres)} −{" "}
+        {fr(moyenne * moyenne)} = {fr(variance)}. L'écart-type en est la racine, soit{" "}
+        {fr(ecartType)}.
       </Verdict>
 
       <Verdict tone="warn">
-        Les deux séries peuvent avoir la même moyenne et des dispersions très
-        différentes. L'écart-type les distingue, et comme il s'exprime dans la
-        même unité que les données, il s'interprète directement, contrairement à
-        la variance qui est en unité au carré.
+        Les deux séries peuvent avoir la même moyenne et des dispersions très différentes.
+        L'écart-type les distingue, et comme il s'exprime dans la même unité que les données, il
+        s'interprète directement, contrairement à la variance qui est en unité au carré.
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Contrôle de bon sens : la variance est toujours positive, car la moyenne
-        des carrés dépasse toujours le carré de la moyenne. Une variance négative
-        signale une erreur de calcul.
+        Contrôle de bon sens : la variance est toujours positive, car la moyenne des carrés dépasse
+        toujours le carré de la moyenne. Une variance négative signale une erreur de calcul.
       </p>
     </div>
   );

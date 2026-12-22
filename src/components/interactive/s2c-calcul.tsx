@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 function fr(x: number, n = 2): string {
   return (Math.round(x * 10 ** n) / 10 ** n).toString().replace(".", ",");
@@ -32,18 +31,36 @@ export function EncadrementDifference2c() {
       <svg viewBox="0 0 380 160" width="100%" height="160" xmlns="http://www.w3.org/2000/svg">
         <line x1="20" y1="40" x2="370" y2="40" stroke="#334155" strokeWidth="1.4" />
         <line x1={px(a)} y1="40" x2={px(b)} y2="40" stroke="#2563eb" strokeWidth="5" />
-        <text x={(px(a) + px(b)) / 2} y="30" textAnchor="middle" fontSize="10" fill="#1e3a8a">x</text>
+        <text x={(px(a) + px(b)) / 2} y="30" textAnchor="middle" fontSize="10" fill="#1e3a8a">
+          x
+        </text>
         <line x1="20" y1="75" x2="370" y2="75" stroke="#334155" strokeWidth="1.4" />
         <line x1={px(c)} y1="75" x2={px(d)} y2="75" stroke="#15803d" strokeWidth="5" />
-        <text x={(px(c) + px(d)) / 2} y="65" textAnchor="middle" fontSize="10" fill="#14532d">y</text>
+        <text x={(px(c) + px(d)) / 2} y="65" textAnchor="middle" fontSize="10" fill="#14532d">
+          y
+        </text>
         <line x1="20" y1="115" x2="370" y2="115" stroke="#334155" strokeWidth="1.4" />
         <line x1={px(bas)} y1="115" x2={px(haut)} y2="115" stroke="#b91c1c" strokeWidth="5" />
-        <text x={(px(bas) + px(haut)) / 2} y="105" textAnchor="middle" fontSize="10" fill="#7f1d1d">x − y</text>
+        <text x={(px(bas) + px(haut)) / 2} y="105" textAnchor="middle" fontSize="10" fill="#7f1d1d">
+          x − y
+        </text>
         {montreFaute ? (
-          <line x1={px(Math.min(fauxBas, fauxHaut))} y1="134" x2={px(Math.max(fauxBas, fauxHaut))} y2="134" stroke="#ca8a04" strokeWidth="4" strokeDasharray="5 3" />
+          <line
+            x1={px(Math.min(fauxBas, fauxHaut))}
+            y1="134"
+            x2={px(Math.max(fauxBas, fauxHaut))}
+            y2="134"
+            stroke="#ca8a04"
+            strokeWidth="4"
+            strokeDasharray="5 3"
+          />
         ) : null}
-        <text x="22" y="152" fontSize="9" fill="#64748b">-12</text>
-        <text x="352" y="152" fontSize="9" fill="#64748b">12</text>
+        <text x="22" y="152" fontSize="9" fill="#64748b">
+          -12
+        </text>
+        <text x="352" y="152" fontSize="9" fill="#64748b">
+          12
+        </text>
       </svg>
 
       <div className="grid gap-2 sm:grid-cols-2">
@@ -58,9 +75,9 @@ export function EncadrementDifference2c() {
       </div>
 
       <Verdict tone="ok">
-        On écrit x − y comme x plus l'opposé de y. De {c} ≤ y ≤ {d}, on tire{" "}
-        {-d} ≤ −y ≤ {-c}, en inversant. Puis on additionne les bornes
-        correspondantes : {a} + {-d} = {bas} et {b} + {-c} = {haut}.
+        On écrit x − y comme x plus l'opposé de y. De {c} ≤ y ≤ {d}, on tire {-d} ≤ −y ≤ {-c}, en
+        inversant. Puis on additionne les bornes correspondantes : {a} + {-d} = {bas} et {b} + {-c}{" "}
+        = {haut}.
       </Verdict>
 
       <button type="button" onClick={() => setMontreFaute((m) => !m)} className={BTN}>
@@ -69,8 +86,7 @@ export function EncadrementDifference2c() {
 
       {montreFaute ? (
         <Verdict tone="bad">
-          En soustrayant les bornes à leur place, on écrirait {fauxBas} ≤ x − y ≤{" "}
-          {fauxHaut}
+          En soustrayant les bornes à leur place, on écrirait {fauxBas} ≤ x − y ≤ {fauxHaut}
           {fauxBas > fauxHaut
             ? ", un encadrement absurde puisque la borne de gauche dépasse celle de droite."
             : ", un encadrement trop étroit qui exclut des valeurs possibles."}
@@ -92,21 +108,46 @@ export function ValeurAbsolueDistance() {
   return (
     <div className="space-y-3">
       <svg viewBox="0 0 380 150" width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
-        <rect x={px(a - r)} y="54" width={px(a + r) - px(a - r)} height="12" fill="#86efac" opacity="0.7" />
+        <rect
+          x={px(a - r)}
+          y="54"
+          width={px(a + r) - px(a - r)}
+          height="12"
+          fill="#86efac"
+          opacity="0.7"
+        />
         <line x1="20" y1="60" x2="370" y2="60" stroke="#334155" strokeWidth="1.6" />
         {Array.from({ length: 11 }, (_, k) => -10 + k * 2).map((c) => (
           <g key={c}>
             <line x1={px(c)} y1="55" x2={px(c)} y2="65" stroke="#334155" strokeWidth="1" />
-            <text x={px(c)} y="80" textAnchor="middle" fontSize="9" fill="#475569">{c}</text>
+            <text x={px(c)} y="80" textAnchor="middle" fontSize="9" fill="#475569">
+              {c}
+            </text>
           </g>
         ))}
         <circle cx={px(a)} cy="60" r="5" fill="#2563eb" />
-        <text x={px(a)} y="46" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1e3a8a">a = {a}</text>
+        <text x={px(a)} y="46" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1e3a8a">
+          a = {a}
+        </text>
         <circle cx={px(x)} cy="60" r="5.5" fill={dedans ? "#15803d" : "#b91c1c"} />
-        <text x={px(x)} y="104" textAnchor="middle" fontSize="10" fontWeight="700" fill={dedans ? "#14532d" : "#7f1d1d"}>
+        <text
+          x={px(x)}
+          y="104"
+          textAnchor="middle"
+          fontSize="10"
+          fontWeight="700"
+          fill={dedans ? "#14532d" : "#7f1d1d"}
+        >
           x = {x}
         </text>
-        <line x1={px(a)} y1="92" x2={px(x)} y2="92" stroke={dedans ? "#15803d" : "#b91c1c"} strokeWidth="2.4" />
+        <line
+          x1={px(a)}
+          y1="92"
+          x2={px(x)}
+          y2="92"
+          stroke={dedans ? "#15803d" : "#b91c1c"}
+          strokeWidth="2.4"
+        />
         <text x={(px(a) + px(x)) / 2} y="124" textAnchor="middle" fontSize="10" fill="#475569">
           distance : {distance}
         </text>
@@ -127,9 +168,8 @@ export function ValeurAbsolueDistance() {
       </Verdict>
 
       <Verdict tone="warn">
-        Lire une valeur absolue comme une distance évite d'avoir à discuter les
-        signes. Une inégalité devient alors directement un intervalle centré sur
-        a, de rayon r.
+        Lire une valeur absolue comme une distance évite d'avoir à discuter les signes. Une
+        inégalité devient alors directement un intervalle centré sur a, de rayon r.
       </Verdict>
     </div>
   );
@@ -155,7 +195,11 @@ export function EquationsFormes2c() {
       titre: `|3x − 1| = ${c}`,
       etapes:
         c >= 0
-          ? [`le second membre ${c} est positif, donc deux cas`, `3x − 1 = ${c} ou 3x − 1 = ${-c}`, `S = {${fr((1 + c) / 3)} ; ${fr((1 - c) / 3)}}`]
+          ? [
+              `le second membre ${c} est positif, donc deux cas`,
+              `3x − 1 = ${c} ou 3x − 1 = ${-c}`,
+              `S = {${fr((1 + c) / 3)} ; ${fr((1 - c) / 3)}}`,
+            ]
           : ["une valeur absolue ne peut pas être négative", "S = ensemble vide"],
     },
     quotient: {
@@ -179,17 +223,25 @@ export function EquationsFormes2c() {
 
       <div className="space-y-1 rounded-lg border border-border p-3 text-sm">
         {f.etapes.slice(0, etape).map((e, i) => (
-          <div key={i} className={i === f.etapes.length - 1 ? "font-semibold text-primary" : "text-foreground"}>
+          <div
+            key={i}
+            className={i === f.etapes.length - 1 ? "font-semibold text-primary" : "text-foreground"}
+          >
             {e}
           </div>
         ))}
-        {etape === 0 ? <p className="text-muted-foreground">Déroule la méthode étape par étape.</p> : null}
+        {etape === 0 ? (
+          <p className="text-muted-foreground">Déroule la méthode étape par étape.</p>
+        ) : null}
       </div>
 
       <Choice<Forme>
         label="Forme"
         value={forme}
-        onChange={(v) => { setForme(v); setEtape(0); }}
+        onChange={(v) => {
+          setForme(v);
+          setEtape(0);
+        }}
         options={[
           { value: "produit", label: "produit nul" },
           { value: "absolue", label: "valeur absolue" },
@@ -198,11 +250,26 @@ export function EquationsFormes2c() {
       />
 
       {forme === "absolue" ? (
-        <Ctrl label="second membre" value={c} min={-4} max={10} step={1} onChange={(v) => { setC(v); setEtape(0); }} />
+        <Ctrl
+          label="second membre"
+          value={c}
+          min={-4}
+          max={10}
+          step={1}
+          onChange={(v) => {
+            setC(v);
+            setEtape(0);
+          }}
+        />
       ) : null}
 
       <div className="flex gap-2">
-        <button type="button" disabled={fini} onClick={() => setEtape((e) => e + 1)} className={BTN}>
+        <button
+          type="button"
+          disabled={fini}
+          onClick={() => setEtape((e) => e + 1)}
+          className={BTN}
+        >
           Étape suivante
         </button>
         <button type="button" onClick={() => setEtape(0)} className={BTN}>
@@ -243,7 +310,8 @@ export function FormeCanonique2c() {
         </div>
         {etape >= 1 ? (
           <div className="mt-2 font-mono text-sm text-muted-foreground">
-            = (x {alpha >= 0 ? "−" : "+"} {Math.abs(alpha)})² {reste >= 0 ? "+" : "−"} {fr(Math.abs(reste))}
+            = (x {alpha >= 0 ? "−" : "+"} {Math.abs(alpha)})² {reste >= 0 ? "+" : "−"}{" "}
+            {fr(Math.abs(reste))}
           </div>
         ) : null}
         {etape >= 2 && deuxRacines ? (
@@ -253,8 +321,28 @@ export function FormeCanonique2c() {
         ) : null}
       </div>
 
-      <Ctrl label="coefficient de x" value={b} min={-10} max={10} step={1} onChange={(v) => { setB(v); setEtape(0); }} />
-      <Ctrl label="terme constant" value={c} min={-12} max={16} step={1} onChange={(v) => { setC(v); setEtape(0); }} />
+      <Ctrl
+        label="coefficient de x"
+        value={b}
+        min={-10}
+        max={10}
+        step={1}
+        onChange={(v) => {
+          setB(v);
+          setEtape(0);
+        }}
+      />
+      <Ctrl
+        label="terme constant"
+        value={c}
+        min={-12}
+        max={16}
+        step={1}
+        onChange={(v) => {
+          setC(v);
+          setEtape(0);
+        }}
+      />
 
       <div className="flex gap-2">
         <button type="button" disabled={etape !== 0} onClick={() => setEtape(1)} className={BTN}>
@@ -277,9 +365,8 @@ export function FormeCanonique2c() {
       </Verdict>
 
       <Verdict tone="warn">
-        Le discriminant est hors programme, mais la forme canonique donne la même
-        information : le signe de la quantité retranchée décide du nombre de
-        racines.
+        Le discriminant est hors programme, mais la forme canonique donne la même information : le
+        signe de la quantité retranchée décide du nombre de racines.
       </Verdict>
     </div>
   );
@@ -336,7 +423,9 @@ export function ProgrammationLineaire2c() {
             </text>
           </g>
         ))}
-        <text x="300" y="196" fontSize="9" fill="#475569">polygone des contraintes</text>
+        <text x="300" y="196" fontSize="9" fill="#475569">
+          polygone des contraintes
+        </text>
       </svg>
 
       <div className="rounded-lg border border-border bg-secondary/40 p-3 text-center font-mono text-sm text-foreground">
@@ -362,14 +451,14 @@ export function ProgrammationLineaire2c() {
       />
 
       <Verdict tone="ok">
-        L'optimum est toujours atteint en un sommet du polygone des contraintes.
-        Il suffit donc de calculer la valeur en chacun des {SOMMETS.length}{" "}
-        sommets et de comparer. On n'explore jamais l'intérieur.
+        L'optimum est toujours atteint en un sommet du polygone des contraintes. Il suffit donc de
+        calculer la valeur en chacun des {SOMMETS.length} sommets et de comparer. On n'explore
+        jamais l'intérieur.
       </Verdict>
 
       <Verdict tone="warn">
-        Change les coefficients et regarde le sommet gagnant se déplacer. C'est
-        la direction de l'objectif qui décide, pas la forme du polygone.
+        Change les coefficients et regarde le sommet gagnant se déplacer. C'est la direction de
+        l'objectif qui décide, pas la forme du polygone.
       </Verdict>
     </div>
   );
@@ -389,7 +478,9 @@ export function ImagesDirecteReciproque() {
     const v = k / 40;
     const y = f(v);
     if (y > 5.5) continue;
-    trace.push(`${trace.length === 0 ? "M" : "L"} ${px(v).toFixed(1)} ${py(v === v ? y : 0).toFixed(1)}`);
+    trace.push(
+      `${trace.length === 0 ? "M" : "L"} ${px(v).toFixed(1)} ${py(v === v ? y : 0).toFixed(1)}`,
+    );
   }
 
   const bas = Math.min(a, b);
@@ -404,7 +495,8 @@ export function ImagesDirecteReciproque() {
     const v2 = (k + 1) / 40;
     const d1 = f(v1);
     const d2 = f(v2);
-    if ((d1 >= bas && d1 <= haut) !== (d2 >= bas && d2 <= haut)) antecedents.push(Math.round(v1 * 20) / 20);
+    if ((d1 >= bas && d1 <= haut) !== (d2 >= bas && d2 <= haut))
+      antecedents.push(Math.round(v1 * 20) / 20);
   }
 
   return (
@@ -414,12 +506,33 @@ export function ImagesDirecteReciproque() {
         <line x1={px(0)} y1="12" x2={px(0)} y2="198" stroke="#334155" strokeWidth="1.4" />
         {mode === "directe" ? (
           <g>
-            <rect x={px(bas)} y={py(0) - 5} width={px(haut) - px(bas)} height="10" fill="#93c5fd" opacity="0.8" />
-            <rect x={px(0) - 5} y={py(imgMax)} width="10" height={py(imgMin) - py(imgMax)} fill="#86efac" opacity="0.8" />
+            <rect
+              x={px(bas)}
+              y={py(0) - 5}
+              width={px(haut) - px(bas)}
+              height="10"
+              fill="#93c5fd"
+              opacity="0.8"
+            />
+            <rect
+              x={px(0) - 5}
+              y={py(imgMax)}
+              width="10"
+              height={py(imgMin) - py(imgMax)}
+              fill="#86efac"
+              opacity="0.8"
+            />
           </g>
         ) : (
           <g>
-            <rect x={px(0) - 5} y={py(haut)} width="10" height={py(bas) - py(haut)} fill="#86efac" opacity="0.8" />
+            <rect
+              x={px(0) - 5}
+              y={py(haut)}
+              width="10"
+              height={py(bas) - py(haut)}
+              fill="#86efac"
+              opacity="0.8"
+            />
             {antecedents.map((v, i) => (
               <circle key={i} cx={px(v)} cy={py(0)} r="4.5" fill="#93c5fd" />
             ))}
@@ -438,11 +551,29 @@ export function ImagesDirecteReciproque() {
         ]}
       />
 
-      <Ctrl label="borne basse de l'intervalle" value={a} min={-4} max={4} step={0.5} onChange={setA} />
-      <Ctrl label="borne haute de l'intervalle" value={b} min={-4} max={4} step={0.5} onChange={setB} />
+      <Ctrl
+        label="borne basse de l'intervalle"
+        value={a}
+        min={-4}
+        max={4}
+        step={0.5}
+        onChange={setA}
+      />
+      <Ctrl
+        label="borne haute de l'intervalle"
+        value={b}
+        min={-4}
+        max={4}
+        step={0.5}
+        onChange={setB}
+      />
 
       <Stat
-        label={mode === "directe" ? `image directe de [${fr(bas, 1)} ; ${fr(haut, 1)}]` : `antécédents de [${fr(bas, 1)} ; ${fr(haut, 1)}]`}
+        label={
+          mode === "directe"
+            ? `image directe de [${fr(bas, 1)} ; ${fr(haut, 1)}]`
+            : `antécédents de [${fr(bas, 1)} ; ${fr(haut, 1)}]`
+        }
         value={
           mode === "directe"
             ? `[${fr(imgMin)} ; ${fr(imgMax)}]`
@@ -459,9 +590,9 @@ export function ImagesDirecteReciproque() {
       </Verdict>
 
       <Verdict tone="warn">
-        Place l'intervalle de part et d'autre du sommet de la parabole : l'image
-        directe n'est pas simplement l'intervalle des images des bornes. Il faut
-        tenir compte du minimum atteint à l'intérieur.
+        Place l'intervalle de part et d'autre du sommet de la parabole : l'image directe n'est pas
+        simplement l'intervalle des images des bornes. Il faut tenir compte du minimum atteint à
+        l'intérieur.
       </Verdict>
     </div>
   );
@@ -500,7 +631,14 @@ export function TauxVariations2c() {
       </svg>
 
       <Ctrl label="première abscisse" value={x1} min={0.5} max={5} step={0.25} onChange={setX1} />
-      <Ctrl label="seconde abscisse" value={x2} min={0.5} max={5} step={0.25} onChange={(v) => setX2(v === x1 ? v + 0.25 : v)} />
+      <Ctrl
+        label="seconde abscisse"
+        value={x2}
+        min={0.5}
+        max={5}
+        step={0.25}
+        onChange={(v) => setX2(v === x1 ? v + 0.25 : v)}
+      />
 
       <div className="grid gap-2 sm:grid-cols-2">
         <Stat label="taux calculé" value={fr(taux, 4)} />
@@ -508,15 +646,14 @@ export function TauxVariations2c() {
       </div>
 
       <Verdict tone="ok">
-        Les deux valeurs coïncident : après simplification, le taux
-        d'accroissement de la fonction inverse vaut exactement l'opposé de
-        l'inverse du produit des deux abscisses.
+        Les deux valeurs coïncident : après simplification, le taux d'accroissement de la fonction
+        inverse vaut exactement l'opposé de l'inverse du produit des deux abscisses.
       </Verdict>
 
       <Verdict tone="warn">
-        Sur cet intervalle, les deux abscisses sont positives, donc le taux est
-        toujours négatif : la fonction décroît. Mais elle ne décroît pas sur la
-        réunion des deux branches, puisque entre −1 et 1 elle passe de −4 à 4.
+        Sur cet intervalle, les deux abscisses sont positives, donc le taux est toujours négatif :
+        la fonction décroît. Mais elle ne décroît pas sur la réunion des deux branches, puisque
+        entre −1 et 1 elle passe de −4 à 4.
       </Verdict>
     </div>
   );
@@ -566,7 +703,14 @@ export function FonctionsReference2c() {
         <line x1="25" y1={py(0)} x2="358" y2={py(0)} stroke="#334155" strokeWidth="1.4" />
         <line x1={px(0)} y1="10" x2={px(0)} y2="192" stroke="#334155" strokeWidth="1.4" />
         {secondaire.map((d, i) => (
-          <path key={`s${i}`} d={d} fill="none" stroke="#94a3b8" strokeWidth="1.8" strokeDasharray="5 3" />
+          <path
+            key={`s${i}`}
+            d={d}
+            fill="none"
+            stroke="#94a3b8"
+            strokeWidth="1.8"
+            strokeDasharray="5 3"
+          />
         ))}
         {principal.map((d, i) => (
           <path key={`p${i}`} d={d} fill="none" stroke="#2563eb" strokeWidth="2.4" />
@@ -591,11 +735,24 @@ export function FonctionsReference2c() {
         options={[{ value: "racine", label: "racine de ax" }]}
       />
 
-      <Ctrl label="coefficient a" value={a} min={-3} max={3} step={0.5} onChange={(v) => setA(v === 0 ? 1 : v)} />
+      <Ctrl
+        label="coefficient a"
+        value={a}
+        min={-3}
+        max={3}
+        step={0.5}
+        onChange={(v) => setA(v === 0 ? 1 : v)}
+      />
 
       {ref === "cube" || ref === "carre" ? (
-        <button type="button" onClick={() => setComparer((c) => !c)} className={comparer ? BTN_ON : BTN}>
-          {comparer ? "Cacher la comparaison" : `Comparer avec ${ref === "cube" ? "le carré" : "le cube"}`}
+        <button
+          type="button"
+          onClick={() => setComparer((c) => !c)}
+          className={comparer ? BTN_ON : BTN}
+        >
+          {comparer
+            ? "Cacher la comparaison"
+            : `Comparer avec ${ref === "cube" ? "le carré" : "le cube"}`}
         </button>
       ) : null}
 
@@ -613,16 +770,23 @@ export function FonctionsReference2c() {
 
       {comparer ? (
         <Verdict tone="warn">
-          La différence saute aux yeux : le carré reste positif pour x négatif,
-          alors que le cube devient négatif. C'est pourquoi le carré n'est
-          monotone sur aucun intervalle contenant zéro, contrairement au cube.
+          La différence saute aux yeux : le carré reste positif pour x négatif, alors que le cube
+          devient négatif. C'est pourquoi le carré n'est monotone sur aucun intervalle contenant
+          zéro, contrairement au cube.
         </Verdict>
       ) : null}
     </div>
   );
 }
 
-type Loi = { nom: string; calc: (x: number, y: number) => number; neutre: number | null; associative: boolean; commutative: boolean; mot: string };
+type Loi = {
+  nom: string;
+  calc: (x: number, y: number) => number;
+  neutre: number | null;
+  associative: boolean;
+  commutative: boolean;
+  mot: string;
+};
 
 const LOIS: ReadonlyArray<Loi> = [
   {
@@ -659,7 +823,14 @@ const LOIS: ReadonlyArray<Loi> = [
   },
 ];
 
-const LOI_VIDE: Loi = { nom: "", calc: () => 0, neutre: null, associative: false, commutative: false, mot: "" };
+const LOI_VIDE: Loi = {
+  nom: "",
+  calc: () => 0,
+  neutre: null,
+  associative: false,
+  commutative: false,
+  mot: "",
+};
 
 export function LoiCompositionInterne() {
   const [rang, setRang] = useState(0);
@@ -681,7 +852,12 @@ export function LoiCompositionInterne() {
 
       <div className="flex flex-wrap gap-2">
         {LOIS.map((t, i) => (
-          <button key={t.nom} type="button" onClick={() => setRang(i)} className={i === rang ? BTN_ON : BTN}>
+          <button
+            key={t.nom}
+            type="button"
+            onClick={() => setRang(i)}
+            className={i === rang ? BTN_ON : BTN}
+          >
             {t.nom}
           </button>
         ))}
@@ -696,35 +872,56 @@ export function LoiCompositionInterne() {
           <tbody>
             <tr className="border-b border-border">
               <td className="px-3 py-2 text-muted-foreground">commutativité</td>
-              <td className="px-3 py-2 font-mono text-foreground">x * y = {fr(xy)}, y * x = {fr(yx)}</td>
-              <td className="px-3 py-2 font-semibold">{xy === yx ? "vérifiée ici" : "mise en défaut"}</td>
+              <td className="px-3 py-2 font-mono text-foreground">
+                x * y = {fr(xy)}, y * x = {fr(yx)}
+              </td>
+              <td className="px-3 py-2 font-semibold">
+                {xy === yx ? "vérifiée ici" : "mise en défaut"}
+              </td>
             </tr>
             <tr className="border-b border-border">
               <td className="px-3 py-2 text-muted-foreground">associativité</td>
-              <td className="px-3 py-2 font-mono text-foreground">{fr(gauche)} contre {fr(droite)}</td>
-              <td className="px-3 py-2 font-semibold">{gauche === droite ? "vérifiée ici" : "mise en défaut"}</td>
+              <td className="px-3 py-2 font-mono text-foreground">
+                {fr(gauche)} contre {fr(droite)}
+              </td>
+              <td className="px-3 py-2 font-semibold">
+                {gauche === droite ? "vérifiée ici" : "mise en défaut"}
+              </td>
             </tr>
             <tr>
               <td className="px-3 py-2 text-muted-foreground">élément neutre</td>
-              <td className="px-3 py-2 font-mono text-foreground">{l.neutre === null ? "aucun" : `e = ${l.neutre}`}</td>
+              <td className="px-3 py-2 font-mono text-foreground">
+                {l.neutre === null ? "aucun" : `e = ${l.neutre}`}
+              </td>
               <td className="px-3 py-2 font-semibold">{l.neutre === null ? "absent" : "existe"}</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <Verdict tone={l.associative && l.commutative && l.neutre !== null ? "ok" : "warn"}>{l.mot}</Verdict>
+      <Verdict tone={l.associative && l.commutative && l.neutre !== null ? "ok" : "warn"}>
+        {l.mot}
+      </Verdict>
 
       <Verdict tone="bad">
-        Un exemple qui marche ne prouve rien : il faut que la propriété tienne
-        pour toutes les valeurs. En revanche, un seul contre-exemple suffit à la
-        rejeter. Change x, y et z pour en chercher un.
+        Un exemple qui marche ne prouve rien : il faut que la propriété tienne pour toutes les
+        valeurs. En revanche, un seul contre-exemple suffit à la rejeter. Change x, y et z pour en
+        chercher un.
       </Verdict>
     </div>
   );
 }
 
-type Ensemble = { nom: string; loi: string; interne: boolean; associative: boolean; neutre: string; symetrique: boolean; groupe: boolean; mot: string };
+type Ensemble = {
+  nom: string;
+  loi: string;
+  interne: boolean;
+  associative: boolean;
+  neutre: string;
+  symetrique: boolean;
+  groupe: boolean;
+  mot: string;
+};
 
 const ENSEMBLES: ReadonlyArray<Ensemble> = [
   {
@@ -779,7 +976,16 @@ const ENSEMBLES: ReadonlyArray<Ensemble> = [
   },
 ];
 
-const ENSEMBLE_VIDE: Ensemble = { nom: "", loi: "", interne: false, associative: false, neutre: "", symetrique: false, groupe: false, mot: "" };
+const ENSEMBLE_VIDE: Ensemble = {
+  nom: "",
+  loi: "",
+  interne: false,
+  associative: false,
+  neutre: "",
+  symetrique: false,
+  groupe: false,
+  mot: "",
+};
 
 export function StructureGroupe() {
   const [rang, setRang] = useState(0);
@@ -805,7 +1011,15 @@ export function StructureGroupe() {
 
       <div className="flex flex-wrap gap-2">
         {ENSEMBLES.map((t, i) => (
-          <button key={`${t.nom}${t.loi}`} type="button" onClick={() => { setRang(i); setPari(""); }} className={i === rang ? BTN_ON : BTN}>
+          <button
+            key={`${t.nom}${t.loi}`}
+            type="button"
+            onClick={() => {
+              setRang(i);
+              setPari("");
+            }}
+            className={i === rang ? BTN_ON : BTN}
+          >
             ({t.nom} , {t.loi})
           </button>
         ))}
@@ -814,10 +1028,18 @@ export function StructureGroupe() {
       <p className="text-sm text-muted-foreground">Est-ce un groupe ?</p>
 
       <div className="flex gap-2">
-        <button type="button" onClick={() => setPari("oui")} className={pari === "oui" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("oui")}
+          className={pari === "oui" ? BTN_ON : BTN}
+        >
           oui
         </button>
-        <button type="button" onClick={() => setPari("non")} className={pari === "non" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("non")}
+          className={pari === "non" ? BTN_ON : BTN}
+        >
           non
         </button>
       </div>
@@ -830,7 +1052,13 @@ export function StructureGroupe() {
                 {lignes.map((l) => (
                   <tr key={l[0]} className="border-b border-border last:border-0">
                     <td className="px-3 py-2 text-muted-foreground">{l[0]}</td>
-                    <td className={l[1] ? "px-3 py-2 font-semibold text-emerald-600" : "px-3 py-2 font-semibold text-rose-600"}>
+                    <td
+                      className={
+                        l[1]
+                          ? "px-3 py-2 font-semibold text-emerald-600"
+                          : "px-3 py-2 font-semibold text-rose-600"
+                      }
+                    >
                       {l[2]}
                     </td>
                   </tr>
@@ -843,9 +1071,8 @@ export function StructureGroupe() {
             {e.mot}
           </Verdict>
           <Verdict tone="warn">
-            Les quatre conditions se vérifient dans l'ordre : interne, puis
-            associative, puis neutre, puis symétrique. Le symétrique n'a de sens
-            que si le neutre existe.
+            Les quatre conditions se vérifient dans l'ordre : interne, puis associative, puis
+            neutre, puis symétrique. Le symétrique n'a de sens que si le neutre existe.
           </Verdict>
         </div>
       ) : null}

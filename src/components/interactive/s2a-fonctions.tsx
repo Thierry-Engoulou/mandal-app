@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 function fr(x: number, n = 2): string {
   return (Math.round(x * 10 ** n) / 10 ** n).toString().replace(".", ",");
@@ -90,7 +89,14 @@ export function FonctionsUsuelles2a() {
         options={[{ value: "racine", label: "racine de ax" }]}
       />
 
-      <Ctrl label="coefficient a" value={a} min={-4} max={4} step={0.5} onChange={(v) => setA(v === 0 ? 1 : v)} />
+      <Ctrl
+        label="coefficient a"
+        value={a}
+        min={-4}
+        max={4}
+        step={0.5}
+        onChange={(v) => setA(v === 0 ? 1 : v)}
+      />
       {modele === "affine" || modele === "absolue" ? (
         <Ctrl label="coefficient b" value={b} min={-6} max={6} step={1} onChange={setB} />
       ) : null}
@@ -147,7 +153,8 @@ export function ImageAntecedentCourbe() {
     const v2 = (k + 1) / 40;
     const y1 = c.f(v1) - cible;
     const y2 = c.f(v2) - cible;
-    if (y1 === 0 || (y1 < 0 && y2 > 0) || (y1 > 0 && y2 < 0)) antecedents.push(Math.round(v1 * 20) / 20);
+    if (y1 === 0 || (y1 < 0 && y2 > 0) || (y1 > 0 && y2 < 0))
+      antecedents.push(Math.round(v1 * 20) / 20);
   }
 
   return (
@@ -158,17 +165,49 @@ export function ImageAntecedentCourbe() {
         <path d={trace.join(" ")} fill="none" stroke="#2563eb" strokeWidth="2.4" />
         {mode === "image" ? (
           <g>
-            <line x1={px(x)} y1={py(0)} x2={px(x)} y2={py(image)} stroke="#b91c1c" strokeWidth="1.4" strokeDasharray="4 3" />
-            <line x1={px(0)} y1={py(image)} x2={px(x)} y2={py(image)} stroke="#b91c1c" strokeWidth="1.4" strokeDasharray="4 3" />
+            <line
+              x1={px(x)}
+              y1={py(0)}
+              x2={px(x)}
+              y2={py(image)}
+              stroke="#b91c1c"
+              strokeWidth="1.4"
+              strokeDasharray="4 3"
+            />
+            <line
+              x1={px(0)}
+              y1={py(image)}
+              x2={px(x)}
+              y2={py(image)}
+              stroke="#b91c1c"
+              strokeWidth="1.4"
+              strokeDasharray="4 3"
+            />
             <circle cx={px(x)} cy={py(image)} r="5" fill="#b91c1c" />
           </g>
         ) : (
           <g>
-            <line x1="25" y1={py(cible)} x2="358" y2={py(cible)} stroke="#15803d" strokeWidth="1.6" strokeDasharray="5 3" />
+            <line
+              x1="25"
+              y1={py(cible)}
+              x2="358"
+              y2={py(cible)}
+              stroke="#15803d"
+              strokeWidth="1.6"
+              strokeDasharray="5 3"
+            />
             {antecedents.map((v, i) => (
               <g key={i}>
                 <circle cx={px(v)} cy={py(cible)} r="5" fill="#15803d" />
-                <line x1={px(v)} y1={py(cible)} x2={px(v)} y2={py(0)} stroke="#15803d" strokeWidth="1.2" strokeDasharray="3 2" />
+                <line
+                  x1={px(v)}
+                  y1={py(cible)}
+                  x2={px(v)}
+                  y2={py(0)}
+                  stroke="#15803d"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 2"
+                />
               </g>
             ))}
           </g>
@@ -193,7 +232,13 @@ export function ImageAntecedentCourbe() {
 
       <Stat
         label={mode === "image" ? `image de ${fr(x)}` : `antécédents de ${fr(cible)}`}
-        value={mode === "image" ? fr(image) : antecedents.length === 0 ? "aucun" : antecedents.map((v) => fr(v)).join(" et ")}
+        value={
+          mode === "image"
+            ? fr(image)
+            : antecedents.length === 0
+              ? "aucun"
+              : antecedents.map((v) => fr(v)).join(" et ")
+        }
       />
 
       <Verdict tone="ok">
@@ -252,7 +297,14 @@ export function TauxAccroissement2a() {
       </svg>
 
       <Ctrl label="première abscisse" value={x1} min={-4} max={4} step={0.25} onChange={setX1} />
-      <Ctrl label="seconde abscisse" value={x2} min={-4} max={4} step={0.25} onChange={(v) => setX2(v === x1 ? v + 0.25 : v)} />
+      <Ctrl
+        label="seconde abscisse"
+        value={x2}
+        min={-4}
+        max={4}
+        step={0.25}
+        onChange={(v) => setX2(v === x1 ? v + 0.25 : v)}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="variation des images" value={fr(y2 - y1)} />
@@ -267,9 +319,8 @@ export function TauxAccroissement2a() {
       </Verdict>
 
       <Verdict tone="warn">
-        Place les deux points de part et d'autre du sommet : le taux change de
-        signe. C'est pourquoi on ne dit jamais qu'une fonction est croissante
-        sans préciser sur quel intervalle.
+        Place les deux points de part et d'autre du sommet : le taux change de signe. C'est pourquoi
+        on ne dit jamais qu'une fonction est croissante sans préciser sur quel intervalle.
       </Verdict>
     </div>
   );
@@ -309,36 +360,54 @@ export function ProportionnaliteSituations2a() {
 
       {situation === "partage" ? (
         <div className="space-y-3">
-          <Ctrl label="somme à partager (F)" value={total} min={30000} max={500000} step={10000} onChange={setTotal} />
+          <Ctrl
+            label="somme à partager (F)"
+            value={total}
+            min={30000}
+            max={500000}
+            step={10000}
+            onChange={setTotal}
+          />
           <div className="overflow-x-auto rounded-lg border border-border">
             <table className="w-full text-center text-sm">
               <tbody>
                 <tr className="border-b border-border">
                   <td className="px-2 py-2 text-left text-xs text-muted-foreground">apport</td>
                   {apports.map((a) => (
-                    <td key={a} className="px-3 py-2 text-foreground">{a}</td>
+                    <td key={a} className="px-3 py-2 text-foreground">
+                      {a}
+                    </td>
                   ))}
                 </tr>
                 <tr>
                   <td className="px-2 py-2 text-left text-xs text-muted-foreground">part reçue</td>
                   {apports.map((a) => (
-                    <td key={a} className="px-3 py-2 font-semibold text-primary">{fr(a * coefficient, 0)}</td>
+                    <td key={a} className="px-3 py-2 font-semibold text-primary">
+                      {fr(a * coefficient, 0)}
+                    </td>
                   ))}
                 </tr>
               </tbody>
             </table>
           </div>
           <Verdict tone="ok">
-            Le coefficient vaut {total} divisé par {sommeApports}, soit{" "}
-            {fr(coefficient, 4)}. Chaque part s'obtient en multipliant l'apport
-            par ce coefficient, et la somme des parts redonne bien {total} F.
+            Le coefficient vaut {total} divisé par {sommeApports}, soit {fr(coefficient, 4)}. Chaque
+            part s'obtient en multipliant l'apport par ce coefficient, et la somme des parts redonne
+            bien {total} F.
           </Verdict>
         </div>
       ) : null}
 
       {situation === "pourcentage" ? (
         <div className="space-y-3">
-          <Ctrl label="montant de départ (F)" value={total} min={1000} max={100000} step={1000} onChange={setTotal} />
+          <Ctrl
+            label="montant de départ (F)"
+            value={total}
+            min={1000}
+            max={100000}
+            step={1000}
+            onChange={setTotal}
+          />
           <Ctrl label="pourcentage" value={taux} min={1} max={100} step={1} onChange={setTaux} />
           <div className="grid gap-2 sm:grid-cols-3">
             <Stat label={`${taux} % du montant`} value={`${fr(part, 0)} F`} />
@@ -346,17 +415,30 @@ export function ProportionnaliteSituations2a() {
             <Stat label="après hausse" value={`${fr(total + part, 0)} F`} />
           </div>
           <Verdict tone="ok">
-            Appliquer {taux} % revient à multiplier par {fr(taux / 100, 3)}. Une
-            remise laisse {100 - taux} % du prix, une hausse en donne{" "}
-            {100 + taux} %.
+            Appliquer {taux} % revient à multiplier par {fr(taux / 100, 3)}. Une remise laisse{" "}
+            {100 - taux} % du prix, une hausse en donne {100 + taux} %.
           </Verdict>
         </div>
       ) : null}
 
       {situation === "variation" ? (
         <div className="space-y-3">
-          <Ctrl label="valeur de départ" value={v1} min={100} max={10000} step={100} onChange={setV1} />
-          <Ctrl label="valeur d'arrivée" value={v2} min={100} max={10000} step={100} onChange={setV2} />
+          <Ctrl
+            label="valeur de départ"
+            value={v1}
+            min={100}
+            max={10000}
+            step={100}
+            onChange={setV1}
+          />
+          <Ctrl
+            label="valeur d'arrivée"
+            value={v2}
+            min={100}
+            max={10000}
+            step={100}
+            onChange={setV2}
+          />
           <Stat label="taux de variation" value={`${fr(variation, 2)} %`} />
           <Verdict tone={variation >= 0 ? "ok" : "warn"}>
             {variation >= 0
@@ -368,22 +450,36 @@ export function ProportionnaliteSituations2a() {
 
       {situation === "echelle" ? (
         <div className="space-y-3">
-          <Ctrl label="échelle 1 sur" value={echelle} min={10} max={2000} step={10} onChange={setEchelle} />
-          <Ctrl label="mesure sur le plan (cm)" value={plan} min={0.5} max={20} step={0.5} onChange={setPlan} />
+          <Ctrl
+            label="échelle 1 sur"
+            value={echelle}
+            min={10}
+            max={2000}
+            step={10}
+            onChange={setEchelle}
+          />
+          <Ctrl
+            label="mesure sur le plan (cm)"
+            value={plan}
+            min={0.5}
+            max={20}
+            step={0.5}
+            onChange={setPlan}
+          />
           <div className="grid gap-2 sm:grid-cols-2">
             <Stat label="mesure réelle en cm" value={fr(reel, 0)} />
             <Stat label="mesure réelle en m" value={fr(reel / 100)} />
           </div>
           <Verdict tone="ok">
-            Chaque centimètre du plan vaut {echelle} cm en vrai, donc{" "}
-            {fr(plan)} × {echelle} = {fr(reel, 0)} cm, soit {fr(reel / 100)} m.
+            Chaque centimètre du plan vaut {echelle} cm en vrai, donc {fr(plan)} × {echelle} ={" "}
+            {fr(reel, 0)} cm, soit {fr(reel / 100)} m.
           </Verdict>
         </div>
       ) : null}
 
       <Verdict tone="warn">
-        Les quatre situations cachent la même idée : un coefficient unique entre
-        deux grandeurs. Reconnaître lequel, c'est avoir résolu le problème.
+        Les quatre situations cachent la même idée : un coefficient unique entre deux grandeurs.
+        Reconnaître lequel, c'est avoir résolu le problème.
       </Verdict>
     </div>
   );
@@ -413,7 +509,9 @@ export function TableauStatistique2a() {
             <tr className="border-b border-border">
               <th className="px-2 py-2 text-left text-xs text-muted-foreground">note</th>
               {MODALITES.map((m) => (
-                <th key={m} className="px-2 py-2 text-foreground">{m}</th>
+                <th key={m} className="px-2 py-2 text-foreground">
+                  {m}
+                </th>
               ))}
               <th className="px-2 py-2 text-xs text-muted-foreground">total</th>
             </tr>
@@ -422,23 +520,40 @@ export function TableauStatistique2a() {
             <tr className="border-b border-border">
               <td className="px-2 py-2 text-left text-xs text-muted-foreground">effectif</td>
               {effectifs.map((e, i) => (
-                <td key={i} className={e === maxi ? "px-2 py-2 font-bold text-primary" : "px-2 py-2 text-foreground"}>{e}</td>
+                <td
+                  key={i}
+                  className={
+                    e === maxi ? "px-2 py-2 font-bold text-primary" : "px-2 py-2 text-foreground"
+                  }
+                >
+                  {e}
+                </td>
               ))}
               <td className="px-2 py-2 font-semibold text-foreground">{total}</td>
             </tr>
             <tr className="border-b border-border">
               <td className="px-2 py-2 text-left text-xs text-muted-foreground">fréquence</td>
               {effectifs.map((e, i) => (
-                <td key={i} className="px-2 py-2 text-xs text-foreground">{total === 0 ? "0" : fr((e / total) * 100, 1)} %</td>
+                <td key={i} className="px-2 py-2 text-xs text-foreground">
+                  {total === 0 ? "0" : fr((e / total) * 100, 1)} %
+                </td>
               ))}
               <td className="px-2 py-2 text-xs font-semibold text-primary">
-                {total === 0 ? "0" : fr(effectifs.reduce((s, e) => s + (e / total) * 100, 0), 1)} %
+                {total === 0
+                  ? "0"
+                  : fr(
+                      effectifs.reduce((s, e) => s + (e / total) * 100, 0),
+                      1,
+                    )}{" "}
+                %
               </td>
             </tr>
             <tr>
               <td className="px-2 py-2 text-left text-xs text-muted-foreground">produit</td>
               {valeurs.map((v, i) => (
-                <td key={v} className="px-2 py-2 text-xs text-muted-foreground">{v * (effectifs[i] ?? 0)}</td>
+                <td key={v} className="px-2 py-2 text-xs text-muted-foreground">
+                  {v * (effectifs[i] ?? 0)}
+                </td>
               ))}
               <td className="px-2 py-2 text-xs font-semibold text-foreground">{somme}</td>
             </tr>
@@ -447,7 +562,15 @@ export function TableauStatistique2a() {
       </div>
 
       {MODALITES.map((m, i) => (
-        <Ctrl key={m} label={`effectif de ${m}`} value={effectifs[i] ?? 0} min={0} max={25} step={1} onChange={(v) => regler(i, v)} />
+        <Ctrl
+          key={m}
+          label={`effectif de ${m}`}
+          value={effectifs[i] ?? 0}
+          min={0}
+          max={25}
+          step={1}
+          onChange={(v) => regler(i, v)}
+        />
       ))}
 
       <div className="grid gap-2 sm:grid-cols-2">
@@ -456,15 +579,13 @@ export function TableauStatistique2a() {
       </div>
 
       <Verdict tone="ok">
-        Moyenne = {somme} ÷ {total} = {fr(moyenne)}. Le mode est la modalité de
-        plus grand effectif, ici {modes.join(" et ")}, et non son effectif qui
-        vaut {maxi}.
+        Moyenne = {somme} ÷ {total} = {fr(moyenne)}. Le mode est la modalité de plus grand effectif,
+        ici {modes.join(" et ")}, et non son effectif qui vaut {maxi}.
       </Verdict>
 
       <Verdict tone="warn">
-        Trois contrôles gratuits : la somme des effectifs vaut le total, la somme
-        des pourcentages vaut 100, et la moyenne tombe entre la plus petite et la
-        plus grande modalité.
+        Trois contrôles gratuits : la somme des effectifs vaut le total, la somme des pourcentages
+        vaut 100, et la moyenne tombe entre la plus petite et la plus grande modalité.
       </Verdict>
     </div>
   );
@@ -508,14 +629,27 @@ export function DiagrammeCirculaire2a() {
         ))}
         {SPORTS.map((m, i) => (
           <g key={m}>
-            <rect x="225" y={45 + i * 26} width="13" height="13" fill={teintes[i]} stroke={bords[i]} strokeWidth="1" />
+            <rect
+              x="225"
+              y={45 + i * 26}
+              width="13"
+              height="13"
+              fill={teintes[i]}
+              stroke={bords[i]}
+              strokeWidth="1"
+            />
             <text x="245" y={56 + i * 26} fontSize="10" fill="#0f172a">
               {m}, {fr(angles[i] ?? 0, 1)}°
             </text>
           </g>
         ))}
         <text x="225" y="160" fontSize="10" fontWeight="700" fill="#475569">
-          total : {fr(angles.reduce((s, a) => s + a, 0), 1)}°
+          total :{" "}
+          {fr(
+            angles.reduce((s, a) => s + a, 0),
+            1,
+          )}
+          °
         </text>
       </svg>
 
@@ -530,19 +664,26 @@ export function DiagrammeCirculaire2a() {
       />
 
       {SPORTS.map((m, i) => (
-        <Ctrl key={m} label={`effectif de ${m}`} value={effectifs[i] ?? 0} min={0} max={40} step={1} onChange={(v) => regler(i, v)} />
+        <Ctrl
+          key={m}
+          label={`effectif de ${m}`}
+          value={effectifs[i] ?? 0}
+          min={0}
+          max={40}
+          step={1}
+          onChange={(v) => regler(i, v)}
+        />
       ))}
 
       <Verdict tone="ok">
-        Chaque angle vaut la fréquence multipliée par {tour} degrés. Pour le
-        football : {effectifs[0]} ÷ {total} ={" "}
-        {total === 0 ? "0" : fr((effectifs[0] ?? 0) / total, 3)}, puis multiplié
-        par {tour} donne {fr(angles[0] ?? 0, 1)} degrés.
+        Chaque angle vaut la fréquence multipliée par {tour} degrés. Pour le football :{" "}
+        {effectifs[0]} ÷ {total} = {total === 0 ? "0" : fr((effectifs[0] ?? 0) / total, 3)}, puis
+        multiplié par {tour} donne {fr(angles[0] ?? 0, 1)} degrés.
       </Verdict>
 
       <Verdict tone="warn">
-        Le contrôle est immédiat : la somme des angles doit tomber exactement sur{" "}
-        {tour} degrés. Si ce n'est pas le cas, une fréquence est fausse.
+        Le contrôle est immédiat : la somme des angles doit tomber exactement sur {tour} degrés. Si
+        ce n'est pas le cas, une fréquence est fausse.
       </Verdict>
     </div>
   );
@@ -563,16 +704,55 @@ export function DiagrammeVenn() {
   return (
     <div className="space-y-3">
       <svg viewBox="0 0 380 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
-        <rect x="15" y="15" width="350" height="170" rx="10" fill="#f8fafc" stroke="#334155" strokeWidth="1.4" />
-        <text x="26" y="33" fontSize="10" fill="#475569">population : {n}</text>
-        <circle cx="150" cy="105" r="72" fill="#bfdbfe" fillOpacity="0.55" stroke="#1e3a8a" strokeWidth="1.6" />
-        <circle cx="235" cy="105" r="72" fill="#bbf7d0" fillOpacity="0.55" stroke="#14532d" strokeWidth="1.6" />
-        <text x="105" y="110" textAnchor="middle" fontSize="16" fontWeight="700" fill="#1e3a8a">{aSeul}</text>
-        <text x="192" y="110" textAnchor="middle" fontSize="16" fontWeight="700" fill="#0f172a">{inter}</text>
-        <text x="282" y="110" textAnchor="middle" fontSize="16" fontWeight="700" fill="#14532d">{bSeul}</text>
-        <text x="330" y="175" textAnchor="middle" fontSize="14" fontWeight="700" fill="#7f1d1d">{aucun}</text>
-        <text x="110" y="48" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1e3a8a">anglais</text>
-        <text x="282" y="48" textAnchor="middle" fontSize="11" fontWeight="700" fill="#14532d">espagnol</text>
+        <rect
+          x="15"
+          y="15"
+          width="350"
+          height="170"
+          rx="10"
+          fill="#f8fafc"
+          stroke="#334155"
+          strokeWidth="1.4"
+        />
+        <text x="26" y="33" fontSize="10" fill="#475569">
+          population : {n}
+        </text>
+        <circle
+          cx="150"
+          cy="105"
+          r="72"
+          fill="#bfdbfe"
+          fillOpacity="0.55"
+          stroke="#1e3a8a"
+          strokeWidth="1.6"
+        />
+        <circle
+          cx="235"
+          cy="105"
+          r="72"
+          fill="#bbf7d0"
+          fillOpacity="0.55"
+          stroke="#14532d"
+          strokeWidth="1.6"
+        />
+        <text x="105" y="110" textAnchor="middle" fontSize="16" fontWeight="700" fill="#1e3a8a">
+          {aSeul}
+        </text>
+        <text x="192" y="110" textAnchor="middle" fontSize="16" fontWeight="700" fill="#0f172a">
+          {inter}
+        </text>
+        <text x="282" y="110" textAnchor="middle" fontSize="16" fontWeight="700" fill="#14532d">
+          {bSeul}
+        </text>
+        <text x="330" y="175" textAnchor="middle" fontSize="14" fontWeight="700" fill="#7f1d1d">
+          {aucun}
+        </text>
+        <text x="110" y="48" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1e3a8a">
+          anglais
+        </text>
+        <text x="282" y="48" textAnchor="middle" fontSize="11" fontWeight="700" fill="#14532d">
+          espagnol
+        </text>
       </svg>
 
       <Ctrl label="effectif total" value={n} min={10} max={120} step={1} onChange={setN} />
@@ -592,10 +772,9 @@ export function DiagrammeVenn() {
       </Verdict>
 
       <Verdict tone="warn">
-        Méthode : remplis toujours l'intersection en premier, puis complète
-        chaque zone par soustraction. En partant des bords, on se trompe presque
-        à coup sûr. Contrôle final : {aSeul} + {inter} + {bSeul} + {aucun} ={" "}
-        {aSeul + inter + bSeul + aucun}.
+        Méthode : remplis toujours l'intersection en premier, puis complète chaque zone par
+        soustraction. En partant des bords, on se trompe presque à coup sûr. Contrôle final :{" "}
+        {aSeul} + {inter} + {bSeul} + {aucun} = {aSeul + inter + bSeul + aucun}.
       </Verdict>
     </div>
   );
@@ -624,7 +803,8 @@ export function ArbresDenombrement() {
                   <line x1="35" y1="100" x2="130" y2={y1} stroke="#2563eb" strokeWidth="1.4" />
                   <circle cx="130" cy={y1} r="4" fill="#2563eb" />
                   {Array.from({ length: Math.min(e2, 4) }, (_, j) => j).map((j) => {
-                    const y2 = y1 + (j - (Math.min(e2, 4) - 1) / 2) * (120 / (e1 * Math.min(e2, 4)));
+                    const y2 =
+                      y1 + (j - (Math.min(e2, 4) - 1) / 2) * (120 / (e1 * Math.min(e2, 4)));
                     return (
                       <g key={j}>
                         <line x1="130" y1={y1} x2="245" y2={y2} stroke="#15803d" strokeWidth="1" />
@@ -635,21 +815,55 @@ export function ArbresDenombrement() {
                 </g>
               );
             })}
-            <text x="30" y="188" fontSize="10" fill="#475569">départ</text>
-            <text x="112" y="188" fontSize="10" fill="#1e3a8a">étape 1 : {e1}</text>
-            <text x="228" y="188" fontSize="10" fill="#14532d">étape 2 : {e2}</text>
-            <text x="310" y="100" fontSize="12" fontWeight="700" fill="#7f1d1d">× {e3}</text>
+            <text x="30" y="188" fontSize="10" fill="#475569">
+              départ
+            </text>
+            <text x="112" y="188" fontSize="10" fill="#1e3a8a">
+              étape 1 : {e1}
+            </text>
+            <text x="228" y="188" fontSize="10" fill="#14532d">
+              étape 2 : {e2}
+            </text>
+            <text x="310" y="100" fontSize="12" fontWeight="700" fill="#7f1d1d">
+              × {e3}
+            </text>
           </g>
         ) : (
           <g>
             {Array.from({ length: Math.min(n, 5) }, (_, i) => i).map((i) => (
               <g key={i}>
-                <text x="30" y={40 + i * 28} fontSize="11" fill="#0f172a">élément {i + 1}</text>
-                <rect x="120" y={28 + i * 28} width="50" height="18" rx="4" fill="#bbf7d0" stroke="#14532d" strokeWidth="1" />
-                <text x="145" y={41 + i * 28} textAnchor="middle" fontSize="9" fill="#14532d">je prends</text>
-                <rect x="185" y={28 + i * 28} width="60" height="18" rx="4" fill="#fecaca" stroke="#7f1d1d" strokeWidth="1" />
-                <text x="215" y={41 + i * 28} textAnchor="middle" fontSize="9" fill="#7f1d1d">je laisse</text>
-                <text x="262" y={41 + i * 28} fontSize="11" fontWeight="700" fill="#475569">2 choix</text>
+                <text x="30" y={40 + i * 28} fontSize="11" fill="#0f172a">
+                  élément {i + 1}
+                </text>
+                <rect
+                  x="120"
+                  y={28 + i * 28}
+                  width="50"
+                  height="18"
+                  rx="4"
+                  fill="#bbf7d0"
+                  stroke="#14532d"
+                  strokeWidth="1"
+                />
+                <text x="145" y={41 + i * 28} textAnchor="middle" fontSize="9" fill="#14532d">
+                  je prends
+                </text>
+                <rect
+                  x="185"
+                  y={28 + i * 28}
+                  width="60"
+                  height="18"
+                  rx="4"
+                  fill="#fecaca"
+                  stroke="#7f1d1d"
+                  strokeWidth="1"
+                />
+                <text x="215" y={41 + i * 28} textAnchor="middle" fontSize="9" fill="#7f1d1d">
+                  je laisse
+                </text>
+                <text x="262" y={41 + i * 28} fontSize="11" fontWeight="700" fill="#475569">
+                  2 choix
+                </text>
               </g>
             ))}
           </g>
@@ -668,13 +882,34 @@ export function ArbresDenombrement() {
 
       {mode === "choix" ? (
         <div className="space-y-3">
-          <Ctrl label="possibilités à l'étape 1" value={e1} min={1} max={6} step={1} onChange={setE1} />
-          <Ctrl label="possibilités à l'étape 2" value={e2} min={1} max={6} step={1} onChange={setE2} />
-          <Ctrl label="possibilités à l'étape 3" value={e3} min={1} max={6} step={1} onChange={setE3} />
+          <Ctrl
+            label="possibilités à l'étape 1"
+            value={e1}
+            min={1}
+            max={6}
+            step={1}
+            onChange={setE1}
+          />
+          <Ctrl
+            label="possibilités à l'étape 2"
+            value={e2}
+            min={1}
+            max={6}
+            step={1}
+            onChange={setE2}
+          />
+          <Ctrl
+            label="possibilités à l'étape 3"
+            value={e3}
+            min={1}
+            max={6}
+            step={1}
+            onChange={setE3}
+          />
           <Stat label="nombre total d'issues" value={String(total)} />
           <Verdict tone="ok">
-            On multiplie les possibilités de chaque étape : {e1} × {e2} × {e3} ={" "}
-            {total}. Trois étapes au maximum au programme.
+            On multiplie les possibilités de chaque étape : {e1} × {e2} × {e3} = {total}. Trois
+            étapes au maximum au programme.
           </Verdict>
         </div>
       ) : (
@@ -682,12 +917,12 @@ export function ArbresDenombrement() {
           <Ctrl label="nombre d'éléments" value={n} min={1} max={10} step={1} onChange={setN} />
           <Stat label="nombre de parties" value={String(parties)} />
           <Verdict tone="ok">
-            Pour chaque élément, deux possibilités : le prendre ou le laisser.
-            D'où 2 puissance {n} = {parties} parties.
+            Pour chaque élément, deux possibilités : le prendre ou le laisser. D'où 2 puissance {n}{" "}
+            = {parties} parties.
           </Verdict>
           <Verdict tone="warn">
-            N'oublie pas que l'ensemble vide et l'ensemble entier comptent parmi
-            ces parties. C'est l'oubli le plus fréquent.
+            N'oublie pas que l'ensemble vide et l'ensemble entier comptent parmi ces parties. C'est
+            l'oubli le plus fréquent.
           </Verdict>
         </div>
       )}

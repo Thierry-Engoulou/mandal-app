@@ -765,6 +765,39 @@ import {
   ProduitScalaireExpressions,
   RelationsMetriquesTriangle,
 } from "@/components/interactive/s2c-geometrie";
+import {
+  TrierNiveaux,
+  NiveauSituation,
+  TraduireNiveau,
+} from "@/components/interactive/fr3-niveaux";
+import { FamillesFigures, NommerFigure, EffetFigure } from "@/components/interactive/fr3-figures";
+import {
+  SortesPronominaux,
+  TestCodCoi,
+  AccorderPronominal,
+} from "@/components/interactive/fr3-pronominaux";
+import {
+  FormerImperatif,
+  PronomsImperatif,
+  ImperatifNegatif,
+  ValeursImperatif,
+} from "@/components/interactive/fr3-imperatif";
+import { FabriquerMot, RacinesSante, FamillesDeMots } from "@/components/interactive/fr3-mots";
+import {
+  ExplicatifOuInjonctif,
+  ProcedesExplicatifs,
+  MethodeEtudeTexte,
+} from "@/components/interactive/fr3-explicatif";
+import {
+  MonterIntroduction,
+  MonterConclusion,
+  RecitQuiArgumente,
+} from "@/components/interactive/fr3-argumentation2";
+import {
+  LireImage,
+  IntroduireCitation,
+  MinuteDevantJury,
+} from "@/components/interactive/fr3-oral2";
 
 /**
  * Leçons de type "interactif" : des simulations que l'élève manipule directement
@@ -1359,7 +1392,7 @@ export const INTERACTIFS = [
     description: "Quatre points voient-ils le même segment sous le même angle ?",
   },
   {
-    value: "symetrie-orthogonale-pliage",
+    value: "symetrie-orthogonale",
     label: "La symétrie orthogonale",
     description: "Le milieu sur l'axe, la perpendicularité, et l'orientation retournée.",
   },
@@ -3495,7 +3528,8 @@ export const INTERACTIFS = [
   {
     value: "pgdc-ppmc-decomposition",
     label: "PGDC et PPMC par décomposition",
-    description: "Comparer les exposants des facteurs premiers, le plus petit pour le PGDC, le plus grand pour le PPMC.",
+    description:
+      "Comparer les exposants des facteurs premiers, le plus petit pour le PGDC, le plus grand pour le PPMC.",
   },
   {
     value: "choisir-pgdc-ou-ppmc",
@@ -3546,7 +3580,8 @@ export const INTERACTIFS = [
   {
     value: "inequation-sens-inverse",
     label: "L'inégalité qui bascule",
-    description: "Diviser par un nombre négatif inverse le sens, et la zone solution change de côté.",
+    description:
+      "Diviser par un nombre négatif inverse le sens, et la zone solution change de côté.",
   },
   {
     value: "mise-en-inequation",
@@ -3629,7 +3664,8 @@ export const INTERACTIFS = [
   {
     value: "vecteur-trois-caracteres",
     label: "Direction, sens et longueur",
-    description: "Les trois caractéristiques doivent coïncider pour que deux vecteurs soient égaux.",
+    description:
+      "Les trois caractéristiques doivent coïncider pour que deux vecteurs soient égaux.",
   },
   {
     value: "vecteurs-parallelogramme",
@@ -3922,6 +3958,140 @@ export const INTERACTIFS = [
     value: "positions-relatives-cube",
     label: "Positions relatives dans le cube",
     description: "Droites, droites et plans, et plans entre eux.",
+  },
+  // fr3-niveaux
+  {
+    value: "trier-niveaux-langue",
+    label: "Trier par niveau de langue",
+    description: "La même idée dite en familier, en courant et en soutenu.",
+  },
+  {
+    value: "niveau-selon-situation",
+    label: "Le niveau que la situation demande",
+    description: "Cinq situations, et le niveau de langue qui convient à chacune.",
+  },
+  {
+    value: "traduire-niveau-langue",
+    label: "Faire monter ou descendre une phrase",
+    description: "Changer de niveau sans changer le sens.",
+  },
+  // fr3-figures
+  {
+    value: "familles-figures",
+    label: "Les quatre familles de figures",
+    description: "Douze figures de style à ranger dans leur famille.",
+  },
+  {
+    value: "nommer-la-figure",
+    label: "Nommer la figure",
+    description: "Comparaison ou métaphore, litote ou euphémisme : les tests qui tranchent.",
+  },
+  {
+    value: "effet-de-la-figure",
+    label: "Le moule de réponse en quatre mouvements",
+    description: "Je nomme, je cite, j'explique comment, je dis l'effet.",
+  },
+  // fr3-pronominaux
+  {
+    value: "sortes-pronominaux",
+    label: "Les quatre sortes de pronominaux",
+    description: "Réfléchi, réciproque, essentiellement pronominal, de sens passif.",
+  },
+  {
+    value: "test-cod-coi",
+    label: "Le test qui décide : COD ou COI",
+    description: "Deux phrases presque identiques, deux accords différents.",
+  },
+  {
+    value: "accorder-pronominal",
+    label: "Accorder le participe passé",
+    description: "Dix phrases par paires, pour ne plus hésiter.",
+  },
+  // fr3-imperatif
+  {
+    value: "former-imperatif",
+    label: "Fabriquer l'impératif",
+    description: "Le s qui tombe, le s qui revient, et les quatre irréguliers.",
+  },
+  {
+    value: "pronoms-imperatif",
+    label: "La place des pronoms",
+    description: "Derrière à l'affirmatif, devant à la négative.",
+  },
+  {
+    value: "imperatif-negatif",
+    label: "Passer un ordre à la forme négative",
+    description: "Le pronom change de côté, et le trait d'union s'efface.",
+  },
+  {
+    value: "valeurs-imperatif",
+    label: "Ce que l'impératif veut dire",
+    description:
+      "Ordre, conseil, interdiction ou prière : la question qui suit toujours celle du mode.",
+  },
+  // fr3-mots
+  {
+    value: "fabriquer-un-mot",
+    label: "Les trois façons de fabriquer un mot",
+    description: "Dérivation, composition, emprunt, et le test qui les sépare.",
+  },
+  {
+    value: "racines-sante",
+    label: "Les racines savantes de la santé",
+    description: "Décoder un mot médical inconnu sans dictionnaire.",
+  },
+  {
+    value: "familles-de-mots",
+    label: "Vraies et fausses familles",
+    description: "Dent et dentiste, dent et dentelle : l'œil se trompe souvent.",
+  },
+  // fr3-explicatif
+  {
+    value: "explicatif-ou-injonctif",
+    label: "Explicatif ou injonctif",
+    description: "Huit extraits d'une brochure de santé à départager.",
+  },
+  {
+    value: "procedes-explicatifs",
+    label: "Nommer les procédés d'explication",
+    description: "Définition, exemple, comparaison, cause, reformulation, chiffres.",
+  },
+  {
+    value: "methode-etude-texte",
+    label: "La méthode, dans l'ordre",
+    description: "Les six gestes de la lecture méthodique, le jour de l'examen.",
+  },
+  // fr3-argumentation2
+  {
+    value: "monter-introduction",
+    label: "Monter une introduction",
+    description: "Sujet amené, sujet posé, sujet divisé.",
+  },
+  {
+    value: "monter-conclusion",
+    label: "Monter une conclusion",
+    description: "Bilan, réponse, ouverture, et les ouvertures qui ne servent à rien.",
+  },
+  {
+    value: "recit-qui-argumente",
+    label: "Raconter pour argumenter",
+    description: "Le récit doit avoir un point, et il faut le dire.",
+  },
+  // fr3-oral2
+  {
+    value: "lire-une-image",
+    label: "Commenter une image en quatre étapes",
+    description: "Identifier, décrire, analyser, interpréter, et jamais dans le désordre.",
+  },
+  {
+    value: "introduire-citation",
+    label: "Introduire une citation",
+    description: "Les quatre temps d'une citation bien employée, à l'écrit comme à l'oral.",
+  },
+  {
+    value: "minute-devant-jury",
+    label: "Tenir une minute devant un jury",
+    description: "Cinq moments, soixante secondes, montre en main.",
   },
 ] as const;
 
@@ -4614,6 +4784,39 @@ const WIDGETS: Record<string, typeof CercleTrigo> = {
   "homothetie-chemin-minimum": HomothetieCheminMinimum,
   "axiomes-incidence-espace": AxiomesIncidenceEspace,
   "positions-relatives-cube": PositionsRelativesCube,
+  // fr3-niveaux
+  "trier-niveaux-langue": TrierNiveaux,
+  "niveau-selon-situation": NiveauSituation,
+  "traduire-niveau-langue": TraduireNiveau,
+  // fr3-figures
+  "familles-figures": FamillesFigures,
+  "nommer-la-figure": NommerFigure,
+  "effet-de-la-figure": EffetFigure,
+  // fr3-pronominaux
+  "sortes-pronominaux": SortesPronominaux,
+  "test-cod-coi": TestCodCoi,
+  "accorder-pronominal": AccorderPronominal,
+  // fr3-imperatif
+  "former-imperatif": FormerImperatif,
+  "pronoms-imperatif": PronomsImperatif,
+  "imperatif-negatif": ImperatifNegatif,
+  "valeurs-imperatif": ValeursImperatif,
+  // fr3-mots
+  "fabriquer-un-mot": FabriquerMot,
+  "racines-sante": RacinesSante,
+  "familles-de-mots": FamillesDeMots,
+  // fr3-explicatif
+  "explicatif-ou-injonctif": ExplicatifOuInjonctif,
+  "procedes-explicatifs": ProcedesExplicatifs,
+  "methode-etude-texte": MethodeEtudeTexte,
+  // fr3-argumentation2
+  "monter-introduction": MonterIntroduction,
+  "monter-conclusion": MonterConclusion,
+  "recit-qui-argumente": RecitQuiArgumente,
+  // fr3-oral2
+  "lire-une-image": LireImage,
+  "introduire-citation": IntroduireCitation,
+  "minute-devant-jury": MinuteDevantJury,
 };
 
 type Spec = { widget?: string; consigne?: string };
