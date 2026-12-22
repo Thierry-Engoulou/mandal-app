@@ -53,7 +53,7 @@ function ConceptContent({ concept }: { concept: ProgrammeConcept }) {
     return <FunctionGraph spec={concept.contenu_texte ?? "{}"} />;
   }
   if (concept.type_contenu === "quiz") {
-    return <LessonQuiz spec={concept.contenu_texte ?? ""} />;
+    return <LessonQuiz spec={concept.contenu_texte ?? ""} conceptId={concept.id} />;
   }
   if (concept.type_contenu === "interactif") {
     return <InteractiveLesson spec={concept.contenu_texte ?? ""} />;

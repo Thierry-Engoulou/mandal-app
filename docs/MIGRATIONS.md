@@ -27,6 +27,7 @@ Les migrations sont écrites pour pouvoir être relancées sans dommage
 | `20261204090000_anti_spam_classement.sql`          | Limites d'envoi des formulaires, classement avec consentement                                                                                | `rollbacks/20261204090000_down.sql` | **à exécuter**                   |
 | `20261205090000_concours_bourses.sql`              | Concours et bourses (source, date de vérification)                                                                                           | `rollbacks/20261205090000_down.sql` | **à exécuter**                   |
 | `20261221090000_fiche_inscrits_connexions.sql`     | Fiche privée des inscrits (sexe, naissance, téléphone, localité, statut, établissement), journal des connexions (ville, appareil, 180 jours) | `rollbacks/20261221090000_down.sql` | **à exécuter**                   |
+| `20261222090000_resultats_quiz.sql`                | Notes des quiz des leçons (chaque tentative, sur 20) pour le suivi de progression                                                            | `rollbacks/20261222090000_down.sql` | **à exécuter**                   |
 
 Le site est écrit pour fonctionner avant comme après l'exécution d'une migration :
 tant qu'elle n'est pas passée, l'ancien comportement reste en place.

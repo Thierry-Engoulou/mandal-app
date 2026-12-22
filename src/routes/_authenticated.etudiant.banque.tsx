@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ScanLine } from "lucide-react";
 import { BanqueExplorer } from "@/components/banque/banque-explorer";
+import { BanqueAvecOnglets } from "@/components/banque/banque-par-annee";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/etudiant/banque")({
@@ -24,14 +25,18 @@ function StudentBanquePage() {
           dans les conditions de l'examen, puis photographie ta copie : Mandal IA la corrige.
         </p>
       </header>
-      <BanqueExplorer
-        actionsSupplementaires={() => (
-          <Button asChild size="sm" variant="ghost" className="rounded-xl">
-            <Link to="/etudiant/correction">
-              <ScanLine className="size-4" /> Corriger ma copie
-            </Link>
-          </Button>
-        )}
+      <BanqueAvecOnglets
+        recherche={
+          <BanqueExplorer
+            actionsSupplementaires={() => (
+              <Button asChild size="sm" variant="ghost" className="rounded-xl">
+                <Link to="/etudiant/correction">
+                  <ScanLine className="size-4" /> Corriger ma copie
+                </Link>
+              </Button>
+            )}
+          />
+        }
       />
     </div>
   );

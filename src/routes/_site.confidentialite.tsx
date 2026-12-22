@@ -50,8 +50,9 @@ function ConfidentialitePage() {
           système et navigateur).
         </li>
         <li>
-          <strong>Ton travail</strong> : cours suivis, résultats d'examens, épreuves composées,
-          photos de copies que tu envoies, épreuves blanches générées.
+          <strong>Ton travail</strong> : cours suivis et leçons terminées, notes des quiz (chaque
+          tentative, notée sur 20), résultats d'examens, épreuves composées, photos de copies que tu
+          envoies, épreuves blanches générées.
         </li>
         <li>
           <strong>Tes échanges</strong> : questions posées à Mandal IA et au conseiller

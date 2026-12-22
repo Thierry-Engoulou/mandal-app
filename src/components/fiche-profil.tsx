@@ -3,6 +3,9 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { ageDepuis } from "@/lib/appareil";
+import { joindreTelephone, numeroValide, separerTelephone } from "@/lib/indicatifs";
+import { useProfile } from "@/lib/use-profile";
+import { ChampTelephone } from "@/components/champ-telephone";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,11 +19,23 @@ const STATUTS: { valeur: Statut; libelle: string }[] = [
   { valeur: "parent", libelle: "Parent" },
 ];
 
-function useFiche(userId: string | undefined) {
+export type Fiche = {
+  id: string;
+  sexe: string | null;
+  date_naissance: string | null;
+  telephone: string | null;
+  localite: string | null;
+  statut: string | null;
+  etablissement_nom: string | null;
+  updated_at: string;
+};
+
+/** Fiche privée de la personne (ou, à défaut, sa copie gardée dans le compte). */
+export function useFiche(userId: string | undefined) {
   return useQuery({
     queryKey: ["fiche-profil", userId],
     enabled: !!userId,
-    queryFn: async () => {
+    queryFn: async (): Promise<Fiche | null> => {
       const { data, error } = await supabase
         .from("profils_prives")
         .select("*")
@@ -46,21 +61,36 @@ function useFiche(userId: string | undefined) {
   });
 }
 
+/** Toutes les informations demandées à l'inscription sont-elles présentes ? */
+export function ficheComplete(f: Fiche | null | undefined): boolean {
+  if (!f || !f.sexe || !f.date_naissance || !f.telephone || !f.localite || !f.statut) return false;
+  if ((f.statut === "eleve" || f.statut === "etudiant") && !f.etablissement_nom) return false;
+  return true;
+}
+
 /**
  * Fiche d'informations personnelles (sexe, date de naissance, téléphone, localité,
  * statut, établissement). Visible uniquement par la personne et l'administration.
+ * En mode `obligatoire`, tout est requis, avec le nom et le prénom : c'est la
+ * dernière étape de l'inscription (après Google notamment).
  */
 export function FicheProfil({
   userId,
   statutParDefaut,
+  obligatoire = false,
 }: {
   userId: string | undefined;
   statutParDefaut?: Statut;
+  obligatoire?: boolean;
 }) {
   const qc = useQueryClient();
+  const { data: profil } = useProfile();
   const { data: fiche, isLoading } = useFiche(userId);
+  const [nom, setNom] = useState("");
+  const [prenom, setPrenom] = useState("");
   const [sexe, setSexe] = useState<"F" | "M" | "">("");
   const [dateNaissance, setDateNaissance] = useState("");
+  const [indicatif, setIndicatif] = useState("+237");
   const [telephone, setTelephone] = useState("");
   const [localite, setLocalite] = useState("");
   const [statut, setStatut] = useState<Statut | "">(statutParDefaut ?? "");
@@ -68,38 +98,58 @@ export function FicheProfil({
   const [envoi, setEnvoi] = useState(false);
 
   useEffect(() => {
+    if (!profil) return;
+    setNom(profil.nom ?? "");
+    setPrenom(profil.prenom ?? "");
+  }, [profil]);
+
+  useEffect(() => {
     if (!fiche) return;
     setSexe((fiche.sexe as "F" | "M" | null) ?? "");
     setDateNaissance(fiche.date_naissance ?? "");
-    setTelephone(fiche.telephone ?? "");
+    const tel = separerTelephone(fiche.telephone);
+    setIndicatif(tel.indicatif);
+    setTelephone(tel.numero);
     setLocalite(fiche.localite ?? "");
     setStatut((fiche.statut as Statut | null) ?? statutParDefaut ?? "");
     setEtablissement(fiche.etablissement_nom ?? "");
   }, [fiche, statutParDefaut]);
 
   const scolarise = statut === "eleve" || statut === "etudiant";
-  const incomplet =
-    !isLoading && (!fiche || !fiche.sexe || !fiche.date_naissance || !fiche.localite);
+  const incomplet = !isLoading && !ficheComplete(fiche);
+
+  const erreur = (): string | null => {
+    if (obligatoire && (!nom.trim() || !prenom.trim())) return "Indique ton nom et ton prénom.";
+    if (obligatoire && !sexe) return "Indique ton sexe.";
+    if (obligatoire && !dateNaissance) return "Indique ta date de naissance.";
+    if (dateNaissance) {
+      const age = ageDepuis(dateNaissance);
+      if (age === null || age < 5) return "Vérifie ta date de naissance.";
+    }
+    if ((obligatoire || telephone) && !numeroValide(indicatif, telephone)) {
+      return indicatif === "+237"
+        ? "Indique un numéro camerounais valide : 9 chiffres, ex. 6XXXXXXXX."
+        : "Indique un numéro de téléphone valide.";
+    }
+    if (obligatoire && !localite.trim()) return "Indique ta ville ou ta localité.";
+    if (obligatoire && !statut) return "Choisis : élève, étudiant, enseignant ou parent.";
+    if (obligatoire && scolarise && !etablissement.trim()) return "Indique ton établissement.";
+    return null;
+  };
 
   const enregistrer = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!userId) return;
-    if (dateNaissance) {
-      const age = ageDepuis(dateNaissance);
-      if (age === null || age < 5) {
-        toast.error("Vérifie ta date de naissance.");
-        return;
-      }
-    }
-    if (telephone && !/^\+?[\d ]{8,20}$/.test(telephone.trim())) {
-      toast.error("Numéro de téléphone invalide.");
+    const message = erreur();
+    if (message) {
+      toast.error(message);
       return;
     }
     setEnvoi(true);
     const valeurs = {
       sexe: sexe || null,
       date_naissance: dateNaissance || null,
-      telephone: telephone.trim() || null,
+      telephone: telephone.trim() ? joindreTelephone(indicatif, telephone) : null,
       localite: localite.trim() || null,
       statut: statut || null,
       etablissement_nom: scolarise ? etablissement.trim() || null : null,
@@ -109,35 +159,78 @@ export function FicheProfil({
     const { error } = await supabase
       .from("profils_prives")
       .upsert({ id: userId, ...valeurs }, { onConflict: "id" });
+    if (obligatoire && nom.trim() && prenom.trim()) {
+      await supabase
+        .from("profiles")
+        .update({
+          nom: nom.trim(),
+          prenom: prenom.trim(),
+          full_name: `${prenom.trim()} ${nom.trim()}`,
+        })
+        .eq("id", userId);
+      void qc.invalidateQueries({ queryKey: ["mon-profil"] });
+    }
     setEnvoi(false);
     const tableAbsente = error?.code === "PGRST205" || error?.code === "42P01";
     if (copie.error || (error && !tableAbsente)) {
       toast.error((error ?? copie.error)?.message ?? "Enregistrement impossible.");
       return;
     }
-    toast.success("Informations enregistrées.");
+    toast.success(
+      obligatoire ? "Merci, ton inscription est complète." : "Informations enregistrées.",
+    );
     void qc.invalidateQueries({ queryKey: ["fiche-profil", userId] });
   };
+
+  const etoile = obligatoire ? <span className="text-destructive"> *</span> : null;
 
   return (
     <section
       id="informations"
       className="scroll-mt-24 rounded-2xl border border-border bg-card p-6"
     >
-      <h2 className="font-display text-lg font-bold text-foreground">Mes informations</h2>
+      <h2 className="font-display text-lg font-bold text-foreground">
+        {obligatoire ? "Dernière étape : complète ton inscription" : "Mes informations"}
+      </h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Visibles uniquement par toi et par l'équipe M'ANDAL. Elles nous aident à mieux connaître les
-        personnes que nous accompagnons.
+        {obligatoire
+          ? "Ces informations sont nécessaires pour accéder aux cours et aux épreuves. "
+          : ""}
+        Visibles uniquement par toi et par l'équipe M'ANDAL.
       </p>
-      {incomplet && (
+      {incomplet && !obligatoire && (
         <p className="mt-3 rounded-xl bg-warning/10 px-3 py-2 text-sm font-medium text-foreground">
           Complète tes informations ci-dessous, puis clique sur « Enregistrer ».
         </p>
       )}
 
       <form onSubmit={enregistrer} className="mt-5 grid gap-4 sm:grid-cols-2">
+        {obligatoire && (
+          <>
+            <div className="space-y-2">
+              <Label htmlFor="fiche-nom">Nom{etoile}</Label>
+              <Input
+                id="fiche-nom"
+                value={nom}
+                onChange={(e) => setNom(e.target.value)}
+                autoComplete="family-name"
+                className="rounded-xl"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="fiche-prenom">Prénom{etoile}</Label>
+              <Input
+                id="fiche-prenom"
+                value={prenom}
+                onChange={(e) => setPrenom(e.target.value)}
+                autoComplete="given-name"
+                className="rounded-xl"
+              />
+            </div>
+          </>
+        )}
         <div className="space-y-2">
-          <Label>Sexe</Label>
+          <Label>Sexe{etoile}</Label>
           <div className="flex gap-2">
             {(
               [
@@ -162,7 +255,7 @@ export function FicheProfil({
           </div>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="fiche-naissance">Date de naissance</Label>
+          <Label htmlFor="fiche-naissance">Date de naissance{etoile}</Label>
           <Input
             id="fiche-naissance"
             type="date"
@@ -172,20 +265,18 @@ export function FicheProfil({
             className="rounded-xl"
           />
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="fiche-tel">Téléphone</Label>
-          <Input
+        <div className="space-y-2 sm:col-span-2">
+          <Label htmlFor="fiche-tel">Téléphone{etoile}</Label>
+          <ChampTelephone
             id="fiche-tel"
-            type="tel"
-            inputMode="tel"
-            value={telephone}
-            onChange={(e) => setTelephone(e.target.value)}
-            placeholder="Ex. : 6 99 00 00 00"
-            className="rounded-xl"
+            indicatif={indicatif}
+            numero={telephone}
+            onIndicatif={setIndicatif}
+            onNumero={setTelephone}
           />
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="fiche-localite">Ville ou localité</Label>
+        <div className="space-y-2 sm:col-span-2">
+          <Label htmlFor="fiche-localite">Ville ou localité{etoile}</Label>
           <Input
             id="fiche-localite"
             value={localite}
@@ -195,7 +286,7 @@ export function FicheProfil({
           />
         </div>
         <div className="space-y-2 sm:col-span-2">
-          <Label>Je suis</Label>
+          <Label>Je suis{etoile}</Label>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {STATUTS.map((s) => (
               <button
@@ -216,7 +307,7 @@ export function FicheProfil({
         </div>
         {scolarise && (
           <div className="space-y-2 sm:col-span-2">
-            <Label htmlFor="fiche-etab">Établissement fréquenté</Label>
+            <Label htmlFor="fiche-etab">Établissement fréquenté{etoile}</Label>
             <Input
               id="fiche-etab"
               value={etablissement}
@@ -228,7 +319,7 @@ export function FicheProfil({
         )}
         <div className="sm:col-span-2">
           <Button type="submit" disabled={envoi || !userId} className="rounded-xl">
-            {envoi ? "Enregistrement…" : "Enregistrer"}
+            {envoi ? "Enregistrement…" : obligatoire ? "Valider et continuer" : "Enregistrer"}
           </Button>
         </div>
       </form>

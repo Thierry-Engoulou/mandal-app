@@ -1,4 +1,5 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   CheckCircle2,
@@ -247,7 +248,15 @@ export function CarteEpreuve({
   actions?: ReactNode;
 }) {
   const [enCours, setEnCours] = useState<string | null>(null);
+  const navigate = useNavigate();
   const agir = async (cle: string, options: { corrige?: boolean; telecharger?: boolean }) => {
+    // Consulter ou télécharger une épreuve demande un compte (gratuit).
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) {
+      toast.info("Crée ton compte gratuit (ou connecte-toi) pour télécharger les épreuves.");
+      void navigate({ to: "/inscription" });
+      return;
+    }
     setEnCours(cle);
     try {
       await ouvrirFichier(e, options);

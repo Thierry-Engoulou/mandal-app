@@ -4,6 +4,7 @@ import { z } from "zod";
 import { PageBanniere } from "@/components/site/page-banniere";
 import { BANNIERES } from "@/lib/bannieres";
 import { BanqueExplorer } from "@/components/banque/banque-explorer";
+import { BanqueAvecOnglets } from "@/components/banque/banque-par-annee";
 import { Button } from "@/components/ui/button";
 
 const searchSchema = z.object({
@@ -40,14 +41,21 @@ function BanqueEpreuvesPage() {
       />
 
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-10">
-        <BanqueExplorer
-          initial={search}
-          onFiltresChange={(f) => void navigate({ search: f, replace: true })}
+        <BanqueAvecOnglets
+          rechercheParDefaut={
+            !!(search.q || search.matiere || search.classe || search.type || search.annee)
+          }
+          recherche={
+            <BanqueExplorer
+              initial={search}
+              onFiltresChange={(f) => void navigate({ search: f, replace: true })}
+            />
+          }
         />
 
         <section className="grid gap-4 rounded-2xl border border-border bg-white p-6 md:grid-cols-3">
-          <Atout titre="Téléchargement libre">
-            Toutes les épreuves publiées sont téléchargeables sans compte.
+          <Atout titre="Téléchargement gratuit">
+            Toutes les épreuves publiées sont téléchargeables gratuitement avec un compte M'ANDAL.
           </Atout>
           <Atout titre="Fais corriger ta copie">
             Avec un compte, photographie ta copie : Mandal IA la corrige et t'explique tes erreurs.

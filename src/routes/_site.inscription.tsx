@@ -9,6 +9,8 @@ import {
   GOOGLE_SIGNUP_ROLE_KEY,
 } from "@/lib/role-home";
 import { ageDepuis } from "@/lib/appareil";
+import { ChampTelephone } from "@/components/champ-telephone";
+import { INDICATIF_DEFAUT, joindreTelephone, numeroValide } from "@/lib/indicatifs";
 import { GoogleIcon } from "@/components/google-icon";
 import { useAppMobile } from "@/lib/app-mobile";
 import { Button } from "@/components/ui/button";
@@ -42,6 +44,7 @@ function SignupPage() {
   const [dateNaissance, setDateNaissance] = useState("");
   const [identifier, setIdentifier] = useState("");
   const [telephone, setTelephone] = useState("");
+  const [indicatif, setIndicatif] = useState(INDICATIF_DEFAUT);
   const [localite, setLocalite] = useState("");
   const [etablissementNom, setEtablissementNom] = useState("");
   const [password, setPassword] = useState("");
@@ -83,8 +86,10 @@ function SignupPage() {
     if (!dateNaissance) return "Indique ta date de naissance.";
     const age = ageDepuis(dateNaissance);
     if (age === null || age < 5) return "Vérifie ta date de naissance.";
-    if (!telephoneValide(telephone))
-      return "Indique un numéro de téléphone valide (ex. 6XXXXXXXX).";
+    if (!numeroValide(indicatif, telephone))
+      return indicatif === "+237"
+        ? "Indique un numéro camerounais valide : 9 chiffres, ex. 6XXXXXXXX."
+        : "Indique un numéro de téléphone valide.";
     if (!localite.trim()) return "Indique ta ville ou ta localité.";
     if (!statut) return "Choisis ton statut : élève, étudiant, enseignant ou parent.";
     if (scolarise && !etablissementNom.trim()) return "Indique ton établissement.";
@@ -97,7 +102,7 @@ function SignupPage() {
     statut: statut ?? "",
     sexe,
     date_naissance: dateNaissance,
-    telephone: telephone.trim(),
+    telephone: joindreTelephone(indicatif, telephone),
     localite: localite.trim(),
     etablissement_nom: scolarise ? etablissementNom.trim() : "",
     nom: nom.trim(),
@@ -285,16 +290,19 @@ function SignupPage() {
                 autoComplete="email"
               />
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Champ
-                  id="telephone"
-                  label="Téléphone"
-                  type="tel"
-                  value={telephone}
-                  onChange={setTelephone}
-                  placeholder="6XXXXXXXX"
-                  autoComplete="tel"
-                />
+              <div className="grid gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="telephone">
+                    Téléphone <span className="text-destructive">*</span>
+                  </Label>
+                  <ChampTelephone
+                    id="telephone"
+                    indicatif={indicatif}
+                    numero={telephone}
+                    onIndicatif={setIndicatif}
+                    onNumero={setTelephone}
+                  />
+                </div>
                 <Champ
                   id="localite"
                   label="Ville ou localité"
@@ -504,12 +512,6 @@ const STATUTS: [Statut, string][] = [
   ["enseignant", "Enseignant"],
   ["parent", "Parent"],
 ];
-
-/** Numéro de 8 à 15 chiffres, avec ou sans indicatif (+237) ni espaces. */
-function telephoneValide(v: string) {
-  const chiffres = v.replace(/[\s.()-]/g, "").replace(/^\+/, "");
-  return /^\d{8,15}$/.test(chiffres);
-}
 
 function Choix({
   actif,
