@@ -52,7 +52,10 @@ function ConfidentialitePage() {
         <li>
           <strong>Ton travail</strong> : cours suivis et leçons terminées, notes des quiz (chaque
           tentative, notée sur 20), résultats d'examens, épreuves composées, photos de copies que tu
-          envoies, épreuves blanches générées.
+          envoies, épreuves blanches générées. Si tu donnes ton « code pour mes parents » à un
+          parent, il voit tes leçons terminées, tes notes de quiz et ta place dans ta classe ; tu
+          peux lui retirer cet accès à tout moment dans tes paramètres. Tes camarades ne sont jamais
+          nommés.
         </li>
         <li>
           <strong>Tes échanges</strong> : questions posées à Mandal IA et au conseiller

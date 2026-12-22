@@ -25,3 +25,10 @@ administrateur (règle imposée en base par un déclencheur).
   connexion.
 - La progression (leçons terminées, notes des quiz) est visible par l'élève,
   l'administration, et l'équipe pédagogique de son établissement.
+- Espace parent (`/etudiant/parent`, comptes au statut « Parent ») : un parent
+  ne suit un enfant qu'avec le code que l'enfant lui donne (Paramètres, « Code
+  pour mes parents »). Le lien est gardé dans les `app_metadata` des comptes,
+  modifiables seulement par le serveur. L'enfant voit qui le suit et peut retirer
+  l'accès ; un nouveau code invalide l'ancien. Le parent voit la progression de
+  l'enfant et, pour sa classe, la moyenne et le rang, sans aucun nom, et
+  seulement à partir de 3 élèves notés.

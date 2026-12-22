@@ -12,6 +12,8 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { FicheProfil } from "@/components/fiche-profil";
+import { useServerFn } from "@tanstack/react-start";
+import { monCodeParent, retirerParent } from "@/lib/parent.functions";
 
 export const Route = createFileRoute("/_authenticated/etudiant/parametres")({
   component: StudentSettingsPage,
@@ -70,6 +72,7 @@ const SECTIONS = [
   ["profil", "Profil"],
   ["informations", "Mes informations"],
   ["compte", "Compte et sécurité"],
+  ["parents", "Code pour mes parents"],
   ["notifications", "Notifications"],
   ["apprentissage", "Préférences d'apprentissage"],
   ["confidentialite", "Confidentialité"],
@@ -152,6 +155,7 @@ function StudentSettingsPage() {
           <SectionProfil meta={meta} />
           <FicheProfil userId={compte.id} statutParDefaut="eleve" />
           <SectionCompte email={compte.email ?? ""} meta={meta} />
+          <SectionCodeParents />
           <SectionNotifications meta={meta} />
           <SectionApprentissage meta={meta} />
           <SectionConfidentialite meta={meta} />
@@ -485,6 +489,90 @@ function SectionCompte({ email, meta }: { email: string; meta: Reglages }) {
 }
 
 // ---------------------------------------------------------- Notifications
+/** Code que l'élève donne à ses parents pour qu'ils suivent sa progression. */
+function SectionCodeParents() {
+  const obtenir = useServerFn(monCodeParent);
+  const retirer = useServerFn(retirerParent);
+  const qc = useQueryClient();
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["code-parent"],
+    queryFn: () => obtenir({ data: {} }),
+  });
+
+  const renouveler = async () => {
+    if (
+      !window.confirm(
+        "Créer un nouveau code ? L'ancien ne marchera plus. Les parents déjà reliés gardent leur accès.",
+      )
+    )
+      return;
+    try {
+      qc.setQueryData(["code-parent"], await obtenir({ data: { renouveler: true } }));
+      toast.success("Nouveau code créé.");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Action impossible.");
+    }
+  };
+
+  const enlever = async (id: string, nom: string) => {
+    if (!window.confirm(`Retirer l'accès de ${nom} à ta progression ?`)) return;
+    try {
+      await retirer({ data: { parentId: id } });
+      await qc.invalidateQueries({ queryKey: ["code-parent"] });
+      toast.success("Accès retiré.");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Action impossible.");
+    }
+  };
+
+  return (
+    <Carte id="parents" titre="Code pour mes parents">
+      <p className="text-sm text-muted-foreground">
+        Donne ce code à ton parent : après avoir créé son compte M'ANDAL (statut « Parent »), il le
+        saisit dans « Suivi de mon enfant » et voit tes leçons terminées, tes notes de quiz et ta
+        place dans la classe. Tes camarades ne sont jamais nommés.
+      </p>
+      {isLoading ? (
+        <p className="text-sm text-muted-foreground">Chargement…</p>
+      ) : error || !data ? (
+        <p className="text-sm text-destructive">
+          {error instanceof Error ? error.message : "Le code n'a pas pu être chargé."}
+        </p>
+      ) : (
+        <>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-xl border-2 border-dashed border-primary/40 bg-primary/5 px-5 py-2 font-mono text-2xl font-bold tracking-[0.2em] text-primary">
+              {data.code}
+            </span>
+            <Button variant="outline" size="sm" onClick={renouveler}>
+              Nouveau code
+            </Button>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-foreground">
+              Parents qui suivent ta progression
+            </p>
+            {data.parents.length === 0 ? (
+              <p className="text-xs text-muted-foreground">Personne pour le moment.</p>
+            ) : (
+              <ul className="mt-1 space-y-1">
+                {data.parents.map((p) => (
+                  <li key={p.id} className="flex items-center justify-between gap-3 text-sm">
+                    <span>{p.nom}</span>
+                    <Button variant="ghost" size="sm" onClick={() => enlever(p.id, p.nom)}>
+                      Retirer
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </>
+      )}
+    </Carte>
+  );
+}
+
 function SectionNotifications({ meta }: { meta: Reglages }) {
   const [n, setN] = useState({ ...NOTIFS_DEFAUT, ...meta.notifications });
   const maj = async (cle: keyof typeof n, valeur: boolean) => {
