@@ -21,6 +21,7 @@ import {
   ScanLine,
   ClipboardCheck,
   Menu,
+  HeartHandshake,
   type LucideIcon,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -30,6 +31,7 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/com
 import { MandalLogo } from "@/components/mandal-logo";
 import { BandeauVisiteur, libelleRole } from "@/components/acces-contenus";
 import { useProfile } from "@/lib/use-profile";
+import { useFiche } from "@/components/fiche-profil";
 
 const navItems = [
   { to: "/etudiant", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
@@ -50,6 +52,14 @@ const navItems = [
   { to: "/etudiant/historique", label: "Historique", exact: false, icon: History },
   { to: "/a-propos", label: "À propos de M'ANDAL", exact: false, icon: Sparkles },
 ] satisfies { to: string; label: string; icon: LucideIcon; exact: boolean }[];
+
+/** Pour les comptes « Parent » : le suivi de l'enfant en tête du menu. */
+const itemParent = {
+  to: "/etudiant/parent",
+  label: "Suivi de mon enfant",
+  icon: HeartHandshake,
+  exact: false,
+} as const;
 
 const orientationChildren = [
   { to: "/etudiant/orientation/conseiller", label: "Conseiller IA" },
@@ -74,6 +84,8 @@ export function StudentShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [name, setName] = useState("Étudiant");
   const { data: profil } = useProfile();
+  const { data: fiche } = useFiche(profil?.id);
+  const items = fiche?.statut === "parent" ? [itemParent, ...navItems] : navItems;
   const [orientationOpen, setOrientationOpen] = useState(
     pathname.startsWith("/etudiant/orientation"),
   );
@@ -119,7 +131,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
               <MandalLogo />
             </SheetTitle>
             <nav className="mt-3 flex-1 space-y-1 overflow-y-auto">
-              {navItems.map((item) => (
+              {items.map((item) => (
                 <SheetClose asChild key={item.to}>
                   <Link to={item.to} className={itemClass(isActive(item.to, item.exact))}>
                     <item.icon className="h-4 w-4 shrink-0" />
@@ -177,7 +189,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
         </div>
 
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 pb-4">
-          {navItems.map((item) => (
+          {items.map((item) => (
             <Link key={item.to} to={item.to} className={itemClass(isActive(item.to, item.exact))}>
               <item.icon className="h-4 w-4 shrink-0" />
               <span>{item.label}</span>

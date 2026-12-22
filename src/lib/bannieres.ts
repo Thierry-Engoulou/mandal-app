@@ -169,6 +169,10 @@ export const PHOTOS_ACCUEIL = {
       source: commons("WikiChallenge_African_Schools_2021_Cameroon_05.jpg"),
     },
   },
+  parents: {
+    src: "/images/galerie/awards-2026-3.webp",
+    alt: "Awards M'ANDAL 2026",
+  },
   // Image tirée de la vidéo M'ANDAL des Olympiades FER.
   enseignants: {
     src: "/images/cartes/enseignants.webp",

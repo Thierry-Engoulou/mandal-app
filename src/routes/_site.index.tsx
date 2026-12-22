@@ -110,6 +110,13 @@ const PUBLICS = [
       "Réviser les cours de sa classe, s'entraîner sur les épreuves officielles, préparer un concours, choisir son orientation.",
   },
   {
+    titre: "Parents",
+    photo: PHOTOS_ACCUEIL.parents,
+    texte:
+      "Suivre les leçons et les notes de son enfant, et sa place dans la classe, sans que les autres élèves soient nommés.",
+    lien: { to: "/etudiant/parent", libelle: "Suivre mon enfant" },
+  },
+  {
     titre: "Enseignants",
     photo: PHOTOS_ACCUEIL.enseignants,
     texte:
@@ -136,16 +143,24 @@ function PublicsSection() {
         <h2 className="text-center font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
           Pour qui ?
         </h2>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {PUBLICS.map((p) => (
             <div
               key={p.titre}
-              className="overflow-hidden rounded-2xl border border-border bg-white"
+              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-white"
             >
               <PhotoCarte photo={p.photo} />
-              <div className="p-6">
+              <div className="flex flex-1 flex-col p-5">
                 <h3 className="font-display text-lg font-bold text-navy">{p.titre}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.texte}</p>
+                {"lien" in p ? (
+                  <Link
+                    to={p.lien.to}
+                    className="mt-auto pt-4 text-sm font-semibold text-primary hover:underline"
+                  >
+                    {p.lien.libelle} →
+                  </Link>
+                ) : null}
               </div>
             </div>
           ))}

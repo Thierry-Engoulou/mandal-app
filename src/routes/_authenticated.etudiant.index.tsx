@@ -4,6 +4,7 @@ import { BookOpen, Flame, Trophy, ArrowRight, Bell } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile, displayName } from "@/lib/use-profile";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useFiche } from "@/components/fiche-profil";
 
 export const Route = createFileRoute("/_authenticated/etudiant/")({
   component: StudentDashboardPage,
@@ -41,6 +42,7 @@ const VOLETS = [
 
 function StudentDashboardPage() {
   const { data: profile, isLoading: loadingProfile } = useProfile();
+  const { data: fiche } = useFiche(profile?.id);
 
   const { data: nbEpreuves } = useQuery({
     queryKey: ["banque-nombre-publiees"],
@@ -114,6 +116,21 @@ function StudentDashboardPage() {
 
   return (
     <div className="space-y-6">
+      {fiche?.statut === "parent" ? (
+        <Link
+          to="/etudiant/parent"
+          className="flex items-center justify-between gap-4 rounded-2xl border-2 border-primary/30 bg-primary/5 p-5 transition hover:border-primary"
+        >
+          <div>
+            <p className="font-display text-lg font-bold text-foreground">Suivi de mon enfant</p>
+            <p className="text-sm text-muted-foreground">
+              Ses leçons, ses notes de quiz et sa place dans la classe, avec le code qu'il vous
+              donne.
+            </p>
+          </div>
+          <ArrowRight className="size-5 shrink-0 text-primary" />
+        </Link>
+      ) : null}
       <div className="rounded-2xl bg-primary p-6 text-primary-foreground shadow-sm">
         <h1 className="font-display text-2xl font-bold tracking-tight">
           {loadingProfile ? "Bienvenue" : `Bonjour ${displayName(profile)}`}
