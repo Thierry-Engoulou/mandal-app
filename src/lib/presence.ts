@@ -55,18 +55,46 @@ function signalerConnecte(connecte: boolean) {
   if (canal) void canal.track(etat);
 }
 
-/** Une fois par session de navigation et par compte : ville et appareil de connexion. */
+const enCours = new Set<string>();
+
+/**
+ * Une fois par session de navigation et par compte : ville et appareil de connexion.
+ * La connexion n'est marquée comme notée qu'après un enregistrement réussi : en cas
+ * d'échec (réseau, configuration du serveur), on réessaiera au prochain chargement.
+ */
 function noterConnexion(userId: string) {
   const cle = `mandal_connexion_${userId}`;
   try {
     if (sessionStorage.getItem(cle)) return;
-    sessionStorage.setItem(cle, "1");
   } catch {
     // stockage indisponible : on note quand même
   }
-  enregistrerConnexion().catch((e: unknown) =>
-    console.debug("[Connexion] non enregistrée :", e instanceof Error ? e.message : e),
-  );
+  if (enCours.has(userId)) return;
+  enCours.add(userId);
+  enregistrerConnexion()
+    .then(() => {
+      try {
+        sessionStorage.setItem(cle, "1");
+      } catch {
+        // stockage indisponible
+      }
+    })
+    .catch((e: unknown) =>
+      console.debug("[Connexion] non enregistrée :", e instanceof Error ? e.message : e),
+    )
+    .finally(() => enCours.delete(userId));
+}
+
+/** À la déconnexion, la prochaine connexion dans cet onglet sera de nouveau notée. */
+function oublierConnexions() {
+  try {
+    for (let i = sessionStorage.length - 1; i >= 0; i--) {
+      const k = sessionStorage.key(i);
+      if (k?.startsWith("mandal_connexion_")) sessionStorage.removeItem(k);
+    }
+  } catch {
+    // stockage indisponible
+  }
 }
 
 /** À placer une seule fois, à la racine du site. */
@@ -78,8 +106,9 @@ export function useSuiviPresence() {
       signalerConnecte(Boolean(id));
       if (id) noterConnexion(id);
     });
-    const { data } = supabase.auth.onAuthStateChange((_evt, session) => {
+    const { data } = supabase.auth.onAuthStateChange((evt, session) => {
       signalerConnecte(Boolean(session));
+      if (evt === "SIGNED_OUT") oublierConnexions();
       if (session) noterConnexion(session.user.id);
     });
     return () => data.subscription.unsubscribe();
