@@ -33,18 +33,19 @@ import { cn } from "@/lib/utils";
 import { displayName, useProfile } from "@/lib/use-profile";
 import { useSelectedSchool } from "@/lib/use-teacher";
 import { setSelectedSchoolId } from "@/lib/teacher-store";
+import { BandeauVisiteur, CONTENUS_ELEVES, libelleRole } from "@/components/acces-contenus";
 
 const navItems = [
-  { to: "/enseignant", label: "Overview", icon: LayoutDashboard, exact: true },
-  { to: "/enseignant/classes", label: "My Classes", exact: false, icon: Users },
-  { to: "/enseignant/ecole", label: "My School", exact: false, icon: School },
-  { to: "/enseignant/syllabus", label: "Syllabus", exact: false, icon: ListChecks },
-  { to: "/enseignant/examens", label: "Exams", exact: false, icon: ClipboardList },
+  { to: "/enseignant", label: "Vue d'ensemble", icon: LayoutDashboard, exact: true },
+  { to: "/enseignant/classes", label: "Mes classes", exact: false, icon: Users },
+  { to: "/enseignant/ecole", label: "Mon établissement", exact: false, icon: School },
+  { to: "/enseignant/syllabus", label: "Programmes et cours", exact: false, icon: ListChecks },
+  { to: "/enseignant/examens", label: "Examens", exact: false, icon: ClipboardList },
   { to: "/enseignant/epreuves", label: "Épreuves PDF", exact: false, icon: FileUp },
   { to: "/enseignant/banque", label: "Banque d'épreuves", exact: false, icon: FolderOpen },
   { to: "/enseignant/mediatheque", label: "Médiathèque", exact: false, icon: Library },
   { to: "/enseignant/messages", label: "Messages", exact: false, icon: MessageSquare },
-  { to: "/enseignant/eleves", label: "All Students", exact: false, icon: GraduationCap },
+  { to: "/enseignant/eleves", label: "Tous les élèves", exact: false, icon: GraduationCap },
   { to: "/enseignant/parametres", label: "Paramètres", exact: false, icon: Settings },
 ] satisfies { to: string; label: string; icon: LucideIcon; exact: boolean }[];
 
@@ -192,6 +193,17 @@ export function TeacherShell({ children }: { children: ReactNode }) {
                   )}
                 </Link>
               </SheetClose>
+              <p className="px-3 pt-4 text-[11px] font-bold uppercase text-muted-foreground">
+                Contenus des élèves
+              </p>
+              {CONTENUS_ELEVES.map((item) => (
+                <SheetClose asChild key={item.to}>
+                  <Link to={item.to} className={itemClass(isActive(item.to))}>
+                    <item.icon className="h-4 w-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </Link>
+                </SheetClose>
+              ))}
             </nav>
             <div className="border-t border-border p-3">
               <div className="flex items-center gap-3">
@@ -200,7 +212,9 @@ export function TeacherShell({ children }: { children: ReactNode }) {
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">{name}</p>
-                  <p className="text-[11px] text-muted-foreground">TEACHER</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {libelleRole(profile?.role, "enseignant")}
+                  </p>
                 </div>
               </div>
               <Button
@@ -208,7 +222,7 @@ export function TeacherShell({ children }: { children: ReactNode }) {
                 className="mt-2 justify-start px-0 text-destructive hover:text-destructive"
                 onClick={handleSignOut}
               >
-                Sign Out
+                Se déconnecter
               </Button>
             </div>
           </SheetContent>
@@ -239,6 +253,15 @@ export function TeacherShell({ children }: { children: ReactNode }) {
               </span>
             )}
           </Link>
+          <p className="px-3 pt-4 text-[11px] font-bold uppercase text-muted-foreground">
+            Contenus des élèves
+          </p>
+          {CONTENUS_ELEVES.map((item) => (
+            <Link key={item.to} to={item.to} className={itemClass(isActive(item.to))}>
+              <item.icon className="h-4 w-4 shrink-0" />
+              <span>{item.label}</span>
+            </Link>
+          ))}
         </nav>
 
         <div className="border-t border-border p-4">
@@ -248,7 +271,9 @@ export function TeacherShell({ children }: { children: ReactNode }) {
             </div>
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-foreground">{name}</p>
-              <p className="text-[11px] font-medium tracking-wide text-muted-foreground">TEACHER</p>
+              <p className="text-[11px] font-medium tracking-wide text-muted-foreground">
+                {libelleRole(profile?.role, "enseignant")}
+              </p>
             </div>
           </div>
           <button
@@ -256,12 +281,15 @@ export function TeacherShell({ children }: { children: ReactNode }) {
             onClick={handleSignOut}
             className="mt-3 text-sm font-medium text-destructive hover:underline"
           >
-            Sign Out
+            Se déconnecter
           </button>
         </div>
       </aside>
 
-      <main className="flex-1 overflow-y-auto p-6 md:ml-[240px] md:p-8">{children}</main>
+      <main className="flex-1 overflow-y-auto p-6 md:ml-[240px] md:p-8">
+        <BandeauVisiteur espace="enseignant" />
+        {children}
+      </main>
     </div>
   );
 }

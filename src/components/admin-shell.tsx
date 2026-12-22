@@ -14,16 +14,21 @@ import {
   MessageSquare,
   CalendarDays,
   IdCard,
+  LineChart,
+  Presentation,
+  Upload,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { MandalLogo } from "@/components/mandal-logo";
+import { CONTENUS_ELEVES } from "@/components/acces-contenus";
 
 const items = [
   { to: "/admin", label: "Vue d'ensemble", icon: LayoutDashboard, exact: true },
   { to: "/admin/utilisateurs", label: "Utilisateurs", icon: Users, exact: false },
   { to: "/admin/inscrits", label: "Inscrits", icon: IdCard, exact: false },
+  { to: "/admin/progression", label: "Progression des élèves", icon: LineChart, exact: false },
   { to: "/admin/demandes", label: "Demandes de parrainage", icon: Inbox, exact: false },
   { to: "/admin/banque", label: "Banque d'épreuves", icon: Library, exact: false },
   { to: "/admin/galerie", label: "Galerie photos", icon: Images, exact: false },
@@ -73,6 +78,23 @@ export function AdminShell({ children }: { children: ReactNode }) {
               </Link>
             );
           })}
+          <p className="px-3 pt-4 text-[11px] font-bold uppercase text-muted-foreground">
+            Tous les espaces
+          </p>
+          {[
+            ...CONTENUS_ELEVES,
+            { to: "/enseignant", label: "Espace enseignant", icon: Presentation },
+            { to: "/enseignant/syllabus", label: "Charger ou modifier un cours", icon: Upload },
+          ].map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              <item.icon className="h-4 w-4 shrink-0" />
+              {item.label}
+            </Link>
+          ))}
         </nav>
         <Button variant="ghost" className="justify-start rounded-xl" onClick={handleSignOut}>
           <LogOut className="h-4 w-4" /> Se déconnecter
@@ -90,6 +112,21 @@ export function AdminShell({ children }: { children: ReactNode }) {
               {item.label}
             </Link>
           ))}
+          {CONTENUS_ELEVES.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm text-muted-foreground"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            to="/enseignant/syllabus"
+            className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm text-muted-foreground"
+          >
+            Charger un cours
+          </Link>
         </header>
         <main className="flex-1 p-4 md:p-8">{children}</main>
       </div>

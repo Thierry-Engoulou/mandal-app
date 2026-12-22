@@ -1,6 +1,9 @@
 import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useProfile } from "@/lib/use-profile";
+import { FicheProfil, ficheComplete, useFiche } from "@/components/fiche-profil";
+import { MandalLogo } from "@/components/mandal-logo";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -47,12 +50,12 @@ function AuthenticatedLayout() {
           } = await supabase.auth.getSession();
           if (!mounted) return;
           if (finalSession) accept();
-          else navigate({ to: "/auth", replace: true });
+          else navigate({ to: "/inscription", replace: true });
         }, 1200);
       })
       .catch((err: unknown) => {
         console.error("Auth check error:", err);
-        if (mounted) navigate({ to: "/auth", replace: true });
+        if (mounted) navigate({ to: "/inscription", replace: true });
       });
 
     return () => {
@@ -77,5 +80,54 @@ function AuthenticatedLayout() {
     return null;
   }
 
-  return <Outlet />;
+  return (
+    <FicheObligatoire>
+      <Outlet />
+    </FicheObligatoire>
+  );
+}
+
+/** Rôles qui doivent avoir rempli toute la fiche d'inscription avant d'accéder au contenu. */
+const ROLES_AVEC_FICHE = new Set(["student", "teacher"]);
+
+/**
+ * Tant que la fiche d'inscription n'est pas complète (compte créé avec Google
+ * depuis la page de connexion, ou compte créé avant la nouvelle fiche), on
+ * affiche le formulaire à la place du contenu.
+ */
+function FicheObligatoire({ children }: { children: React.ReactNode }) {
+  const { data: profil, isLoading: chargeProfil } = useProfile();
+  const concerne = !!profil && ROLES_AVEC_FICHE.has(profil.role);
+  const { data: fiche, isLoading: chargeFiche } = useFiche(concerne ? profil.id : undefined);
+
+  if (chargeProfil || (concerne && chargeFiche)) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      </div>
+    );
+  }
+  if (!concerne || ficheComplete(fiche)) return <>{children}</>;
+
+  return (
+    <div className="min-h-screen bg-background px-4 py-8">
+      <div className="mx-auto max-w-2xl space-y-6">
+        <div className="flex items-center justify-between">
+          <MandalLogo />
+          <button
+            type="button"
+            className="text-sm text-muted-foreground underline"
+            onClick={() => void supabase.auth.signOut().then(() => (window.location.href = "/"))}
+          >
+            Se déconnecter
+          </button>
+        </div>
+        <FicheProfil
+          userId={profil.id}
+          obligatoire
+          {...(profil.role === "teacher" ? { statutParDefaut: "enseignant" as const } : {})}
+        />
+      </div>
+    </div>
+  );
 }

@@ -28,6 +28,8 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { MandalLogo } from "@/components/mandal-logo";
+import { BandeauVisiteur, libelleRole } from "@/components/acces-contenus";
+import { useProfile } from "@/lib/use-profile";
 
 const navItems = [
   { to: "/etudiant", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
@@ -71,6 +73,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [name, setName] = useState("Étudiant");
+  const { data: profil } = useProfile();
   const [orientationOpen, setOrientationOpen] = useState(
     pathname.startsWith("/etudiant/orientation"),
   );
@@ -152,7 +155,9 @@ export function StudentShell({ children }: { children: ReactNode }) {
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">{name}</p>
-                  <p className="text-[11px] text-muted-foreground">ÉTUDIANT</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {libelleRole(profil?.role, "élève")}
+                  </p>
                 </div>
               </div>
               <Button
@@ -218,7 +223,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-foreground">{name}</p>
               <p className="text-[11px] font-medium tracking-wide text-muted-foreground">
-                ÉTUDIANT
+                {libelleRole(profil?.role, "élève")}
               </p>
             </div>
           </div>
@@ -234,6 +239,7 @@ export function StudentShell({ children }: { children: ReactNode }) {
       </aside>
 
       <main className="flex-1 overflow-y-auto px-4 pb-6 pt-22 md:ml-[220px] md:p-8">
+        <BandeauVisiteur espace="eleve" />
         {children}
       </main>
     </div>

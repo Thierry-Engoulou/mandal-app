@@ -17,7 +17,7 @@ export const FAQ: QuestionFaq[] = [
     id: "gratuit",
     question: "Est-ce gratuit ?",
     reponse:
-      "Oui. La banque d'épreuves se consulte et se télécharge sans compte, et la création d'un compte est gratuite.",
+      "Oui. La banque d'épreuves est gratuite : il suffit de créer un compte M'ANDAL, gratuit lui aussi, pour consulter et télécharger les épreuves.",
   },
   {
     id: "qui",

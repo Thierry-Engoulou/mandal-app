@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { MathText } from "@/components/math-text";
 
 /**
@@ -36,7 +37,7 @@ type Question = {
 
 type QuizSpec = { titre?: string; questions?: Question[] };
 
-export function LessonQuiz({ spec }: { spec: string }) {
+export function LessonQuiz({ spec, conceptId }: { spec: string; conceptId?: string }) {
   const parsed = useMemo<QuizSpec | null>(() => {
     const brut = (spec ?? "").trim();
     if (!brut.startsWith("{")) return null;
@@ -55,6 +56,25 @@ export function LessonQuiz({ spec }: { spec: string }) {
   const [reponses, setReponses] = useState<Record<number, number>>({});
   const [tour, setTour] = useState(0);
 
+  const repondues = Object.keys(reponses).length;
+  const justes = questions.reduce((acc, q, i) => {
+    const choisi = reponses[i];
+    return choisi !== undefined && choisi === (q.bonne ?? 0) ? acc + 1 : acc;
+  }, 0);
+  const fini = questions.length > 0 && repondues === questions.length;
+  const note = Math.round((justes * 20 * 100) / Math.max(questions.length, 1)) / 100;
+
+  // Une tentative terminée = un enregistrement (une seule fois par tour).
+  const [enregistre, setEnregistre] = useState<"non" | "ok" | "erreur">("non");
+  const dernierTour = useRef(-1);
+  useEffect(() => {
+    if (!fini || !conceptId || dernierTour.current === tour) return;
+    dernierTour.current = tour;
+    void enregistrerTentative(conceptId, justes, questions.length, reponses, questions).then(
+      setEnregistre,
+    );
+  }, [fini, conceptId, tour, justes, questions, reponses]);
+
   if (!parsed || questions.length === 0) {
     return (
       <p className="rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
@@ -62,13 +82,6 @@ export function LessonQuiz({ spec }: { spec: string }) {
       </p>
     );
   }
-
-  const repondues = Object.keys(reponses).length;
-  const justes = questions.reduce((acc, q, i) => {
-    const choisi = reponses[i];
-    return choisi !== undefined && choisi === (q.bonne ?? 0) ? acc + 1 : acc;
-  }, 0);
-  const fini = repondues === questions.length;
 
   return (
     <div className="space-y-4" key={tour}>
@@ -159,7 +172,8 @@ export function LessonQuiz({ spec }: { spec: string }) {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 px-3 py-2.5">
           <p className="text-sm font-medium text-foreground">
             {justes} bonne{justes > 1 ? "s" : ""} réponse{justes > 1 ? "s" : ""} sur{" "}
-            {questions.length}.{" "}
+            {questions.length}, soit <strong>{note.toLocaleString("fr-FR")}/20</strong>
+            {enregistre === "ok" ? " (note enregistrée)" : ""}.{" "}
             {justes === questions.length
               ? "Tu peux passer à la suite."
               : justes * 2 >= questions.length
@@ -170,6 +184,7 @@ export function LessonQuiz({ spec }: { spec: string }) {
             type="button"
             onClick={() => {
               setReponses({});
+              setEnregistre("non");
               setTour(tour + 1);
             }}
             className="shrink-0 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
@@ -180,4 +195,34 @@ export function LessonQuiz({ spec }: { spec: string }) {
       ) : null}
     </div>
   );
+}
+
+/** Enregistre une tentative terminée ; sans compte connecté, rien n'est envoyé. */
+async function enregistrerTentative(
+  conceptId: string,
+  bonnes: number,
+  total: number,
+  reponses: Record<number, number>,
+  questions: Question[],
+): Promise<"ok" | "erreur"> {
+  const { data } = await supabase.auth.getSession();
+  const eleveId = data.session?.user.id;
+  if (!eleveId) return "erreur";
+  const detail = questions.map((q, i) => ({
+    question: i + 1,
+    choisi: reponses[i] ?? null,
+    juste: reponses[i] === (q.bonne ?? 0),
+  }));
+  const { error } = await supabase.from("resultats_quiz").insert({
+    eleve_id: eleveId,
+    concept_id: conceptId,
+    bonnes,
+    total,
+    reponses: detail,
+  });
+  if (error) {
+    console.debug("[Quiz] note non enregistrée :", error.message);
+    return "erreur";
+  }
+  return "ok";
 }

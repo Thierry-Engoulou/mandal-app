@@ -1801,6 +1801,37 @@ export type Database = {
           },
         ]
       }
+      resultats_quiz: {
+        Row: {
+          bonnes: number
+          concept_id: string
+          created_at: string
+          eleve_id: string
+          id: string
+          note_sur_20: number
+          reponses: Json
+          total: number
+        }
+        Insert: {
+          bonnes: number
+          concept_id: string
+          created_at?: string
+          eleve_id: string
+          id?: string
+          reponses?: Json
+          total: number
+        }
+        Update: {
+          bonnes?: number
+          concept_id?: string
+          created_at?: string
+          eleve_id?: string
+          id?: string
+          reponses?: Json
+          total?: number
+        }
+        Relationships: []
+      }
       resultats_examens: {
         Row: {
           date_passage: string
