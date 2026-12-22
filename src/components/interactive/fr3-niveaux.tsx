@@ -268,7 +268,10 @@ const TRANSPOSITIONS: ReadonlyArray<Transformation> = [
     attendues: ["manger"],
     explication: "« Bouffer » est franchement familier. Le verbe neutre est « manger ».",
     indices: [
-      { quand: /se nourrir|s'alimenter/i, message: "C'est juste, mais tu es monté au soutenu. Le mot courant est plus simple encore." },
+      {
+        quand: /se nourrir|s'alimenter/i,
+        message: "C'est juste, mais tu es monté au soutenu. Le mot courant est plus simple encore.",
+      },
     ],
     aide: "Un verbe de deux syllabes, le premier que tu as appris pour dire cela.",
   },
@@ -280,7 +283,11 @@ const TRANSPOSITIONS: ReadonlyArray<Transformation> = [
     explication:
       "« Épuisé », « exténué », « harassé » et « éreinté » disent tous une fatigue forte, dans une langue écrite.",
     indices: [
-      { quand: /crev|naz|mort/i, message: "Tu es descendu au familier au lieu de monter. On te demandait le niveau au dessus." },
+      {
+        quand: /crev|naz|mort/i,
+        message:
+          "Tu es descendu au familier au lieu de monter. On te demandait le niveau au dessus.",
+      },
     ],
     aide: "Pense à un adjectif que tu lirais dans un roman, pas dans une conversation.",
   },
@@ -310,7 +317,11 @@ const TRANSPOSITIONS: ReadonlyArray<Transformation> = [
     explication:
       "Le passage du familier au courant tient ici à un seul mot : le « ne » qui revient. C'est la correction la plus rentable de toutes.",
     indices: [
-      { quand: /^ça va pas|^ca va pas/i, message: "Il manque encore le « ne ». C'est exactement lui qui fait la différence de niveau." },
+      {
+        quand: /^ça va pas|^ca va pas/i,
+        message:
+          "Il manque encore le « ne ». C'est exactement lui qui fait la différence de niveau.",
+      },
     ],
     aide: "Une négation complète s'écrit en deux morceaux autour du verbe.",
   },
@@ -323,8 +334,8 @@ export function TraduireNiveau() {
       items={TRANSPOSITIONS}
       conclusion={
         <>
-          Tu as changé de niveau six fois sans jamais changer le sens. C'est tout le travail
-          demandé à l'examen : garder ton idée, régler ta langue. Et retiens la plus simple des six
+          Tu as changé de niveau six fois sans jamais changer le sens. C'est tout le travail demandé
+          à l'examen : garder ton idée, régler ta langue. Et retiens la plus simple des six
           corrections, celle du « ne » qui revient. Elle ne coûte rien et elle fait passer une
           phrase entière du familier au courant.
         </>

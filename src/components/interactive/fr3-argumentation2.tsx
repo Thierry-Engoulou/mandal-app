@@ -1,9 +1,4 @@
-import {
-  MettreEnOrdre,
-  Qcm,
-  type ElementOrdre,
-  type Question,
-} from "./philo-noyau";
+import { MettreEnOrdre, Qcm, type ElementOrdre, type Question } from "./philo-noyau";
 
 /** Français 3ème, chapitre 31 : introduire, conclure, raconter pour argumenter. */
 
@@ -71,8 +66,7 @@ const CONCLUSION: ReadonlyArray<ElementOrdre> = [
   },
   {
     id: "c2",
-    texte:
-      "Distribuer ne protège donc pas : c'est l'habitude prise chaque soir qui protège.",
+    texte: "Distribuer ne protège donc pas : c'est l'habitude prise chaque soir qui protège.",
     rang: 2,
     pourquoi:
       "C'est la réponse. Nette, en une phrase, à la question posée dans l'introduction. La boucle se ferme, et c'est ce que le correcteur cherche en priorité.",
@@ -95,9 +89,9 @@ export function MonterConclusion() {
       conclusion={
         <>
           Bilan, réponse, ouverture. Deux fautes reviennent sans cesse. La première est de réciter
-          le plan au lieu de dire ce qu'il a établi. La seconde est l'ouverture décorative, du
-          genre « l'avenir nous le dira », qui ne demande rien à personne. Une bonne ouverture est
-          une vraie question, et on doit pouvoir imaginer deux réponses possibles.
+          le plan au lieu de dire ce qu'il a établi. La seconde est l'ouverture décorative, du genre
+          « l'avenir nous le dira », qui ne demande rien à personne. Une bonne ouverture est une
+          vraie question, et on doit pouvoir imaginer deux réponses possibles.
         </>
       }
     />
@@ -220,8 +214,8 @@ export function RecitQuiArgumente() {
         <>
           Un récit qui argumente obéit à une règle unique : il doit avoir un point. Choisis une
           histoire précise, coupe tout ce qui ne sert pas la thèse, garde la entre cinq et huit
-          lignes, et termine par la phrase qui dit ce qu'elle prouve. Sans cette dernière phrase,
-          tu as raconté une histoire et tu n'as rien démontré.
+          lignes, et termine par la phrase qui dit ce qu'elle prouve. Sans cette dernière phrase, tu
+          as raconté une histoire et tu n'as rien démontré.
         </>
       }
     />

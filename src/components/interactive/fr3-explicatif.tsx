@@ -65,8 +65,7 @@ const EXTRAITS: ReadonlyArray<ItemTri> = [
   },
   {
     id: "t6",
-    texte:
-      "« Une moustiquaire imprégnée réduit de moitié le nombre de piqûres pendant la nuit. »",
+    texte: "« Une moustiquaire imprégnée réduit de moitié le nombre de piqûres pendant la nuit. »",
     bonne: "explicatif",
     pourquoi:
       "Un chiffre apporté comme preuve, au présent. Le texte informe, il ne commande pas encore.",
@@ -96,10 +95,10 @@ export function ExplicatifOuInjonctif() {
       conclusion={
         <>
           Regarde l'ordre dans lequel tu les as classés : l'explicatif donne la raison, l'injonctif
-          donne la consigne. Une brochure bien faite alterne les deux, et c'est exactement ce que
-          le sujet d'examen te demandera de montrer. Pour trancher vite, cherche à qui le texte
-          parle. S'il s'adresse à toi et te dit quoi faire, c'est injonctif. S'il parle d'un sujet
-          à la troisième personne, c'est explicatif.
+          donne la consigne. Une brochure bien faite alterne les deux, et c'est exactement ce que le
+          sujet d'examen te demandera de montrer. Pour trancher vite, cherche à qui le texte parle.
+          S'il s'adresse à toi et te dit quoi faire, c'est injonctif. S'il parle d'un sujet à la
+          troisième personne, c'est explicatif.
         </>
       }
     />
@@ -231,7 +230,8 @@ const PROCEDES: ReadonlyArray<Question> = [
   },
   {
     id: "p6",
-    enonce: "« Près de neuf cas sur dix sont évités lorsque la moustiquaire est utilisée chaque nuit. »",
+    enonce:
+      "« Près de neuf cas sur dix sont évités lorsque la moustiquaire est utilisée chaque nuit. »",
     options: [
       {
         texte: "Un recours aux chiffres",
@@ -264,9 +264,9 @@ export function ProcedesExplicatifs() {
           Six procédés, et chacun a son signal. La définition s'annonce par « c'est à dire », les
           deux points ou une parenthèse. L'exemple par « par exemple », « ainsi » ou une liste. La
           comparaison par « comme » ou « tel ». La cause par « parce que » et « car », la
-          conséquence par « donc » et « c'est pourquoi ». La reformulation par « autrement dit ».
-          Et le chiffre se repère tout seul. Au BEPC, repère le connecteur avant de nommer le
-          procédé : c'est lui qui donne la réponse.
+          conséquence par « donc » et « c'est pourquoi ». La reformulation par « autrement dit ». Et
+          le chiffre se repère tout seul. Au BEPC, repère le connecteur avant de nommer le procédé :
+          c'est lui qui donne la réponse.
         </>
       }
     />
@@ -329,8 +329,8 @@ export function MethodeEtudeTexte() {
       elements={ETAPES}
       conclusion={
         <>
-          L'ordre compte autant que les gestes. Deux erreurs coûtent cher chaque année : commencer
-          à répondre avant d'avoir lu toutes les questions, et souligner dès la première lecture.
+          L'ordre compte autant que les gestes. Deux erreurs coûtent cher chaque année : commencer à
+          répondre avant d'avoir lu toutes les questions, et souligner dès la première lecture.
           Prends tes dix premières minutes pour les étapes une à quatre. Elles ne produisent aucune
           ligne sur la copie, et ce sont elles qui font la différence.
         </>

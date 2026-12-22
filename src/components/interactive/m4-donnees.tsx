@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 function fr(x: number, n = 2): string {
   return (Math.round(x * 10 ** n) / 10 ** n).toString().replace(".", ",");
@@ -35,17 +34,31 @@ export function ProduitEnCroix() {
             <tr>
               <td className="px-3 py-2 text-left text-xs text-muted-foreground">prix en F</td>
               <td className="px-4 py-3 text-lg text-foreground">{b}</td>
-              <td className="px-4 py-3 text-lg font-bold text-primary">
-                {montre ? fr(d) : "x"}
-              </td>
+              <td className="px-4 py-3 text-lg font-bold text-primary">{montre ? fr(d) : "x"}</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <svg viewBox="0 0 300 70" width="100%" height="70" xmlns="http://www.w3.org/2000/svg">
-        <line x1="60" y1="18" x2="230" y2="52" stroke="#b91c1c" strokeWidth="1.8" strokeDasharray="5 3" />
-        <line x1="230" y1="18" x2="60" y2="52" stroke="#15803d" strokeWidth="1.8" strokeDasharray="5 3" />
+        <line
+          x1="60"
+          y1="18"
+          x2="230"
+          y2="52"
+          stroke="#b91c1c"
+          strokeWidth="1.8"
+          strokeDasharray="5 3"
+        />
+        <line
+          x1="230"
+          y1="18"
+          x2="60"
+          y2="52"
+          stroke="#15803d"
+          strokeWidth="1.8"
+          strokeDasharray="5 3"
+        />
         <text x="150" y="14" textAnchor="middle" fontSize="10" fill="#475569">
           les deux diagonales donnent le même produit
         </text>
@@ -54,9 +67,39 @@ export function ProduitEnCroix() {
         </text>
       </svg>
 
-      <Ctrl label="première quantité" value={a} min={1} max={20} step={1} onChange={(v) => { setA(v); setMontre(false); }} />
-      <Ctrl label="son prix" value={b} min={100} max={10000} step={100} onChange={(v) => { setB(v); setMontre(false); }} />
-      <Ctrl label="quantité cherchée" value={c} min={1} max={30} step={1} onChange={(v) => { setC(v); setMontre(false); }} />
+      <Ctrl
+        label="première quantité"
+        value={a}
+        min={1}
+        max={20}
+        step={1}
+        onChange={(v) => {
+          setA(v);
+          setMontre(false);
+        }}
+      />
+      <Ctrl
+        label="son prix"
+        value={b}
+        min={100}
+        max={10000}
+        step={100}
+        onChange={(v) => {
+          setB(v);
+          setMontre(false);
+        }}
+      />
+      <Ctrl
+        label="quantité cherchée"
+        value={c}
+        min={1}
+        max={30}
+        step={1}
+        onChange={(v) => {
+          setC(v);
+          setMontre(false);
+        }}
+      />
 
       {!montre ? (
         <button type="button" onClick={() => setMontre(true)} className={BTN}>
@@ -68,9 +111,8 @@ export function ProduitEnCroix() {
             {a} × x = {c} × {b} = {c * b}, donc x = {c * b} ÷ {a} = {fr(d)} F.
           </Verdict>
           <Verdict tone="warn">
-            Avant de croiser, vérifie que les grandeurs de même nature sont bien
-            sur la même ligne. Mélanger des kilos et des francs sur une ligne
-            fausse tout le calcul.
+            Avant de croiser, vérifie que les grandeurs de même nature sont bien sur la même ligne.
+            Mélanger des kilos et des francs sur une ligne fausse tout le calcul.
           </Verdict>
           <Stat label="coefficient de proportionnalité" value={`${fr(b / a)} F par kilo`} />
         </div>
@@ -81,7 +123,9 @@ export function ProduitEnCroix() {
 
 export function LineariteTableau() {
   const [base, setBase] = useState({ x: 5, y: 1750 });
-  const [colonnes, setColonnes] = useState<ReadonlyArray<{ x: number; y: number; origine: string }>>([]);
+  const [colonnes, setColonnes] = useState<
+    ReadonlyArray<{ x: number; y: number; origine: string }>
+  >([]);
   const [facteur, setFacteur] = useState(2);
   const [choix, setChoix] = useState<ReadonlyArray<number>>([]);
 
@@ -92,7 +136,10 @@ export function LineariteTableau() {
     if (i === undefined) return;
     const c = toutes[i];
     if (!c) return;
-    setColonnes((k) => [...k, { x: c.x * facteur, y: c.y * facteur, origine: `${c.x} × ${facteur}` }]);
+    setColonnes((k) => [
+      ...k,
+      { x: c.x * facteur, y: c.y * facteur, origine: `${c.x} × ${facteur}` },
+    ]);
     setChoix([]);
   }
 
@@ -155,7 +202,14 @@ export function LineariteTableau() {
         Clique une ou deux colonnes, puis choisis l'opération.
       </p>
 
-      <Ctrl label="facteur multiplicateur" value={facteur} min={2} max={6} step={1} onChange={setFacteur} />
+      <Ctrl
+        label="facteur multiplicateur"
+        value={facteur}
+        min={2}
+        max={6}
+        step={1}
+        onChange={setFacteur}
+      />
 
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={choix.length !== 1} onClick={multiplier} className={BTN}>
@@ -164,21 +218,27 @@ export function LineariteTableau() {
         <button type="button" disabled={choix.length !== 2} onClick={additionner} className={BTN}>
           additionner les deux colonnes
         </button>
-        <button type="button" onClick={() => { setColonnes([]); setChoix([]); }} className={BTN}>
+        <button
+          type="button"
+          onClick={() => {
+            setColonnes([]);
+            setChoix([]);
+          }}
+          className={BTN}
+        >
           Recommencer
         </button>
       </div>
 
       <Verdict tone="ok">
-        Dans un tableau de proportionnalité, on peut multiplier une colonne par
-        un nombre, ou additionner deux colonnes. Le coefficient reste le même :
-        ici {fr(base.y / base.x)} F par cahier.
+        Dans un tableau de proportionnalité, on peut multiplier une colonne par un nombre, ou
+        additionner deux colonnes. Le coefficient reste le même : ici {fr(base.y / base.x)} F par
+        cahier.
       </Verdict>
 
       <Verdict tone="warn">
-        Ces gestes ne valent que pour la proportionnalité. Avec des frais fixes,
-        additionner deux colonnes compterait les frais deux fois, et le résultat
-        serait faux.
+        Ces gestes ne valent que pour la proportionnalité. Avec des frais fixes, additionner deux
+        colonnes compterait les frais deux fois, et le résultat serait faux.
       </Verdict>
     </div>
   );
@@ -205,7 +265,9 @@ export function FrequencesMode() {
             <tr className="border-b border-border">
               <th className="px-2 py-2 text-left text-xs text-muted-foreground">note</th>
               {NOTES.map((n) => (
-                <th key={n} className="px-2 py-2 text-foreground">{n}</th>
+                <th key={n} className="px-2 py-2 text-foreground">
+                  {n}
+                </th>
               ))}
               <th className="px-2 py-2 text-xs text-muted-foreground">total</th>
             </tr>
@@ -214,7 +276,12 @@ export function FrequencesMode() {
             <tr className="border-b border-border">
               <td className="px-2 py-2 text-left text-xs text-muted-foreground">effectif</td>
               {effectifs.map((e, i) => (
-                <td key={i} className={e === maxi ? "px-2 py-2 font-bold text-primary" : "px-2 py-2 text-foreground"}>
+                <td
+                  key={i}
+                  className={
+                    e === maxi ? "px-2 py-2 font-bold text-primary" : "px-2 py-2 text-foreground"
+                  }
+                >
                   {e}
                 </td>
               ))}
@@ -228,7 +295,13 @@ export function FrequencesMode() {
                 </td>
               ))}
               <td className="px-2 py-2 text-xs font-semibold text-primary">
-                {total === 0 ? "0" : fr(effectifs.reduce((s, e) => s + (e / total) * 100, 0), 1)} %
+                {total === 0
+                  ? "0"
+                  : fr(
+                      effectifs.reduce((s, e) => s + (e / total) * 100, 0),
+                      1,
+                    )}{" "}
+                %
               </td>
             </tr>
           </tbody>
@@ -256,8 +329,8 @@ export function FrequencesMode() {
       </Verdict>
 
       <Verdict tone="warn">
-        Le total des pourcentages doit toujours tomber sur 100. C'est le contrôle
-        à faire avant de conclure quoi que ce soit.
+        Le total des pourcentages doit toujours tomber sur 100. C'est le contrôle à faire avant de
+        conclure quoi que ce soit.
       </Verdict>
     </div>
   );
@@ -284,19 +357,25 @@ export function MoyennePonderee() {
             <tr className="border-b border-border">
               <td className="px-2 py-2 text-left text-xs text-muted-foreground">note</td>
               {NOTES.map((n) => (
-                <td key={n} className="px-2 py-2 font-semibold text-foreground">{n}</td>
+                <td key={n} className="px-2 py-2 font-semibold text-foreground">
+                  {n}
+                </td>
               ))}
             </tr>
             <tr className="border-b border-border">
               <td className="px-2 py-2 text-left text-xs text-muted-foreground">effectif</td>
               {effectifs.map((e, i) => (
-                <td key={i} className="px-2 py-2 text-foreground">{e}</td>
+                <td key={i} className="px-2 py-2 text-foreground">
+                  {e}
+                </td>
               ))}
             </tr>
             <tr>
               <td className="px-2 py-2 text-left text-xs text-muted-foreground">produit</td>
               {NOTES.map((n, i) => (
-                <td key={n} className="px-2 py-2 text-xs text-primary">{n * (effectifs[i] ?? 0)}</td>
+                <td key={n} className="px-2 py-2 text-xs text-primary">
+                  {n * (effectifs[i] ?? 0)}
+                </td>
               ))}
             </tr>
           </tbody>
@@ -322,8 +401,8 @@ export function MoyennePonderee() {
       </div>
 
       <Verdict tone="ok">
-        Moyenne = somme des produits divisée par l'effectif total = {somme} ÷{" "}
-        {total} = {fr(moyenne)}.
+        Moyenne = somme des produits divisée par l'effectif total = {somme} ÷ {total} ={" "}
+        {fr(moyenne)}.
       </Verdict>
 
       <button type="button" onClick={() => setMontreNaive((m) => !m)} className={BTN}>
@@ -332,10 +411,9 @@ export function MoyennePonderee() {
 
       {montreNaive ? (
         <Verdict tone="bad">
-          En faisant la moyenne des six notes sans tenir compte des effectifs, on
-          obtiendrait {fr(naive)}, ce qui supposerait qu'un seul élève a eu chaque
-          note. L'écart avec {fr(moyenne)} montre à quel point les effectifs
-          comptent.
+          En faisant la moyenne des six notes sans tenir compte des effectifs, on obtiendrait{" "}
+          {fr(naive)}, ce qui supposerait qu'un seul élève a eu chaque note. L'écart avec{" "}
+          {fr(moyenne)} montre à quel point les effectifs comptent.
         </Verdict>
       ) : null}
     </div>
@@ -364,8 +442,12 @@ export function DiagrammeBatonsBandes() {
       <svg viewBox="0 0 380 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg">
         <line x1="55" y1="175" x2="365" y2="175" stroke="#334155" strokeWidth="1.8" />
         <line x1="55" y1="175" x2="55" y2="20" stroke="#334155" strokeWidth="1.8" />
-        <text x="35" y="179" fontSize="9" fill="#475569">{bas}</text>
-        <text x="30" y="26" fontSize="9" fill="#475569">{maxi}</text>
+        <text x="35" y="179" fontSize="9" fill="#475569">
+          {bas}
+        </text>
+        <text x="30" y="26" fontSize="9" fill="#475569">
+          {maxi}
+        </text>
         {effectifs.map((e, i) => {
           const h = Math.max(((e - bas) / amplitude) * 150, 0);
           return type === "batons" ? (
@@ -379,17 +461,31 @@ export function DiagrammeBatonsBandes() {
                 strokeWidth="5"
               />
               <circle cx={95 + i * 72} cy={175 - h} r="4" fill={bords[i]} />
-              <text x={95 + i * 72} y={170 - h} textAnchor="middle" fontSize="10" fill={bords[i]}>{e}</text>
+              <text x={95 + i * 72} y={170 - h} textAnchor="middle" fontSize="10" fill={bords[i]}>
+                {e}
+              </text>
             </g>
           ) : (
             <g key={i}>
-              <rect x={75 + i * 72} y={175 - h} width="40" height={h} fill={teintes[i]} stroke={bords[i]} strokeWidth="1.3" />
-              <text x={95 + i * 72} y={170 - h} textAnchor="middle" fontSize="10" fill={bords[i]}>{e}</text>
+              <rect
+                x={75 + i * 72}
+                y={175 - h}
+                width="40"
+                height={h}
+                fill={teintes[i]}
+                stroke={bords[i]}
+                strokeWidth="1.3"
+              />
+              <text x={95 + i * 72} y={170 - h} textAnchor="middle" fontSize="10" fill={bords[i]}>
+                {e}
+              </text>
             </g>
           );
         })}
         {MODALITES.map((m, i) => (
-          <text key={m} x={95 + i * 72} y="192" textAnchor="middle" fontSize="9" fill="#0f172a">{m}</text>
+          <text key={m} x={95 + i * 72} y="192" textAnchor="middle" fontSize="9" fill="#0f172a">
+            {m}
+          </text>
         ))}
       </svg>
 
@@ -415,7 +511,11 @@ export function DiagrammeBatonsBandes() {
         />
       ))}
 
-      <button type="button" onClick={() => setTronque((t) => !t)} className={tronque ? BTN_ON : BTN}>
+      <button
+        type="button"
+        onClick={() => setTronque((t) => !t)}
+        className={tronque ? BTN_ON : BTN}
+      >
         {tronque ? "Remettre l'axe à zéro" : "Tronquer l'axe vertical"}
       </button>
 
@@ -426,8 +526,8 @@ export function DiagrammeBatonsBandes() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Premier réflexe devant un diagramme : regarder l'échelle de l'axe
-        vertical, et vérifier s'il représente des effectifs ou des fréquences.
+        Premier réflexe devant un diagramme : regarder l'échelle de l'axe vertical, et vérifier s'il
+        représente des effectifs ou des fréquences.
       </p>
     </div>
   );

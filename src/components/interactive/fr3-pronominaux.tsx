@@ -107,8 +107,8 @@ export function SortesPronominaux() {
         <>
           Ce tri n'est pas un exercice de collection, il commande l'accord. Les essentiellement
           pronominaux et ceux de sens passif accordent toujours avec le sujet, sans se poser de
-          question. Les réfléchis et les réciproques, eux, demandent le test du chapitre : le
-          pronom est il complément d'objet direct ou indirect.
+          question. Les réfléchis et les réciproques, eux, demandent le test du chapitre : le pronom
+          est il complément d'objet direct ou indirect.
         </>
       }
     />
@@ -421,8 +421,8 @@ export function AccorderPronominal() {
         <>
           Tu as fait dix fois le même geste, et toujours dans le même ordre. D'abord : le verbe
           existe t il sans son pronom ? Si non, accord avec le sujet et c'est fini. Si oui, cherche
-          le COD. S'il est devant, tu accordes avec lui. S'il est derrière, tu n'accordes pas. Et
-          si le pronom répond à « à qui », c'est un COI et rien ne bouge. Garde en tête les trois
+          le COD. S'il est devant, tu accordes avec lui. S'il est derrière, tu n'accordes pas. Et si
+          le pronom répond à « à qui », c'est un COI et rien ne bouge. Garde en tête les trois
           verbes qui piègent tout le monde : se parler, s'écrire, se téléphoner. Ils sont tous les
           trois invariables.
         </>

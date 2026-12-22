@@ -770,11 +770,7 @@ import {
   NiveauSituation,
   TraduireNiveau,
 } from "@/components/interactive/fr3-niveaux";
-import {
-  FamillesFigures,
-  NommerFigure,
-  EffetFigure,
-} from "@/components/interactive/fr3-figures";
+import { FamillesFigures, NommerFigure, EffetFigure } from "@/components/interactive/fr3-figures";
 import {
   SortesPronominaux,
   TestCodCoi,
@@ -786,11 +782,7 @@ import {
   ImperatifNegatif,
   ValeursImperatif,
 } from "@/components/interactive/fr3-imperatif";
-import {
-  FabriquerMot,
-  RacinesSante,
-  FamillesDeMots,
-} from "@/components/interactive/fr3-mots";
+import { FabriquerMot, RacinesSante, FamillesDeMots } from "@/components/interactive/fr3-mots";
 import {
   ExplicatifOuInjonctif,
   ProcedesExplicatifs,
@@ -3536,7 +3528,8 @@ export const INTERACTIFS = [
   {
     value: "pgdc-ppmc-decomposition",
     label: "PGDC et PPMC par décomposition",
-    description: "Comparer les exposants des facteurs premiers, le plus petit pour le PGDC, le plus grand pour le PPMC.",
+    description:
+      "Comparer les exposants des facteurs premiers, le plus petit pour le PGDC, le plus grand pour le PPMC.",
   },
   {
     value: "choisir-pgdc-ou-ppmc",
@@ -3587,7 +3580,8 @@ export const INTERACTIFS = [
   {
     value: "inequation-sens-inverse",
     label: "L'inégalité qui bascule",
-    description: "Diviser par un nombre négatif inverse le sens, et la zone solution change de côté.",
+    description:
+      "Diviser par un nombre négatif inverse le sens, et la zone solution change de côté.",
   },
   {
     value: "mise-en-inequation",
@@ -3670,7 +3664,8 @@ export const INTERACTIFS = [
   {
     value: "vecteur-trois-caracteres",
     label: "Direction, sens et longueur",
-    description: "Les trois caractéristiques doivent coïncider pour que deux vecteurs soient égaux.",
+    description:
+      "Les trois caractéristiques doivent coïncider pour que deux vecteurs soient égaux.",
   },
   {
     value: "vecteurs-parallelogramme",
@@ -4031,7 +4026,8 @@ export const INTERACTIFS = [
   {
     value: "valeurs-imperatif",
     label: "Ce que l'impératif veut dire",
-    description: "Ordre, conseil, interdiction ou prière : la question qui suit toujours celle du mode.",
+    description:
+      "Ordre, conseil, interdiction ou prière : la question qui suit toujours celle du mode.",
   },
   // fr3-mots
   {

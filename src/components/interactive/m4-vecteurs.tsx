@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 function fr(x: number, n = 1): string {
   return (Math.round(x * 10 ** n) / 10 ** n).toString().replace(".", ",");
@@ -43,7 +42,13 @@ function Fleche({
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={teinte} strokeWidth={epaisseur} />
       <polygon points={`${x2},${y2} ${p1x},${p1y} ${p2x},${p2y}`} fill={teinte} />
       {nom ? (
-        <text x={(x1 + x2) / 2 + 6} y={(y1 + y2) / 2 - 6} fontSize="11" fontWeight="700" fill={teinte}>
+        <text
+          x={(x1 + x2) / 2 + 6}
+          y={(y1 + y2) / 2 - 6}
+          fontSize="11"
+          fontWeight="700"
+          fill={teinte}
+        >
           {nom}
         </text>
       ) : null}
@@ -74,12 +79,26 @@ export function VecteurTroisCaracteres() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
         <Fleche x1={bx} y1={by} x2={bx + refL} y2={by} teinte="#2563eb" nom="référence" />
-        <Fleche x1={bx} y1={by + 80} x2={bx + dx} y2={by + 80 + dy} teinte={egaux ? "#15803d" : "#b91c1c"} nom="le tien" />
+        <Fleche
+          x1={bx}
+          y1={by + 80}
+          x2={bx + dx}
+          y2={by + 80 + dy}
+          teinte={egaux ? "#15803d" : "#b91c1c"}
+          nom="le tien"
+        />
         <circle cx={bx} cy={by} r="3.5" fill="#1e3a8a" />
         <circle cx={bx} cy={by + 80} r="3.5" fill={egaux ? "#14532d" : "#7f1d1d"} />
       </svg>
 
-      <Ctrl label="direction (degrés)" value={angle} min={0} max={179} step={1} onChange={setAngle} />
+      <Ctrl
+        label="direction (degrés)"
+        value={angle}
+        min={0}
+        max={179}
+        step={1}
+        onChange={setAngle}
+      />
       <Ctrl label="longueur" value={longueur} min={30} max={160} step={2} onChange={setLongueur} />
 
       <Choice<"meme" | "contraire">
@@ -145,14 +164,36 @@ export function VecteursParallelogramme() {
         <circle cx={bx} cy={by} r="4" fill="#0f172a" />
         <circle cx={px} cy={py} r="4" fill="#0f172a" />
         <circle cx={qx} cy={qy} r="4" fill="#0f172a" />
-        <text x={ax - 14} y={ay} fontSize="11" fontWeight="700" fill="#0f172a">A</text>
-        <text x={bx + 6} y={by} fontSize="11" fontWeight="700" fill="#0f172a">B</text>
-        <text x={px - 14} y={py + 10} fontSize="11" fontWeight="700" fill="#0f172a">D</text>
-        <text x={qx + 6} y={qy + 10} fontSize="11" fontWeight="700" fill="#0f172a">C</text>
+        <text x={ax - 14} y={ay} fontSize="11" fontWeight="700" fill="#0f172a">
+          A
+        </text>
+        <text x={bx + 6} y={by} fontSize="11" fontWeight="700" fill="#0f172a">
+          B
+        </text>
+        <text x={px - 14} y={py + 10} fontSize="11" fontWeight="700" fill="#0f172a">
+          D
+        </text>
+        <text x={qx + 6} y={qy + 10} fontSize="11" fontWeight="700" fill="#0f172a">
+          C
+        </text>
       </svg>
 
-      <Ctrl label="décalage horizontal de D" value={dx} min={-60} max={200} step={2} onChange={setDx} />
-      <Ctrl label="décalage vertical de D" value={dy} min={-40} max={130} step={2} onChange={setDy} />
+      <Ctrl
+        label="décalage horizontal de D"
+        value={dx}
+        min={-60}
+        max={200}
+        step={2}
+        onChange={setDx}
+      />
+      <Ctrl
+        label="décalage vertical de D"
+        value={dy}
+        min={-40}
+        max={130}
+        step={2}
+        onChange={setDy}
+      />
 
       <Verdict tone={aplati ? "warn" : "ok"}>
         {aplati
@@ -161,16 +202,15 @@ export function VecteursParallelogramme() {
       </Verdict>
 
       <Verdict tone="warn">
-        Attention à l'ordre des lettres. L'égalité qui donne le parallélogramme
-        ABCD est AB égale DC, et non AB égale CD. Avec CD, on décrirait un
-        quadrilatère croisé.
+        Attention à l'ordre des lettres. L'égalité qui donne le parallélogramme ABCD est AB égale
+        DC, et non AB égale CD. Avec CD, on décrirait un quadrilatère croisé.
       </Verdict>
 
       {ferme ? (
         <p className="text-xs text-muted-foreground">
-          Autre conséquence utile : pour tout point M, il existe un unique point
-          N tel que le vecteur MN égale AB. Un vecteur se reporte n'importe où, et
-          une seule fois depuis chaque origine.
+          Autre conséquence utile : pour tout point M, il existe un unique point N tel que le
+          vecteur MN égale AB. Un vecteur se reporte n'importe où, et une seule fois depuis chaque
+          origine.
         </p>
       ) : null}
     </div>
@@ -198,33 +238,56 @@ export function RelationChasles() {
         <circle cx={ax} cy={ay} r="4.5" fill="#0f172a" />
         <circle cx={bx} cy={by} r="4.5" fill="#0f172a" />
         <circle cx={cx} cy={cy} r="4.5" fill="#0f172a" />
-        <text x={ax - 14} y={ay + 6} fontSize="12" fontWeight="700" fill="#0f172a">A</text>
-        <text x={bx - 4} y={by - 10} fontSize="12" fontWeight="700" fill="#0f172a">B</text>
-        <text x={cx + 7} y={cy + 6} fontSize="12" fontWeight="700" fill="#0f172a">C</text>
+        <text x={ax - 14} y={ay + 6} fontSize="12" fontWeight="700" fill="#0f172a">
+          A
+        </text>
+        <text x={bx - 4} y={by - 10} fontSize="12" fontWeight="700" fill="#0f172a">
+          B
+        </text>
+        <text x={cx + 7} y={cy + 6} fontSize="12" fontWeight="700" fill="#0f172a">
+          C
+        </text>
       </svg>
 
-      <Ctrl label="position horizontale de B" value={bx} min={30} max={350} step={2} onChange={setBx} />
-      <Ctrl label="position verticale de B" value={by} min={20} max={190} step={2} onChange={setBy} />
+      <Ctrl
+        label="position horizontale de B"
+        value={bx}
+        min={30}
+        max={350}
+        step={2}
+        onChange={setBx}
+      />
+      <Ctrl
+        label="position verticale de B"
+        value={by}
+        min={20}
+        max={190}
+        step={2}
+        onChange={setBy}
+      />
 
-      <button type="button" onClick={() => setMontreSomme((m) => !m)} className={montreSomme ? BTN_ON : BTN}>
+      <button
+        type="button"
+        onClick={() => setMontreSomme((m) => !m)}
+        className={montreSomme ? BTN_ON : BTN}
+      >
         {montreSomme ? "Cacher la somme" : "Tracer le vecteur somme"}
       </button>
 
       <Verdict tone="ok">
-        Où que tu places B, le vecteur somme reste le même : il va toujours de A
-        à C. On va de A à B, puis de B à C, et au total on est allé de A à C. Le
-        point intermédiaire disparaît.
+        Où que tu places B, le vecteur somme reste le même : il va toujours de A à C. On va de A à
+        B, puis de B à C, et au total on est allé de A à C. Le point intermédiaire disparaît.
       </Verdict>
 
       <Verdict tone="warn">
-        Piège classique : la somme des vecteurs AB et CB ne se simplifie pas
-        directement, car le point d'arrivée du premier n'est pas l'origine du
-        second. Il faut d'abord écrire que CB est l'opposé de BC.
+        Piège classique : la somme des vecteurs AB et CB ne se simplifie pas directement, car le
+        point d'arrivée du premier n'est pas l'origine du second. Il faut d'abord écrire que CB est
+        l'opposé de BC.
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Usage courant : insérer un point pour faire apparaître des vecteurs
-        connus. C'est ce qui rend la relation si puissante en démonstration.
+        Usage courant : insérer un point pour faire apparaître des vecteurs connus. C'est ce qui
+        rend la relation si puissante en démonstration.
       </p>
     </div>
   );
@@ -252,23 +315,83 @@ export function TranslationVecteur() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg">
         {comparer === "symetrie" ? (
-          <line x1="190" y1="10" x2="190" y2="200" stroke="#b91c1c" strokeWidth="1.6" strokeDasharray="5 3" />
+          <line
+            x1="190"
+            y1="10"
+            x2="190"
+            y2="200"
+            stroke="#b91c1c"
+            strokeWidth="1.6"
+            strokeDasharray="5 3"
+          />
         ) : null}
-        <polygon points={forme.map((p) => `${p[0]},${p[1]}`).join(" ")} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-        <polygon points={image.map((p) => `${p[0]},${p[1]}`).join(" ")} fill="#dcfce7" stroke="#15803d" strokeWidth="2" />
+        <polygon
+          points={forme.map((p) => `${p[0]},${p[1]}`).join(" ")}
+          fill="#dbeafe"
+          stroke="#2563eb"
+          strokeWidth="2"
+        />
+        <polygon
+          points={image.map((p) => `${p[0]},${p[1]}`).join(" ")}
+          fill="#dcfce7"
+          stroke="#15803d"
+          strokeWidth="2"
+        />
         {comparer === "translation"
           ? forme.map((p, i) => {
               const q = image[i] ?? p;
-              return <Fleche key={i} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} teinte="#94a3b8" epaisseur={1.1} />;
+              return (
+                <Fleche
+                  key={i}
+                  x1={p[0]}
+                  y1={p[1]}
+                  x2={q[0]}
+                  y2={q[1]}
+                  teinte="#94a3b8"
+                  epaisseur={1.1}
+                />
+              );
             })
           : null}
-        <text x="20" y="200" fontSize="10" fill="#1e3a8a">1</text>
-        <text x={(forme[0] ?? [0, 0])[0] - 4} y={(forme[0] ?? [0, 0])[1] - 8} fontSize="10" fontWeight="700" fill="#1e3a8a">1</text>
-        <text x={(image[0] ?? [0, 0])[0] - 4} y={(image[0] ?? [0, 0])[1] - 8} fontSize="10" fontWeight="700" fill="#14532d">1</text>
+        <text x="20" y="200" fontSize="10" fill="#1e3a8a">
+          1
+        </text>
+        <text
+          x={(forme[0] ?? [0, 0])[0] - 4}
+          y={(forme[0] ?? [0, 0])[1] - 8}
+          fontSize="10"
+          fontWeight="700"
+          fill="#1e3a8a"
+        >
+          1
+        </text>
+        <text
+          x={(image[0] ?? [0, 0])[0] - 4}
+          y={(image[0] ?? [0, 0])[1] - 8}
+          fontSize="10"
+          fontWeight="700"
+          fill="#14532d"
+        >
+          1
+        </text>
       </svg>
 
-      <Ctrl label="composante horizontale du vecteur" value={ux} min={-80} max={200} step={2} onChange={setUx} />
-      <Ctrl label="composante verticale du vecteur" value={uy} min={-40} max={80} step={2} onChange={setUy} />
+      <Ctrl
+        label="composante horizontale du vecteur"
+        value={ux}
+        min={-80}
+        max={200}
+        step={2}
+        onChange={setUx}
+      />
+      <Ctrl
+        label="composante verticale du vecteur"
+        value={uy}
+        min={-40}
+        max={80}
+        step={2}
+        onChange={setUy}
+      />
 
       <Choice<"translation" | "symetrie">
         label="Transformation"
@@ -287,9 +410,8 @@ export function TranslationVecteur() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        L'image de M par la translation de vecteur u est le point M tel que le
-        vecteur MM égale u. Avec le vecteur nul, tous les points restent en
-        place.
+        L'image de M par la translation de vecteur u est le point M tel que le vecteur MM égale u.
+        Avec le vecteur nul, tous les points restent en place.
       </p>
     </div>
   );
@@ -312,13 +434,39 @@ export function TranslationConservation() {
         {mesure === "cercle" ? (
           <g>
             <circle cx={ax + 40} cy="100" r={r} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-            <circle cx={ax + 40 + ux} cy={100 + uy} r={r} fill="#dcfce7" stroke="#15803d" strokeWidth="2" />
-            <line x1={ax + 40} y1="100" x2={ax + 40 + r} y2="100" stroke="#1e3a8a" strokeWidth="1.6" />
-            <line x1={ax + 40 + ux} y1={100 + uy} x2={ax + 40 + ux + r} y2={100 + uy} stroke="#14532d" strokeWidth="1.6" />
+            <circle
+              cx={ax + 40 + ux}
+              cy={100 + uy}
+              r={r}
+              fill="#dcfce7"
+              stroke="#15803d"
+              strokeWidth="2"
+            />
+            <line
+              x1={ax + 40}
+              y1="100"
+              x2={ax + 40 + r}
+              y2="100"
+              stroke="#1e3a8a"
+              strokeWidth="1.6"
+            />
+            <line
+              x1={ax + 40 + ux}
+              y1={100 + uy}
+              x2={ax + 40 + ux + r}
+              y2={100 + uy}
+              stroke="#14532d"
+              strokeWidth="1.6"
+            />
           </g>
         ) : (
           <g>
-            <polygon points={`${ax},${ay} ${bx},${by} ${ax + 10},${by}`} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
+            <polygon
+              points={`${ax},${ay} ${bx},${by} ${ax + 10},${by}`}
+              fill="#dbeafe"
+              stroke="#2563eb"
+              strokeWidth="2"
+            />
             <polygon
               points={`${ax + ux},${ay + uy} ${bx + ux},${by + uy} ${ax + 10 + ux},${by + uy}`}
               fill="#dcfce7"
@@ -329,7 +477,14 @@ export function TranslationConservation() {
         )}
       </svg>
 
-      <Ctrl label="composante horizontale" value={ux} min={-40} max={200} step={2} onChange={setUx} />
+      <Ctrl
+        label="composante horizontale"
+        value={ux}
+        min={-40}
+        max={200}
+        step={2}
+        onChange={setUx}
+      />
       <Ctrl label="composante verticale" value={uy} min={-50} max={60} step={2} onChange={setUy} />
 
       <Choice<"longueurs" | "angles" | "cercle">
@@ -346,11 +501,23 @@ export function TranslationConservation() {
       <div className="grid gap-2 sm:grid-cols-2">
         <Stat
           label={mesure === "cercle" ? "rayon de départ" : "mesure de départ"}
-          value={mesure === "cercle" ? String(r) : mesure === "angles" ? "identique" : fr(Math.hypot(bx - ax, by - ay))}
+          value={
+            mesure === "cercle"
+              ? String(r)
+              : mesure === "angles"
+                ? "identique"
+                : fr(Math.hypot(bx - ax, by - ay))
+          }
         />
         <Stat
           label={mesure === "cercle" ? "rayon de l'image" : "mesure de l'image"}
-          value={mesure === "cercle" ? String(r) : mesure === "angles" ? "identique" : fr(Math.hypot(bx - ax, by - ay))}
+          value={
+            mesure === "cercle"
+              ? String(r)
+              : mesure === "angles"
+                ? "identique"
+                : fr(Math.hypot(bx - ax, by - ay))
+          }
         />
       </div>
 
@@ -363,9 +530,8 @@ export function TranslationConservation() {
       </Verdict>
 
       <Verdict tone="warn">
-        La translation conserve aussi l'alignement et le parallélisme. Mieux
-        encore, une droite et son image sont parallèles entre elles, ce qui
-        n'est pas le cas de la symétrie orthogonale.
+        La translation conserve aussi l'alignement et le parallélisme. Mieux encore, une droite et
+        son image sont parallèles entre elles, ce qui n'est pas le cas de la symétrie orthogonale.
       </Verdict>
     </div>
   );
@@ -406,18 +572,61 @@ export function TypesDeReperes() {
           strokeWidth="1.8"
         />
         <circle cx={ox} cy={oy} r="3.5" fill="#0f172a" />
-        <text x={ox - 14} y={oy + 14} fontSize="11" fontWeight="700" fill="#0f172a">O</text>
+        <text x={ox - 14} y={oy + 14} fontSize="11" fontWeight="700" fill="#0f172a">
+          O
+        </text>
         <circle cx={ox + u} cy={oy} r="4" fill="#2563eb" />
-        <text x={ox + u - 3} y={oy + 16} fontSize="10" fontWeight="700" fill="#1e3a8a">I</text>
-        <circle cx={ox + Math.cos(r) * u * uniteY} cy={oy - Math.sin(r) * u * uniteY} r="4" fill="#15803d" />
-        <text x={ox + Math.cos(r) * u * uniteY - 14} y={oy - Math.sin(r) * u * uniteY} fontSize="10" fontWeight="700" fill="#14532d">J</text>
+        <text x={ox + u - 3} y={oy + 16} fontSize="10" fontWeight="700" fill="#1e3a8a">
+          I
+        </text>
+        <circle
+          cx={ox + Math.cos(r) * u * uniteY}
+          cy={oy - Math.sin(r) * u * uniteY}
+          r="4"
+          fill="#15803d"
+        />
+        <text
+          x={ox + Math.cos(r) * u * uniteY - 14}
+          y={oy - Math.sin(r) * u * uniteY}
+          fontSize="10"
+          fontWeight="700"
+          fill="#14532d"
+        >
+          J
+        </text>
         <polygon points={pts} fill="none" stroke="#b91c1c" strokeWidth="1.6" />
-        {orthogonal ? <rect x={ox} y={oy - 12} width="12" height="12" fill="none" stroke="#334155" strokeWidth="1" /> : null}
-        <text x="300" y="30" fontSize="13" fontWeight="700" fill="#0f172a">{nom}</text>
+        {orthogonal ? (
+          <rect
+            x={ox}
+            y={oy - 12}
+            width="12"
+            height="12"
+            fill="none"
+            stroke="#334155"
+            strokeWidth="1"
+          />
+        ) : null}
+        <text x="300" y="30" fontSize="13" fontWeight="700" fill="#0f172a">
+          {nom}
+        </text>
       </svg>
 
-      <Ctrl label="angle entre les axes (degrés)" value={angle} min={30} max={150} step={1} onChange={setAngle} />
-      <Ctrl label="unité de l'axe vertical" value={uniteY} min={0.4} max={2.2} step={0.1} onChange={setUniteY} />
+      <Ctrl
+        label="angle entre les axes (degrés)"
+        value={angle}
+        min={30}
+        max={150}
+        step={1}
+        onChange={setAngle}
+      />
+      <Ctrl
+        label="unité de l'axe vertical"
+        value={uniteY}
+        min={0.4}
+        max={2.2}
+        step={0.1}
+        onChange={setUniteY}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="axes perpendiculaires" value={orthogonal ? "oui" : "non"} />
@@ -471,9 +680,27 @@ export function CoordonneesPlan4() {
         </g>
         <line x1="25" y1={py(0)} x2="355" y2={py(0)} stroke="#334155" strokeWidth="1.8" />
         <line x1={px(0)} y1="12" x2={px(0)} y2="208" stroke="#334155" strokeWidth="1.8" />
-        <text x={px(0) - 12} y={py(0) + 14} fontSize="10" fill="#475569">O</text>
-        <line x1={px(0)} y1={py(y)} x2={px(x)} y2={py(y)} stroke="#b91c1c" strokeWidth="1.2" strokeDasharray="4 3" />
-        <line x1={px(x)} y1={py(0)} x2={px(x)} y2={py(y)} stroke="#b91c1c" strokeWidth="1.2" strokeDasharray="4 3" />
+        <text x={px(0) - 12} y={py(0) + 14} fontSize="10" fill="#475569">
+          O
+        </text>
+        <line
+          x1={px(0)}
+          y1={py(y)}
+          x2={px(x)}
+          y2={py(y)}
+          stroke="#b91c1c"
+          strokeWidth="1.2"
+          strokeDasharray="4 3"
+        />
+        <line
+          x1={px(x)}
+          y1={py(0)}
+          x2={px(x)}
+          y2={py(y)}
+          stroke="#b91c1c"
+          strokeWidth="1.2"
+          strokeDasharray="4 3"
+        />
         <circle cx={px(x)} cy={py(y)} r="5.5" fill="#b91c1c" />
         <text x={px(x) + 8} y={py(y) - 7} fontSize="11" fontWeight="700" fill="#7f1d1d">
           M({x} ; {y})
@@ -486,8 +713,8 @@ export function CoordonneesPlan4() {
       <Stat label="position" value={quart} />
 
       <Verdict tone="ok">
-        On avance de {x} sur l'axe horizontal, puis on monte de {y}. L'abscisse
-        se lit toujours en premier.
+        On avance de {x} sur l'axe horizontal, puis on monte de {y}. L'abscisse se lit toujours en
+        premier.
       </Verdict>
 
       <Verdict tone={x === 0 || y === 0 ? "warn" : "ok"}>

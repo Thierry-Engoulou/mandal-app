@@ -74,7 +74,8 @@ const FIGURES: ReadonlyArray<ItemTri> = [
     id: "f9",
     texte: "La litote",
     bonne: "attenuation",
-    pourquoi: "Elle dit moins pour faire entendre plus : « ce n'est pas mauvais » veut dire que c'est très bon.",
+    pourquoi:
+      "Elle dit moins pour faire entendre plus : « ce n'est pas mauvais » veut dire que c'est très bon.",
   },
   {
     id: "f10",
@@ -92,7 +93,8 @@ const FIGURES: ReadonlyArray<ItemTri> = [
     id: "f12",
     texte: "L'ironie",
     bonne: "opposition",
-    pourquoi: "Elle oppose ce qui est dit à ce qui est pensé. Le contraire est caché sous les mots.",
+    pourquoi:
+      "Elle oppose ce qui est dit à ce qui est pensé. Le contraire est caché sous les mots.",
   },
 ];
 
@@ -150,7 +152,8 @@ const A_NOMMER: ReadonlyArray<Question> = [
       {
         texte: "Comparaison",
         bonne: true,
-        retour: "Oui, et l'outil est visible : « comme ». C'est le seul détail qui la sépare de la métaphore.",
+        retour:
+          "Oui, et l'outil est visible : « comme ». C'est le seul détail qui la sépare de la métaphore.",
       },
       {
         texte: "Métaphore",
@@ -173,7 +176,8 @@ const A_NOMMER: ReadonlyArray<Question> = [
       {
         texte: "Hyperbole",
         bonne: true,
-        retour: "Oui. Personne ne meurt ni ne s'effondre vraiment. On grossit pour se faire entendre.",
+        retour:
+          "Oui. Personne ne meurt ni ne s'effondre vraiment. On grossit pour se faire entendre.",
       },
       {
         texte: "Litote",
@@ -283,12 +287,14 @@ const A_NOMMER: ReadonlyArray<Question> = [
   },
   {
     id: "q8",
-    enonce: "« Il faut se laver les mains. Se laver les mains avant de manger. Se laver les mains en rentrant. »",
+    enonce:
+      "« Il faut se laver les mains. Se laver les mains avant de manger. Se laver les mains en rentrant. »",
     options: [
       {
         texte: "Anaphore",
         bonne: true,
-        retour: "Oui. Le même groupe ouvre les trois phrases. C'est la figure du slogan et du discours.",
+        retour:
+          "Oui. Le même groupe ouvre les trois phrases. C'est la figure du slogan et du discours.",
       },
       {
         texte: "Accumulation",

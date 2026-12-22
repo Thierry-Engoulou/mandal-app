@@ -5,14 +5,27 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 function fr(x: number, n = 2): string {
   return (Math.round(x * 10 ** n) / 10 ** n).toString().replace(".", ",");
 }
 
-function Fleche({ x1, y1, x2, y2, teinte, nom }: { x1: number; y1: number; x2: number; y2: number; teinte: string; nom?: string }) {
+function Fleche({
+  x1,
+  y1,
+  x2,
+  y2,
+  teinte,
+  nom,
+}: {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  teinte: string;
+  nom?: string;
+}) {
   const dx = x2 - x1;
   const dy = y2 - y1;
   const l = Math.hypot(dx, dy) || 1;
@@ -26,7 +39,13 @@ function Fleche({ x1, y1, x2, y2, teinte, nom }: { x1: number; y1: number; x2: n
         fill={teinte}
       />
       {nom ? (
-        <text x={(x1 + x2) / 2 + 7} y={(y1 + y2) / 2 - 6} fontSize="11" fontWeight="700" fill={teinte}>
+        <text
+          x={(x1 + x2) / 2 + 7}
+          y={(y1 + y2) / 2 - 6}
+          fontSize="11"
+          fontWeight="700"
+          fill={teinte}
+        >
           {nom}
         </text>
       ) : null}
@@ -63,7 +82,9 @@ export function BasePlanCoordonnees() {
       <svg viewBox="0 0 380 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
         <Fleche x1={ox} y1={oy} x2={ox + ix * e} y2={oy - iy * e} teinte="#2563eb" nom="i" />
         <Fleche x1={ox} y1={oy} x2={ox + jx * e} y2={oy - jy * e} teinte="#15803d" nom="j" />
-        {base ? <Fleche x1={ox} y1={oy} x2={ox + ux * e} y2={oy - uy * e} teinte="#b91c1c" nom="u" /> : null}
+        {base ? (
+          <Fleche x1={ox} y1={oy} x2={ox + ux * e} y2={oy - uy * e} teinte="#b91c1c" nom="u" />
+        ) : null}
         <circle cx={ox} cy={oy} r="3.5" fill="#0f172a" />
         <text x="250" y="30" fontSize="10" fill="#475569">
           {base ? `u = ${fr(a, 1)} i + ${fr(b, 1)} j` : "i et j sont colinéaires"}
@@ -125,18 +146,32 @@ export function DeterminantColinearite() {
         <line x1="30" y1={py(0)} x2="365" y2={py(0)} stroke="#cbd5e1" strokeWidth="1.2" />
         <line x1={px(0)} y1="15" x2={px(0)} y2="190" stroke="#cbd5e1" strokeWidth="1.2" />
         {alignes ? (
-          <line x1={px(ax)} y1={py(ay)} x2={px(cx)} y2={py(cy)} stroke="#86efac" strokeWidth="6" opacity="0.7" />
+          <line
+            x1={px(ax)}
+            y1={py(ay)}
+            x2={px(cx)}
+            y2={py(cy)}
+            stroke="#86efac"
+            strokeWidth="6"
+            opacity="0.7"
+          />
         ) : null}
         <Fleche x1={px(ax)} y1={py(ay)} x2={px(bx)} y2={py(by)} teinte="#2563eb" nom="AB" />
         <Fleche x1={px(ax)} y1={py(ay)} x2={px(cx)} y2={py(cy)} teinte="#15803d" nom="AC" />
-        {[["A", ax, ay], ["B", bx, by], ["C", cx, cy]].map((p) => {
+        {[
+          ["A", ax, ay],
+          ["B", bx, by],
+          ["C", cx, cy],
+        ].map((p) => {
           const nom = String(p[0]);
           const vx = Number(p[1]);
           const vy = Number(p[2]);
           return (
             <g key={nom}>
               <circle cx={px(vx)} cy={py(vy)} r="4.5" fill="#0f172a" />
-              <text x={px(vx) - 4} y={py(vy) - 9} fontSize="11" fontWeight="700" fill="#0f172a">{nom}</text>
+              <text x={px(vx) - 4} y={py(vy) - 9} fontSize="11" fontWeight="700" fill="#0f172a">
+                {nom}
+              </text>
             </g>
           );
         })}
@@ -160,16 +195,15 @@ export function DeterminantColinearite() {
       </Verdict>
 
       <Verdict tone="warn">
-        Attention à l'ordre du calcul : on croise en multipliant l'abscisse du
-        premier par l'ordonnée du second, puis on retranche le produit croisé
-        inverse. Une inversion change le signe, mais pas la nullité.
+        Attention à l'ordre du calcul : on croise en multipliant l'abscisse du premier par
+        l'ordonnée du second, puis on retranche le produit croisé inverse. Une inversion change le
+        signe, mais pas la nullité.
       </Verdict>
 
       {ax === 1 && ay === 2 ? (
         <p className="text-xs text-muted-foreground">
-          Même test pour un parallélisme : deux droites (AB) et (CD) sont
-          parallèles exactement quand le déterminant de leurs vecteurs directeurs
-          est nul.
+          Même test pour un parallélisme : deux droites (AB) et (CD) sont parallèles exactement
+          quand le déterminant de leurs vecteurs directeurs est nul.
         </p>
       ) : null}
     </div>
@@ -212,16 +246,42 @@ export function AngleInscritCentre() {
         <circle cx={A.x} cy={A.y} r="4.5" fill="#b91c1c" />
         <circle cx={B.x} cy={B.y} r="4.5" fill="#b91c1c" />
         <circle cx={M.x} cy={M.y} r="5.5" fill="#15803d" />
-        <text x={cx - 5} y={cy + 18} fontSize="11" fontWeight="700" fill="#0f172a">O</text>
-        <text x={A.x - 14} y={A.y} fontSize="11" fontWeight="700" fill="#7f1d1d">A</text>
-        <text x={B.x + 6} y={B.y} fontSize="11" fontWeight="700" fill="#7f1d1d">B</text>
-        <text x={M.x + 7} y={M.y} fontSize="11" fontWeight="700" fill="#14532d">M</text>
-        <text x="290" y="30" fontSize="10" fill="#0f172a">centre : {alpha}°</text>
-        <text x="290" y="46" fontSize="10" fill="#14532d">inscrit : {fr(inscrit, 1)}°</text>
+        <text x={cx - 5} y={cy + 18} fontSize="11" fontWeight="700" fill="#0f172a">
+          O
+        </text>
+        <text x={A.x - 14} y={A.y} fontSize="11" fontWeight="700" fill="#7f1d1d">
+          A
+        </text>
+        <text x={B.x + 6} y={B.y} fontSize="11" fontWeight="700" fill="#7f1d1d">
+          B
+        </text>
+        <text x={M.x + 7} y={M.y} fontSize="11" fontWeight="700" fill="#14532d">
+          M
+        </text>
+        <text x="290" y="30" fontSize="10" fill="#0f172a">
+          centre : {alpha}°
+        </text>
+        <text x="290" y="46" fontSize="10" fill="#14532d">
+          inscrit : {fr(inscrit, 1)}°
+        </text>
       </svg>
 
-      <Ctrl label="angle au centre (degrés)" value={alpha} min={20} max={300} step={1} onChange={setAlpha} />
-      <Ctrl label="position de M sur le cercle" value={positionM} min={0} max={359} step={1} onChange={setPositionM} />
+      <Ctrl
+        label="angle au centre (degrés)"
+        value={alpha}
+        min={20}
+        max={300}
+        step={1}
+        onChange={setAlpha}
+      />
+      <Ctrl
+        label="position de M sur le cercle"
+        value={positionM}
+        min={0}
+        max={359}
+        step={1}
+        onChange={setPositionM}
+      />
 
       <div className="grid gap-2 sm:grid-cols-2">
         <Stat label="angle au centre" value={`${alpha}°`} />
@@ -229,16 +289,15 @@ export function AngleInscritCentre() {
       </div>
 
       <Verdict tone="ok">
-        Fais glisser M le long du cercle sans changer d'arc : la mesure de
-        l'angle inscrit ne bouge pas. Deux angles inscrits qui interceptent le
-        même arc sont égaux, et chacun vaut la moitié de l'angle au centre.
+        Fais glisser M le long du cercle sans changer d'arc : la mesure de l'angle inscrit ne bouge
+        pas. Deux angles inscrits qui interceptent le même arc sont égaux, et chacun vaut la moitié
+        de l'angle au centre.
       </Verdict>
 
       <Verdict tone="warn">
-        Passe M de l'autre côté, sur le petit arc : l'angle inscrit change et
-        vaut alors {fr(180 - inscrit, 1)} degrés. Les deux positions donnent des
-        angles supplémentaires, ce qui explique le critère du quadrilatère
-        inscriptible.
+        Passe M de l'autre côté, sur le petit arc : l'angle inscrit change et vaut alors{" "}
+        {fr(180 - inscrit, 1)} degrés. Les deux positions donnent des angles supplémentaires, ce qui
+        explique le critère du quadrilatère inscriptible.
       </Verdict>
     </div>
   );
@@ -254,7 +313,10 @@ export function QuadrilatereInscriptible() {
   const cy = 110;
   const r = 85;
   const rad = (d: number) => (d * Math.PI) / 180;
-  const pts = [a1, a2, a3, a4].map((a) => ({ x: cx + Math.cos(rad(a)) * r, y: cy - Math.sin(rad(a)) * r }));
+  const pts = [a1, a2, a3, a4].map((a) => ({
+    x: cx + Math.cos(rad(a)) * r,
+    y: cy - Math.sin(rad(a)) * r,
+  }));
 
   function angleEn(i: number): number {
     const p = pts[i] ?? { x: 0, y: 0 };
@@ -277,7 +339,13 @@ export function QuadrilatereInscriptible() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">
         <circle cx={cx} cy={cy} r={r} fill="#eff6ff" stroke="#cbd5e1" strokeWidth="1.5" />
-        <polygon points={pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")} fill="#dbeafe" fillOpacity="0.6" stroke="#2563eb" strokeWidth="2" />
+        <polygon
+          points={pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}
+          fill="#dbeafe"
+          fillOpacity="0.6"
+          stroke="#2563eb"
+          strokeWidth="2"
+        />
         {pts.map((p, i) => (
           <g key={i}>
             <circle cx={p.x} cy={p.y} r="4.5" fill="#0f172a" />
@@ -286,8 +354,12 @@ export function QuadrilatereInscriptible() {
             </text>
           </g>
         ))}
-        <text x="270" y="40" fontSize="10" fill="#1e3a8a">A + C = {fr(somme1, 1)}°</text>
-        <text x="270" y="58" fontSize="10" fill="#14532d">B + D = {fr(somme2, 1)}°</text>
+        <text x="270" y="40" fontSize="10" fill="#1e3a8a">
+          A + C = {fr(somme1, 1)}°
+        </text>
+        <text x="270" y="58" fontSize="10" fill="#14532d">
+          B + D = {fr(somme2, 1)}°
+        </text>
       </svg>
 
       <div className="grid gap-2 sm:grid-cols-2">
@@ -298,20 +370,20 @@ export function QuadrilatereInscriptible() {
       </div>
 
       <Verdict tone={Math.abs(somme1 - 180) < 2 ? "ok" : "warn"}>
-        Les quatre sommets sont sur le cercle, donc le quadrilatère est
-        inscriptible, et les angles opposés sont supplémentaires. A + C vaut{" "}
-        {fr(somme1, 1)} degrés, et B + D aussi : {fr(somme2, 1)} degrés.
+        Les quatre sommets sont sur le cercle, donc le quadrilatère est inscriptible, et les angles
+        opposés sont supplémentaires. A + C vaut {fr(somme1, 1)} degrés, et B + D aussi :{" "}
+        {fr(somme2, 1)} degrés.
       </Verdict>
 
       <Verdict tone="warn">
-        Le critère marche dans les deux sens. Si l'on te donne un quadrilatère
-        dont deux angles opposés sont supplémentaires, tu peux conclure qu'il est
-        inscriptible dans un cercle, sans rien tracer.
+        Le critère marche dans les deux sens. Si l'on te donne un quadrilatère dont deux angles
+        opposés sont supplémentaires, tu peux conclure qu'il est inscriptible dans un cercle, sans
+        rien tracer.
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Pour un polygone régulier à n côtés, il suffirait de répartir les sommets
-        sur le cercle en reportant l'angle au centre 360 divisé par n.
+        Pour un polygone régulier à n côtés, il suffirait de répartir les sommets sur le cercle en
+        reportant l'angle au centre 360 divisé par n.
       </p>
     </div>
   );
@@ -346,8 +418,22 @@ export function CercleTrigonometriqueRadian() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">
         <circle cx={cx} cy={cy} r={rp} fill="#eff6ff" stroke="#2563eb" strokeWidth="1.6" />
-        <line x1={cx - rp - 12} y1={cy} x2={cx + rp + 12} y2={cy} stroke="#cbd5e1" strokeWidth="1.2" />
-        <line x1={cx} y1={cy - rp - 12} x2={cx} y2={cy + rp + 12} stroke="#cbd5e1" strokeWidth="1.2" />
+        <line
+          x1={cx - rp - 12}
+          y1={cy}
+          x2={cx + rp + 12}
+          y2={cy}
+          stroke="#cbd5e1"
+          strokeWidth="1.2"
+        />
+        <line
+          x1={cx}
+          y1={cy - rp - 12}
+          x2={cx}
+          y2={cy + rp + 12}
+          stroke="#cbd5e1"
+          strokeWidth="1.2"
+        />
         <path
           d={`M ${cx + 30} ${cy} A 30 30 0 ${degres > 180 ? 1 : 0} 0 ${cx + Math.cos(radians) * 30} ${cy - Math.sin(radians) * 30}`}
           fill="none"
@@ -361,15 +447,47 @@ export function CercleTrigonometriqueRadian() {
           strokeWidth="4"
         />
         <line x1={cx} y1={cy} x2={cx + rp} y2={cy} stroke="#334155" strokeWidth="1.6" />
-        <line x1={cx} y1={cy} x2={cx + Math.cos(radians) * rp} y2={cy - Math.sin(radians) * rp} stroke="#334155" strokeWidth="1.8" />
-        <circle cx={cx + Math.cos(radians) * rp} cy={cy - Math.sin(radians) * rp} r="5" fill="#b91c1c" />
-        <text x="265" y="50" fontSize="10" fill="#0f172a">{degres}°</text>
-        <text x="265" y="68" fontSize="10" fill="#1e3a8a">{fractions[degres] ?? `${fr(radians, 3)} rad`}</text>
-        <text x="265" y="86" fontSize="10" fill="#14532d">arc : {fr(arc)} cm</text>
+        <line
+          x1={cx}
+          y1={cy}
+          x2={cx + Math.cos(radians) * rp}
+          y2={cy - Math.sin(radians) * rp}
+          stroke="#334155"
+          strokeWidth="1.8"
+        />
+        <circle
+          cx={cx + Math.cos(radians) * rp}
+          cy={cy - Math.sin(radians) * rp}
+          r="5"
+          fill="#b91c1c"
+        />
+        <text x="265" y="50" fontSize="10" fill="#0f172a">
+          {degres}°
+        </text>
+        <text x="265" y="68" fontSize="10" fill="#1e3a8a">
+          {fractions[degres] ?? `${fr(radians, 3)} rad`}
+        </text>
+        <text x="265" y="86" fontSize="10" fill="#14532d">
+          arc : {fr(arc)} cm
+        </text>
       </svg>
 
-      <Ctrl label="angle en degrés" value={degres} min={0} max={360} step={15} onChange={setDegres} />
-      <Ctrl label="rayon du cercle (cm)" value={rayon} min={1} max={15} step={1} onChange={setRayon} />
+      <Ctrl
+        label="angle en degrés"
+        value={degres}
+        min={0}
+        max={360}
+        step={15}
+        onChange={setDegres}
+      />
+      <Ctrl
+        label="rayon du cercle (cm)"
+        value={rayon}
+        min={1}
+        max={15}
+        step={1}
+        onChange={setRayon}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="en radians" value={fractions[degres] ?? fr(radians, 3)} />
@@ -378,14 +496,14 @@ export function CercleTrigonometriqueRadian() {
       </div>
 
       <Verdict tone="ok">
-        La longueur de l'arc vaut le rayon multiplié par l'angle en radians :{" "}
-        {rayon} × {fr(radians, 3)} = {fr(arc)} cm. Cette formule n'est simple
-        qu'en radians, et c'est tout l'intérêt de cette unité.
+        La longueur de l'arc vaut le rayon multiplié par l'angle en radians : {rayon} ×{" "}
+        {fr(radians, 3)} = {fr(arc)} cm. Cette formule n'est simple qu'en radians, et c'est tout
+        l'intérêt de cette unité.
       </Verdict>
 
       <Verdict tone="warn">
-        La mesure principale appartient à l'intervalle allant de moins pi exclu à
-        pi inclus. On ajoute ou on retire des multiples de 2 pi jusqu'à y tomber.
+        La mesure principale appartient à l'intervalle allant de moins pi exclu à pi inclus. On
+        ajoute ou on retire des multiples de 2 pi jusqu'à y tomber.
       </Verdict>
     </div>
   );
@@ -414,32 +532,84 @@ export function RelationsTrigonometriques() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">
         <circle cx={cx} cy={cy} r={rp} fill="#eff6ff" stroke="#2563eb" strokeWidth="1.6" />
-        <line x1={cx - rp - 14} y1={cy} x2={cx + rp + 14} y2={cy} stroke="#334155" strokeWidth="1.3" />
-        <line x1={cx} y1={cy - rp - 14} x2={cx} y2={cy + rp + 14} stroke="#334155" strokeWidth="1.3" />
+        <line
+          x1={cx - rp - 14}
+          y1={cy}
+          x2={cx + rp + 14}
+          y2={cy}
+          stroke="#334155"
+          strokeWidth="1.3"
+        />
+        <line
+          x1={cx}
+          y1={cy - rp - 14}
+          x2={cx}
+          y2={cy + rp + 14}
+          stroke="#334155"
+          strokeWidth="1.3"
+        />
         <line x1={cx} y1={cy} x2={mx} y2={my} stroke="#334155" strokeWidth="1.8" />
-        <line x1={mx} y1={my} x2={mx} y2={cy} stroke="#b91c1c" strokeWidth="2" strokeDasharray="4 3" />
-        <line x1={cx} y1={my} x2={mx} y2={my} stroke="#15803d" strokeWidth="2" strokeDasharray="4 3" />
+        <line
+          x1={mx}
+          y1={my}
+          x2={mx}
+          y2={cy}
+          stroke="#b91c1c"
+          strokeWidth="2"
+          strokeDasharray="4 3"
+        />
+        <line
+          x1={cx}
+          y1={my}
+          x2={mx}
+          y2={my}
+          stroke="#15803d"
+          strokeWidth="2"
+          strokeDasharray="4 3"
+        />
         <circle cx={mx} cy={my} r="5" fill="#7c3aed" />
-        <text x={mx + 7} y={my - 6} fontSize="11" fontWeight="700" fill="#5b21b6">M</text>
-        <text x={(cx + mx) / 2 - 10} y={cy + 16} fontSize="10" fill="#7f1d1d">cos</text>
-        <text x={cx - 32} y={(cy + my) / 2} fontSize="10" fill="#14532d">sin</text>
-        <text x="265" y="40" fontSize="10" fill="#7f1d1d">cos = {fr(cos, 3)}</text>
-        <text x="265" y="58" fontSize="10" fill="#14532d">sin = {fr(sin, 3)}</text>
-        <text x="265" y="76" fontSize="10" fill="#5b21b6">tan = {tan === null ? "non définie" : fr(tan, 3)}</text>
+        <text x={mx + 7} y={my - 6} fontSize="11" fontWeight="700" fill="#5b21b6">
+          M
+        </text>
+        <text x={(cx + mx) / 2 - 10} y={cy + 16} fontSize="10" fill="#7f1d1d">
+          cos
+        </text>
+        <text x={cx - 32} y={(cy + my) / 2} fontSize="10" fill="#14532d">
+          sin
+        </text>
+        <text x="265" y="40" fontSize="10" fill="#7f1d1d">
+          cos = {fr(cos, 3)}
+        </text>
+        <text x="265" y="58" fontSize="10" fill="#14532d">
+          sin = {fr(sin, 3)}
+        </text>
+        <text x="265" y="76" fontSize="10" fill="#5b21b6">
+          tan = {tan === null ? "non définie" : fr(tan, 3)}
+        </text>
       </svg>
 
-      <Ctrl label="angle en degrés" value={degres} min={0} max={359} step={1} onChange={setDegres} />
+      <Ctrl
+        label="angle en degrés"
+        value={degres}
+        min={0}
+        max={359}
+        step={1}
+        onChange={setDegres}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="cos² + sin²" value={fr(somme, 4)} />
         <Stat label="1 + tan²" value={relation2 === null ? "non définie" : fr(relation2, 3)} />
-        <Stat label="1 / cos²" value={inverseCarre === null ? "non définie" : fr(inverseCarre, 3)} />
+        <Stat
+          label="1 / cos²"
+          value={inverseCarre === null ? "non définie" : fr(inverseCarre, 3)}
+        />
       </div>
 
       <Verdict tone="ok">
-        La somme des carrés vaut toujours 1, où que soit le point sur le cercle.
-        C'est le théorème de Pythagore appliqué au triangle rectangle formé par
-        le cosinus, le sinus et le rayon, qui vaut 1.
+        La somme des carrés vaut toujours 1, où que soit le point sur le cercle. C'est le théorème
+        de Pythagore appliqué au triangle rectangle formé par le cosinus, le sinus et le rayon, qui
+        vaut 1.
       </Verdict>
 
       <Verdict tone={tan === null ? "bad" : "warn"}>
@@ -449,9 +619,8 @@ export function RelationsTrigonometriques() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Pour retrouver un cosinus à partir d'un sinus, la relation fondamentale
-        donne le carré, mais c'est le quadrant qui donne le signe. Sans lui, on
-        ne peut pas conclure.
+        Pour retrouver un cosinus à partir d'un sinus, la relation fondamentale donne le carré, mais
+        c'est le quadrant qui donne le signe. Sans lui, on ne peut pas conclure.
       </p>
     </div>
   );
@@ -459,13 +628,52 @@ export function RelationsTrigonometriques() {
 
 type Transformation = "oppose" | "pi-moins" | "pi-plus" | "deux-pi" | "demi-moins" | "demi-plus";
 
-const TRANSFORMATIONS: Record<Transformation, { nom: string; calc: (x: number) => number; cos: string; sin: string; mot: string }> = {
-  oppose: { nom: "−x", calc: (x) => -x, cos: "cos x", sin: "−sin x", mot: "symétrie par rapport à l'axe des abscisses : seule l'ordonnée change de signe." },
-  "pi-moins": { nom: "π − x", calc: (x) => Math.PI - x, cos: "−cos x", sin: "sin x", mot: "symétrie par rapport à l'axe des ordonnées : seule l'abscisse change de signe." },
-  "pi-plus": { nom: "π + x", calc: (x) => Math.PI + x, cos: "−cos x", sin: "−sin x", mot: "symétrie par rapport à l'origine : les deux coordonnées changent de signe." },
-  "deux-pi": { nom: "x + 2π", calc: (x) => x + 2 * Math.PI, cos: "cos x", sin: "sin x", mot: "un tour complet ramène au même point : rien ne change." },
-  "demi-moins": { nom: "π/2 − x", calc: (x) => Math.PI / 2 - x, cos: "sin x", sin: "cos x", mot: "symétrie par rapport à la première bissectrice : les deux coordonnées s'échangent." },
-  "demi-plus": { nom: "π/2 + x", calc: (x) => Math.PI / 2 + x, cos: "−sin x", sin: "cos x", mot: "quart de tour direct : l'abscisse devient l'opposé de l'ancienne ordonnée." },
+const TRANSFORMATIONS: Record<
+  Transformation,
+  { nom: string; calc: (x: number) => number; cos: string; sin: string; mot: string }
+> = {
+  oppose: {
+    nom: "−x",
+    calc: (x) => -x,
+    cos: "cos x",
+    sin: "−sin x",
+    mot: "symétrie par rapport à l'axe des abscisses : seule l'ordonnée change de signe.",
+  },
+  "pi-moins": {
+    nom: "π − x",
+    calc: (x) => Math.PI - x,
+    cos: "−cos x",
+    sin: "sin x",
+    mot: "symétrie par rapport à l'axe des ordonnées : seule l'abscisse change de signe.",
+  },
+  "pi-plus": {
+    nom: "π + x",
+    calc: (x) => Math.PI + x,
+    cos: "−cos x",
+    sin: "−sin x",
+    mot: "symétrie par rapport à l'origine : les deux coordonnées changent de signe.",
+  },
+  "deux-pi": {
+    nom: "x + 2π",
+    calc: (x) => x + 2 * Math.PI,
+    cos: "cos x",
+    sin: "sin x",
+    mot: "un tour complet ramène au même point : rien ne change.",
+  },
+  "demi-moins": {
+    nom: "π/2 − x",
+    calc: (x) => Math.PI / 2 - x,
+    cos: "sin x",
+    sin: "cos x",
+    mot: "symétrie par rapport à la première bissectrice : les deux coordonnées s'échangent.",
+  },
+  "demi-plus": {
+    nom: "π/2 + x",
+    calc: (x) => Math.PI / 2 + x,
+    cos: "−sin x",
+    sin: "cos x",
+    mot: "quart de tour direct : l'abscisse devient l'opposé de l'ancienne ordonnée.",
+  },
 };
 
 export function AnglesAssocies() {
@@ -486,19 +694,48 @@ export function AnglesAssocies() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">
         <circle cx={cx} cy={cy} r={rp} fill="#eff6ff" stroke="#2563eb" strokeWidth="1.6" />
-        <line x1={cx - rp - 14} y1={cy} x2={cx + rp + 14} y2={cy} stroke="#334155" strokeWidth="1.3" />
-        <line x1={cx} y1={cy - rp - 14} x2={cx} y2={cy + rp + 14} stroke="#334155" strokeWidth="1.3" />
+        <line
+          x1={cx - rp - 14}
+          y1={cy}
+          x2={cx + rp + 14}
+          y2={cy}
+          stroke="#334155"
+          strokeWidth="1.3"
+        />
+        <line
+          x1={cx}
+          y1={cy - rp - 14}
+          x2={cx}
+          y2={cy + rp + 14}
+          stroke="#334155"
+          strokeWidth="1.3"
+        />
         <line x1={cx} y1={cy} x2={m1.x} y2={m1.y} stroke="#2563eb" strokeWidth="1.8" />
         <line x1={cx} y1={cy} x2={m2.x} y2={m2.y} stroke="#b91c1c" strokeWidth="1.8" />
         <circle cx={m1.x} cy={m1.y} r="5" fill="#2563eb" />
         <circle cx={m2.x} cy={m2.y} r="5" fill="#b91c1c" />
-        <text x={m1.x + 7} y={m1.y - 6} fontSize="10" fontWeight="700" fill="#1e3a8a">x</text>
-        <text x={m2.x + 7} y={m2.y - 6} fontSize="10" fontWeight="700" fill="#7f1d1d">{tr.nom}</text>
-        <text x="275" y="40" fontSize="10" fill="#7f1d1d">cos({tr.nom}) = {tr.cos}</text>
-        <text x="275" y="58" fontSize="10" fill="#7f1d1d">sin({tr.nom}) = {tr.sin}</text>
+        <text x={m1.x + 7} y={m1.y - 6} fontSize="10" fontWeight="700" fill="#1e3a8a">
+          x
+        </text>
+        <text x={m2.x + 7} y={m2.y - 6} fontSize="10" fontWeight="700" fill="#7f1d1d">
+          {tr.nom}
+        </text>
+        <text x="275" y="40" fontSize="10" fill="#7f1d1d">
+          cos({tr.nom}) = {tr.cos}
+        </text>
+        <text x="275" y="58" fontSize="10" fill="#7f1d1d">
+          sin({tr.nom}) = {tr.sin}
+        </text>
       </svg>
 
-      <Ctrl label="angle x en degrés" value={degres} min={0} max={90} step={1} onChange={setDegres} />
+      <Ctrl
+        label="angle x en degrés"
+        value={degres}
+        min={0}
+        max={90}
+        step={1}
+        onChange={setDegres}
+      />
 
       <Choice<Transformation>
         label="Transformation"
@@ -526,14 +763,11 @@ export function AnglesAssocies() {
         <Stat label={`sin(${tr.nom})`} value={fr(Math.sin(rad2), 3)} />
       </div>
 
-      <Verdict tone="ok">
-        C'est une {tr.mot}
-      </Verdict>
+      <Verdict tone="ok">C'est une {tr.mot}</Verdict>
 
       <Verdict tone="warn">
-        N'apprends pas ces formules par cœur. Dessine le cercle, place le point,
-        et lis le signe et la coordonnée. C'est plus rapide et plus sûr, surtout
-        en situation d'examen.
+        N'apprends pas ces formules par cœur. Dessine le cercle, place le point, et lis le signe et
+        la coordonnée. C'est plus rapide et plus sûr, surtout en situation d'examen.
       </Verdict>
     </div>
   );

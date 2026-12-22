@@ -160,7 +160,8 @@ const RACINES: ReadonlyArray<Question> = [
       {
         texte: "Une douleur qui suit un nerf",
         bonne: true,
-        retour: "Oui. « Névr » pour le nerf, « algie » pour la douleur. Le mot se lit comme une addition.",
+        retour:
+          "Oui. « Névr » pour le nerf, « algie » pour la douleur. Le mot se lit comme une addition.",
       },
       {
         texte: "Une inflammation du nerf",
@@ -253,10 +254,10 @@ export function RacinesSante() {
       conclusion={
         <>
           Retiens huit morceaux et tu liras des centaines de mots. Pour les organes : cardio le
-          cœur, gastro l'estomac, hépat le foie, néphro le rein, pneum le poumon, derm la peau.
-          Pour ce qui leur arrive : ite l'inflammation, algie la douleur, pathie la maladie. Pour
-          qui s'en occupe : logue le spécialiste, thérapie le traitement. Le jour de l'examen, un
-          mot savant inconnu n'est plus un problème, c'est une addition.
+          cœur, gastro l'estomac, hépat le foie, néphro le rein, pneum le poumon, derm la peau. Pour
+          ce qui leur arrive : ite l'inflammation, algie la douleur, pathie la maladie. Pour qui
+          s'en occupe : logue le spécialiste, thérapie le traitement. Le jour de l'examen, un mot
+          savant inconnu n'est plus un problème, c'est une addition.
         </>
       }
     />
@@ -345,8 +346,8 @@ export function FamillesDeMots() {
         <>
           Le test tient en une phrase : si tu ne peux pas expliquer le second mot en te servant du
           premier, ce n'est pas une famille. Le dentiste s'explique par la dent, la dentelle ne
-          s'explique pas. Et retiens que l'œil se trompe souvent : « maladroit » commence comme
-          « malade » et n'a rien à voir avec la santé.
+          s'explique pas. Et retiens que l'œil se trompe souvent : « maladroit » commence comme «
+          malade » et n'a rien à voir avec la santé.
         </>
       }
     />

@@ -16,7 +16,10 @@ const FORMES: ReadonlyArray<Transformation> = [
     explication:
       "Le pronom disparaît, et le verbe en er perd son s à la deuxième personne. On écrit « mange », jamais « manges ».",
     indices: [
-      { quand: /manges\b/i, message: "Tu as gardé le s. Les verbes en er le perdent à l'impératif singulier." },
+      {
+        quand: /manges\b/i,
+        message: "Tu as gardé le s. Les verbes en er le perdent à l'impératif singulier.",
+      },
       { quand: /\btu\b/i, message: "L'impératif n'a pas de pronom sujet. Enlève le « tu »." },
     ],
     aide: "Enlève le pronom, puis enlève le s.",
@@ -29,7 +32,10 @@ const FORMES: ReadonlyArray<Transformation> = [
     explication:
       "« Finir » est du deuxième groupe, il garde son s. La règle de la perte du s ne concerne que les verbes en er.",
     indices: [
-      { quand: /^fini$|^fini /i, message: "Tu as enlevé le s de trop. « Finir » n'est pas un verbe en er, il garde son s." },
+      {
+        quand: /^fini$|^fini /i,
+        message: "Tu as enlevé le s de trop. « Finir » n'est pas un verbe en er, il garde son s.",
+      },
     ],
     aide: "Ce verbe n'est pas du premier groupe, donc rien ne tombe.",
   },
@@ -41,7 +47,10 @@ const FORMES: ReadonlyArray<Transformation> = [
     explication:
       "« Aller » se comporte comme un verbe en er à l'impératif : « va », sans s. C'est l'irrégulier que tout le monde écrit mal.",
     indices: [
-      { quand: /^vas\b/i, message: "Pas de s ici. Tu ne l'ajouteras que devant « y », dans « vas-y »." },
+      {
+        quand: /^vas\b/i,
+        message: "Pas de s ici. Tu ne l'ajouteras que devant « y », dans « vas-y ».",
+      },
     ],
     aide: "Deux lettres seulement.",
   },
@@ -53,7 +62,10 @@ const FORMES: ReadonlyArray<Transformation> = [
     explication:
       "Devant « y » et devant « en », le s revient pour que la liaison se prononce. On écrit « vas-y », « manges-en », « parles-en ».",
     indices: [
-      { quand: /^va-y|^va y/i, message: "Sans le s, la liaison ne se prononce pas. Devant « y », le s revient." },
+      {
+        quand: /^va-y|^va y/i,
+        message: "Sans le s, la liaison ne se prononce pas. Devant « y », le s revient.",
+      },
     ],
     aide: "Le s revient, et un trait d'union relie le verbe au pronom.",
   },
@@ -65,7 +77,11 @@ const FORMES: ReadonlyArray<Transformation> = [
     explication:
       "« Être » prend ses formes du subjonctif : sois, soyons, soyez. Aucune ne ressemble à l'indicatif.",
     indices: [
-      { quand: /^es\b|^est\b/i, message: "Ce sont les formes de l'indicatif. L'impératif d'être se construit sur le subjonctif." },
+      {
+        quand: /^es\b|^est\b/i,
+        message:
+          "Ce sont les formes de l'indicatif. L'impératif d'être se construit sur le subjonctif.",
+      },
     ],
     aide: "Quatre lettres, et cela commence par un s.",
   },
@@ -99,7 +115,10 @@ const FORMES: ReadonlyArray<Transformation> = [
     explication:
       "« Savoir » est le quatrième irrégulier : sache, sachons, sachez. Avec « être », « avoir » et « vouloir », ils sont quatre, et c'est tout.",
     indices: [
-      { quand: /^savez\b/i, message: "C'est l'indicatif. L'impératif de savoir se forme sur « sach »." },
+      {
+        quand: /^savez\b/i,
+        message: "C'est l'indicatif. L'impératif de savoir se forme sur « sach ».",
+      },
     ],
     aide: "Le verbe change de radical et devient « sach ».",
   },
@@ -134,7 +153,8 @@ const PRONOMS: ReadonlyArray<Question> = [
       {
         texte: "Après le verbe, relié par un trait d'union",
         bonne: true,
-        retour: "Oui. « Prends-le », « donne-moi », « lave-toi ». Le trait d'union est obligatoire.",
+        retour:
+          "Oui. « Prends-le », « donne-moi », « lave-toi ». Le trait d'union est obligatoire.",
       },
       {
         texte: "Avant le verbe, comme dans une phrase ordinaire",
@@ -273,9 +293,13 @@ const NEGATIONS: ReadonlyArray<Transformation> = [
     consigne: "Mets à la forme négative.",
     depart: "Bois cette eau.",
     attendues: ["ne bois pas cette eau", "ne bois pas cette eau."],
-    explication: "Rien de compliqué ici : aucun pronom, donc la négation vient simplement entourer le verbe.",
+    explication:
+      "Rien de compliqué ici : aucun pronom, donc la négation vient simplement entourer le verbe.",
     indices: [
-      { quand: /^bois pas/i, message: "Il manque le « ne ». Une négation s'écrit toujours en deux morceaux." },
+      {
+        quand: /^bois pas/i,
+        message: "Il manque le « ne ». Une négation s'écrit toujours en deux morceaux.",
+      },
     ],
     aide: "Deux mots à placer autour du verbe.",
   },
@@ -287,8 +311,14 @@ const NEGATIONS: ReadonlyArray<Transformation> = [
     explication:
       "Trois changements d'un coup : le pronom passe devant, « toi » redevient « te », et le trait d'union disparaît.",
     indices: [
-      { quand: /lave-toi|lave toi/i, message: "Le pronom est resté derrière. À la négative il revient devant le verbe." },
-      { quand: /ne toi lave/i, message: "La place est bonne, mais devant le verbe on écrit « te »." },
+      {
+        quand: /lave-toi|lave toi/i,
+        message: "Le pronom est resté derrière. À la négative il revient devant le verbe.",
+      },
+      {
+        quand: /ne toi lave/i,
+        message: "La place est bonne, mais devant le verbe on écrit « te ».",
+      },
     ],
     aide: "Commence par « ne te ».",
   },
@@ -297,9 +327,13 @@ const NEGATIONS: ReadonlyArray<Transformation> = [
     consigne: "Mets à la forme négative.",
     depart: "Donne-moi ce comprimé.",
     attendues: ["ne me donne pas ce comprimé", "ne me donne pas ce comprimé."],
-    explication: "Même mouvement : « moi » redevient « me », il repasse devant, le trait d'union tombe.",
+    explication:
+      "Même mouvement : « moi » redevient « me », il repasse devant, le trait d'union tombe.",
     indices: [
-      { quand: /moi/i, message: "« Moi » ne s'emploie que derrière le verbe. Devant, c'est « me »." },
+      {
+        quand: /moi/i,
+        message: "« Moi » ne s'emploie que derrière le verbe. Devant, c'est « me ».",
+      },
     ],
     aide: "Commence par « ne me ».",
   },
@@ -324,7 +358,11 @@ const NEGATIONS: ReadonlyArray<Transformation> = [
     explication:
       "Le plus complet de la série. « Y » repasse devant, « ne » s'élide, et le s de « vas » disparaît puisqu'il n'était là que pour la liaison avec « y ».",
     indices: [
-      { quand: /n'y vas pas|ny vas pas/i, message: "Le s n'avait de raison d'être que collé à « y ». Devant, le verbe redevient « va »." },
+      {
+        quand: /n'y vas pas|ny vas pas/i,
+        message:
+          "Le s n'avait de raison d'être que collé à « y ». Devant, le verbe redevient « va ».",
+      },
     ],
     aide: "Trois choses changent, dont le s du verbe.",
   },
@@ -338,9 +376,9 @@ export function ImperatifNegatif() {
       conclusion={
         <>
           La dernière phrase résume tout le chapitre. « Vas-y » devient « n'y va pas » : le pronom
-          change de côté, le trait d'union s'efface, « ne » s'élide, et le s s'en va avec la
-          liaison qu'il servait. Quand tu écris une consigne de santé à la forme négative, relis
-          toujours la place du pronom. C'est là que les copies se trahissent.
+          change de côté, le trait d'union s'efface, « ne » s'élide, et le s s'en va avec la liaison
+          qu'il servait. Quand tu écris une consigne de santé à la forme négative, relis toujours la
+          place du pronom. C'est là que les copies se trahissent.
         </>
       }
     />
@@ -353,9 +391,21 @@ export function ImperatifNegatif() {
 
 const VALEURS: ReadonlyArray<Categorie> = [
   { value: "ordre", label: "Ordre", aide: "Celui qui parle a autorité. On n'a pas le choix." },
-  { value: "conseil", label: "Conseil", aide: "On peut suivre ou non. Celui qui parle veut ton bien." },
-  { value: "interdiction", label: "Interdiction", aide: "Un ordre à la forme négative. Ne fais pas." },
-  { value: "priere", label: "Prière", aide: "Celui qui parle demande une faveur, souvent avec « s'il te plaît »." },
+  {
+    value: "conseil",
+    label: "Conseil",
+    aide: "On peut suivre ou non. Celui qui parle veut ton bien.",
+  },
+  {
+    value: "interdiction",
+    label: "Interdiction",
+    aide: "Un ordre à la forme négative. Ne fais pas.",
+  },
+  {
+    value: "priere",
+    label: "Prière",
+    aide: "Celui qui parle demande une faveur, souvent avec « s'il te plaît ».",
+  },
 ];
 
 const EMPLOIS: ReadonlyArray<ItemTri> = [
@@ -422,8 +472,8 @@ export function ValeursImperatif() {
       items={EMPLOIS}
       conclusion={
         <>
-          Au BEPC, la question ne s'arrête jamais au mode. Après « à quel mode est ce verbe »,
-          la suite tombe presque toujours : quelle est sa valeur. Pour y répondre, pose toi deux
+          Au BEPC, la question ne s'arrête jamais au mode. Après « à quel mode est ce verbe », la
+          suite tombe presque toujours : quelle est sa valeur. Pour y répondre, pose toi deux
           questions. Celui qui parle a t il autorité sur l'autre, et l'autre a t il le choix. Si
           autorité et aucun choix, c'est un ordre. Si aucune autorité et choix entier, c'est un
           conseil ou une prière. Et dès que la phrase est à la forme négative, le mot à écrire est

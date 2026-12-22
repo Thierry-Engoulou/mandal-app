@@ -5,8 +5,7 @@ import { Choice, Ctrl, Stat, Verdict } from "./controls";
 
 const BTN =
   "rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-40";
-const BTN_ON =
-  "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
+const BTN_ON = "rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground";
 
 const PI = 3.14;
 
@@ -31,24 +30,59 @@ export function DistancePointDroite() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg">
         <line x1="20" y1={yd} x2="365" y2={yd} stroke="#334155" strokeWidth="2" />
-        <text x="340" y={yd + 18} fontSize="11" fill="#475569">(d)</text>
+        <text x="340" y={yd + 18} fontSize="11" fill="#475569">
+          (d)
+        </text>
         {marques.map((x, i) => (
           <line key={i} x1={ax} y1={ay} x2={x} y2={yd} stroke="#cbd5e1" strokeWidth="1" />
         ))}
-        <line x1={ax} y1={ay} x2={ax} y2={yd} stroke="#15803d" strokeWidth="2.2" strokeDasharray="5 3" />
-        <rect x={ax} y={yd - 12} width="12" height="12" fill="none" stroke="#15803d" strokeWidth="1.3" />
+        <line
+          x1={ax}
+          y1={ay}
+          x2={ax}
+          y2={yd}
+          stroke="#15803d"
+          strokeWidth="2.2"
+          strokeDasharray="5 3"
+        />
+        <rect
+          x={ax}
+          y={yd - 12}
+          width="12"
+          height="12"
+          fill="none"
+          stroke="#15803d"
+          strokeWidth="1.3"
+        />
         <circle cx={ax} cy={yd} r="4" fill="#15803d" />
-        <text x={ax - 16} y={yd + 18} fontSize="11" fontWeight="700" fill="#14532d">H</text>
+        <text x={ax - 16} y={yd + 18} fontSize="11" fontWeight="700" fill="#14532d">
+          H
+        </text>
         <line x1={ax} y1={ay} x2={mx} y2={yd} stroke="#b91c1c" strokeWidth="2" />
         <circle cx={mx} cy={yd} r="5" fill="#b91c1c" />
-        <text x={mx - 4} y={yd + 18} fontSize="11" fontWeight="700" fill="#7f1d1d">M</text>
+        <text x={mx - 4} y={yd + 18} fontSize="11" fontWeight="700" fill="#7f1d1d">
+          M
+        </text>
         <circle cx={ax} cy={ay} r="5" fill="#0f172a" />
-        <text x={ax - 4} y={ay - 10} fontSize="12" fontWeight="700" fill="#0f172a">A</text>
-        <text x="25" y="32" fontSize="10" fill="#14532d">AH = {fr(ah)}</text>
-        <text x="25" y="48" fontSize="10" fill="#7f1d1d">AM = {fr(am)}</text>
+        <text x={ax - 4} y={ay - 10} fontSize="12" fontWeight="700" fill="#0f172a">
+          A
+        </text>
+        <text x="25" y="32" fontSize="10" fill="#14532d">
+          AH = {fr(ah)}
+        </text>
+        <text x="25" y="48" fontSize="10" fill="#7f1d1d">
+          AM = {fr(am)}
+        </text>
       </svg>
 
-      <Ctrl label="position de M sur la droite" value={mx} min={30} max={355} step={2} onChange={setMx} />
+      <Ctrl
+        label="position de M sur la droite"
+        value={mx}
+        min={30}
+        max={355}
+        step={2}
+        onChange={setMx}
+      />
 
       <div className="flex gap-2">
         <button type="button" onClick={() => setMarques((m) => [...m, mx])} className={BTN}>
@@ -71,9 +105,8 @@ export function DistancePointDroite() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        La raison est simple : le triangle AHM est rectangle en H, et dans un
-        triangle rectangle l'hypoténuse est toujours le plus long côté. Or AM est
-        l'hypoténuse.
+        La raison est simple : le triangle AHM est rectangle en H, et dans un triangle rectangle
+        l'hypoténuse est toujours le plus long côté. Or AM est l'hypoténuse.
       </p>
     </div>
   );
@@ -107,20 +140,60 @@ export function BissectriceEquidistance4() {
           <circle key={i} cx={p[0]} cy={p[1]} r="3" fill="#b91c1c" opacity="0.6" />
         ))}
         <line x1={sx} y1={sy} x2={sx + 290} y2={sy} stroke="#334155" strokeWidth="2.2" />
-        <line x1={sx} y1={sy} x2={sx + Math.cos(r2) * 290} y2={sy - Math.sin(r2) * 290} stroke="#334155" strokeWidth="2.2" />
+        <line
+          x1={sx}
+          y1={sy}
+          x2={sx + Math.cos(r2) * 290}
+          y2={sy - Math.sin(r2) * 290}
+          stroke="#334155"
+          strokeWidth="2.2"
+        />
         <circle cx={sx} cy={sy} r="4" fill="#0f172a" />
-        <text x={sx - 14} y={sy + 6} fontSize="12" fontWeight="700" fill="#0f172a">S</text>
+        <text x={sx - 14} y={sy + 6} fontSize="12" fontWeight="700" fill="#0f172a">
+          S
+        </text>
         <circle cx={mx} cy={my} r="5.5" fill={egales ? "#15803d" : "#7c3aed"} />
-        <text x={mx + 8} y={my - 6} fontSize="11" fontWeight="700" fill={egales ? "#14532d" : "#5b21b6"}>M</text>
-        <text x="265" y="30" fontSize="10" fill="#1e3a8a">distance au côté 1 : {fr(d1)}</text>
-        <text x="265" y="46" fontSize="10" fill="#14532d">distance au côté 2 : {fr(d2)}</text>
+        <text
+          x={mx + 8}
+          y={my - 6}
+          fontSize="11"
+          fontWeight="700"
+          fill={egales ? "#14532d" : "#5b21b6"}
+        >
+          M
+        </text>
+        <text x="265" y="30" fontSize="10" fill="#1e3a8a">
+          distance au côté 1 : {fr(d1)}
+        </text>
+        <text x="265" y="46" fontSize="10" fill="#14532d">
+          distance au côté 2 : {fr(d2)}
+        </text>
       </svg>
 
-      <Ctrl label="position horizontale de M" value={mx} min={75} max={350} step={2} onChange={setMx} />
-      <Ctrl label="position verticale de M" value={my} min={20} max={170} step={2} onChange={setMy} />
+      <Ctrl
+        label="position horizontale de M"
+        value={mx}
+        min={75}
+        max={350}
+        step={2}
+        onChange={setMx}
+      />
+      <Ctrl
+        label="position verticale de M"
+        value={my}
+        min={20}
+        max={170}
+        step={2}
+        onChange={setMy}
+      />
 
       <div className="flex gap-2">
-        <button type="button" disabled={!egales} onClick={() => setMarques((p) => [...p, [mx, my] as const])} className={BTN}>
+        <button
+          type="button"
+          disabled={!egales}
+          onClick={() => setMarques((p) => [...p, [mx, my] as const])}
+          className={BTN}
+        >
           Marquer ce point
         </button>
         <button type="button" onClick={() => setMarques([])} className={BTN}>
@@ -136,10 +209,9 @@ export function BissectriceEquidistance4() {
 
       {marques.length >= 3 ? (
         <Verdict tone="ok">
-          Tes {marques.length} points dessinent une demi-droite partant du
-          sommet : la bissectrice est exactement l'ensemble des points
-          équidistants des deux côtés de l'angle. La médiatrice, elle, concerne
-          l'équidistance à deux points.
+          Tes {marques.length} points dessinent une demi-droite partant du sommet : la bissectrice
+          est exactement l'ensemble des points équidistants des deux côtés de l'angle. La
+          médiatrice, elle, concerne l'équidistance à deux points.
         </Verdict>
       ) : null}
     </div>
@@ -164,22 +236,51 @@ export function TheoremeMilieux() {
   return (
     <div className="space-y-3">
       <svg viewBox="0 0 380 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg">
-        <polygon points={`${ax},${ay} ${bx},${by} ${cx},${cy}`} fill="#f8fafc" stroke="#334155" strokeWidth="2" />
+        <polygon
+          points={`${ax},${ay} ${bx},${by} ${cx},${cy}`}
+          fill="#f8fafc"
+          stroke="#334155"
+          strokeWidth="2"
+        />
         <line x1={ix} y1={iy} x2={jx} y2={jy} stroke="#b91c1c" strokeWidth="2.6" />
         <circle cx={ix} cy={iy} r="4.5" fill="#b91c1c" />
         <circle cx={jx} cy={jy} r="4.5" fill="#b91c1c" />
-        <text x={ix - 14} y={iy} fontSize="11" fontWeight="700" fill="#7f1d1d">I</text>
-        <text x={jx + 6} y={jy} fontSize="11" fontWeight="700" fill="#7f1d1d">J</text>
+        <text x={ix - 14} y={iy} fontSize="11" fontWeight="700" fill="#7f1d1d">
+          I
+        </text>
+        <text x={jx + 6} y={jy} fontSize="11" fontWeight="700" fill="#7f1d1d">
+          J
+        </text>
         <circle cx={ax} cy={ay} r="4" fill="#0f172a" />
         <circle cx={bx} cy={by} r="4" fill="#0f172a" />
         <circle cx={cx} cy={cy} r="4" fill="#0f172a" />
-        <text x={ax - 4} y={ay - 9} fontSize="11" fontWeight="700" fill="#0f172a">A</text>
-        <text x={bx - 15} y={by + 6} fontSize="11" fontWeight="700" fill="#0f172a">B</text>
-        <text x={cx + 7} y={cy + 6} fontSize="11" fontWeight="700" fill="#0f172a">C</text>
+        <text x={ax - 4} y={ay - 9} fontSize="11" fontWeight="700" fill="#0f172a">
+          A
+        </text>
+        <text x={bx - 15} y={by + 6} fontSize="11" fontWeight="700" fill="#0f172a">
+          B
+        </text>
+        <text x={cx + 7} y={cy + 6} fontSize="11" fontWeight="700" fill="#0f172a">
+          C
+        </text>
       </svg>
 
-      <Ctrl label="position horizontale de A" value={ax} min={20} max={350} step={2} onChange={setAx} />
-      <Ctrl label="position verticale de A" value={ay} min={15} max={160} step={2} onChange={setAy} />
+      <Ctrl
+        label="position horizontale de A"
+        value={ax}
+        min={20}
+        max={350}
+        step={2}
+        onChange={setAx}
+      />
+      <Ctrl
+        label="position verticale de A"
+        value={ay}
+        min={15}
+        max={160}
+        step={2}
+        onChange={setAy}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="IJ" value={fr(ij)} />
@@ -188,15 +289,14 @@ export function TheoremeMilieux() {
       </div>
 
       <Verdict tone="ok">
-        Déforme le triangle autant que tu veux : le rapport reste bloqué sur 0,5.
-        La droite qui joint les milieux de deux côtés est parallèle au troisième,
-        et sa longueur en est la moitié.
+        Déforme le triangle autant que tu veux : le rapport reste bloqué sur 0,5. La droite qui
+        joint les milieux de deux côtés est parallèle au troisième, et sa longueur en est la moitié.
       </Verdict>
 
       <Verdict tone="warn">
-        Ne confonds pas avec la réciproque. Le théorème direct part de deux
-        milieux et conclut sur le parallélisme et la longueur. La réciproque part
-        d'un milieu et du parallélisme, et conclut sur le second milieu.
+        Ne confonds pas avec la réciproque. Le théorème direct part de deux milieux et conclut sur
+        le parallélisme et la longueur. La réciproque part d'un milieu et du parallélisme, et
+        conclut sur le second milieu.
       </Verdict>
     </div>
   );
@@ -221,8 +321,20 @@ export function PointsConcoursTriangle() {
   const g = { x: (ax + bx + cx) / 3, y: (ay + by + cy) / 3 };
 
   const dd = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
-  const ox = dd === 0 ? 0 : ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / dd;
-  const oy = dd === 0 ? 0 : ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / dd;
+  const ox =
+    dd === 0
+      ? 0
+      : ((ax * ax + ay * ay) * (by - cy) +
+          (bx * bx + by * by) * (cy - ay) +
+          (cx * cx + cy * cy) * (ay - by)) /
+        dd;
+  const oy =
+    dd === 0
+      ? 0
+      : ((ax * ax + ay * ay) * (cx - bx) +
+          (bx * bx + by * by) * (ax - cx) +
+          (cx * cx + cy * cy) * (bx - ax)) /
+        dd;
 
   const hx = ax;
   const hy = 3 * g.y - oy * 2 >= 0 ? 3 * g.y - 2 * oy : 0;
@@ -236,10 +348,14 @@ export function PointsConcoursTriangle() {
   };
 
   const texte: Record<Famille, string> = {
-    mediatrices: "Il est équidistant des trois sommets, et c'est pour cela que le cercle circonscrit passe par eux.",
-    bissectrices: "Il est équidistant des trois côtés, et c'est pour cela que le cercle inscrit est tangent à chacun.",
-    hauteurs: "Il peut sortir du triangle quand celui-ci est obtusangle. Pousse le sommet A sur le côté pour le vérifier.",
-    medianes: "Il se situe aux deux tiers de chaque médiane à partir du sommet, et c'est le point d'équilibre de la plaque triangulaire.",
+    mediatrices:
+      "Il est équidistant des trois sommets, et c'est pour cela que le cercle circonscrit passe par eux.",
+    bissectrices:
+      "Il est équidistant des trois côtés, et c'est pour cela que le cercle inscrit est tangent à chacun.",
+    hauteurs:
+      "Il peut sortir du triangle quand celui-ci est obtusangle. Pousse le sommet A sur le côté pour le vérifier.",
+    medianes:
+      "Il se situe aux deux tiers de chaque médiane à partir du sommet, et c'est le point d'équilibre de la plaque triangulaire.",
   };
 
   const am = Math.hypot(mBC.x - ax, mBC.y - ay);
@@ -248,7 +364,12 @@ export function PointsConcoursTriangle() {
   return (
     <div className="space-y-3">
       <svg viewBox="0 0 380 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">
-        <polygon points={`${ax},${ay} ${bx},${by} ${cx},${cy}`} fill="#f8fafc" stroke="#334155" strokeWidth="2" />
+        <polygon
+          points={`${ax},${ay} ${bx},${by} ${cx},${cy}`}
+          fill="#f8fafc"
+          stroke="#334155"
+          strokeWidth="2"
+        />
 
         {famille === "medianes" ? (
           <g>
@@ -261,10 +382,41 @@ export function PointsConcoursTriangle() {
 
         {famille === "mediatrices" ? (
           <g>
-            <line x1={mAB.x} y1={mAB.y} x2={ox} y2={oy} stroke="#15803d" strokeWidth="1.6" strokeDasharray="4 3" />
-            <line x1={mBC.x} y1={mBC.y} x2={ox} y2={oy} stroke="#15803d" strokeWidth="1.6" strokeDasharray="4 3" />
-            <line x1={mAC.x} y1={mAC.y} x2={ox} y2={oy} stroke="#15803d" strokeWidth="1.6" strokeDasharray="4 3" />
-            <circle cx={ox} cy={oy} r={Math.hypot(ax - ox, ay - oy)} fill="none" stroke="#15803d" strokeWidth="1.2" />
+            <line
+              x1={mAB.x}
+              y1={mAB.y}
+              x2={ox}
+              y2={oy}
+              stroke="#15803d"
+              strokeWidth="1.6"
+              strokeDasharray="4 3"
+            />
+            <line
+              x1={mBC.x}
+              y1={mBC.y}
+              x2={ox}
+              y2={oy}
+              stroke="#15803d"
+              strokeWidth="1.6"
+              strokeDasharray="4 3"
+            />
+            <line
+              x1={mAC.x}
+              y1={mAC.y}
+              x2={ox}
+              y2={oy}
+              stroke="#15803d"
+              strokeWidth="1.6"
+              strokeDasharray="4 3"
+            />
+            <circle
+              cx={ox}
+              cy={oy}
+              r={Math.hypot(ax - ox, ay - oy)}
+              fill="none"
+              stroke="#15803d"
+              strokeWidth="1.2"
+            />
             <circle cx={ox} cy={oy} r="5.5" fill="#15803d" />
           </g>
         ) : null}
@@ -272,17 +424,54 @@ export function PointsConcoursTriangle() {
         {famille === "hauteurs" ? (
           <g>
             <line x1={ax} y1={ay} x2={hx} y2={by} stroke="#b91c1c" strokeWidth="1.8" />
-            <line x1={ortho.x} y1={ortho.y} x2={bx} y2={by} stroke="#b91c1c" strokeWidth="1.4" strokeDasharray="4 3" />
-            <line x1={ortho.x} y1={ortho.y} x2={cx} y2={cy} stroke="#b91c1c" strokeWidth="1.4" strokeDasharray="4 3" />
+            <line
+              x1={ortho.x}
+              y1={ortho.y}
+              x2={bx}
+              y2={by}
+              stroke="#b91c1c"
+              strokeWidth="1.4"
+              strokeDasharray="4 3"
+            />
+            <line
+              x1={ortho.x}
+              y1={ortho.y}
+              x2={cx}
+              y2={cy}
+              stroke="#b91c1c"
+              strokeWidth="1.4"
+              strokeDasharray="4 3"
+            />
             <circle cx={ortho.x} cy={ortho.y} r="5.5" fill="#b91c1c" />
           </g>
         ) : null}
 
         {famille === "bissectrices" ? (
           <g>
-            <line x1={ax} y1={ay} x2={(bx + cx) / 2 + (ax - (bx + cx) / 2) * 0.12} y2={by} stroke="#ca8a04" strokeWidth="1.8" />
-            <line x1={bx} y1={by} x2={(ax + cx) / 2} y2={(ay + cy) / 2 + 12} stroke="#ca8a04" strokeWidth="1.8" />
-            <line x1={cx} y1={cy} x2={(ax + bx) / 2} y2={(ay + by) / 2 + 12} stroke="#ca8a04" strokeWidth="1.8" />
+            <line
+              x1={ax}
+              y1={ay}
+              x2={(bx + cx) / 2 + (ax - (bx + cx) / 2) * 0.12}
+              y2={by}
+              stroke="#ca8a04"
+              strokeWidth="1.8"
+            />
+            <line
+              x1={bx}
+              y1={by}
+              x2={(ax + cx) / 2}
+              y2={(ay + cy) / 2 + 12}
+              stroke="#ca8a04"
+              strokeWidth="1.8"
+            />
+            <line
+              x1={cx}
+              y1={cy}
+              x2={(ax + bx) / 2}
+              y2={(ay + by) / 2 + 12}
+              stroke="#ca8a04"
+              strokeWidth="1.8"
+            />
             <circle cx={(ax + bx + cx) / 3} cy={(ay + by + cy) / 3 + 8} r="5.5" fill="#ca8a04" />
           </g>
         ) : null}
@@ -290,13 +479,33 @@ export function PointsConcoursTriangle() {
         <circle cx={ax} cy={ay} r="4" fill="#0f172a" />
         <circle cx={bx} cy={by} r="4" fill="#0f172a" />
         <circle cx={cx} cy={cy} r="4" fill="#0f172a" />
-        <text x={ax - 4} y={ay - 9} fontSize="11" fontWeight="700" fill="#0f172a">A</text>
-        <text x={bx - 15} y={by + 6} fontSize="11" fontWeight="700" fill="#0f172a">B</text>
-        <text x={cx + 7} y={cy + 6} fontSize="11" fontWeight="700" fill="#0f172a">C</text>
+        <text x={ax - 4} y={ay - 9} fontSize="11" fontWeight="700" fill="#0f172a">
+          A
+        </text>
+        <text x={bx - 15} y={by + 6} fontSize="11" fontWeight="700" fill="#0f172a">
+          B
+        </text>
+        <text x={cx + 7} y={cy + 6} fontSize="11" fontWeight="700" fill="#0f172a">
+          C
+        </text>
       </svg>
 
-      <Ctrl label="position horizontale de A" value={ax} min={20} max={360} step={2} onChange={setAx} />
-      <Ctrl label="position verticale de A" value={ay} min={15} max={160} step={2} onChange={setAy} />
+      <Ctrl
+        label="position horizontale de A"
+        value={ax}
+        min={20}
+        max={360}
+        step={2}
+        onChange={setAx}
+      />
+      <Ctrl
+        label="position verticale de A"
+        value={ay}
+        min={15}
+        max={160}
+        step={2}
+        onChange={setAy}
+      />
 
       <Choice<Famille>
         label="Famille de droites"
@@ -316,8 +525,8 @@ export function PointsConcoursTriangle() {
 
       {famille === "medianes" ? (
         <Verdict tone="warn">
-          Contrôle des deux tiers : AG vaut {fr(ag)} et la médiane AM vaut{" "}
-          {fr(am)}. Le rapport est {fr(ag / am, 3)}, soit bien deux tiers.
+          Contrôle des deux tiers : AG vaut {fr(ag)} et la médiane AM vaut {fr(am)}. Le rapport est{" "}
+          {fr(ag / am, 3)}, soit bien deux tiers.
         </Verdict>
       ) : null}
     </div>
@@ -361,10 +570,18 @@ export function PythagoreReciproque() {
       </p>
 
       <div className="flex gap-2">
-        <button type="button" onClick={() => setPari("oui")} className={pari === "oui" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("oui")}
+          className={pari === "oui" ? BTN_ON : BTN}
+        >
           oui
         </button>
-        <button type="button" onClick={() => setPari("non")} className={pari === "non" ? BTN_ON : BTN}>
+        <button
+          type="button"
+          onClick={() => setPari("non")}
+          className={pari === "non" ? BTN_ON : BTN}
+        >
           non
         </button>
         <button type="button" onClick={() => setMontre(true)} className={BTN}>
@@ -387,9 +604,8 @@ export function PythagoreReciproque() {
               : `Les deux membres diffèrent, ${carreH} contre ${somme}. Le triangle n'est donc pas rectangle.`}
           </Verdict>
           <Verdict tone="warn">
-            Calcule toujours les deux membres séparément, puis compare. Écrire
-            l'égalité avant de l'avoir vérifiée revient à supposer ce qu'on veut
-            démontrer.
+            Calcule toujours les deux membres séparément, puis compare. Écrire l'égalité avant de
+            l'avoir vérifiée revient à supposer ce qu'on veut démontrer.
           </Verdict>
           <button
             type="button"
@@ -422,8 +638,21 @@ export function RelationMetriqueHauteur() {
     <div className="space-y-3">
       <svg viewBox="0 0 380 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">
         <g transform="translate(60,25)">
-          <polygon points={`0,${ac * ech} ${ab * ech},${ac * ech} 0,0`} fill="#dbeafe" stroke="#2563eb" strokeWidth="2" />
-          <rect x="0" y={ac * ech - 12} width="12" height="12" fill="none" stroke="#b91c1c" strokeWidth="1.3" />
+          <polygon
+            points={`0,${ac * ech} ${ab * ech},${ac * ech} 0,0`}
+            fill="#dbeafe"
+            stroke="#2563eb"
+            strokeWidth="2"
+          />
+          <rect
+            x="0"
+            y={ac * ech - 12}
+            width="12"
+            height="12"
+            fill="none"
+            stroke="#b91c1c"
+            strokeWidth="1.3"
+          />
           <line
             x1="0"
             y1="0"
@@ -433,10 +662,18 @@ export function RelationMetriqueHauteur() {
             strokeWidth="1.8"
             strokeDasharray="4 3"
           />
-          <text x="-16" y={ac * ech / 2} fontSize="10" fill="#1e3a8a">AC</text>
-          <text x={(ab * ech) / 2} y={ac * ech + 16} fontSize="10" fill="#1e3a8a">AB</text>
-          <text x={ab * ech / 2 + 14} y={ac * ech / 2 - 10} fontSize="10" fill="#7f1d1d">BC</text>
-          <text x="14" y="28" fontSize="10" fill="#14532d">AH</text>
+          <text x="-16" y={(ac * ech) / 2} fontSize="10" fill="#1e3a8a">
+            AC
+          </text>
+          <text x={(ab * ech) / 2} y={ac * ech + 16} fontSize="10" fill="#1e3a8a">
+            AB
+          </text>
+          <text x={(ab * ech) / 2 + 14} y={(ac * ech) / 2 - 10} fontSize="10" fill="#7f1d1d">
+            BC
+          </text>
+          <text x="14" y="28" fontSize="10" fill="#14532d">
+            AH
+          </text>
         </g>
       </svg>
 
@@ -449,14 +686,14 @@ export function RelationMetriqueHauteur() {
       </div>
 
       <Verdict tone="ok">
-        Les deux calculs donnent la même aire, ce qui est normal : c'est le même
-        triangle. En égalant les deux expressions et en multipliant par 2, on
-        obtient AB × AC = BC × AH, soit {ab} × {ac} = {fr(bc, 2)} × {fr(ah, 2)}.
+        Les deux calculs donnent la même aire, ce qui est normal : c'est le même triangle. En
+        égalant les deux expressions et en multipliant par 2, on obtient AB × AC = BC × AH, soit{" "}
+        {ab} × {ac} = {fr(bc, 2)} × {fr(ah, 2)}.
       </Verdict>
 
       <Verdict tone="warn">
-        C'est d'ailleurs la bonne façon de retrouver la hauteur sans la mesurer :
-        AH = (AB × AC) ÷ BC = {fr(ah, 2)} cm.
+        C'est d'ailleurs la bonne façon de retrouver la hauteur sans la mesurer : AH = (AB × AC) ÷
+        BC = {fr(ah, 2)} cm.
       </Verdict>
     </div>
   );
@@ -479,12 +716,34 @@ export function DroiteCerclePositions() {
       <svg viewBox="0 0 380 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg">
         <circle cx={cx} cy={cy} r={r} fill="#eff6ff" stroke="#2563eb" strokeWidth="2" />
         <circle cx={cx} cy={cy} r="3.5" fill="#0f172a" />
-        <text x={cx + 6} y={cy - 5} fontSize="11" fontWeight="700" fill="#0f172a">O</text>
+        <text x={cx + 6} y={cy - 5} fontSize="11" fontWeight="700" fill="#0f172a">
+          O
+        </text>
         <line x1="20" y1={yd} x2="360" y2={yd} stroke="#334155" strokeWidth="2.2" />
-        <text x="334" y={yd - 8} fontSize="11" fill="#475569">(d)</text>
-        <line x1={cx} y1={cy} x2={cx} y2={yd} stroke="#b91c1c" strokeWidth="1.6" strokeDasharray="4 3" />
-        <rect x={cx} y={yd - 12} width="12" height="12" fill="none" stroke="#b91c1c" strokeWidth="1.1" />
-        <text x={cx + 8} y={(cy + yd) / 2} fontSize="10" fill="#7f1d1d">d = {distance}</text>
+        <text x="334" y={yd - 8} fontSize="11" fill="#475569">
+          (d)
+        </text>
+        <line
+          x1={cx}
+          y1={cy}
+          x2={cx}
+          y2={yd}
+          stroke="#b91c1c"
+          strokeWidth="1.6"
+          strokeDasharray="4 3"
+        />
+        <rect
+          x={cx}
+          y={yd - 12}
+          width="12"
+          height="12"
+          fill="none"
+          stroke="#b91c1c"
+          strokeWidth="1.1"
+        />
+        <text x={cx + 8} y={(cy + yd) / 2} fontSize="10" fill="#7f1d1d">
+          d = {distance}
+        </text>
         {points === 2 ? (
           <g>
             <circle cx={cx - demi} cy={yd} r="5" fill="#15803d" />
@@ -492,10 +751,19 @@ export function DroiteCerclePositions() {
           </g>
         ) : null}
         {points === 1 ? <circle cx={cx} cy={yd} r="5" fill="#15803d" /> : null}
-        <text x="25" y="28" fontSize="10" fill="#1e3a8a">rayon = {r}</text>
+        <text x="25" y="28" fontSize="10" fill="#1e3a8a">
+          rayon = {r}
+        </text>
       </svg>
 
-      <Ctrl label="distance du centre à la droite" value={distance} min={0} max={110} step={1} onChange={setDistance} />
+      <Ctrl
+        label="distance du centre à la droite"
+        value={distance}
+        min={0}
+        max={110}
+        step={1}
+        onChange={setDistance}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="distance d" value={String(distance)} />
@@ -513,8 +781,8 @@ export function DroiteCerclePositions() {
       </Verdict>
 
       <p className="text-xs text-muted-foreground">
-        Approche la droite du centre et repère la valeur charnière, exactement
-        quand d vaut le rayon.
+        Approche la droite du centre et repère la valeur charnière, exactement quand d vaut le
+        rayon.
       </p>
     </div>
   );
@@ -541,20 +809,36 @@ export function TangentesPointExterieur() {
       <svg viewBox="0 0 380 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
         <circle cx={cx} cy={cy} r={r} fill="#eff6ff" stroke="#2563eb" strokeWidth="2" />
         <circle cx={cx} cy={cy} r="3.5" fill="#0f172a" />
-        <text x={cx - 14} y={cy - 6} fontSize="11" fontWeight="700" fill="#0f172a">O</text>
+        <text x={cx - 14} y={cy - 6} fontSize="11" fontWeight="700" fill="#0f172a">
+          O
+        </text>
         <circle cx={px} cy={cy} r="4.5" fill="#b91c1c" />
-        <text x={px + 6} y={cy - 6} fontSize="11" fontWeight="700" fill="#7f1d1d">P</text>
+        <text x={px + 6} y={cy - 6} fontSize="11" fontWeight="700" fill="#7f1d1d">
+          P
+        </text>
 
         {etape >= 1 ? (
-          <circle cx={(cx + px) / 2} cy={cy} r={op / 2} fill="none" stroke="#ca8a04" strokeWidth="1.3" strokeDasharray="4 3" />
+          <circle
+            cx={(cx + px) / 2}
+            cy={cy}
+            r={op / 2}
+            fill="none"
+            stroke="#ca8a04"
+            strokeWidth="1.3"
+            strokeDasharray="4 3"
+          />
         ) : null}
 
         {etape >= 2 && possible ? (
           <g>
             <circle cx={tx} cy={cy - ty} r="4.5" fill="#15803d" />
             <circle cx={tx} cy={cy + ty} r="4.5" fill="#15803d" />
-            <text x={tx - 14} y={cy - ty - 6} fontSize="10" fontWeight="700" fill="#14532d">T1</text>
-            <text x={tx - 14} y={cy + ty + 14} fontSize="10" fontWeight="700" fill="#14532d">T2</text>
+            <text x={tx - 14} y={cy - ty - 6} fontSize="10" fontWeight="700" fill="#14532d">
+              T1
+            </text>
+            <text x={tx - 14} y={cy + ty + 14} fontSize="10" fontWeight="700" fill="#14532d">
+              T2
+            </text>
           </g>
         ) : null}
 
@@ -562,14 +846,40 @@ export function TangentesPointExterieur() {
           <g>
             <line x1={px} y1={cy} x2={tx} y2={cy - ty} stroke="#15803d" strokeWidth="2" />
             <line x1={px} y1={cy} x2={tx} y2={cy + ty} stroke="#15803d" strokeWidth="2" />
-            <line x1={cx} y1={cy} x2={tx} y2={cy - ty} stroke="#b91c1c" strokeWidth="1.3" strokeDasharray="3 2" />
-            <line x1={cx} y1={cy} x2={tx} y2={cy + ty} stroke="#b91c1c" strokeWidth="1.3" strokeDasharray="3 2" />
+            <line
+              x1={cx}
+              y1={cy}
+              x2={tx}
+              y2={cy - ty}
+              stroke="#b91c1c"
+              strokeWidth="1.3"
+              strokeDasharray="3 2"
+            />
+            <line
+              x1={cx}
+              y1={cy}
+              x2={tx}
+              y2={cy + ty}
+              stroke="#b91c1c"
+              strokeWidth="1.3"
+              strokeDasharray="3 2"
+            />
           </g>
         ) : null}
         {t1.y > 0 ? null : null}
       </svg>
 
-      <Ctrl label="distance OP" value={op} min={20} max={200} step={2} onChange={(v) => { setOp(v); setEtape(0); }} />
+      <Ctrl
+        label="distance OP"
+        value={op}
+        min={20}
+        max={200}
+        step={2}
+        onChange={(v) => {
+          setOp(v);
+          setEtape(0);
+        }}
+      />
 
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={etape !== 0} onClick={() => setEtape(1)} className={BTN}>
@@ -597,9 +907,9 @@ export function TangentesPointExterieur() {
 
       {etape >= 2 && possible ? (
         <Verdict tone="warn">
-          Pourquoi le cercle de diamètre OP ? Parce que l'angle OTP est droit, et
-          qu'un angle droit inscrit dans un cercle intercepte un diamètre. Les
-          points de contact sont donc sur ce cercle.
+          Pourquoi le cercle de diamètre OP ? Parce que l'angle OTP est droit, et qu'un angle droit
+          inscrit dans un cercle intercepte un diamètre. Les points de contact sont donc sur ce
+          cercle.
         </Verdict>
       ) : null}
     </div>
@@ -631,15 +941,40 @@ export function AngleCentreArc() {
           strokeWidth="4"
         />
         <line x1={cx} y1={cy} x2={cx + rp} y2={cy} stroke="#334155" strokeWidth="1.8" />
-        <line x1={cx} y1={cy} x2={cx + Math.cos(r2) * rp} y2={cy - Math.sin(r2) * rp} stroke="#334155" strokeWidth="1.8" />
+        <line
+          x1={cx}
+          y1={cy}
+          x2={cx + Math.cos(r2) * rp}
+          y2={cy - Math.sin(r2) * rp}
+          stroke="#334155"
+          strokeWidth="1.8"
+        />
         <circle cx={cx} cy={cy} r="3.5" fill="#0f172a" />
-        <text x={cx - 6} y={cy + 20} fontSize="11" fontWeight="700" fill="#0f172a">O</text>
-        <text x={cx + 20} y={cy - 14} fontSize="11" fontWeight="700" fill="#1e3a8a">{alpha}°</text>
+        <text x={cx - 6} y={cy + 20} fontSize="11" fontWeight="700" fill="#0f172a">
+          O
+        </text>
+        <text x={cx + 20} y={cy - 14} fontSize="11" fontWeight="700" fill="#1e3a8a">
+          {alpha}°
+        </text>
         {r1 === 0 ? null : null}
       </svg>
 
-      <Ctrl label="angle au centre (degrés)" value={alpha} min={10} max={350} step={1} onChange={setAlpha} />
-      <Ctrl label="rayon du cercle (cm)" value={rayon} min={2} max={20} step={1} onChange={setRayon} />
+      <Ctrl
+        label="angle au centre (degrés)"
+        value={alpha}
+        min={10}
+        max={350}
+        step={1}
+        onChange={setAlpha}
+      />
+      <Ctrl
+        label="rayon du cercle (cm)"
+        value={rayon}
+        min={2}
+        max={20}
+        step={1}
+        onChange={setRayon}
+      />
 
       <div className="grid gap-2 sm:grid-cols-3">
         <Stat label="fraction du tour" value={`${alpha} / 360`} />
@@ -648,14 +983,13 @@ export function AngleCentreArc() {
       </div>
 
       <Verdict tone="ok">
-        L'arc vaut la fraction {alpha} sur 360 du périmètre, soit {fr(alpha / 360, 3)}{" "}
-        × {fr(perimetre, 2)} = {fr(arc, 2)} cm.
+        L'arc vaut la fraction {alpha} sur 360 du périmètre, soit {fr(alpha / 360, 3)} ×{" "}
+        {fr(perimetre, 2)} = {fr(arc, 2)} cm.
       </Verdict>
 
       <Verdict tone="warn">
-        Double l'angle et l'arc double aussi : la longueur est proportionnelle à
-        l'angle. Deux angles au centre égaux interceptent donc deux arcs de même
-        longueur, et réciproquement.
+        Double l'angle et l'arc double aussi : la longueur est proportionnelle à l'angle. Deux
+        angles au centre égaux interceptent donc deux arcs de même longueur, et réciproquement.
       </Verdict>
     </div>
   );
