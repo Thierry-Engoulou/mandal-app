@@ -15,6 +15,7 @@ import {
   CalendarDays,
   IdCard,
   LineChart,
+  HeartHandshake,
   Presentation,
   Upload,
 } from "lucide-react";
@@ -29,6 +30,7 @@ const items = [
   { to: "/admin/utilisateurs", label: "Utilisateurs", icon: Users, exact: false },
   { to: "/admin/inscrits", label: "Inscrits", icon: IdCard, exact: false },
   { to: "/admin/progression", label: "Progression des élèves", icon: LineChart, exact: false },
+  { to: "/admin/parents", label: "Parents et enfants", icon: HeartHandshake, exact: false },
   { to: "/admin/demandes", label: "Demandes de parrainage", icon: Inbox, exact: false },
   { to: "/admin/banque", label: "Banque d'épreuves", icon: Library, exact: false },
   { to: "/admin/galerie", label: "Galerie photos", icon: Images, exact: false },

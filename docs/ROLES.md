@@ -31,4 +31,5 @@ administrateur (règle imposée en base par un déclencheur).
   modifiables seulement par le serveur. L'enfant voit qui le suit et peut retirer
   l'accès ; un nouveau code invalide l'ancien. Le parent voit la progression de
   l'enfant et, pour sa classe, la moyenne et le rang, sans aucun nom, et
-  seulement à partir de 3 élèves notés.
+  seulement à partir de 3 élèves notés. L'administration voit tous les liens
+  (`/admin/parents`) et peut ouvrir l'espace d'un parent en lecture seule.
