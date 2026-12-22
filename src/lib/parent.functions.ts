@@ -65,6 +65,45 @@ async function compte(db: Db, id: string): Promise<User> {
   return data.user;
 }
 
+async function exigerAdmin(db: Db, userId: string) {
+  const { data } = await db.from("profiles").select("role").eq("id", userId).maybeSingle();
+  if (data?.role !== "admin" && data?.role !== "super_admin") {
+    throw new Error("Accès réservé aux administrateurs de la plateforme.");
+  }
+}
+
+export type LienParent = {
+  parent_id: string;
+  parent_nom: string;
+  parent_email: string | null;
+  enfants: { id: string; nom: string; email: string | null }[];
+};
+
+/** Administration : tous les comptes parents reliés à au moins un enfant. */
+export const listerLiensParents = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<{ liens: LienParent[] }> => {
+    const db = await admin();
+    await exigerAdmin(db, context.userId);
+    const comptes = await tousLesComptes(db);
+    const compteDe = new Map(comptes.map((u) => [u.id, u]));
+    const { data: profils } = await db.from("profiles").select("id, nom, prenom, full_name");
+    const profilDe = new Map((profils ?? []).map((p) => [p.id, p]));
+    const liens = comptes
+      .filter((u) => enfantsDe(u).length > 0)
+      .map((u) => ({
+        parent_id: u.id,
+        parent_nom: nomDe(u, profilDe.get(u.id)),
+        parent_email: u.email ?? null,
+        enfants: enfantsDe(u)
+          .map((id) => compteDe.get(id))
+          .filter((e): e is User => !!e)
+          .map((e) => ({ id: e.id, nom: nomDe(e, profilDe.get(e.id)), email: e.email ?? null })),
+      }))
+      .sort((a, b) => a.parent_nom.localeCompare(b.parent_nom, "fr"));
+    return { liens };
+  });
+
 /* ------------------------------------------------------------------ */
 /* Côté enfant : son code et les parents qui le suivent                */
 /* ------------------------------------------------------------------ */
@@ -203,9 +242,18 @@ type ConceptJoint = {
 /** Progression des enfants suivis, avec les statistiques anonymes de leur classe. */
 export const suiviEnfants = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }): Promise<{ enfants: SuiviEnfant[] }> => {
+  .inputValidator((d: unknown) =>
+    z.object({ parentId: z.string().uuid().optional() }).parse(d ?? {}),
+  )
+  .handler(async ({ context, data }): Promise<{ enfants: SuiviEnfant[] }> => {
     const db = await admin();
-    const moi = await compte(db, context.userId);
+    // Un administrateur peut voir l'espace d'un parent, en lecture.
+    let cible = context.userId;
+    if (data.parentId && data.parentId !== context.userId) {
+      await exigerAdmin(db, context.userId);
+      cible = data.parentId;
+    }
+    const moi = await compte(db, cible);
     const ids = enfantsDe(moi);
     if (ids.length === 0) return { enfants: [] };
 

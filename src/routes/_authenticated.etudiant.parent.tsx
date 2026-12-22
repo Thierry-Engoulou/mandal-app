@@ -13,6 +13,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/etudiant/parent")({
   component: EspaceParentPage,
+  validateSearch: (search: Record<string, unknown>): { parent?: string } =>
+    typeof search["parent"] === "string" ? { parent: search["parent"] } : {},
   head: () => ({
     meta: [
       { title: "Suivi de mon enfant, M'ANDAL" },
@@ -38,9 +40,10 @@ const note = (n: number | null) => (n === null ? "—" : `${n.toLocaleString("fr
 
 function EspaceParentPage() {
   const suivre = useServerFn(suiviEnfants);
+  const { parent } = Route.useSearch();
   const { data, isLoading, error } = useQuery({
-    queryKey: ["suivi-enfants"],
-    queryFn: () => suivre(),
+    queryKey: ["suivi-enfants", parent ?? null],
+    queryFn: () => suivre({ data: parent ? { parentId: parent } : {} }),
   });
 
   return (
@@ -61,10 +64,21 @@ function EspaceParentPage() {
         </p>
       ) : (
         <>
+          {parent ? (
+            <p className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm text-foreground">
+              Vue administrateur : vous voyez ce que voit ce parent, en lecture seule.{" "}
+              <Link to="/admin/parents" className="font-semibold text-primary hover:underline">
+                Retour à la liste des parents
+              </Link>
+            </p>
+          ) : null}
+          {parent && !data?.enfants.length ? (
+            <p className="text-sm text-muted-foreground">Ce parent ne suit aucun enfant.</p>
+          ) : null}
           {data?.enfants.map((e) => (
-            <CarteEnfant key={e.id} enfant={e} />
+            <CarteEnfant key={e.id} enfant={e} lectureSeule={!!parent} />
           ))}
-          <RelierEnfant premier={!data?.enfants.length} />
+          {parent ? null : <RelierEnfant premier={!data?.enfants.length} />}
         </>
       )}
     </div>
@@ -172,7 +186,7 @@ function Comparaison({ enfant, classe }: { enfant: number; classe: number }) {
   );
 }
 
-function CarteEnfant({ enfant: e }: { enfant: SuiviEnfant }) {
+function CarteEnfant({ enfant: e, lectureSeule }: { enfant: SuiviEnfant; lectureSeule: boolean }) {
   const delier = useServerFn(delierEnfant);
   const qc = useQueryClient();
   const s = e.classe_stats;
@@ -199,9 +213,11 @@ function CarteEnfant({ enfant: e }: { enfant: SuiviEnfant }) {
             Dernière activité : {dateFr(e.derniere_activite)}
           </p>
         </div>
-        <Button variant="ghost" size="sm" onClick={retirer} className="text-muted-foreground">
-          <Trash2 className="mr-1 size-4" /> Ne plus suivre
-        </Button>
+        {lectureSeule ? null : (
+          <Button variant="ghost" size="sm" onClick={retirer} className="text-muted-foreground">
+            <Trash2 className="mr-1 size-4" /> Ne plus suivre
+          </Button>
+        )}
       </div>
 
       <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">

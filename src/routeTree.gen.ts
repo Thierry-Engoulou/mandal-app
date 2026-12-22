@@ -53,6 +53,7 @@ import { Route as AuthenticatedAdminGalerieRouteImport } from './routes/_authent
 import { Route as AuthenticatedAdminInscritsRouteImport } from './routes/_authenticated.admin.inscrits'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated.admin.messages'
 import { Route as AuthenticatedAdminOpportunitesRouteImport } from './routes/_authenticated.admin.opportunites'
+import { Route as AuthenticatedAdminParentsRouteImport } from './routes/_authenticated.admin.parents'
 import { Route as AuthenticatedAdminProgressionRouteImport } from './routes/_authenticated.admin.progression'
 import { Route as AuthenticatedAdminRessourcesRouteImport } from './routes/_authenticated.admin.ressources'
 import { Route as AuthenticatedAdminUtilisateursRouteImport } from './routes/_authenticated.admin.utilisateurs'
@@ -343,6 +344,12 @@ const AuthenticatedAdminOpportunitesRoute =
   AuthenticatedAdminOpportunitesRouteImport.update({
     id: '/opportunites',
     path: '/opportunites',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminParentsRoute =
+  AuthenticatedAdminParentsRouteImport.update({
+    id: '/parents',
+    path: '/parents',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminProgressionRoute =
@@ -752,6 +759,7 @@ export interface FileRoutesByFullPath {
   '/admin/inscrits': typeof AuthenticatedAdminInscritsRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/opportunites': typeof AuthenticatedAdminOpportunitesRoute
+  '/admin/parents': typeof AuthenticatedAdminParentsRoute
   '/admin/progression': typeof AuthenticatedAdminProgressionRoute
   '/admin/ressources': typeof AuthenticatedAdminRessourcesRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
@@ -852,6 +860,7 @@ export interface FileRoutesByTo {
   '/admin/inscrits': typeof AuthenticatedAdminInscritsRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/opportunites': typeof AuthenticatedAdminOpportunitesRoute
+  '/admin/parents': typeof AuthenticatedAdminParentsRoute
   '/admin/progression': typeof AuthenticatedAdminProgressionRoute
   '/admin/ressources': typeof AuthenticatedAdminRessourcesRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
@@ -960,6 +969,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/inscrits': typeof AuthenticatedAdminInscritsRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/opportunites': typeof AuthenticatedAdminOpportunitesRoute
+  '/_authenticated/admin/parents': typeof AuthenticatedAdminParentsRoute
   '/_authenticated/admin/progression': typeof AuthenticatedAdminProgressionRoute
   '/_authenticated/admin/ressources': typeof AuthenticatedAdminRessourcesRoute
   '/_authenticated/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
@@ -1068,6 +1078,7 @@ export interface FileRouteTypes {
     | '/admin/inscrits'
     | '/admin/messages'
     | '/admin/opportunites'
+    | '/admin/parents'
     | '/admin/progression'
     | '/admin/ressources'
     | '/admin/utilisateurs'
@@ -1168,6 +1179,7 @@ export interface FileRouteTypes {
     | '/admin/inscrits'
     | '/admin/messages'
     | '/admin/opportunites'
+    | '/admin/parents'
     | '/admin/progression'
     | '/admin/ressources'
     | '/admin/utilisateurs'
@@ -1275,6 +1287,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/inscrits'
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/opportunites'
+    | '/_authenticated/admin/parents'
     | '/_authenticated/admin/progression'
     | '/_authenticated/admin/ressources'
     | '/_authenticated/admin/utilisateurs'
@@ -1654,6 +1667,13 @@ declare module '@tanstack/react-router' {
       path: '/opportunites'
       fullPath: '/admin/opportunites'
       preLoaderRoute: typeof AuthenticatedAdminOpportunitesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/parents': {
+      id: '/_authenticated/admin/parents'
+      path: '/parents'
+      fullPath: '/admin/parents'
+      preLoaderRoute: typeof AuthenticatedAdminParentsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/progression': {
@@ -2101,6 +2121,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminInscritsRoute: typeof AuthenticatedAdminInscritsRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminOpportunitesRoute: typeof AuthenticatedAdminOpportunitesRoute
+  AuthenticatedAdminParentsRoute: typeof AuthenticatedAdminParentsRoute
   AuthenticatedAdminProgressionRoute: typeof AuthenticatedAdminProgressionRoute
   AuthenticatedAdminRessourcesRoute: typeof AuthenticatedAdminRessourcesRoute
   AuthenticatedAdminUtilisateursRoute: typeof AuthenticatedAdminUtilisateursRoute
@@ -2115,6 +2136,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminInscritsRoute: AuthenticatedAdminInscritsRoute,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
   AuthenticatedAdminOpportunitesRoute: AuthenticatedAdminOpportunitesRoute,
+  AuthenticatedAdminParentsRoute: AuthenticatedAdminParentsRoute,
   AuthenticatedAdminProgressionRoute: AuthenticatedAdminProgressionRoute,
   AuthenticatedAdminRessourcesRoute: AuthenticatedAdminRessourcesRoute,
   AuthenticatedAdminUtilisateursRoute: AuthenticatedAdminUtilisateursRoute,
