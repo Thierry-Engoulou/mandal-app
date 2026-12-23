@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile } from "@/lib/use-profile";
+import { programmePourClasse } from "@/lib/correspondance-classe";
 
 /**
  * Parcours élève : classes → programmes → chapitres → concepts → progression_concepts.
@@ -104,34 +105,9 @@ function normalizeProgrammeInfo(raw: unknown): ProgrammeInfo {
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Niveaux du sélecteur qui ne sont pas des classes de la base : on les retrouve
- *  dans le nom / niveau de la classe ou le titre du programme. */
-const LEVEL_PATTERNS: Record<string, RegExp> = {
-  probatoire: /\b(1ere|1re|premiere|probatoire)\b/,
-  bac: /\b(tle|terminale|bac|baccalaureat)\b/,
-  bepc: /\b(3eme|3e|troisieme|bepc)\b/,
-  enspd: /\b(enspd|polytechnique)\b/,
-  iut: /\biut\b/,
-};
-
-function normalize(text: string) {
-  return text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-}
-
-function matchesLevel(raw: Record<string, unknown>, pattern: RegExp) {
-  const cls = firstOrNull(
-    raw["classes"] as
-      { nom: string; niveau: string | null } | { nom: string; niveau: string | null }[] | null,
-  );
-  return pattern.test(normalize([raw["titre"], cls?.nom, cls?.niveau].filter(Boolean).join(" ")));
-}
-
 /** Programmes visibles pour l'élève connecté, avec sa progression déjà calculée.
  *  `selection` : null/"all" (classes de l'élève, sinon tout), un id de classe,
- *  ou un niveau du sélecteur ("probatoire", "bac", "bepc"…). */
+ *  ou la classe choisie à l'inscription ("tle-d", "3e", "bac", "iut"…). */
 export function useStudentProgrammes(selection?: string | null) {
   const { data: profile } = useProfile();
 
@@ -181,11 +157,30 @@ export function useStudentProgrammes(selection?: string | null) {
           return [];
         }
 
-        const levelPattern = selection ? LEVEL_PATTERNS[selection] : undefined;
-        if (levelPattern) {
-          data = (data ?? []).filter((raw) =>
-            matchesLevel(raw as unknown as Record<string, unknown>, levelPattern),
-          );
+        // « tout » : le catalogue entier, à la demande de l'élève.
+        if (
+          selection &&
+          selection !== "all" &&
+          selection !== "tout" &&
+          !UUID_PATTERN.test(selection)
+        ) {
+          data = (data ?? []).filter((raw) => {
+            const r = raw as unknown as Record<string, unknown>;
+            const cls = firstOrNull(
+              r["classes"] as
+                | { nom: string; niveau: string | null }
+                | { nom: string; niveau: string | null }[]
+                | null,
+            );
+            return programmePourClasse(
+              {
+                titre: r["titre"] as string,
+                classeNom: cls?.nom ?? null,
+                classeNiveau: cls?.niveau ?? null,
+              },
+              selection,
+            );
+          });
         }
 
         const rows = (data ?? []) as unknown[];
