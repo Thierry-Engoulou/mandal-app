@@ -1,5 +1,7 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { GROUPES_CLASSES, classeImprecise, libelleClasse } from "@/lib/classes-inscription";
 import { ChevronRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -25,14 +27,91 @@ function useClasseInscription() {
   });
 }
 
+/** Classe de l'élève, modifiable ici : c'est elle qui choisit les cours affichés. */
+function ChoixClasse({ classe }: { classe: string }) {
+  const qc = useQueryClient();
+  const [envoi, setEnvoi] = useState(false);
+  const aucune = classe === "all";
+  const imprecise = classeImprecise(aucune ? null : classe);
+
+  const changer = async (valeur: string) => {
+    if (!valeur) return;
+    setEnvoi(true);
+    try {
+      const { error } = await supabase.auth.updateUser({ data: { classe_id: valeur } });
+      if (error) throw new Error(error.message);
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["classe-inscription"] }),
+        qc.invalidateQueries({ queryKey: ["mon-compte"] }),
+      ]);
+      toast.success(`Classe enregistrée : ${libelleClasse(valeur)}.`);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Enregistrement impossible.");
+    } finally {
+      setEnvoi(false);
+    }
+  };
+
+  return (
+    <div
+      className={
+        imprecise
+          ? "rounded-2xl border-2 border-amber-300 bg-amber-50 p-4"
+          : "rounded-2xl border border-border bg-card p-4"
+      }
+    >
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-sm font-bold text-foreground">
+            {aucune ? "Choisis ta classe" : `Ta classe : ${libelleClasse(classe)}`}
+          </p>
+          {imprecise ? (
+            <p className="text-xs text-muted-foreground">
+              {aucune
+                ? "Indique ta classe pour ne voir que ses cours."
+                : "Précise ta classe et ta série (ex. Terminale D) pour ne voir que tes cours."}
+            </p>
+          ) : null}
+        </div>
+        <select
+          aria-label="Ma classe"
+          value={aucune ? "" : classe}
+          disabled={envoi}
+          onChange={(e) => void changer(e.target.value)}
+          className="h-10 rounded-xl border border-input bg-card px-3 text-sm shadow-sm sm:w-72"
+        >
+          <option value="" disabled>
+            Choisir ma classe…
+          </option>
+          {GROUPES_CLASSES.map((g) => (
+            <optgroup key={g.groupe} label={g.groupe}>
+              {g.options.map((o) => (
+                <option key={o.valeur} value={o.valeur}>
+                  {o.libelle}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+          {!aucune && libelleClasse(classe) && classeImprecise(classe) ? (
+            <option value={classe} disabled>
+              {libelleClasse(classe)}
+            </option>
+          ) : null}
+        </select>
+      </div>
+    </div>
+  );
+}
+
 export function StudentCoursesIndexPage() {
-  // Plus de choix de classe ici : la classe est celle renseignée à l'inscription.
+  // La classe choisie à l'inscription (modifiable juste en dessous de l'en-tête).
   const { data: selectedClassId = "all" } = useClasseInscription();
+  const [toutVoir, setToutVoir] = useState(false);
   const {
     data: rawProgrammes = [],
     isLoading,
     isError,
-  } = useStudentProgrammes(selectedClassId === "all" ? null : selectedClassId);
+  } = useStudentProgrammes(toutVoir ? "tout" : selectedClassId === "all" ? null : selectedClassId);
   const [search, setSearch] = useState("");
 
   // Uniquement les programmes réellement publiés : aucun cours fictif.
@@ -66,6 +145,21 @@ export function StudentCoursesIndexPage() {
           </div>
         </div>
       </header>
+
+      <ChoixClasse classe={selectedClassId} />
+
+      {toutVoir ? (
+        <p className="text-sm text-muted-foreground">
+          Tu vois tous les cours de M'ANDAL.{" "}
+          <button
+            type="button"
+            onClick={() => setToutVoir(false)}
+            className="font-semibold text-primary hover:underline"
+          >
+            Revenir aux cours de ma classe
+          </button>
+        </p>
+      ) : null}
 
       {/* Barre d'outils et recherche */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -149,6 +243,11 @@ export function StudentCoursesIndexPage() {
               ? "Aucun programme ne correspond à ta recherche."
               : "Les cours de ta classe sont en préparation. En attendant, entraîne-toi avec la banque d'épreuves et les simulations."}
           </p>
+          {!search.trim() && !toutVoir ? (
+            <Button variant="outline" className="mt-4" onClick={() => setToutVoir(true)}>
+              Voir tous les cours
+            </Button>
+          ) : null}
         </div>
       ) : (
         <div className="space-y-3">

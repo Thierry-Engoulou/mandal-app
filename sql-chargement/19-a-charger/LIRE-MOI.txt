@@ -1,0 +1,41 @@
+M'ANDAL : LES COURS QUI NE SONT PAS ENCORE DANS LA BASE
+=======================================================
+
+Ces cours ont été écrits, et leurs simulations sont déjà en ligne sur le site,
+mais leurs leçons n'ont jamais été chargées dans Supabase. Tant qu'elles n'y
+sont pas, les élèves de ces classes ne voient aucun cours.
+
+  1-maths-5eme.sql                        Mathématiques 5ème : 16 chapitres, 127 leçons
+  2-maths-4eme.sql                        Mathématiques 4ème : 15 chapitres, 99 leçons
+  3-maths-2nde-A.sql                      Mathématiques 2nde A : 7 chapitres, 38 leçons
+  4-maths-2nde-C.sql                      Mathématiques 2nde C : 12 chapitres, 69 leçons
+  5-francais-3eme-module4-simulations.sql Français 3ème, module 4 : les 25 simulations
+
+Chaque fichier regroupe tous les chapitres d'une classe (ils viennent des
+dossiers 13, 15, 16, 17 et 18 de la branche claude/sql-chargement).
+
+
+COMMENT FAIRE (5 fois, un fichier à la fois)
+--------------------------------------------
+
+  1. Dans Supabase : menu de gauche, « SQL Editor », puis « New query ».
+  2. Ouvrez le fichier, sélectionnez tout (Ctrl+A), copiez (Ctrl+C).
+  3. Collez dans l'éditeur de Supabase (Ctrl+V).
+  4. Cliquez sur « Run ».
+
+Supabase affiche « Success ». Des messages « NOTICE » peuvent apparaître : ils
+disent seulement ce que le script a fait.
+
+
+VOUS NE POUVEZ RIEN CASSER
+--------------------------
+
+Chaque chapitre regarde d'abord s'il a déjà ses leçons. Si oui, il n'ajoute
+rien. Lancer deux fois le même fichier ne crée aucun doublon. L'ordre des
+fichiers n'a pas d'importance.
+
+Les scripts créent eux-mêmes les classes qui manquent (5ème, 4ème, 2nde A,
+2nde C) et les programmes.
+
+Testés le 23 décembre 2026 sur une copie vide de la base : les quatre fichiers
+de maths se chargent sans erreur, et une seconde exécution n'ajoute rien.
