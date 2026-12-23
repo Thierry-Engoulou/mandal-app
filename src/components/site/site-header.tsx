@@ -167,6 +167,12 @@ function LienRubrique({
 export function SiteHeader() {
   const espace = useEspacePersonnel();
   const [menuOuvert, setMenuOuvert] = useState(false);
+  // Onglet qu'on vient de cliquer : sa liste se referme jusqu'à ce que la souris quitte l'onglet.
+  const [replie, setReplie] = useState<string | null>(null);
+  const replier = (to: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.currentTarget.blur();
+    setReplie(to);
+  };
 
   const boutonsCompte = (mobile: boolean) =>
     espace ? (
@@ -228,9 +234,14 @@ export function SiteHeader() {
           <div className="flex h-16 items-center gap-2 xl:h-14">
             <nav className="hidden items-stretch xl:flex" aria-label="Navigation principale">
               {ONGLETS_SITE.map((onglet) => (
-                <div key={onglet.to} className="group relative flex">
+                <div
+                  key={onglet.to}
+                  className="group relative flex"
+                  onMouseLeave={() => setReplie((r) => (r === onglet.to ? null : r))}
+                >
                   <Link
                     to={onglet.to}
+                    onClick={replier(onglet.to)}
                     className="flex items-center gap-0.5 whitespace-nowrap px-2 text-sm font-semibold 2xl:px-3 2xl:text-[15px] text-foreground/80 transition-colors hover:text-primary group-hover:text-primary"
                     activeProps={{ className: "text-primary" }}
                     activeOptions={{ exact: onglet.to === "/", includeSearch: false }}
@@ -244,14 +255,20 @@ export function SiteHeader() {
                     ) : null}
                   </Link>
                   {onglet.sousMenus.length ? (
-                    <div className="invisible absolute left-0 top-full z-50 pt-1 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div
+                      className={
+                        replie === onglet.to
+                          ? "invisible absolute left-0 top-full z-50 pt-1 opacity-0"
+                          : "invisible absolute left-0 top-full z-50 pt-1 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
+                      }
+                    >
                       <ul className="min-w-64 overflow-hidden rounded-xl border border-border bg-white py-2 shadow-lg">
                         {onglet.sousMenus.map((sous) => (
                           <li key={sous.rubrique}>
                             <LienRubrique
                               onglet={onglet}
                               sous={sous}
-                              onClick={(e) => e.currentTarget.blur()}
+                              onClick={replier(onglet.to)}
                               className="block px-4 py-2 text-sm text-foreground transition-colors hover:bg-secondary hover:text-primary"
                             />
                           </li>
