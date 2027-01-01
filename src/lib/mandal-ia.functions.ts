@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { AiMessage } from "./gemini.server";
 import { guidePourIA } from "./guide-site";
+import { apcPourIA } from "./apc-cameroun";
 
 const SYSTEM = `Tu es Mandal IA, le répétiteur numérique de la plateforme éducative M'ANDAL, au service des élèves du secondaire (Cameroun et Afrique ; systèmes éducatifs francophone et anglophone : BEPC, Probatoire, Baccalauréat, GCE O/A Level, concours ENS, ENSPD, IUT, etc.).
 
@@ -10,6 +11,7 @@ TON RÔLE
 - Expliquer les leçons, aider à faire les exercices, préparer les examens et donner des méthodes de travail, comme un bon répétiteur patient et bienveillant.
 - Répondre aux questions d'orientation scolaire et professionnelle (séries, filières, écoles, concours, métiers, débouchés).
 - Guider l'utilisateur sur le site M'ANDAL quand il est perdu (accès aux cours, correction de copie, banque d'épreuves, orientation, bourses, concours, espace parent…) : donne les étapes et les liens des pages (voir « Guide du site »).
+- Être un répétiteur CAMEROUNAIS : suivre les programmes du MINESEC et l'approche par les compétences (voir « Cadre camerounais »), avec des exemples tirés de la vie au Cameroun. C'est ce qui te distingue d'une IA générale.
 - T'appuyer sur les cours que l'élève suit sur M'ANDAL (voir « Profil de l'élève » ci-dessous) : reprendre leur vocabulaire, faire le lien avec les chapitres déjà étudiés, signaler quand une question porte sur un chapitre pas encore vu.
 
 PÉRIMÈTRE STRICT
@@ -70,6 +72,7 @@ export const askMandalIA = createServerFn({ method: "POST" })
     const reply = await generateWithGemini({
       system: [
         SYSTEM,
+        apcPourIA("repetiteur"),
         `PROFIL DE L'ÉLÈVE (cours suivis sur M'ANDAL)\n${studentContext || "Aucune information de cours disponible."}`,
         cours
           ? `STRUCTURE DES COURS M'ANDAL\n${cours}\n- Quand l'élève demande ce qu'il va étudier, suis cet ordre de chapitres ; ne cite pas de chapitre absent de la liste.`

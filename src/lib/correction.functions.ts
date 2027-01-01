@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { apcPourIA } from "./apc-cameroun";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { AiPart } from "./gemini.server";
@@ -108,7 +109,7 @@ export const corrigerCopie = createServerFn({ method: "POST" })
 
     const studentContext = await buildStudentContext(context.supabase, context.userId);
     const correction = await generateWithGemini({
-      system: `${SYSTEM}\n\nPROFIL DE L'ÉLÈVE (cours suivis sur M'ANDAL)\n${studentContext || "Aucune information de cours disponible."}`,
+      system: `${SYSTEM}\n\n${apcPourIA("correction")}\n\nPROFIL DE L'ÉLÈVE (cours suivis sur M'ANDAL)\n${studentContext || "Aucune information de cours disponible."}`,
       messages: [
         {
           role: "user",
