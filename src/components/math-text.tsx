@@ -97,12 +97,13 @@ function renderMath(source: string): ReactNode[] {
   );
 }
 
-// `code`, **gras** et *italique* (hors formules). L'italique exige un caractère
-// collé à chaque astérisque et pas de lettre autour : « 2 * 3 » reste intact.
+// `code`, **gras**, *italique* et [liens](/page) (hors formules). L'italique exige
+// un caractère collé à chaque astérisque et pas de lettre autour : « 2 * 3 » reste
+// intact. Seuls les liens internes (« /… ») et https sont reconnus.
 const INLINE_PATTERN =
-  /`([^`\n]+)`|\*\*(?=\S)([\s\S]*?\S)\*\*|(?<![*\w])\*(?=[^\s*])([^*\n]*?[^\s*])\*(?![*\w])/g;
+  /`([^`\n]+)`|\*\*(?=\S)([\s\S]*?\S)\*\*|(?<![*\w])\*(?=[^\s*])([^*\n]*?[^\s*])\*(?![*\w])|\[([^\]\n]+)\]\((\/(?!\/)[^\s)]*|https:\/\/[^\s)]+)\)/g;
 
-/** Texte d'une ligne : formules, `code`, **gras**, *italique* (imbriqués). */
+/** Texte d'une ligne : formules, `code`, **gras**, *italique*, liens (imbriqués). */
 function renderInline(source: string): ReactNode[] {
   const masked = maskMath(source);
   const nodes: ReactNode[] = [];
@@ -125,9 +126,22 @@ function renderInline(source: string): ReactNode[] {
           {renderInline(source.slice(match.index + 2, end - 2))}
         </strong>,
       );
-    } else {
+    } else if (match[3] !== undefined) {
       nodes.push(
         <em key={`i${match.index}`}>{renderInline(source.slice(match.index + 1, end - 1))}</em>,
+      );
+    } else {
+      const href = match[5] ?? "/";
+      const externe = href.startsWith("https://");
+      nodes.push(
+        <a
+          key={`l${match.index}`}
+          href={href}
+          className="font-semibold text-primary underline underline-offset-2"
+          {...(externe ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {source.slice(match.index + 1, match.index + 1 + (match[4]?.length ?? 0))}
+        </a>,
       );
     }
     last = end;

@@ -3,7 +3,7 @@ import { CARTES, PHOTOS_ACCUEIL } from "@/lib/bannieres";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { enTetePage } from "@/lib/seo";
 import { queryOptions, useQuery } from "@tanstack/react-query";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Bot } from "lucide-react";
 import { AnnouncementsCarousel } from "@/components/announcements-carousel";
 import { MandalSponsorshipSection } from "@/components/mandal-sponsorship-section";
 import { GalerieDefilante } from "@/components/galerie-defilante";
@@ -13,6 +13,7 @@ import { RechercheSite } from "@/components/site/site-header";
 import { ListeFaq } from "@/components/site/faq";
 import { FAQ } from "@/lib/faq";
 import { CarteArticle } from "./_site.actualites.index";
+import { GUIDE_SITE, ouvrirGuide } from "@/lib/guide-site";
 
 const olympiadsQuery = queryOptions({ queryKey: ["olympiads"], queryFn: () => listOlympiads() });
 
@@ -170,6 +171,37 @@ function PublicsSection() {
   );
 }
 
+/** Accueil : Mandal IA oriente le visiteur qui vient d'arriver sur le site. */
+function GuideSection() {
+  return (
+    <section className="border-t border-border bg-background py-14 sm:py-16">
+      <div className="mx-auto max-w-4xl px-5 text-center">
+        <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
+          <Bot className="size-6" aria-hidden="true" />
+        </span>
+        <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+          Perdu ? Mandal IA te guide
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+          Clique sur une question : Mandal IA t'explique quoi faire et t'envoie vers la bonne page.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          {GUIDE_SITE.slice(0, 8).map((e) => (
+            <button
+              key={e.id}
+              type="button"
+              onClick={() => ouvrirGuide(e.question)}
+              className="rounded-full border border-primary/40 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/10"
+            >
+              {e.question}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function FaqSection() {
   return (
     <section className="border-t border-border bg-background py-16 sm:py-20">
@@ -278,6 +310,7 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <GuideSection />
       <PublicsSection />
       <VoletsSection />
       <MandalSponsorshipSection />
