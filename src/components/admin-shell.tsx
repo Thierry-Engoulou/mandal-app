@@ -18,6 +18,7 @@ import {
   HeartHandshake,
   Presentation,
   Upload,
+  MessagesSquare,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
@@ -38,6 +39,12 @@ const items = [
   { to: "/admin/ressources", label: "Ressources", icon: FolderOpen, exact: false },
   { to: "/admin/opportunites", label: "Concours et bourses", icon: CalendarDays, exact: false },
   { to: "/admin/messages", label: "Messages et abonnés", icon: MessageSquare, exact: false },
+  {
+    to: "/admin/questions",
+    label: "Questions des utilisateurs",
+    icon: MessagesSquare,
+    exact: false,
+  },
 ] as const;
 
 export function AdminShell({ children }: { children: ReactNode }) {

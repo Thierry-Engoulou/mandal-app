@@ -92,5 +92,17 @@ export const askMandalIA = createServerFn({ method: "POST" })
     ]);
     if (error) console.error("[Mandal IA] historique non enregistré :", error.message);
 
+    // Journal gardé par l'équipe pour enrichir la base, même si l'élève efface sa conversation.
+    const { estHorsCharte } = await import("./journal-questions");
+    const journal = await context.supabase.from("journal_questions").insert({
+      source: "mandal_ia",
+      question: data.message,
+      reponse: reply.slice(0, 20000),
+      dans_charte: !estHorsCharte(reply),
+      user_id: context.userId,
+      classe_id: classe?.slice(0, 60) ?? null,
+    });
+    if (journal.error) console.error("[Mandal IA] journal non enregistré :", journal.error.message);
+
     return { reply };
   });

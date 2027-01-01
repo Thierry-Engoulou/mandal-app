@@ -81,7 +81,13 @@ function MandalIAPage() {
   };
 
   const clearHistory = async () => {
-    if (!profile || !confirm("Effacer toute la conversation avec Mandal IA ?")) return;
+    if (
+      !profile ||
+      !confirm(
+        "Effacer toute la conversation avec Mandal IA ? Tes questions restent dans le journal de l'équipe M'ANDAL, qui s'en sert pour améliorer la plateforme.",
+      )
+    )
+      return;
     const { error } = await supabase.from("ia_messages").delete().eq("eleve_id", profile.id);
     if (error) toast.error(error.message);
     await queryClient.invalidateQueries({ queryKey: ["ia-messages"] });

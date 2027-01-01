@@ -62,6 +62,12 @@ function ConfidentialitePage() {
           d'orientation, messages dans les salons et les fils d'épreuves.
         </li>
         <li>
+          <strong>Journal des questions</strong> : chaque question posée au guide de l'accueil, à
+          Mandal IA ou au conseiller d'orientation est gardée avec ton compte (ou sans nom si tu
+          n'es pas connecté), même si tu effaces ta conversation. L'équipe M'ANDAL s'en sert
+          uniquement pour améliorer les réponses et les contenus de la plateforme.
+        </li>
+        <li>
           <strong>Demandes d'inscription</strong> : nom, e-mail, téléphone et ville (facultatifs),
           établissement, niveau, motivation.
         </li>
@@ -127,6 +133,10 @@ function ConfidentialitePage() {
         <li>Demandes d'inscription non retenues : 12 mois maximum.</li>
         <li>Fiche d'inscription : tant que ton compte existe.</li>
         <li>Historique des connexions (ville, appareil) : 180 jours.</li>
+        <li>
+          Journal des questions : tant que ton compte existe ; si tu supprimes ton compte, tes
+          questions restent sans ton nom.
+        </li>
         <li>Statistiques anonymes : 13 mois maximum pour l'identifiant du navigateur.</li>
       </ul>
 
