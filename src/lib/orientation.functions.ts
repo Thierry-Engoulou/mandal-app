@@ -29,7 +29,12 @@ export const askOrientationAdvisor = createServerFn({ method: "POST" })
       .eq("eleve_id", context.userId)
       .order("created_at", { ascending: false })
       .limit(30);
-    const fiches = await fichesPourQuestion(context.supabase, data.message, 5);
+    const ia = await import("./connaissances-ia.server");
+    const [fiches, opportunites] = await Promise.all([
+      fichesPourQuestion(context.supabase, data.message, 5),
+      ia.opportunitesPourIA(context.supabase, data.message),
+    ]);
+    const etablissements = ia.etablissementsPourIA(data.message);
 
     const messages: AiMessage[] = [
       ...(history ?? []).reverse().map((m): AiMessage => ({
@@ -43,6 +48,8 @@ export const askOrientationAdvisor = createServerFn({ method: "POST" })
       system: `${SYSTEM}\n\n${CONSIGNES_SOURCES}\n\nFICHES DE LA BASE M'ANDAL\n${
         fiches ||
         "Aucune fiche ne correspond : cite seulement les institutions officielles compétentes."
+      }${opportunites ? `\n\n${ia.consignesOpportunites()}\n${opportunites}` : ""}${
+        etablissements ? `\n\n${etablissements}` : ""
       }`,
       messages,
       maxOutputTokens: 2048,
