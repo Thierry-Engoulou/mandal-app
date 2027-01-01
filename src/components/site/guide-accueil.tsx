@@ -5,7 +5,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Bot, Send, X } from "lucide-react";
 import { MathText } from "@/components/math-text";
-import { GUIDE_SITE, OUVRIR_GUIDE, chercherGuide } from "@/lib/guide-site";
+import { GUIDE_SITE, OUVRIR_GUIDE, chercherGuide, type EntreeGuide } from "@/lib/guide-site";
+import { supabase } from "@/integrations/supabase/client";
 
 type Bulle = { de: "visiteur" | "guide"; texte: string };
 
@@ -17,10 +18,26 @@ const SANS_REPONSE =
 
 const QUESTIONS_RAPIDES = GUIDE_SITE.slice(0, 8);
 
-function repondre(question: string): string {
-  const trouves = chercherGuide(question, 2);
+function repondre(trouves: EntreeGuide[]): string {
   if (trouves.length === 0) return SANS_REPONSE;
   return trouves.map((e) => `**${e.question}**\n${e.reponse}`).join("\n\n");
+}
+
+/** Garde la question dans le journal de l'équipe (avec le compte si la personne est
+ *  connectée) : les questions sans réponse montrent ce qu'il faut ajouter au guide. */
+function journaliser(question: string, trouves: EntreeGuide[]) {
+  void supabase
+    .from("journal_questions")
+    .insert({
+      source: "guide",
+      question: question.slice(0, 300),
+      reponses_guide: trouves.length ? trouves.map((e) => e.id).join(",") : null,
+      dans_charte: trouves.length ? true : null,
+      page: window.location.pathname.slice(0, 300),
+    })
+    .then(({ error }) => {
+      if (error) console.warn("[Guide] question non enregistrée :", error.message);
+    });
 }
 
 export function GuideAccueil() {
@@ -32,7 +49,13 @@ export function GuideAccueil() {
   const poser = (question: string) => {
     const q = question.trim();
     if (!q) return;
-    setBulles((b) => [...b, { de: "visiteur", texte: q }, { de: "guide", texte: repondre(q) }]);
+    const trouves = chercherGuide(q, 2);
+    journaliser(q, trouves);
+    setBulles((b) => [
+      ...b,
+      { de: "visiteur", texte: q },
+      { de: "guide", texte: repondre(trouves) },
+    ]);
     setSaisie("");
   };
 

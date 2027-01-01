@@ -60,5 +60,19 @@ export const askOrientationAdvisor = createServerFn({ method: "POST" })
       { eleve_id: context.userId, role: "assistant", contenu: reply },
     ]);
 
+    // Journal gardé par l'équipe pour enrichir la base, même si l'élève efface sa conversation.
+    const { estHorsCharte } = await import("./journal-questions");
+    const classe = await ia.classeDeLEleve(context.supabase);
+    const journal = await context.supabase.from("journal_questions").insert({
+      source: "orientation",
+      question: data.message,
+      reponse: reply.slice(0, 20000),
+      dans_charte: !estHorsCharte(reply),
+      user_id: context.userId,
+      classe_id: classe?.slice(0, 60) ?? null,
+    });
+    if (journal.error)
+      console.error("[Orientation] journal non enregistré :", journal.error.message);
+
     return { reply };
   });

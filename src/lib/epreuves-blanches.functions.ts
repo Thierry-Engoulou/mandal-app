@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { apcPourIA } from "./apc-cameroun";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { AiPart } from "./gemini.server";
@@ -103,7 +104,7 @@ export const genererEpreuveBlanche = createServerFn({ method: "POST" })
       .join("\n");
 
     const contenu = await generateWithGemini({
-      system: `${SYSTEM}\n\nPROFIL DE L'ÉLÈVE (cours suivis sur M'ANDAL)\n${studentContext || "Aucune information de cours disponible."}`,
+      system: `${SYSTEM}\n\n${apcPourIA("epreuve")}\n\nPROFIL DE L'ÉLÈVE (cours suivis sur M'ANDAL)\n${studentContext || "Aucune information de cours disponible."}`,
       messages: [{ role: "user", parts: [{ text: demande }, ...parts] }],
       maxOutputTokens: 8192,
       temperature: 0.7,

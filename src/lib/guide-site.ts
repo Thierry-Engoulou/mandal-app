@@ -107,6 +107,27 @@ export const GUIDE_SITE: EntreeGuide[] = [
     ],
   },
   {
+    id: "apc",
+    question: "Comment sont faites et notées les épreuves (APC) ?",
+    reponse:
+      "Au Cameroun, les épreuves suivent l'**approche par les compétences (APC)** :\n- **Partie A, évaluation des ressources** : des exercices sur les savoirs et savoir-faire du programme ;\n- **Partie B, évaluation des compétences** : une situation de vie avec des tâches à réaliser.\n\nDans la partie B, chaque tâche est notée selon des critères : tu as compris la situation, tu utilises correctement les outils de la matière, ton raisonnement est cohérent. La présentation de la copie compte aussi. Entraîne-toi avec la [Banque d'épreuves](/banque-epreuves) et fais corriger ta copie dans [Corriger ma copie](/etudiant/correction).",
+    motsCles: [
+      "apc",
+      "approche par competences",
+      "competence",
+      "competences",
+      "situation de vie",
+      "situation probleme",
+      "partie a",
+      "partie b",
+      "ressources",
+      "notee",
+      "notees",
+      "bareme",
+      "criteres",
+    ],
+  },
+  {
     id: "orientation",
     question: "Comment m'orienter après le Bac (filières, métiers) ?",
     reponse:
@@ -262,10 +283,12 @@ function normaliser(texte: string): string {
 
 /** Réponses du guide les plus proches de la question (aucune si rien ne correspond). */
 export function chercherGuide(question: string, max = 3): EntreeGuide[] {
-  const q = ` ${normaliser(question).replace(/[^a-z0-9' ]+/g, " ")} `;
+  // Les apostrophes deviennent des espaces : « l'APC » se lit « l apc ».
+  const q = ` ${normaliser(question).replace(/[^a-z0-9 ]+/g, " ")} `;
   return GUIDE_SITE.map((entree) => {
     let score = 0;
-    for (const mot of entree.motsCles) {
+    for (const brut of entree.motsCles) {
+      const mot = brut.replace(/'/g, " ");
       if (q.includes(` ${mot} `)) score += mot.includes(" ") ? 3 : 2;
       else if (mot.length >= 5 && q.includes(mot)) score += 1;
     }

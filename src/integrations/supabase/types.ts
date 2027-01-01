@@ -1109,6 +1109,45 @@ export type Database = {
           },
         ]
       }
+      journal_questions: {
+        Row: {
+          classe_id: string | null
+          created_at: string
+          dans_charte: boolean | null
+          id: string
+          page: string | null
+          question: string
+          reponse: string | null
+          reponses_guide: string | null
+          source: string
+          user_id: string | null
+        }
+        Insert: {
+          classe_id?: string | null
+          created_at?: string
+          dans_charte?: boolean | null
+          id?: string
+          page?: string | null
+          question: string
+          reponse?: string | null
+          reponses_guide?: string | null
+          source: string
+          user_id?: string | null
+        }
+        Update: {
+          classe_id?: string | null
+          created_at?: string
+          dans_charte?: boolean | null
+          id?: string
+          page?: string | null
+          question?: string
+          reponse?: string | null
+          reponses_guide?: string | null
+          source?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       matieres: {
         Row: {
           couleur: string | null
